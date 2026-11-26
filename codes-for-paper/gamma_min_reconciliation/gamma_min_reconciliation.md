@@ -1,5 +1,7 @@
 # Γ_min literature reconciliation
 
+> **Superseded in part (2026-11-26).** The scaling relation, our value 507 and the $t_\text{v}\approx1.7$ s and 19.5 s results below describe the closed-form limits. The current method and numbers are in the last section.
+
 ## What it computes
 
 `reconcile_tv.py` answers: "given our own conservative Γ_min (computed at our episode-duration t_v),

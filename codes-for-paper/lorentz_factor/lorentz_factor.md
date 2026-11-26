@@ -2,6 +2,8 @@
 
 Companion to `lorentz_factor.py` and `lorentz_factor_limit_b.py`. Produced 2026-08-21 (Phase 0 fixes, extended to per-episode in Phase 2; Limit B added and integrated into the paper during Phase 4 QA — §8).
 
+> **Current method (2026-11-26, §20).** The tabulated $\Gamma_\text{min}$ values solve the optical-depth condition with the fitted non-thermal continuum. The closed forms in §1 and §8.1 are the single-power-law special case, kept for comparison, and every $\Gamma_\text{min}$ value quoted in §3–§18 is superseded.
+
 ---
 
 ## 1. What is computed
@@ -230,6 +232,7 @@ A Norris fit would replace that upper bound with a measurement. Since $\Gamma_\t
 | `generate_lorentz_table_combined.py` → `lorentz_table_combined.tex` | join-only combined Limit A + B table, `tab:lorentz_combined` (§17) |
 | `gamma_comparison_plot.py` | comparison figure: Limit A, Limit B, thermal $\Gamma$ (§8.6) |
 | `gamma_comparison.png` / `.pdf` | the figure itself, also copied to `GRBResearchPaper/images/section5/` |
+| `opacity_validity_check.py` → `opacity_validity.csv` | second-solver check of every tabulated $\Gamma_\text{min}$ and its ratio to the closed forms (§19, §20); since 2026-11-26 `lorentz_factor.py` also holds the shared full-spectrum solver `compute_gamma_min_full` |
 | `lorentz_factor.md` | this file |
 
 ---
@@ -671,9 +674,9 @@ User request: rework the opacity subsection (section 5.4), add mathematics where
 
 **Text corrections made.** "strict lower limit / true $\Gamma$ may be significantly higher because the co-spatial geometry is the most conservative" had the direction reversed (co-spatial emission maximises the opacity); "every episode with LAT coverage" ignored the 1 GeV floor of §12 (also in the generated caption, fixed in `generate_lorentz_table_combined.py`); Limit B "uses none of the same photon-energy information" now says it shares $\hat\tau$; the normalised/unnormalised fit agreement no longer claims individual pulse parameters agree to a few percent.
 
-**Norris agreement, rechecked** (scratch script, not kept): summed squared error differs by at most 0.04%; $t_\text{peak}$ by ≤0.13% and $t_v$ by ≤2.1%; $\tau_1$ by up to 71% and $\tau_2$ by up to 16% for single pulses; the production $t_v$ values match the normalised fits to ≤0.27%. The four `variability_analysis/GRB*/_common.py` open `*_lat.fits` files under their old directory names, which no longer exist, so those fitters do not run as they stand.
+**Norris agreement, rechecked** (scratch script, not kept): summed squared error differs by at most 0.04%; $t_\text{peak}$ by ≤0.13% and $t_v$ by ≤2.1%; $\tau_1$ by up to 71% and $\tau_2$ by up to 16% for single pulses; the production $t_v$ values match the normalised fits to ≤0.27%. `variability_analysis/GRB080916009/_common.py` opens `GRB080916009_lat.fits`, which does not exist (the file is `GRB080916C_lat.fits`); the paths of the other three `_common.py` exist. (Corrected 2026-11-26: this sentence first said all four were broken. The path was fixed the same day; `BUGS.md` OBS-14.)
 
-**Open (user's call).** Keep the tabulated formula values (current paper, with the caveat) or switch to the full-continuum limit. Under the latter, the GRB080916C thermal-to-Limit-A ratios would become about 1.8-2.3 instead of 1.5-2.4 (arithmetic from the table, not re-run through the comparison scripts).
+**Open (user's call; settled the same day, §20).** Keep the tabulated formula values (current paper, with the caveat) or switch to the full-continuum limit. Under the latter, the GRB080916C thermal-to-Limit-A ratios would become about 1.8-2.3 instead of 1.5-2.4 (arithmetic from the table, not re-run through the comparison scripts).
 
 ## 20. Both limits now solved with the fitted continuum — **user decision, 2026-11-26** (supersedes every $\Gamma_\text{min}$ value in §3-§18, and the "Open" item of §19)
 
@@ -692,3 +695,19 @@ User request: rework the opacity subsection (section 5.4), add mathematics where
 **Results.** GRB080916C Limit A: T90 412 (was 507), EX0 377 (361), TR1 390 (374), TR2 741 (741), TR3 546 (585); Limit B: 114, 208, 220, 352, 138. GRB140206B EX0/TR1 up by 19/15% (A) and 26/21% (B); all other episodes within 1%. Thermal-to-limit ratios, GRB080916C: 1.8-2.3 (A), 3.9-6.6 (B); unknown-$z$ bursts: 1.1-3.0 and 2.7-9.4. Sweep ranges: A 46-341 to 162-1226, B 25-143 to 84-497. Limit A remains the larger bound everywhere.
 
 **Known limitation.** The single-zone, co-spatial assumption and the angle-averaged 11/180 cross section are unchanged; Abdo et al. (2009) also solve $\tau=1$ with the fitted (Band) spectrum, but with their own opacity calculation.
+
+## 21. The latest-onset pulse rule reviewed and kept — **user decision, 2026-11-26** (extends §15)
+
+**Question (user).** Why does GRB231129C EX0/TR1 use pulse 3 and not pulse 1, which shows as a shoulder on the total curve?
+
+**Decision (user): keep the rule of §15**, on the ground that the photon arrives with the onset of the pulse; the paper now states that reason as an expectation, without a citation (wording proposed by Claude, accepted by the user), and says that the choice matters where pulses overlap (section 5.4, after `eq:pulse_active`).
+
+**State at the photon arrival** (0.683 s, 122.9 MeV): pulse 1 (onset -0.34 s) is at 99.9% of its own peak and gives 90% of the model flux, $t_v=0.81$ s; pulse 3 (onset 0.29 s) is at 13% of its peak, 0.64 s before it, gives 10%, $t_v=0.61$ s. Pulse shape does not enter the rule. In GRB080916C TR2, the case it was written for, the chosen pulse 3 is also the one with the nearer peak (1.0 s after, against 4.3 s for pulse 2, which gives 92% of the flux).
+
+**History (git).** Before `[main-minor-102]` (`478d217`) the GRB231129C and GRB140206B fitters assigned photons to the pulse with the largest model flux; the GRB231129C fitter's comment gave this very situation as the reason. The restructure moved all four fitters to the shared latest-onset rule; no reason for dropping the flux rule was found in the commit message or the notes.
+
+**Alternatives, best-fit Limit A** ($z=4.35$ for GRB080916C, 2 otherwise; Claude, scratch scripts not kept).
+- *Largest flux at arrival:* GRB080916C TR2 741 -> 447 and GRB140206B TR3 -25% (dominant pulse outside the episode, so the duration), GRB140206B TR2 -18%, TR4 -20%, GRB131014A TR2/EX1 -8%, GRB231129C EX0/TR1 -3%.
+- *Nearest peak* (the pipeline's rule before 2026-10-02): GRB140206B TR4 -20%, GRB231129C EX0/TR1 -3%, GRB231129C EX1/TR2 +9%; GRB080916C TR2 unchanged.
+
+**Photon lists differ.** The fitter's own LAT file has a 169.4 MeV photon at 0.431 s ($P=0.971$), assigned to pulse 1. The per-episode analyses behind `lat_photons.csv` count 2 of the 3 events of EX0/TR1 at $P>0.9$ with a maximum of 122.9 MeV, so they do not count it above 0.9; the pipeline uses the 122.9 MeV photon.

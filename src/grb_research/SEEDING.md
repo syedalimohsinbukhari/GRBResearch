@@ -88,6 +88,7 @@ differs per script.
   second script importing the first's `run_sweep()` but passing its own `rng`)
 - `codes-for-paper/gbm_only_refit/gbm_only_refit.py` (and `gbm_only_refit_3way.py`, added 2026-09-06: own seed, imports the two-way script's helpers, passes its own `rng`; `unused` in the registry)
 - `codes-for-paper/bb_fraction/bb_flux_fraction.py`
+- `codes-for-paper/bb_fraction/bb_fraction_sensitivity.py` (the alternative-continuum check on $f_\text{BB}$; `active` in the registry) — **added 2026-11-26**
 - `codes-for-paper/photospheric_radius/pe_er_photosphere.py`
 - `codes-for-paper/model_parameters/epeak_vs_kt.py`
 - `codes-for-paper/model_parameters/peak_energy.py`

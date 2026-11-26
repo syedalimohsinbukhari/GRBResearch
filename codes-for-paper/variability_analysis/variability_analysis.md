@@ -982,3 +982,14 @@ other rule; GRB080916C's table is unaffected.
 - The "Photon-to-pulse assignment" section above, and later ones, describe **dominant-flux for GRB231129C/GRB140206B**. After the 2026-09-27
   restructure all four fitters call the single shared `assign_pulse`, so that description no longer matches the code.
 
+## Paper figure of the fits — `norris_fit_plot.py` → `norris_fits_all.png` / `.pdf` — **added 2026-11-26**
+
+**What it draws.** Eq. 1 of Norris et al. (2005), $I(t)=A\,\exp(2\sqrt{\tau_1/\tau_2})\exp[-\tau_1/(t-t_s)-(t-t_s)/\tau_2]$, with the parameters read from `norris_fit_results_GRB*.csv` ($A$ in counts/s), over the background-subtracted 10-400 keV light curve summed over the NaI detectors. Nothing is refitted; no randomness. `fig:norris_fits` in paper section 5.4.
+
+**Judgement calls (Claude; the user asked for the figure).**
+- A new script rather than the fitters' four plots: those carry a seven-entry parameter legend each that would be unreadable at paper size, and label the peak-normalised curve "counts/s" (`BUGS.md` OBS-15).
+- Highlighted pulses are those that give a tabulated $t_v$ (`t_v_source == "norris"` in the two Limit A result files), so GRB080916C TR4, EX1 and TR5, which are not in the Limit A table, are drawn as other pulses. The dotted lines are those episodes' highest-energy LAT photon arrivals.
+- A single pulse is drawn only above 0.5% of its own peak; the total fit is drawn everywhere. Count rates are in $10^3$ counts/s, and the time range runs from $T_0$ or the first episode start to the last episode end, padded by 4%.
+- The pulse assignment is imported from `lorentz_factor.py` (a `sys.path` insertion) rather than copied.
+
+**Checks.** The script asserts that every fitted pulse is in the CSV, that each highlighted pulse's $t_v$ equals the tabulated value and that the two result files agree; figure viewed. Visible in the figure and not investigated: the total fit departs from the data near $t\approx25$ s in GRB080916C and between about 2.1 and 2.4 s in GRB131014A.

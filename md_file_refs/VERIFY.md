@@ -995,3 +995,28 @@ Status: **PENDING**
 **Source-checked:** values from the regenerated CSVs; two independent solvers agree to $2.4\times10^{-6}$; both figures viewed; scratchpad builds (as configured, and with every text section on) have no errors, undefined citations or overfull boxes.
 
 Status: **PENDING**
+
+### 2026-11-26 — Section 5, second review pass: corrections, SBPL peak energy, Norris citation, axis labels
+
+**What changed:** `section-5-data-analysis.tex` (5.1-5.4, 5.6, 5.7), `ref.bib` (`Norris2005`), figures `low_index_best__all`, `high_index_best__all`, `amati_relationship`. Details in `BUGS.md` OBS-15.
+
+**What to check** (rendered PDF):
+1. Section 5.1: `eq:sbpl_epeak` fits the column and cites Kaneko et al. (2006); the two spectral-index figures are referenced and their y-axes read "Lower spectral index" and "Higher spectral index" (draft mode must be off).
+2. Section 5.2: the integral is described as numerical (Simpson, $10^3$ energies); no "computed analytically".
+3. Section 5.3: TR6 outside $2\sigma$ at every redshift, EX0 at $z=1$, TR1 at $z=1$ and marginally 2; Amati x-axis reads $E_{i,\mathrm{peak}}$ [MeV].
+4. Section 5.4: the Norris pulses cite Norris et al. (2005), and the entry appears in the bibliography.
+5. Section 5.6: caption of `fig:gamma_comparison` says five episodes and "two lower bounds".
+6. Section 5.7: no regime at $10^9$ cm for GRB080916C T90 and the GRB140206B leading excess; the band factor reads "multiply the values by factors of 0.35 to 1.8".
+7. Section 5 introduction: names all seven subsections' topics with working references.
+8. Section 5.2: new paragraph on the $E_\text{iso}$ values ($3.61\times10^{54}$ erg for GRB080916C T90) and the TR5 sentence.
+9. Section 5.3: `eq:amati_sigma` fits the column; half-width 0.60 dex stated; caption unchanged on the $\sigma$ lines.
+10. Section 5.7: $f_\gamma=0.5$ cites Gao & Zhang; $\delta t_\mathrm{ob}$ is introduced as the observed variability timescale.
+11. Section 5.4: `fig:norris_fits` appears near the variability-timescale text, readable at 0.85 of the text width (graphicx without draft); legends do not cover the pulses.
+12. Section 5.1: peak-energy and lower-index paragraphs read as rewritten; the Amati caption's "Each point is" sentence; the 5.7 caveat gives 0.97-1.00 for the other two bursts.
+13. Section 5.4: after `eq:pulse_active`, one sentence gives the reason for using the onset; after the `fig:norris_fits` reference, one says the pulse choice matters where pulses overlap.
+
+**Why:** a failed check means a layout fault, a broken reference or an out-of-date statement.
+
+**Source-checked 2026-11-26** (not visual): numbers recomputed from the CSVs; the three figures viewed; a scratch build with every text section on has no errors, undefined citations or overfull boxes (undefined references only to the commented-out appendices).
+
+Status: **PENDING**

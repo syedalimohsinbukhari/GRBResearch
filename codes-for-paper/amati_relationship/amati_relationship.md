@@ -71,3 +71,5 @@ Outputs: `amati_relationship.csv` (8 rows, GRB080916C only), `amati_relationship
 | `csv_to_latex_unknown_z.py` → `amati_relationship_unknown_z_table.tex` | `tab:eiso-unknown-z` |
 | `amati_relationship.png` / `.pdf` | figure, synced to `images/section4/` |
 | `amati_relationship.md` | this file |
+
+**2026-11-26.** x-axis label corrected to $E_{i,\mathrm{peak}}$ [MeV] (it read $E^2_{i,\mathrm{peak}}$ [keV]; the plotted values are in $10^3$ keV). Distances in units of the constant band half-width (0.598 dex): GRB140206B TR6 beyond 2 at every assumed $z$, EX0 only at $z=1$, TR1 at $z=1,2$; every other point within 2 (`BUGS.md` OBS-15). A rerun reproduced both CSVs to round-off and both tables byte for byte.
