@@ -45,7 +45,7 @@ scripts:
             lorentz_factor.py and lorentz_factor_limit_b.py above.
     -   path: lorentz_factor/lorentz_factor_unknown_z.py
         note: >-
-            Lorentz factor Limit A swept over assumed z = 1, 3, 5, 7 for the three no-redshift bursts
+            Lorentz factor Limit A swept over assumed z = 1, 2, 3, 5, 7 for the three no-redshift bursts
             (same norris_fit_results_GRB*.csv dependency as above). Writes lorentz_results_unknown_z.csv
             and self-chains into generate_lorentz_table_unknown_z.py (arg A) via subprocess. Also defines
             run_sweep(), which the Limit B script below imports.
@@ -59,21 +59,41 @@ scripts:
         note: >-
             Second-solver check of every tabulated Gamma_min and its ratio to the closed forms (opacity_validity.csv, quoted
             in section 5.4). Reads the four Lorentz result CSVs, so it must run after the limit scripts above. No seed.
+    -   path: variability_analysis/norris_fit_plot.py
+        note: >-
+            Paper figure of the four Norris fits (norris_fits_all). Reads the four norris_fit_results CSVs, the light curves
+            and the two Limit A result CSVs (it asserts their t_v), so it must run after the fitters and the Lorentz-factor
+            scripts above. Refits nothing; no randomness, hence no seed
     -   path: gamma_min_reconciliation/reconcile_tv.py
         note: >-
-            Prints the literature-Gamma_min t_v reconciliation cited in section-6-discussion.tex (reads
-            lorentz_factor.py's CSV, so it must run after it); stdout only, no committed output file --
-            rerun to reconfirm the paper's "t_v ~= 1.7 s" claim still holds if lorentz_results.csv changes
+            Prints the literature-Gamma_min t_v reconciliation cited in section-6-discussion.tex (imports the solver from
+            lorentz_factor.py and reads its CSV, so it must run after it); stdout only, no committed output file --
+            rerun to reconfirm the paper's t_v ~= 1.2 s and 8.9 s claims if lorentz_results.csv changes
     -   path: gbm_only_refit/gbm_only_refit.py
         note: GBM-only refit comparison
     -   path: bb_fraction/bb_flux_fraction.py
         note: Blackbody flux fraction CSV
     -   path: bb_fraction/csv_to_latex.py
         note: Blackbody flux fraction table (reads bb_flux_fraction.py's CSV)
+    -   path: bb_fraction/range_to_latex.py
+        note: >-
+            Smallest and largest f_BB per burst (bb_fraction_range_table.tex, tab:bbfraction_range); reads
+            bb_flux_fraction.csv, so it must run after bb_flux_fraction.py. Imports csv_to_latex.py from its own folder.
+            No randomness, hence no seed
+    -   path: bb_fraction/bb_fraction_sensitivity.py
+        note: >-
+            f_BB sensitivity checks quoted in section 5: total-flux band (bb_band_dependence.csv, no randomness) and the
+            alternative BAND_BB model for GRB231129C (bb_model_sensitivity.csv, seeded MC). Reads results.json only, so
+            it has no run-order dependency
     -   path: photospheric_radius/pe_er_photosphere.py
         note: Photospheric radius / Lorentz factor CSV (Pe'er 2007)
     -   path: photospheric_radius/csv_to_latex.py
         note: Photospheric radius table (reads pe_er_photosphere.py's CSV)
+    -   path: photospheric_radius/radius_range_to_latex.py
+        note: >-
+            Smallest and largest photospheric radius per burst and redshift (photospheric_radius_range_table.tex,
+            tab:photospheric_radius_range); reads pe_er_photosphere.csv, so it must run after pe_er_photosphere.py.
+            Imports csv_to_latex.py from its own folder. No randomness, hence no seed
     -   path: outflow_composition/gao_zhang_inversion.py
         note: >-
             Gao & Zhang (2015) hybrid-outflow inversion (eta, 1+sigma_0) for the BB episodes (Phase 6, in progress);

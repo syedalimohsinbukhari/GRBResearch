@@ -29,6 +29,9 @@ active:
     bb_flux_fraction_rest_vs_z:
         source: codes-for-paper/bb_fraction/bb_flux_fraction_rest_vs_z.png
         dest: images/section5/bb_flux_fraction_rest_vs_z.png
+    norris_fits_all:
+        source: codes-for-paper/variability_analysis/norris_fits_all.png
+        dest: images/section5/norris_fits_all.png
     gamma_comparison:
         source: codes-for-paper/lorentz_factor/gamma_comparison.png
         dest: images/section5/gamma_comparison.png

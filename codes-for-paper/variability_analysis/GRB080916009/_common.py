@@ -85,7 +85,7 @@ N_PULSES = len(P0)
 # itself is read from its existing location in the parent folder rather than copied a second time -- a
 # data file, not code, so the "copy rather than fight sys.path" convention (about import gymnastics)
 # doesn't apply the same way LC_DIR itself is referenced from PROJECT_ROOT without being copied.
-LAT_FITS = VARIABILITY_DIR / "GRB080916009_lat.fits"
+LAT_FITS = VARIABILITY_DIR / "GRB080916C_lat.fits"
 T0_MET_S = 243216766.62
 PHOTON_E_MIN_MEV = 1000  # > 1 GeV
 

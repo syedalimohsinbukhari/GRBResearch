@@ -63,7 +63,7 @@ for i, (panel, (values, errors)) in enumerate(zip(panels, alpha_results)):
     )
 
 [v.set_xlabel("Time [s]", fontsize=LABEL_FONT_SIZE) for i, v in enumerate(ax) if i >= 2]
-[v.set_ylabel("Energy [keV]", fontsize=LABEL_FONT_SIZE) for i, v in enumerate(ax) if i % 2 == 0]
+[v.set_ylabel("Lower spectral index", fontsize=LABEL_FONT_SIZE) for i, v in enumerate(ax) if i % 2 == 0]
 plt.xticks(fontsize=TICK_FONT_SIZE)
 plt.yticks(fontsize=TICK_FONT_SIZE)
 # GRB080916C (ax[0]) and GRB140206B (ax[2]) have the most episodes -- widen their
