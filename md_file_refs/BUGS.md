@@ -718,3 +718,41 @@ Found while auditing the folder in response to a direct question ("do we have se
 **Impact.** Beyond the spurious warning itself, NaN residuals reaching `scipy.optimize.curve_fit`'s trust-region solver during Jacobian estimation can derail or slow convergence — plausibly a contributing factor (not the sole cause; a separate, genuine `t_s`<->`tau1` degeneracy on this burst's pulse 3 was also found and is being handled separately) in why this specific fit was taking 20+ minutes without converging. Every other `fitter*.py`/`window_sensitivity*.py` script in this folder shares the identical `norris_pulse()` via one of the 5 copies of `norris_fit.py`, so any pulse with a similarly extreme `tau1/tau2` ratio anywhere in this project was equally exposed — this wasn't unique to GRB231129C, just the first case that happened to probe far enough into the overflow regime to trigger it visibly.
 
 **Fix.** Already solved once elsewhere in this exact project: `experiments/new_three_model/pulse3.py`'s `norris_raw()` (written for the 3-param Norris reduction, spec section 2) combines the exponent into one argument (`arg = 2*mu - tau1/x - x/tau2`), clips it to `EXP_ARG_CLIP = 50.0` (chosen there: "exp(50) ~ 5e21, far above any real light-curve rate"), and calls `exp()` once. Ported the identical fix into all 5 copies of `norris_fit.py`'s `norris_pulse()`. Verified bit-identical to the old factored form for ordinary (non-extreme) parameters — max abs difference ~1e-14 to 1e-16 (floating-point noise) across three test cases including one of this burst's own fragile pulses (`tau1=75.7, tau2=0.154`) — so this only changes behavior in the overflow regime itself, from NaN/inf to a large-but-finite, correctly-decaying value. Re-ran the exact reproduction case (real `NorrisFitter.fit()` call, same `P0`, warnings captured): zero warnings raised after the fix, confirmed by direct rerun, not assumed from the source diff.
+
+---
+
+### OBS-12 — Section 5.6: the $r_\text{ph}>r_s$ "verification" could not fail, and two statements disagreed with the CSVs — **FIXED in the paper, 2026-11-26**
+
+**Diagnosis.** (a) The text said $r_\text{ph}>r_s$ was verified for every Monte Carlo draw. With $r_0$ from Pe'er et al. eq. (5), $r_\text{ph}/r_s\approx1.56\,(Y/f_\text{BB})^{3/2}>1$ identically for $f_\text{BB}<1$, so `saturated_fraction` is always 0. (b) The text said the photospheric-radius offset of GRB131014A and GRB231129C above GRB080916C "shrinks with redshift"; it grows (1.5-7.9 at $z=1$, 3.6-18.6 at $z=7$). (c) GRB140206B's ratio to Limit A was printed as 3.1-3.6; the lower end is 3.05, i.e. 3.0.
+
+**Fix.** User decision: state the regime as an assumption, self-consistent by construction (`eq:rph_rs`), with the pure-fireball motivation from Zhang & Pe'er (2009) eq. (3). (b) and (c) corrected in the same pass. No computed value changed. Details in `photospheric_radius.md` section 2.3 and the 2026-11-26 paragraph.
+
+**(d) Literature range, fixed the same day (user request).** Sections 5.6 and 6 quoted "$10^{11}$-$10^{12}$ cm" from Ryde et al. (2010) and Guiriec et al. (2011), and section 6 placed GRB080916C ($6.1\times10^{11}$-$1.4\times10^{12}$ cm) "squarely within" it. Neither paper gives that range. Ryde et al.: $r_\mathrm{ph}=(1.1\pm0.3)\times10^{12}\,\xi^{-3/4}Y^{1/4}$ cm (GRB090902B, $z=1.822$, time-averaged; read from arXiv:0911.2025v3, stored as `Literature Review/Ryde2009.pdf`). Guiriec et al.: $5.6\times10^{11}$ cm at an assumed $z=1$, $1.1\times10^{12}$ at $z=3$, $1.4\times10^{12}$ at $z=8$ ($\times\xi^{-3/4}f_\mathrm{NT}^{-1/4}$; GRB100724B). Both passages now give these values.
+
+**(e) Introduction, fixed 2026-11-26 (user request).** `section-1-introduction.tex` said Guiriec et al. (2011) found $kT\approx45$ keV carrying about 10% of the flux. The paper's time-averaged values are $kT=38\pm4$ keV and $F_\mathrm{BB}/F_\mathrm{tot}=0.04\pm0.02$ (Table 1: $38.14\pm0.87$ keV; time-resolved $kT$ about 30-50 keV). The sentence now gives the time-averaged values, which both copies in `Literature Review/` agree on. Its wording "demonstrated that the thermal and non-thermal components varied independently" was also softened to "found that ... appear to vary independently" (user, same day), following the abstract's "seem to vary independently".
+
+---
+
+### OBS-13 — Section 5.5 (blackbody fraction): statements that disagreed with the CSVs or the code — **FIXED 2026-11-26**
+
+**Diagnosis (recheck during the equation rework).** (a) $f_\text{BB}$ was called bolometric, but only the blackbody flux is; a 1 keV-10 GeV total lowers best-fit $f_\text{BB}$ by up to 33% (GRB080916C T90). (b) GRB231129C over GRB080916C is 3.0-4.9 (observer) and 2.1-3.3 (rest), not "three to four" and "two to three" times. (c) "The four bursts separate clearly by thermal strength" is not so: three of them overlap in the rest frame. (d) The "persistence" distinction between GRB080916C and GRB140206B did not hold. (e) A figure caption said GRB080916C was absent from a figure that shows it. (f) The `BAND_BB` sensitivity numbers had no generating script.
+
+**Fix.** Section 5.5 rewritten; `bb_fraction_sensitivity.py` added; seed table row added. Details in `bb_fraction.md`, 2026-11-26.
+
+**Items 1-4 below: addressed 2026-11-26 (user request)** — text updated (1, 2), plot code fixed (3), section 5.6 states the band and its effect (4, method unchanged). Original wording of the items:
+1. `abstract.tex` and `section-7-conclusion.tex`: "three to four times" / "two to three times".
+2. `section-6-discussion.tex` (first subsection): "This strong/intermediate/weak ordering is unchanged ... [in a] rest-frame band". At the adopted redshifts the rest-frame ranges are 0.075-0.098 (GRB080916C), 0.075-0.130 (GRB131014A), 0.076-0.082 (GRB140206B); four of GRB131014A's five episodes (0.075-0.083) are below GRB080916C's T90 and EX0.
+3. `bb_flux_fraction.py` `make_plot()`: lower and upper errors of the T90 band swapped.
+4. Section 5.6 uses the 1 keV-10 MeV total flux as Pe'er's $F^\text{ob}$. Scaling only (not recomputed): for GRB080916C T90 a 10 GeV total would raise $\Gamma$ by about 10% and lower $r_0$ by about 45%.
+
+---
+
+### OBS-14 — Section 5.4 (opacity limits): a validity condition of Limit A fails for some episodes; several statements corrected — **FIXED 2026-11-26 (user: switch to the full-spectrum values)**
+
+**Diagnosis.** (a) Lithwick & Sari's Limit A assumes the annihilating photons lie on the high-energy power law ($E_\text{an}>E_\text{br}$); this fails for GRB080916C T90 and TR3, GRB140206B T90, EX0 and (marginally, $z=7$) TR1. Re-solving with the fitted continuum gives $-19\%$ (GRB080916C T90), $-7\%$ (TR3), $-1$ to $-2\%$ (GRB140206B T90), $+19\%$ / $+15\%$ (EX0 / TR1). (b) Where $E_\text{br}>1$ MeV, $f_1$ is read from below the break. (c) Paper text: co-spatial-geometry statement reversed; 1 GeV episode floor unstated; Limit B called independent; fit-agreement claim for individual pulse parameters wrong.
+
+**Fix.** (c) corrected; (a), (b) disclosed in a new "Validity of the assumptions" subsubsection; tables unchanged. Details in `lorentz_factor.md` §19.
+
+**OPEN.** 1. Which Limit A to tabulate (affects the headline $\Gamma_{\min}=507$ of GRB080916C T90 and the factor "1.5 to 2.4" quoted in the abstract and sections 5.6, 7). 2. `variability_analysis/GRB*/_common.py` point to `_lat.fits` files that do not exist under those names.
+
+**Resolution of OBS-14 item 1 (same day).** Both limits are now solved with the fitted continuum; tables, both comparison figures and the quoted values in the abstract and sections 5-7 updated (`lorentz_factor.md` §20). While updating section 6, a further error was corrected there and in section 7: the TR2 comparison with Abdo et al. (2009) said "the same ~2 GeV photon"; their two limits use 3 and 13 GeV photons. Item 2 (the broken `_lat.fits` paths in `variability_analysis/GRB*/_common.py`) remains **OPEN**.

@@ -117,6 +117,7 @@ Stage 2 runs on all 13 (it uses the BEST spectrum, so no blackbody model is invo
    (regime III throughout). This is the strongest check available: two published methods and this project's own independent
    Pe'er implementation agree to 3% at σ₀ = 0, as they must. The 3% is the rounding of the paper's coefficients, and is why
    `physical` allows 1+σ₀ ≥ 0.97. Gao & Zhang's paper gives no worked numeric example to reproduce (their case study is figure-only), so this closure takes its place.
+   Same inputs with $f_\gamma=0.5$ (checked 2026-11-26, now quoted in section 5.7): at the unchanged $Y=1$ radius $1+\sigma_0=1.942$–$1.959$; at that radius times $0.5^{3/2}$ it returns $0.971$–$0.980$ again (regime III for all 13 in both cases). This is the reason for the $f_\gamma^{3/2}$ rescaling of the anchor (§3, "Anchor definition").
 4. **$r_0$ scaling against Li+24 Table 1**: 4.6417 vs 10^(2/3) = 4.6416 ✓ (§2 item 3; the only part of that table that can be checked).
 
 **Not validated:** an absolute reproduction of any published (η, σ₀) for a real burst. No such tuple is available in either paper (§2).

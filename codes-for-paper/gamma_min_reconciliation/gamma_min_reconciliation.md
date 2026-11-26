@@ -59,3 +59,7 @@ $1.669$~s, matching to the precision quoted in the paper ("$\approx 1.7$~s"). Bo
   — included for completeness since it was already in the source paper, but the main text only
   reconciles against the *higher* Abdo value (887), since that's the one that sits above this paper's
   thermal $\Gamma$ range and is the actual point of tension being addressed.
+
+## 2026-11-26: full-continuum limit (supersedes the scaling relation and numbers above)
+
+The paper's limits now solve $\tau=1$ with the fitted continuum (`lorentz_factor.md` §20), for which $\Gamma_\text{min}\propto t_v^{-1/(2\alpha+2)}$ does not hold exactly. `reconcile_tv.py` now finds, by `brentq` in $\log t_v$, the $t_v$ at which `compute_gamma_min_full("A", ...)` for the GRB080916C T90 spectrum equals the literature value: ours 412.4 at 62.976 s; Abdo et al.'s 887 needs $t_v\approx1.21$ s and their 608 needs 8.9 s. Abdo et al. adopt $\Delta t=2$ s (time bin b, 3 GeV photon) and 20 s (bin d, 13 GeV photon), read from their text and Fig. 5 caption. The solver is imported from `lorentz_factor.py` (a `sys.path` insertion, so the two cannot differ). Both Abdo values are now quoted in section 6. The earlier paper wording that TR2 reproduces their bound "for the same ~2 GeV photon" was wrong (their photons are 3 and 13 GeV) and was removed.

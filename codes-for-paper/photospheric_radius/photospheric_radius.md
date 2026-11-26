@@ -50,11 +50,17 @@ These four scalings were derived from eqs. (1), (4) and (5) and then **checked a
 
 *Rejected alternative:* adopting a literature value such as $Y \sim 2$–$5$ from afterglow efficiency arguments. That would bury an assumption inside a quoted number; the scaling form lets a reader apply their own $Y$.
 
-### 2.3 Which branch of $r_0$ — *determined from the data, not assumed*
+### 2.3 Which branch of $r_0$ — *assumed* $r_\text{ph} > r_s$ (reworded on the user's decision, 2026-11-26)
 
-Pe'er et al. give two cases: eq. (2) for $r_\text{ph} < r_s$ (saturated) and eq. (5) for $r_\text{ph} > r_s$. Only in the second case can $r_0$ be determined; in the first, $\Gamma(r_\text{ph})$ is not recoverable.
+Pe'er et al. give two cases: eq. (2) for $r_\text{ph} < r_s$ and eq. (5) for $r_\text{ph} > r_s$. Only in the second case can $\eta$ be determined from eq. (4). The code uses eq. (5) throughout.
 
-The code computes both $r_\text{ph}$ and $r_s$ per Monte Carlo draw and records `saturated_fraction`, the fraction of draws falling in the saturated regime. **It is 0% for every interval in the sample**, so eq. (5) is the correct branch throughout and no interval needed to be dropped. This is checked at runtime rather than assumed.
+**Correction.** This section used to say the branch was "determined from the data, not assumed", because `saturated_fraction` (the fraction of draws with $r_\text{ph} < r_s$) is 0% for every interval. That diagnostic cannot be anything else. Substituting eq. (5) for $r_0$ and eq. (1) for $r_\text{ph}$, with $r_s=\eta r_0$,
+
+$$\frac{r_\text{ph}}{r_s} = \frac{1.48^6\,1.06^3}{4^{3/2}}\left(\frac{Y}{f_\text{BB}}\right)^{3/2} \approx 1.56\left(\frac{Y}{f_\text{BB}}\right)^{3/2} > 1 \quad (f_\text{BB}<1,\ Y\ge1),$$
+
+and `interval_samples()` already discards draws with $f_\text{BB}\ge1$. Checked against the CSV (ratio of the median $r_\text{ph}$ and $r_s$ to this expression: 0.999–1.012). Comparing $\eta$ with $\eta_*$ computed from the same $r_0$, as in Pe'er et al., reduces to a condition on $f_\text{BB}/Y$ in the same way.
+
+The paper (section 5.6, `eq:rph_rs`) now states the regime as an assumption that is self-consistent by construction, and motivates it physically for a pure fireball: for a photosphere below the saturation radius the thermal luminosity equals the wind luminosity (Zhang & Pe'er 2009, eq. 3), while $f_\text{BB}=0.05$–$0.25$ here. The motivation does not hold for a magnetised outflow (section 5.7), where a low thermal fraction has another explanation. The `saturated_fraction` column is kept in the CSV but is not evidence of anything.
 
 ### 2.4 Correlated errors from shared draws — *Claude*
 
@@ -71,6 +77,10 @@ Same sample count (10 000), energy band (observer-frame 1 keV – 10 MeV) and gr
 `make_plot()` originally plotted only $r_0(z)$ and $\Gamma(z)$ (two panels); $r_\text{ph}$ was in the CSV and the `PhotosphereResult` dataclass (`r_ph` field) but had no figure of its own. The gap surfaced while addressing a referee-style weakness (`HISTORIC_PAPER_REVIEW.md` §quick-fixes-high-priority.md, item 4): the paper claims GRB131014A/GRB231129C's $r_\text{ph}$ offset from GRB080916C is "largely a redshift artifact," backed only by a table and prose numbers. A quick, unstyled one-off plot (`_quicklook_rph.png`, not committed, deleted after this change) made the effect immediately legible in a way the numbers alone hadn't — the user's own words were "there's no way I'd have understood the r_ph correction without this plot." That plot is now promoted into the real, styled figure: `make_plot()` takes a third `(axes[2], "r_ph", ...)` panel identical in structure to the other two, `figsize` widened from `(12.5, 5.0)` to `(18.0, 5.0)`, and the shared-legend `tight_layout` rect fraction scaled by `12.5/18.0` to keep the legend column's absolute width constant across the figure-width change. No new computation — `r_ph` was already being computed and written to the CSV every run, only the plot was missing it.
 
 Paper side: `fig:photospheric`'s caption updated from "Base radius $r_0$ (left) and bulk Lorentz factor $\Gamma$ (right)" to name all three panels; no other section needed a change since the surrounding prose already discussed $r_\text{ph}$ at length (`subsec:photospheric`, including the item-4 rewrite) without previously being able to point at a figure for it.
+
+---
+
+**2026-11-26 (literature comparison checked against the sources).** The "$10^{11}$–$10^{12}$ cm" range that sections 5.6 and 6 cited is in neither source. The paper now quotes Ryde et al. (2010) $r_\text{ph}=(1.1\pm0.3)\times10^{12}$ cm (GRB090902B, $z=1.822$) and Guiriec et al. (2011) $5.6\times10^{11}$–$1.4\times10^{12}$ cm (GRB100724B, assumed $z=1$–8), both at unit geometrical, efficiency and $Y$ factors. This supersedes the range in `BUGS.md` OBS-04 and the "Bearing on the existing text" paragraph of §4; see `BUGS.md` OBS-12.
 
 ---
 
@@ -178,7 +188,10 @@ This was worth doing numerically: eyeballing had produced 3 decimals where 1 was
 | `pe_er_photosphere.csv`                      | one row per interval per redshift (283 rows; 263 before the 2026-10-02 grid change) |
 | `pe_er_photosphere.png` / `.pdf`             | $r_0(z)$, $\Gamma(z)$, and $r_\text{ph}(z)$ (third panel added 2026-09-04, §2.6) |
 | `csv_to_latex.py` → `photospheric_table.tex` | paper table at measured/fiducial $z$                                             |
+| `radius_range_to_latex.py` → `photospheric_radius_range_table.tex` | paper table: smallest and largest $r_\text{ph}$ per burst at the adopted $z$ and at $z=1$, 7 (added 2026-11-26) |
 | `photospheric_radius.md`                     | this file                                                                        |
+
+**2026-11-26 (radius range table, user request).** `radius_range_to_latex.py` reads the CSV only (no randomness; two runs byte-identical). It imports the formatting helpers from `csv_to_latex.py` in this folder. Episodes are chosen by median $r_\text{ph}$ and each is printed with its own errors; the choice of columns, and of $z=1,2,7$, was Claude's. Layout: a `table*` version was tried the same day and reverted on the user's decision, because the two-column float landed pages after its text and disturbed the page layout; it stays a single-column `table` scaled to the column width. While checking the paragraph it replaces against the CSV, two statements in the paper were corrected: the offset of GRB131014A and GRB231129C above GRB080916C **grows** with the assumed redshift (factors 1.5–7.9 at $z=1$, 2.4–12.5 at $z=2$, 3.6–18.6 at $z=7$; the text said it "shrinks with redshift"), and the lower end of GRB140206B's ratio to Limit A is 3.05, printed as 3.0 (was 3.1).
 
 **2026-10-02 (grid unification):** `Z_MIN` is now 1.0. Re-run check: shared grid points are unchanged to $\sim5\times10^{-13}$ relative; $r_\mathrm{ph}$ varies by a factor $\approx2.4$ over $1\le z\le7$ (previously $\approx4.5$ over $0.5$--$7$), $r_0$ peaks near $z\approx1.6$, and at $z=1$ the 131014A/231129C radii are $2.2$--$4.8\times10^{12}$ cm, still a factor $\approx1.5$--$8$ above GRB080916C -- the paper's offset paragraph was reworded accordingly.
 

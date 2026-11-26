@@ -655,3 +655,40 @@ Checked against the CSVs 2026-10-20: every $\Gamma_{\min}$, $t_\text{v}$ and $\b
 ## 18. Duration-based $t_v$ shown as an upper bound; redshift in the header row — **2026-10-25**
 
 Table generators only (`generate_lorentz_table.py`, `generate_lorentz_table_combined.py`, `generate_lorentz_table_unknown_z.py`); no CSV value changed. (1) In `tab:lorentz_combined`, `tab:lorentz_unknown_z` and `tab:lorentz_limit_b_unknown_z` the $t_v$ cell of every duration-based episode now reads $\leq$ duration, and the $\dagger$ footnote says $\Gamma_{\min}$ is then a conservative lower bound, not a measurement-based value (user decision: the duration is an upper bound on $t_v$, not an estimate of it). (2) The combined table's GRB header row now carries $(z=4.35)$. The thermal-vs-limit ratios quoted in the paper are split by $t_v$ source: GRB080916C measured-$t_v$ episodes (EX0, TR1) give 2.3--2.4 (Limit A) and 4.1--4.3 (Limit B), T90 gives 1.5 and 6.7; the ten no-redshift blackbody episodes give 1.1--2.9 and 2.7--6.1 for the six with a measured $t_v$ and 1.6--3.6 and 4.2--9.5 for the four duration-based ones. The same $t_v$ values feed Phase 6 stage 2 as $R_0=c\,t_v/(1+z)$; there the duration-based entries are not floors (`outflow_composition.md` §6.7).
+
+## 19. Section rework, equations and validity check — **2026-11-26**
+
+User request: rework the opacity subsection (section 5.4), add mathematics where useful, double check. No tabulated value changed.
+
+**Added to the paper.** `eq:lorentz_inputs` ($\alpha=-\beta$; $f_1$ excludes the blackbody), `eq:tau_gg` (optical depth, from which `eq:gamma_min` follows; Lithwick & Sari 2001 eqs. 3-5 with the redshift factors of their Table 2), `eq:e_annihilate`, `eq:opacity_validity`, `eq:tv`, `eq:pulse_active` (the pulse-selection rule of §15, not previously in the paper), `eq:gamma_tv`, `eq:gamma_min_max`, `eq:gamma_redshift`, `eq:tau_full`; five subsubsections.
+
+**Validity check, `opacity_validity_check.py` → `opacity_validity.csv`** (best fit only, no seed; two runs byte-identical; layout and wording: Claude). L&S §2.2 assume $E_\text{br}<E_\text{an}<E_\text{max}$. The script evaluates this at the tabulated limits and re-solves $\tau=1$ with the fitted continuum instead of its high-energy power law (fed the pure power law it returns the closed form to $8\times10^{-4}$, the rounding of $2.1\times10^{11}$).
+- Upper condition: holds in all 90 rows. Limit B's condition ($E_\text{self}>E_\text{br}$): holds in all 90.
+- Lower condition fails in 13 rows: GRB080916C T90, TR3; GRB140206B T90 and EX0 at every $z$, TR1 at $z=7$ (marginal).
+- Full-continuum / tabulated Limit A: GRB080916C T90 0.813, TR3 0.934, EX0 1.045, TR1 1.043, TR2 1.001; GRB140206B T90 0.981-0.993, EX0 1.194, TR1 1.154; all others within 0.7%.
+- Second effect found: where $E_\text{br}>1$ MeV, `f1_from_values` evaluates the low-energy branch, so $f_1$ is not the high-energy power-law normalisation that $\hat\tau$ assumes (raises the full-continuum value for GRB080916C EX0/TR1 and GRB140206B EX0/TR1).
+- The blackbody is excluded, as in the main calculation; a one-off run including it gave 0.850 (not 0.813) for GRB080916C T90.
+
+**Text corrections made.** "strict lower limit / true $\Gamma$ may be significantly higher because the co-spatial geometry is the most conservative" had the direction reversed (co-spatial emission maximises the opacity); "every episode with LAT coverage" ignored the 1 GeV floor of §12 (also in the generated caption, fixed in `generate_lorentz_table_combined.py`); Limit B "uses none of the same photon-energy information" now says it shares $\hat\tau$; the normalised/unnormalised fit agreement no longer claims individual pulse parameters agree to a few percent.
+
+**Norris agreement, rechecked** (scratch script, not kept): summed squared error differs by at most 0.04%; $t_\text{peak}$ by ≤0.13% and $t_v$ by ≤2.1%; $\tau_1$ by up to 71% and $\tau_2$ by up to 16% for single pulses; the production $t_v$ values match the normalised fits to ≤0.27%. The four `variability_analysis/GRB*/_common.py` open `*_lat.fits` files under their old directory names, which no longer exist, so those fitters do not run as they stand.
+
+**Open (user's call).** Keep the tabulated formula values (current paper, with the caveat) or switch to the full-continuum limit. Under the latter, the GRB080916C thermal-to-Limit-A ratios would become about 1.8-2.3 instead of 1.5-2.4 (arithmetic from the table, not re-run through the comparison scripts).
+
+## 20. Both limits now solved with the fitted continuum — **user decision, 2026-11-26** (supersedes every $\Gamma_\text{min}$ value in §3-§18, and the "Open" item of §19)
+
+**What the code computes.** $\tau(\Gamma)=\frac{11}{180}\,\sigma_T d_L^2 F(>E_\star)/(c^2\Gamma^4 t_v)=1$, with $F(>E)$ the observed photon flux of the best-fit non-thermal continuum above $E$; $E_\star=E_\text{an}=(\Gamma m_ec^2/(1+z))^2/E_\text{max}$ for Limit A and $E_\star=E_\text{self}=\Gamma m_ec^2/(1+z)$ for Limit B. Source: Lithwick & Sari (2001), eqs. (1)-(2) with the redshift corrections of §2, and the pair-counting argument of §3. For a single power law it is their Table 2 (`compute_gamma_min`, `compute_gamma_min_limit_b`, kept for comparison).
+
+**Judgement calls.**
+- Switch to the full-spectrum values: **user**.
+- Applied to Limit B as well as Limit A: **Claude**. The user's decision followed a report that quoted Limit A changes; Limit B has the same $f_1$ normalisation error where the break is above 1 MeV (up to 26% for GRB140206B EX0), so leaving it on the closed form would have mixed two methods.
+- Blackbody excluded from the target photons, as before: **Claude** (consistency; including it gave 0.850 instead of 0.813 of the closed form for GRB080916C T90 in a one-off run).
+- Physical constants used directly (not the rounded $2.1\times10^{11}$), so on a pure power law the new values exceed the closed form by 0.04-0.12%.
+- Solver: cumulative trapezoidal flux on 4000 log-spaced energies from 1 keV to $10^9$ keV plus the analytic power-law tail above; root by bisection on the grid with log-log interpolation; draws solved in blocks of 1000. Draws, seeds and the $\alpha>1$ filter are unchanged; a run raises if more than 0.1% of draws have no solution.
+- Unknown-redshift tables: a cell whose error is below 0.5 is printed with one decimal (GRB140206B T90 at $z=1$ would otherwise read $\pm0$): Claude.
+
+**Validation.** Pure power law against the closed forms for five indices (agreement to the rounding of the constant); vectorised against one-at-a-time evaluation; `opacity_validity_check.py` re-solves all 180 tabulated values with `brentq` on a recomputed integral (max relative difference $2.4\times10^{-6}$); two full runs give byte-identical CSVs and tables; both comparison figures viewed.
+
+**Results.** GRB080916C Limit A: T90 412 (was 507), EX0 377 (361), TR1 390 (374), TR2 741 (741), TR3 546 (585); Limit B: 114, 208, 220, 352, 138. GRB140206B EX0/TR1 up by 19/15% (A) and 26/21% (B); all other episodes within 1%. Thermal-to-limit ratios, GRB080916C: 1.8-2.3 (A), 3.9-6.6 (B); unknown-$z$ bursts: 1.1-3.0 and 2.7-9.4. Sweep ranges: A 46-341 to 162-1226, B 25-143 to 84-497. Limit A remains the larger bound everywhere.
+
+**Known limitation.** The single-zone, co-spatial assumption and the angle-averaged 11/180 cross section are unchanged; Abdo et al. (2009) also solve $\tau=1$ with the fitted (Band) spectrum, but with their own opacity calculation.
