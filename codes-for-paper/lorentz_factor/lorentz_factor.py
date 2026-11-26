@@ -5,13 +5,26 @@ Computes Gamma_min using the gamma-gamma opacity method.
 Reference: Lithwick & Sari (2001), ApJ, 555, 540
            Abdo et al. (2009), Science, 323, 1688
 
-Formula (Lithwick & Sari 2001, Limit A, Table 1 with redshift corrections):
+Method (since 2026-11-26): the optical-depth condition of Lithwick & Sari (2001), their eqs. (1)-(2) with the redshift
+corrections of their section 2, solved with the fitted non-thermal continuum itself ("full continuum"):
+
+    tau(Gamma) = (11/180) sigma_T d_L^2 F(> E_star) / (c^2 Gamma^4 delta_T) = 1
+    E_star = (Gamma m_e c^2 / (1+z))^2 / E_max          (Limit A: partner of the E_max photon)
+    E_star =  Gamma m_e c^2 / (1+z)                     (Limit B: self-annihilation energy)
+
+    F(>E) = observed continuum photon flux above E [ph/cm^2/s], blackbody excluded.
+
+For a single power law f_1 E^-alpha this reduces to their closed forms (Table 2), which this script used until
+2026-11-26 and which are kept as ``compute_gamma_min`` for reference and comparison:
 
     tau_hat = 2.1e11 * [(d_L/7Gpc)^2 * (0.511)^(-alpha+1) * f_1] / [(delta_T/0.1s) * (alpha-1)]
 
     Gamma_min = tau_hat^(1/(2a+2))
                 * (E_max/0.511)^((a-1)/(2a+2))
                 * (1+z)^((a-1)/(a+1))
+
+The closed forms are not valid here for every episode: they need E_star above the spectral break and f_1 on the
+high-energy power law (``opacity_validity_check.py``, lorentz_factor.md section 19-20).
 
     where:
         alpha    = Lithwick & Sari photon index (positive) = -beta (high-energy index)
@@ -84,6 +97,18 @@ TEX_NAMES = {
 }
 
 E_1MEV_KEV = 1000.0
+
+# ─── Full-continuum solver ────────────────────────────────────────────────────
+SIGMA_T = 6.6524587321e-25  # Thomson cross section [cm^2]
+C_LIGHT = 2.99792458e10  # speed of light [cm/s]
+ME_C2_KEV = 511.0  # electron rest energy [keV], the value the closed forms use (0.511 MeV)
+# Lithwick & Sari (2001) average pair-production cross section, in units of sigma_T.
+CROSS_SECTION_FRACTION = 11.0 / 180.0
+# Energy grid of the cumulative photon flux [keV]; the power-law flux above its top is added analytically.
+FLUX_GRID_KEV = np.logspace(0.0, 9.0, 4000)
+# Draws solved per block; bounds memory at about block * 4000 * 8 bytes per array.
+SOLVER_BLOCK = 1000
+OPACITY_METHOD = "full_continuum"
 
 # Parameter holding the high-energy photon index, per continuum model.
 # The Lithwick & Sari index is its negative.
@@ -284,16 +309,15 @@ PERCENTILES = (16.0, 50.0, 84.0)
 # ─── Spectral quantities from the fitted model ───────────────────────────────
 
 
-def continuum_photon_flux(model_name, values, energy_kev):
-    """Non-thermal continuum photon flux [ph/cm^2/s/keV] for one or many draws.
+def continuum_photon_spectrum(model_name, values, energy_kev):
+    """Non-thermal continuum photon spectrum [ph/cm^2/s/keV], shape ``(n_draws, n_energy)``.
 
     Any blackbody component is dropped: the gamma-gamma opacity is set by the
     power-law photons that pair-produce with the LAT photon, not by the thermal
     component. Parameters are sliced in declaration order exactly as
     ``SpectralModels._evaluate_components`` does.
 
-    ``values`` may be ``(n_pars,)`` or ``(n, n_pars)``; the result is ``(n,)``
-    for a scalar energy.
+    ``values`` may be ``(n_pars,)`` or ``(n, n_pars)``.
     """
     values = np.atleast_2d(np.asarray(values, dtype=float))
     energy = np.atleast_1d(np.asarray(energy_kev, dtype=float))[None, :]
@@ -311,7 +335,12 @@ def continuum_photon_flux(model_name, values, energy_kev):
             continue
         total = total + SED_FUNCTIONS[component](energy, *pars)
 
-    return total[:, 0]
+    return total
+
+
+def continuum_photon_flux(model_name, values, energy_kev):
+    """Continuum photon flux [ph/cm^2/s/keV] at one energy, shape ``(n_draws,)``."""
+    return continuum_photon_spectrum(model_name, values, energy_kev)[:, 0]
 
 
 def f1_from_values(model_name, values):
@@ -399,6 +428,95 @@ def compute_gamma_min(alpha_LS, f_1, E_max_MeV, delta_T_s, z):
     # 0.511 MeV = m_e c^2, matching the MeV convention used for f_1 and tau_hat above.
     gamma_min = tau_hat**e1 * (E_max_MeV / 0.511) ** e2 * (1 + z) ** e3
     return gamma_min, tau_hat
+
+
+def photon_flux_above(model_name, values, alpha_LS):
+    """F(>E) [ph/cm^2/s] at every energy of ``FLUX_GRID_KEV``, shape ``(n_draws, n_energy)``.
+
+    Trapezoidal integration in ln E from the top of the grid downwards, plus the flux above the grid of a power law of
+    index ``alpha_LS`` (> 1, else the photon number diverges): N(E_top) E_top / (alpha_LS - 1).
+    """
+    integrand = continuum_photon_spectrum(model_name, values, FLUX_GRID_KEV) * FLUX_GRID_KEV
+    segments = 0.5 * (integrand[:, 1:] + integrand[:, :-1]) * np.diff(np.log(FLUX_GRID_KEV))
+    tail = integrand[:, -1] / (np.atleast_1d(alpha_LS) - 1.0)
+    above = np.empty_like(integrand)
+    above[:, -1] = tail
+    above[:, :-1] = tail[:, None] + np.cumsum(segments[:, ::-1], axis=1)[:, ::-1]
+    return above
+
+
+def _first_crossing(decreasing, target):
+    """Per row, the fractional grid index at which ``decreasing`` crosses ``target`` (NaN if it does not)."""
+    n_rows, n_grid = decreasing.shape
+    rows = np.arange(n_rows)
+    bracketed = (decreasing[:, 0] > target) & (decreasing[:, -1] < target)
+    low = np.zeros(n_rows, dtype=int)
+    high = np.full(n_rows, n_grid - 1)
+    while np.any(high - low > 1):
+        middle = (low + high) // 2
+        above = decreasing[rows, middle] > target
+        low = np.where(above, middle, low)
+        high = np.where(above, high, middle)
+    left, right = decreasing[rows, low], decreasing[rows, high]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        fraction = (left - target) / (left - right)
+    return np.where(bracketed, low + fraction, np.nan)
+
+
+def compute_gamma_min_full(limit, model_name, values, alpha_LS, E_max_MeV, delta_T_s, z):
+    """
+    Minimum Lorentz factor from the optical-depth condition solved with the fitted continuum (see module docstring).
+
+    Parameters
+    ----------
+    limit :
+        "A" (photon annihilation, partner of the E_max photon) or "B" (scattering by the pairs)
+    model_name, values :
+        model and its parameters, ``(n_pars,)`` or ``(n, n_pars)``
+    alpha_LS :
+        high-energy photon index (positive, > 1), scalar or ``(n,)``
+    E_max_MeV :
+        highest LAT photon energy [MeV]; not used for Limit B
+    delta_T_s :
+        variability timescale [s], scalar or ``(n,)``
+    z :
+        redshift, scalar or sequence
+
+    Returns
+    -------
+    gamma_min :
+        ``(n,)`` for a scalar ``z``, else ``(n, n_z)``; NaN where a draw has no solution on the grid
+    """
+    values = np.atleast_2d(np.asarray(values, dtype=float))
+    n_draws = values.shape[0]
+    alpha = np.broadcast_to(np.atleast_1d(alpha_LS), (n_draws,))
+    t_v = np.broadcast_to(np.atleast_1d(delta_T_s), (n_draws,))
+    redshifts = np.atleast_1d(np.asarray(z, dtype=float))
+    log_e = np.log10(FLUX_GRID_KEV)
+
+    # log10 Gamma(E_star) = log10((1+z) / m_e c^2) + slope * log10 E_star + offset
+    if limit == "A":
+        slope, offset = 0.5, 0.5 * np.log10(E_max_MeV * 1000.0)
+    elif limit == "B":
+        slope, offset = 1.0, 0.0
+    else:
+        raise ValueError(f"limit must be 'A' or 'B', not {limit!r}")
+
+    log_d_l = [np.log10(cosmo.luminosity_distance(zi).cgs.value) for zi in redshifts]
+    gamma = np.full((n_draws, redshifts.size), np.nan)
+    for start in range(0, n_draws, SOLVER_BLOCK):
+        block = slice(start, start + SOLVER_BLOCK)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            # log10 tau + const(z, t_v); strictly decreasing along the grid since F falls and Gamma rises.
+            shape = np.log10(photon_flux_above(model_name, values[block], alpha[block])) - 4.0 * slope * log_e
+        for j, (zi, ld) in enumerate(zip(redshifts, log_d_l)):
+            log_constant = np.log10(CROSS_SECTION_FRACTION * SIGMA_T / C_LIGHT**2) + 2.0 * ld - np.log10(t_v[block])
+            zero_point = np.log10((1 + zi) / ME_C2_KEV) + offset
+            index = _first_crossing(shape, 4.0 * zero_point - log_constant)
+            log_e_star = np.interp(index, np.arange(log_e.size), log_e)
+            gamma[block, j] = np.where(np.isfinite(index), 10 ** (zero_point + slope * log_e_star), np.nan)
+
+    return gamma[:, 0] if np.isscalar(z) or np.ndim(z) == 0 else gamma
 
 
 # ─── COMPUTE ─────────────────────────────────────────────────────────────────
@@ -494,7 +612,10 @@ def main():
             else:
                 f_1 = f1_from_values(model.name, [p.value for p in model.parameters])[0]
                 alpha_ls = -beta
-                gamma, tau_hat = compute_gamma_min(alpha_ls, f_1, e_max_mev, delta_t, redshift)
+                tau_hat = compute_tau_hat(alpha_ls, f_1, delta_t, redshift)
+                best = [p.value for p in model.parameters]
+                gamma = compute_gamma_min_full("A", model.name, best, alpha_ls, e_max_mev, delta_t, redshift)[0]
+                assert np.isfinite(gamma), f"GRB{short_name} {episode}: no solution at the best-fit parameters"
 
                 # Statistical uncertainty: propagate the fit covariance through both f_1 and alpha, which are correlated because they come from the same spectral parameters.
                 samples = draw_model_samples(model, n_samples=N_SAMPLES, rng=rng)
@@ -512,7 +633,10 @@ def main():
 
                 usable = np.isfinite(f1_draws) & (f1_draws > 0) & (alpha_draws > 1.0)
                 delta_t_usable = delta_t_for_draws[usable] if delta_t_source == "norris" else delta_t
-                gamma_draws, _ = compute_gamma_min(alpha_draws[usable], f1_draws[usable], e_max_mev, delta_t_usable, redshift)
+                gamma_draws = compute_gamma_min_full(
+                    "A", model.name, samples[usable], alpha_draws[usable], e_max_mev, delta_t_usable, redshift
+                )
+                assert np.mean(np.isfinite(gamma_draws)) > 0.999, f"GRB{short_name} {episode}: unsolved draws"
                 gamma_draws = gamma_draws[np.isfinite(gamma_draws)]
                 lo, med, hi = np.percentile(gamma_draws, PERCENTILES)
                 gamma_lo, gamma_hi = med - lo, hi - med
@@ -545,6 +669,7 @@ def main():
                     "Gamma_min": gamma,
                     "Gamma_min_err_lower": gamma_lo,
                     "Gamma_min_err_upper": gamma_hi,
+                    "opacity_method": OPACITY_METHOD,
                     "n_samples": N_SAMPLES,
                     "seed": SEED,
                     "low_significance": (short_name, episode) in LOW_SIGNIFICANCE,

@@ -55,6 +55,10 @@ scripts:
             design; imports run_sweep() from lorentz_factor_unknown_z.py, so no run-order dependency on it).
             Writes lorentz_results_limit_b_unknown_z.csv and self-chains into
             generate_lorentz_table_unknown_z.py (arg B).
+    -   path: lorentz_factor/opacity_validity_check.py
+        note: >-
+            Second-solver check of every tabulated Gamma_min and its ratio to the closed forms (opacity_validity.csv, quoted
+            in section 5.4). Reads the four Lorentz result CSVs, so it must run after the limit scripts above. No seed.
     -   path: gamma_min_reconciliation/reconcile_tv.py
         note: >-
             Prints the literature-Gamma_min t_v reconciliation cited in section-6-discussion.tex (reads

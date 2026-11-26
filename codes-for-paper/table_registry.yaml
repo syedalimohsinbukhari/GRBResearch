@@ -78,6 +78,12 @@ active:
     outflow_stage2_table:
         source: codes-for-paper/outflow_composition/tables/outflow_stage2_table.tex
         dest: tex_files/generated/outflow_stage2_table.tex
+    photospheric_radius_range_table:
+        source: codes-for-paper/photospheric_radius/photospheric_radius_range_table.tex
+        dest: tex_files/generated/photospheric_radius_range_table.tex
+    bb_fraction_range_table:
+        source: codes-for-paper/bb_fraction/bb_fraction_range_table.tex
+        dest: tex_files/generated/bb_fraction_range_table.tex
 
 no_known_source:
     per_grb_large_tables:

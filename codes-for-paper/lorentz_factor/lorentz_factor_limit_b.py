@@ -7,7 +7,10 @@ Limit A (``lorentz_factor.py``).
 
 Reference: Lithwick & Sari (2001), ApJ, 555, 540
 
-Formula (Lithwick & Sari 2001, Limit B, Table 2 eq. 8, with redshift corrections):
+Method (since 2026-11-26): the same optical-depth condition as Limit A, solved with the fitted non-thermal continuum at
+the self-annihilation energy (``lorentz_factor.compute_gamma_min_full("B", ...)``; see that module's docstring).
+For a single power law it reduces to their eq. (8) below, which this script used until that date and which is kept as
+``compute_gamma_min_limit_b`` for reference and comparison:
 
     tau_hat = 2.1e11 * [(d_L/7Gpc)^2 * (0.511)^(-alpha+1) * f_1]
               / [(delta_T/0.1s) * (alpha-1)]                          -- identical to Limit A
@@ -64,6 +67,8 @@ from lorentz_factor import (
     TEX_NAMES,
     H0,
     OM0,
+    OPACITY_METHOD,
+    compute_gamma_min_full,
     compute_tau_hat,
     episode_label,
     f1_from_values,
@@ -149,7 +154,10 @@ def main():
             else:
                 f_1 = f1_from_values(model.name, [p.value for p in model.parameters])[0]
                 alpha_ls = -beta
-                gamma, tau_hat = compute_gamma_min_limit_b(alpha_ls, f_1, delta_t, redshift)
+                tau_hat = compute_tau_hat(alpha_ls, f_1, delta_t, redshift)
+                best = [p.value for p in model.parameters]
+                gamma = compute_gamma_min_full("B", model.name, best, alpha_ls, e_max_mev, delta_t, redshift)[0]
+                assert np.isfinite(gamma), f"GRB{short_name} {episode}: no solution at the best-fit parameters"
 
                 samples = draw_model_samples(model, n_samples=N_SAMPLES, rng=rng)
                 index_position = [q.name for q in model.parameters].index(high_energy_index_param_name(model))
@@ -165,7 +173,10 @@ def main():
 
                 usable = np.isfinite(f1_draws) & (f1_draws > 0) & (alpha_draws > 1.0)
                 delta_t_usable = delta_t_for_draws[usable] if delta_t_source == "norris" else delta_t
-                gamma_draws, _ = compute_gamma_min_limit_b(alpha_draws[usable], f1_draws[usable], delta_t_usable, redshift)
+                gamma_draws = compute_gamma_min_full(
+                    "B", model.name, samples[usable], alpha_draws[usable], e_max_mev, delta_t_usable, redshift
+                )
+                assert np.mean(np.isfinite(gamma_draws)) > 0.999, f"GRB{short_name} {episode}: unsolved draws"
                 gamma_draws = gamma_draws[np.isfinite(gamma_draws)]
                 lo, med, hi = np.percentile(gamma_draws, PERCENTILES)
                 gamma_lo, gamma_hi = med - lo, hi - med
@@ -195,6 +206,7 @@ def main():
                     "Gamma_min_B": gamma,
                     "Gamma_min_B_err_lower": gamma_lo,
                     "Gamma_min_B_err_upper": gamma_hi,
+                    "opacity_method": OPACITY_METHOD,
                     "n_samples": N_SAMPLES,
                     "seed": SEED,
                 }

@@ -8,6 +8,7 @@ lorentz_unknown_z_limit_a,active,lorentz_factor/lorentz_factor_unknown_z.py,1051
 lorentz_unknown_z_limit_b,active,lorentz_factor/lorentz_factor_limit_b_unknown_z.py,3962326526,"Lorentz factor, Limit B, redshift sweep",\cref{tab:lorentz_limit_b_unknown_z},
 photospheric_radius,active,photospheric_radius/pe_er_photosphere.py,3315768413,Photospheric radius / thermal $\Gamma$,"\cref{fig:photospheric,fig:gamma_comparison}",
 bb_flux_fraction,active,bb_fraction/bb_flux_fraction.py,668559939,Blackbody flux fraction $f_\mathrm{BB}$,"\cref{fig:bbfraction,fig:bbfraction-rest-vs-z}",
+bb_fraction_sensitivity,active,bb_fraction/bb_fraction_sensitivity.py,873328032,$f_\mathrm{BB}$ with the alternative continuum model,\cref{subsec:bb-fraction},
 gbm_only_refit,active,gbm_only_refit/gbm_only_refit.py,3624228654,\ac{GBM}-only refit comparison,near \cref{fig:gbmonly-kt} (not itself \acl{MC} derived),
 gbm_fluence_table,active,fluence/grb_fluence.py,2285298891,\ac{GBM} fluence,\cref{tab:fluence},
 norris_pulse_fit_tv_080916C,active,variability_analysis/fitter_GRB080916C.py,3806256479,"Norris-pulse $t_\mathrm{v}$ fit, GRB080916C",\cref{tab:lorentz_combined},

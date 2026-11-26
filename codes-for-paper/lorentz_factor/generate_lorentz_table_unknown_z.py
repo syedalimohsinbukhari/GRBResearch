@@ -59,7 +59,10 @@ def fmt_gamma(r, limit, z):
     key = f"Gamma_min_{limit}_z{z}"
     if r[key] is None:
         return MISSING
-    return f"${round(r[key])}_{{-{r[key + '_err_lower']:.0f}}}^{{+{r[key + '_err_upper']:.0f}}}$"
+    lower, upper = r[key + "_err_lower"], r[key + "_err_upper"]
+    # An error below 0.5 would print as zero without decimals: such a cell is given to one decimal.
+    decimals = 1 if min(lower, upper) < 0.5 else 0
+    return f"${r[key]:.{decimals}f}_{{-{lower:.{decimals}f}}}^{{+{upper:.{decimals}f}}}$"
 
 
 def episode_label(r, limit):
@@ -132,6 +135,7 @@ def build_latex_table(results, limit):
         r"\begin{table}[!ht]" "\n"
         r"\centering" "\n"
         rf"\caption{{{what}" "\n"
+        r"The optical-depth condition is solved with the fitted non-thermal continuum (\cref{subsubsec:limit-a,subsubsec:limit-b})." "\n"
         rf"Errors are the statistical $1\sigma$ interval from $10^{{4}}$ Monte Carlo draws (seed {seed}) "
         r"of the spectral parameters~\citep{Lithwick2001}.}" "\n"
         rf"\label{{{label}}}" "\n"

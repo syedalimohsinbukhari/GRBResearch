@@ -164,7 +164,7 @@ def main_table(frame):
             (
                 MISSING,
                 "No photospheric regime of \\citet{" + BIB_GAO + "} applies at this $r_0$ "
-                "($r_\\mathrm{ph}$ below the radius at which acceleration ends, or no regime criterion is met).",
+                "($r_\\mathrm{ph}$ below the radius at which rapid acceleration ends, or no regime criterion is met).",
             )
         )
     caption = (

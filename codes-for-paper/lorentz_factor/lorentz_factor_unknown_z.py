@@ -41,9 +41,10 @@ from lorentz_factor import (
     LOW_SIGNIFICANCE,
     N_SAMPLES,
     OM0,
+    OPACITY_METHOD,
     PERCENTILES,
     REDSHIFTS,
-    compute_gamma_min,
+    compute_gamma_min_full,
     episode_label,
     f1_from_values,
     high_energy_index,
@@ -51,7 +52,6 @@ from lorentz_factor import (
     sample_split_normal,
     variability_timescale,
 )
-from lorentz_factor_limit_b import compute_gamma_min_limit_b
 
 Z_VALUES = (1, 2, 3, 5, 7)
 # Dense grid for the redshift curves in gamma_comparison_unknown_z_plot.py: log-spaced over the photospheric sweep's range
@@ -61,13 +61,6 @@ Z_CURVE = np.unique(np.append(np.logspace(np.log10(1.0), np.log10(7.0), 60), Z_V
 
 # Independent of lorentz_factor_limit_b_unknown_z.py's seed: that script's __file__ differs.
 SEED = seed_from_name(__file__)
-
-
-def _gamma(limit, alpha, f_1, e_max_mev, delta_t, z):
-    """Gamma_min for the given limit ('A' or 'B'); returns only the Lorentz factor."""
-    if limit == "A":
-        return compute_gamma_min(alpha, f_1, e_max_mev, delta_t, z)[0]
-    return compute_gamma_min_limit_b(alpha, f_1, delta_t, z)[0]
 
 
 def run_sweep(limit, rng, seed):
@@ -123,6 +116,7 @@ def run_sweep(limit, rng, seed):
                 "f_1": None,
                 "n_samples": N_SAMPLES,
                 "seed": seed,
+                "opacity_method": OPACITY_METHOD,
                 "low_significance": (short_name, episode) in LOW_SIGNIFICANCE,
             }
             for z in Z_VALUES:
@@ -154,36 +148,42 @@ def run_sweep(limit, rng, seed):
             usable = np.isfinite(f1_draws) & (f1_draws > 0) & (alpha_draws > 1.0)
             line = f"GRB{short_name:<9}{episode:<6}{model.name:<10}{alpha_ls:>7.3f}{delta_t:>9.3f}"
 
-            for z in Z_VALUES:
-                gamma = _gamma(limit, alpha_ls, f_1, e_max_mev, delta_t, z)
-                draws = _gamma(limit, alpha_draws[usable], f1_draws[usable], e_max_mev, delta_t_for_draws[usable], z)
-                draws = draws[np.isfinite(draws)]
-                lo, med, hi = np.percentile(draws, PERCENTILES)
+            # Every redshift of the table and of the curve grid in one call: the integrated spectrum of a draw does not
+            # depend on z, so it is computed once.
+            all_z = np.concatenate([np.asarray(Z_VALUES, dtype=float), Z_CURVE])
+            best = [p.value for p in model.parameters]
+            best_gamma = compute_gamma_min_full(limit, model.name, best, alpha_ls, e_max_mev, delta_t, all_z)[0]
+            assert np.all(np.isfinite(best_gamma)), f"GRB{short_name} {episode}: no solution at the best fit"
+            draws = compute_gamma_min_full(
+                limit, model.name, samples[usable], alpha_draws[usable], e_max_mev, delta_t_for_draws[usable], all_z
+            )
+            finite = np.isfinite(draws)
+            assert finite.mean() > 0.999, f"GRB{short_name} {episode}: unsolved draws"
+            lo, med, hi = np.nanpercentile(draws, PERCENTILES, axis=0)
 
+            for j, z in enumerate(Z_VALUES):
                 key = f"Gamma_min_{limit}_z{z}"
-                row[key] = gamma
-                row[f"{key}_err_lower"] = med - lo
-                row[f"{key}_err_upper"] = hi - med
-                line += f"{gamma:>12.0f}"
+                row[key] = best_gamma[j]
+                row[f"{key}_err_lower"] = med[j] - lo[j]
+                row[f"{key}_err_upper"] = hi[j] - med[j]
+                line += f"{best_gamma[j]:>12.0f}"
 
             print(line + ("  *" if limit == "A" and row["low_significance"] else ""))
             results.append(row)
 
-            for z in Z_CURVE:
-                gamma = _gamma(limit, alpha_ls, f_1, e_max_mev, delta_t, z)
-                draws = _gamma(limit, alpha_draws[usable], f1_draws[usable], e_max_mev, delta_t_for_draws[usable], z)
-                lo, med, hi = np.percentile(draws[np.isfinite(draws)], PERCENTILES)
+            for j, z in enumerate(Z_CURVE, start=len(Z_VALUES)):
                 curve_rows.append(
                     {
                         "GRB": f"GRB{short_name}",
                         "episode": episode,
                         "model": model.name,
                         "z": z,
-                        f"Gamma_min_{limit}": gamma,
-                        f"Gamma_min_{limit}_err_lower": med - lo,
-                        f"Gamma_min_{limit}_err_upper": hi - med,
+                        f"Gamma_min_{limit}": best_gamma[j],
+                        f"Gamma_min_{limit}_err_lower": med[j] - lo[j],
+                        f"Gamma_min_{limit}_err_upper": hi[j] - med[j],
                         "n_samples": N_SAMPLES,
                         "seed": seed,
+                        "opacity_method": OPACITY_METHOD,
                     }
                 )
 

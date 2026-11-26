@@ -433,8 +433,9 @@ def make_plot(rows, path_stem="bb_flux_fraction"):
                 plot_errorband(
                     [r.t_start, r.t_stop],
                     [r.f_bb, r.f_bb],
-                    r.f_bb - r.f_bb_hi,
-                    r.f_bb + r.f_bb_lo,
+                    # plot_errorband takes the band's absolute lower and upper bounds, in that order.
+                    r.f_bb - r.f_bb_lo,
+                    r.f_bb + r.f_bb_hi,
                     line=True,
                     line_config={"c": "k", "ls": "--", "lw": 2},
                     band_config=ErrorBandConfig(color="k", alpha=0.15),
