@@ -93,9 +93,10 @@ E_MIN_KEV, E_MAX_KEV = 1.0, 1.0e4
 # S_bol / E_iso elsewhere in this work.
 E_MIN_KEV_REST, E_MAX_KEV_REST = 1.0, 1.0e4
 
-# Spectroscopic redshifts; None means unmeasured and therefore swept.
+# GRB080916C's redshift is photometric (Greiner et al. 2009: z = 4.35 +/- 0.15, GROND).
+# Measured redshifts; None means unmeasured and therefore swept.
 # Matches photospheric_radius/pe_er_photosphere.py's REDSHIFTS exactly, since this is the same problem (three of four
-# bursts lack a spectroscopic z).
+# bursts lack a measured z).
 REDSHIFTS = {"080916C": 4.35, "131014A": None, "140206B": None, "231129C": None}
 
 # Redshift sweep for the bursts without a measured z:
@@ -186,7 +187,7 @@ def analytic_bb_bolometric_flux(amp_bb, kt_bb):
 def compute_fraction(model, grb_name, n_samples=N_SAMPLES, *, rng):
     """Compute f_BB (observer- and rest-frame, at every z) for one BB-inclusive model.
 
-    Returns a list of ``FractionResult``, one per redshift in this burst's z-grid (a single spectroscopic z, or the
+    Returns a list of ``FractionResult``, one per redshift in this burst's z-grid (a single measured z, or the
     swept grid).
     The observer-frame values are identical across the list -- they don't depend on z -- only the rest-frame values and
     the z/z_source columns vary.
@@ -241,7 +242,7 @@ def compute_fraction(model, grb_name, n_samples=N_SAMPLES, *, rng):
 
     measured_z = REDSHIFTS[grb_name]
     if measured_z is not None:
-        z_grid, z_source = np.array([measured_z]), "spectroscopic"
+        z_grid, z_source = np.array([measured_z]), "photometric"
     else:
         z_grid = np.logspace(np.log10(Z_MIN), np.log10(Z_MAX), Z_POINTS)
         z_grid = np.unique(np.append(z_grid, (Z_FIDUCIAL, *Z_EXTRA)))
@@ -332,7 +333,7 @@ def collect_results():
 
 
 def _reference_rows(rows):
-    """One row per (grb, episode, model): the spectroscopic z, or the row nearest the fiducial z.
+    """One row per (grb, episode, model): the measured z, or the row nearest the fiducial z.
 
     Observer-frame values don't depend on z, so any single row per group carries the correct f_bb/flux_bb/bb_captured
     for the time-series plot; this only avoids re-plotting the same point once per swept z.
@@ -465,7 +466,7 @@ def make_rest_vs_z_plot(rows, path_stem="bb_flux_fraction_rest_vs_z"):
     r""":math:`f_BB` (rest-frame) vs. redshift: swept bursts as curves, GRB080916C as fixed points.
 
     Mirrors pe_er_photosphere.py's r_0(z)/Gamma(z) sweep plot -- same grid, same fiducial-marker convention --
-    to show the full redshift dependence for the three bursts without a spectroscopic z, rather than committing to one
+    to show the full redshift dependence for the three bursts without a measured z, rather than committing to one
     assumed value.
     """
     update_style()
@@ -490,7 +491,7 @@ def make_rest_vs_z_plot(rows, path_stem="bb_flux_fraction_rest_vs_z"):
             m_name = r"$_\text{" + f'{first.model_name.replace("_", "+")}' + r"}$"
             series_label = f"{grb} {episode}{m_name}"
 
-            if first.z_source == "spectroscopic":
+            if first.z_source != "swept":
                 # Single measured redshift: one point per episode.
                 axis.errorbar(
                     z_values,

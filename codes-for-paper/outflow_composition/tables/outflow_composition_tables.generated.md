@@ -14,7 +14,7 @@ A cell reads `range of 1 + sigma_0 (regime)`; `none` means no Gao & Zhang regime
 268 of 318 trials have a regime (77 II, 191 III); 50 have none.
 22 of the solved trials have `regime_fraction` < 0.9 (lowest 0.553).
 
-### 1 + sigma_0, `GZ2015` set, at the measured redshift (spectroscopic bursts) or z = 2
+### 1 + sigma_0, `GZ2015` set, at the measured redshift (bursts with one) or z = 2
 
 | burst (episodes) | z | r_0 = $10^{8}$ cm | r_0 = $10^{9}$ cm | r_0 = $10^{10}$ cm |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ eta, range over the burst's solved episodes:
 
 131 of 162 trials have a regime (50 II, 81 III); 31 have none; 84 are `physical`.
 
-### 1 + sigma_0, `GZ2015` set, at the measured redshift (spectroscopic bursts) or z = 2
+### 1 + sigma_0, `GZ2015` set, at the measured redshift (bursts with one) or z = 2
 
 | episode (partner) | kT_BB [keV] | delta C-stat vs BEST | r_0 = $10^{8}$ cm | r_0 = $10^{9}$ cm | r_0 = $10^{10}$ cm |
 |---|---|---|---|---|---|

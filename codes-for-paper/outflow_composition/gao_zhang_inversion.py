@@ -66,7 +66,8 @@ COSMO = FlatLambdaCDM(H0=H0, Om0=OM0)
 
 GRB_LIST = ["080916C", "131014A", "140206B", "231129C"]
 
-# Spectroscopic redshifts; None means unmeasured and therefore tabulated at Z_VALUES.
+# Measured redshifts; None means unmeasured and therefore tabulated at Z_VALUES.
+# GRB080916C's redshift is photometric (Greiner et al. 2009: z = 4.35 +/- 0.15, GROND).
 REDSHIFTS = {"080916C": 4.35, "131014A": None, "140206B": None, "231129C": None}
 
 # Assumed-redshift grid for the three bursts without a measured z, unified across the project on 2026-10-02
@@ -568,7 +569,7 @@ def trial_rows(model, grb_name, z_grid, z_source, anchors, rng_, extra=None):
 def redshift_grid(short_name):
     """(assumed or measured z values, their source) for a burst."""
     measured_z = REDSHIFTS[short_name]
-    return ((measured_z,), "spectroscopic") if measured_z is not None else (Z_VALUES, "assumed")
+    return ((measured_z,), "photometric") if measured_z is not None else (Z_VALUES, "assumed")
 
 
 def collect_results():

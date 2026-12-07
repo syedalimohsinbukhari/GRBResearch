@@ -71,7 +71,7 @@ def band_description(frame, prefix):
 
 
 def redshift_label(group):
-    """'z = 4.35' for a spectroscopic burst, 'z = 1 … 7' for an assumed grid."""
+    """'z = 4.35' for a burst with a measured redshift, 'z = 1 … 7' for an assumed grid."""
     redshifts = sorted(group.z.unique())
     return f"z = {number(redshifts[0])}" if len(redshifts) == 1 else f"z = {number(redshifts[0])} … {number(redshifts[-1])}"
 

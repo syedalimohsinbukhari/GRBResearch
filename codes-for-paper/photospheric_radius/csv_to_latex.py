@@ -4,7 +4,7 @@ Follows codes-for-paper/amati_relationship/csv_to_latex.py: read the CSV, emit
 the paper's \\grb... and model macros, write a self-labelled table that
 section-5 \\input's. Never hand-edit the generated .tex.
 
-Only one redshift per interval is tabulated -- the spectroscopic value where one
+Only one redshift per interval is tabulated -- the measured value where one
 exists, otherwise the fiducial sweep value. The full z dependence is the
 figure's job, not the table's.
 """
@@ -76,8 +76,8 @@ def select_rows(df):
     """One row per interval: the measured z, or the row nearest the fiducial z."""
     keep = []
     for (_, _), group in df.groupby(["grb_name", "episode"], sort=False):
-        if (group["z_source"] == "spectroscopic").any():
-            keep.append(group[group["z_source"] == "spectroscopic"].iloc[0])
+        if (group["z_source"] != "swept").any():
+            keep.append(group[group["z_source"] != "swept"].iloc[0])
         else:
             keep.append(group.iloc[(group["z"] - Z_FIDUCIAL).abs().argmin()])
     return pd.DataFrame(keep)
@@ -104,7 +104,7 @@ def csv_to_latex_table(csv_path="pe_er_photosphere.csv", output_path="photospher
             "and the photospheric radius $r_\\mathrm{ph}$.\n"
             "        $\\mathcal{R} = (F_\\mathrm{BB}/\\sigma T_\\mathrm{ob}^4)^{1/2}$ and $f_\\mathrm{BB}$ are "
             "the observables entering their equations~(1), (4) and~(5).\n"
-            "        Only \\grbzeroeightzeroninesixteenC\\ has a spectroscopic redshift; for the remaining "
+            "        Only \\grbzeroeightzeroninesixteenC\\ has a measured (photometric) redshift; for the remaining "
             f"bursts values are quoted at a fiducial $z = {Z_FIDUCIAL:g}$ and the full redshift dependence is "
             "shown in \\cref{fig:photospheric}.\n"
             "        All values assume $Y = 1$, where $Y \\geq 1$ is the ratio of total fireball energy to "
@@ -135,7 +135,7 @@ def csv_to_latex_table(csv_path="pe_er_photosphere.csv", output_path="photospher
         if row["grb_name"] != current_grb:
             if idx != 0:
                 lines.append("        \\midrule")
-            z_head = f"$z={row['z']:.2f}$" if row["z_source"] == "spectroscopic" else f"$z={row['z']:.2f}^{{\\dagger}}$"
+            z_head = f"$z={row['z']:.2f}$" if row["z_source"] != "swept" else f"$z={row['z']:.2f}^{{\\dagger}}$"
             lines.append(
                 f"        \\multicolumn{{7}}{{l}}{{\\textbf{{{format_grb_name(row['grb_name'])}}} ({z_head})}} \\\\"
             )
@@ -159,7 +159,7 @@ def csv_to_latex_table(csv_path="pe_er_photosphere.csv", output_path="photospher
     lines += [
         "        \\midrule",
         "        \\multicolumn{7}{l}{\\footnotesize $^{\\dagger}$ Assumed fiducial redshift; "
-        "no spectroscopic measurement exists for this burst.} \\\\",
+        "no measured redshift exists for this burst.} \\\\",
         "        \\bottomrule",
         "    \\end{tabular}",
         "    }",

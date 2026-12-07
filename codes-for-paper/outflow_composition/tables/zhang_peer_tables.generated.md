@@ -14,36 +14,35 @@ Cells that span the redshift grid read `min – max`.
 |---|---|---|---|---|---|---|---|---|
 | GRB080916C (z = 4.35) | TR2 (BAND) | 0.432 (norris) | 1 | 0 | 19.4 | 19.4 | 47.8 | 749 |
 | GRB080916C (z = 4.35) | TR3 (SBPL) | 15.4 (norris) | 1 | 1 | 63.4 | 91.2 | 6.24 | 239 |
-| GRB080916C (z = 4.35) | TR4 (SBPL) | 4.22 (duration) | 1 | 0.258 | 44 | 44 | 10.2 | 281 |
-| GRB080916C (z = 4.35) | EX1 (SBPL) | 8.38 (duration) | 1 | 0.997 | 38.7 | 41.7 | 6.69 | 220 |
-| GRB080916C (z = 4.35) | TR5 (SBPL) | 4.74 (duration) | 1 | 0.0012 | 24.8 | 24.8 | 8.85 | 252 |
+| GRB080916C (z = 4.35) | TR4 (SBPL) | 1.19 (norris) | 0.994 | 0 | 16.3 | 16.3 | 19.5 | 393 |
+| GRB080916C (z = 4.35) | EX1 (SBPL) | 1.6 (norris) | 1 | 0 | 18.7 | 18.7 | 15.3 | 333 |
+| GRB080916C (z = 4.35) | TR5 (SBPL) | 4.74 (duration) | 1 | 0.0008 | 24.8 | 24.8 | 8.85 | 252 |
 | GRB140206B (z = 1 … 7) | T90 (BAND) | 147 (duration) | 1 | 1 | 1.73 – 5.13 | 46.8 – 67.1 | 1.13 – 1.83 | 36.4 – 167 |
 | GRB140206B (z = 1 … 7) | TR2 (BAND) | 1.88 (norris) | 1 | 0 | 12.1 – 25.2 | 12.1 – 25.2 | 16.9 – 27.5 | 183 – 840 |
-| GRB140206B (z = 1 … 7) | TR3 (BAND) | 1.02 (norris) | 1 | 0 | 5.1 – 6.86 | 5.1 – 6.86 | 16.4 – 26.5 | 152 – 696 |
-| GRB140206B (z = 1 … 7) | TR4 (BAND) | 3.23 (norris) | 1 | 0 | 6.09 – 8.62 | 6.08 – 8.62 | 7.3 – 11.8 | 90.4 – 415 |
-| GRB140206B (z = 1 … 7) | TR5 (PL) | 40.3 (duration) | 0.711 – 1 | 1 | 1.09 – 2.54 | 3.44 – 3.71 | 1.26 – 2.04 | 29.2 – 134 |
-| GRB140206B (z = 1 … 7) | TR6 (CPL) | 22.6 (norris) | 1 | 1 | 7.84 – 13.9 | 15.8 – 17.8 | 2.51 – 4.07 | 50.5 – 232 |
-| GRB231129C (z = 1 … 7) | EX1 (SBPL) | 0.824 (norris) | 1 | 0 | 2.42 – 5.23 | 2.42 – 5.23 | 21.1 – 34.2 | 185 – 851 |
-| GRB231129C (z = 1 … 7) | TR2 (SBPL) | 0.824 (norris) | 1 | 0 | 2.14 – 4.79 | 2.14 – 4.79 | 23.6 – 38.2 | 207 – 951 |
+| GRB140206B (z = 1 … 7) | TR3 (BAND) | 1.02 (norris) | 1 | 0 | 5.11 – 6.89 | 5.11 – 6.89 | 16.3 – 26.4 | 151 – 693 |
+| GRB140206B (z = 1 … 7) | TR4 (BAND) | 3.23 (norris) | 1 | 0 | 6.09 – 8.62 | 6.08 – 8.62 | 7.3 – 11.8 | 90.3 – 415 |
+| GRB140206B (z = 1 … 7) | TR5 (PL) | 40.3 (duration) | 0.717 – 1 | 1 | 1.09 – 2.55 | 3.44 – 3.71 | 1.26 – 2.04 | 29.2 – 134 |
+| GRB140206B (z = 1 … 7) | TR6 (CPL) | 22.6 (norris) | 1 | 1 | 7.85 – 13.9 | 15.8 – 17.8 | 2.51 – 4.07 | 50.5 – 232 |
+| GRB231129C (z = 1 … 7) | EX1 (SBPL) | 0.824 (norris) | 1 | 0 | 2.42 – 5.25 | 2.42 – 5.25 | 21 – 34.1 | 185 – 850 |
+| GRB231129C (z = 1 … 7) | TR2 (SBPL) | 0.824 (norris) | 1 | 0 | 2.14 – 4.81 | 2.14 – 4.81 | 23.5 – 38.2 | 207 – 951 |
 
 ## Edge-limited rows and the test-band lower edge
 
-17 of 45 fit-band rows are edge-limited (`binding_at_lower_edge_fraction` >= 0.5).
+16 of 45 fit-band rows are edge-limited (`binding_at_lower_edge_fraction` >= 0.5).
 
 | burst | episode | rows (z values) |
 |---|---|---|
 | GRB080916C | TR3 | 1 (4.35) |
-| GRB080916C | EX1 | 1 (4.35) |
 | GRB140206B | T90 | 5 (1, 2, 3, 5, 7) |
 | GRB140206B | TR5 | 5 (1, 2, 3, 5, 7) |
 | GRB140206B | TR6 | 5 (1, 2, 3, 5, 7) |
 
 Largest extrapolated-band / fit-band ratio of 1 + sigma_min over all 45 rows: 38.9 (GRB140206B T90, z = 1: 1.73 fit vs 67.1 extrapolated).
-Among the 28 rows that are not edge-limited the largest ratio is 1.
+Among the 29 rows that are not edge-limited the largest ratio is 1.
 
 ## Exact scaling with L_gamma
 
-Over all 90 (episode, z, test band) pairs, [1 + sigma_min(zp09) / 1 + sigma_min(rest_1_1e4)] divided by [L_gamma(zp09) / L_gamma(rest_1_1e4)] is 1 (range 0.997 – 1.01).
+Over all 90 (episode, z, test band) pairs, [1 + sigma_min(zp09) / 1 + sigma_min(rest_1_1e4)] divided by [L_gamma(zp09) / L_gamma(rest_1_1e4)] is 1 (range 0.985 – 1).
 
 Factor 1 + sigma_min(zp09) / 1 + sigma_min(rest_1_1e4) in the fit band, per episode:
 
@@ -51,14 +50,14 @@ Factor 1 + sigma_min(zp09) / 1 + sigma_min(rest_1_1e4) in the fit band, per epis
 |---|---|---|
 | GRB080916C | TR2 | 2.83 |
 | GRB080916C | TR3 | 1.97 |
-| GRB080916C | TR4 | 1.82 |
-| GRB080916C | EX1 | 2.1 |
+| GRB080916C | TR4 | 1.78 |
+| GRB080916C | EX1 | 2.08 |
 | GRB080916C | TR5 | 1.72 |
 | GRB140206B | T90 | 1.08 – 1.31 |
 | GRB140206B | TR2 | 1.32 – 1.69 |
 | GRB140206B | TR3 | 1.22 – 1.44 |
 | GRB140206B | TR4 | 1.05 – 1.18 |
-| GRB140206B | TR5 | 0.563 – 0.703 |
+| GRB140206B | TR5 | 0.564 – 0.704 |
 | GRB140206B | TR6 | 1.33 – 1.78 |
 | GRB231129C | EX1 | 1.02 – 1.11 |
 | GRB231129C | TR2 | 1.02 – 1.1 |

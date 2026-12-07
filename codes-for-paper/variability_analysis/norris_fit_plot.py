@@ -7,10 +7,11 @@ parameters are read from ``norris_fit_results_GRB*.csv`` (written by ``fitter_GR
     I(t) = A exp(2 sqrt(tau1 / tau2)) exp(-tau1 / (t - t_s) - (t - t_s) / tau2),    t > t_s    (Norris et al. 2005)
 
 with A in counts/s, and the data are the background-subtracted 10-400 keV light curves summed over the NaI detectors, as
-fitted. A pulse is highlighted if it gives the t_v of an episode in the Lorentz-factor result tables
-(``t_v_source == "norris"``); the dotted line of the same colour marks the arrival of that episode's highest-energy LAT
-photon. The pulse of each episode is taken from ``lorentz_factor.NORRIS_TV``, and its t_v is asserted to equal the
-tabulated one, so the figure cannot disagree with the tables. No randomness, hence no seed.
+fitted. A pulse is highlighted if it gives the t_v of any episode (``t_v_source == "norris"`` in
+``variability_timescales.csv``, which includes the episodes used only by the magnetisation bound); the dotted line of
+the same colour marks the arrival of that episode's highest-energy LAT photon. The pulse of each episode is taken from
+``lorentz_factor.NORRIS_TV``, and its t_v is asserted to equal the recorded one and that of the Lorentz-factor result
+tables, so the figure cannot disagree with them. No randomness, hence no seed.
 
 Outputs:
     norris_fits_all.png / .pdf
@@ -55,11 +56,12 @@ LC_FOLDERS = {
     "140206B": "GRB140206275",
     "231129C": "GRB231129779",
 }
+TIMESCALES_FILE = "variability_timescales.csv"
 RESULT_FILES = ("lorentz_results.csv", "lorentz_results_unknown_z.csv")
 
 FIGURE_SIZE = (11.5, 8.5)
 COUNT_RATE_UNIT = 1.0e3  # counts/s per axis unit
-PULSE_COLOURS = ("C1", "C3", "C2", "C4")
+PULSE_COLOURS = ("C1", "C3", "C2", "C4", "C0")
 DATA_COLOUR = "0.68"
 OTHER_PULSE_COLOUR = "0.25"
 # Fraction of the plotted time span added on each side, and headroom above the data for the legend.
@@ -72,18 +74,23 @@ PULSE_DRAW_FRACTION = 0.005
 
 
 def timescale_pulses(short_name):
-    """{pulse_index: [(episode, photon arrival [s])]} for the episodes whose tabulated t_v is a pulse measurement."""
-    tables = pd.concat([pd.read_csv(LORENTZ_DIR / name) for name in RESULT_FILES])
-    rows = tables[(tables.GRB == f"GRB{short_name}") & (tables.t_v_source == "norris")]
+    """{pulse_index: [(episode, photon arrival [s])]} for the episodes whose recorded t_v is a pulse measurement."""
+    record = pd.read_csv(LORENTZ_DIR / TIMESCALES_FILE)
+    rows = record[(record.grb_name == f"GRB{short_name}") & (record.t_v_source == "norris")]
     assert not rows.empty, f"no pulse-based t_v for GRB{short_name}"
-    # lorentz_results.csv also carries the bursts without a redshift (no limit there); the two files must agree.
-    rows = rows.drop_duplicates(["episode", "t_v_s", "t_arr_s"])
-    assert rows.episode.is_unique, f"GRB{short_name}: the two result files disagree on t_v or the photon arrival"
+    # The Limit A result tables cover subsets of the episodes and must agree with the record wherever they overlap.
+    tables = pd.concat([pd.read_csv(LORENTZ_DIR / name) for name in RESULT_FILES])
+    tables = tables[tables.GRB == f"GRB{short_name}"]
     used = {}
     for row in rows.itertuples():
         assigned = NORRIS_TV[(short_name, row.episode)]
-        assert np.isclose(assigned["t_v_s"], row.t_v_s), f"{short_name} {row.episode}: t_v differs from the table"
-        used.setdefault(assigned["pulse_index"], []).append((row.episode, row.t_arr_s))
+        assert np.isclose(assigned["t_v_s"], row.t_v_s), f"{short_name} {row.episode}: t_v differs from the record"
+        tabulated = tables[tables.episode == row.episode]
+        assert np.allclose(tabulated.t_v_s, row.t_v_s) and np.allclose(tabulated.t_arr_s, row.lat_t_arr_s), (
+            f"{short_name} {row.episode}: a result table disagrees on t_v or the photon arrival"
+        )
+        used.setdefault(assigned["pulse_index"], []).append((row.episode, row.lat_t_arr_s))
+    assert len(used) <= len(PULSE_COLOURS), f"GRB{short_name}: more highlighted pulses than colours"
     return used
 
 

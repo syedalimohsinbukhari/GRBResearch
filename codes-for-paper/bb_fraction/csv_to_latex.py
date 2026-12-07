@@ -4,7 +4,7 @@ Follows the same pattern as codes-for-paper/amati_relationship/csv_to_latex.py:
 read the CSV, emit the paper's \\grb... and model macros, write a self-labelled
 table that section-5 \\input's. Never hand-edit the generated .tex.
 
-Only one redshift per interval is tabulated -- the spectroscopic value where
+Only one redshift per interval is tabulated -- the measured value where
 one exists, otherwise the fiducial sweep value -- mirroring
 photospheric_radius/csv_to_latex.py exactly, since bb_flux_fraction.csv now
 carries the same one-row-per-interval-per-redshift shape for the same reason.
@@ -79,8 +79,8 @@ def select_rows(df):
     """
     keep = []
     for (_, _), group in df.groupby(["grb_name", "episode"], sort=False):
-        if (group["z_source"] == "spectroscopic").any():
-            keep.append(group[group["z_source"] == "spectroscopic"].iloc[0])
+        if (group["z_source"] != "swept").any():
+            keep.append(group[group["z_source"] != "swept"].iloc[0])
         else:
             keep.append(group.iloc[(group["z"] - Z_FIDUCIAL).abs().argmin()])
     return pd.DataFrame(keep)
@@ -123,7 +123,7 @@ def csv_to_latex_table(csv_path="bb_flux_fraction.csv", output_path="bb_fraction
             f"band {e_min_rest:.0f}~keV to {e_max_rest / 1e3:.0f}~MeV at the redshift given in the burst "
             "header row, so that the comparison band is the same in the source frame for every burst rather "
             "than in the observer frame.\n"
-            "        Only \\grbzeroeightzeroninesixteenC\\ has a spectroscopic redshift; for the "
+            "        Only \\grbzeroeightzeroninesixteenC\\ has a measured (photometric) redshift; for the "
             f"remaining bursts $f_\\mathrm{{BB}}^\\mathrm{{rest}}$ is quoted at a fiducial $z = "
             f"{Z_FIDUCIAL:g}$ and the full redshift dependence is shown in "
             "\\cref{fig:bbfraction-rest-vs-z}.\n"
@@ -155,7 +155,7 @@ def csv_to_latex_table(csv_path="bb_flux_fraction.csv", output_path="bb_fraction
         if row["grb_name"] != current_grb:
             if idx != 0:
                 lines.append("        \\midrule")
-            z_head = f"$z={row['z']:.2f}$" if row["z_source"] == "spectroscopic" else f"$z={row['z']:.2f}^{{\\dagger}}$"
+            z_head = f"$z={row['z']:.2f}$" if row["z_source"] != "swept" else f"$z={row['z']:.2f}^{{\\dagger}}$"
             lines.append(
                 f"        \\multicolumn{{7}}{{l}}{{\\textbf{{{format_grb_name(row['grb_name'])}}} ({z_head})}} \\\\"
             )
@@ -190,7 +190,7 @@ def csv_to_latex_table(csv_path="bb_flux_fraction.csv", output_path="bb_fraction
     lines += [
         "        \\midrule",
         "        \\multicolumn{7}{l}{\\footnotesize $^{\\dagger}$ Assumed fiducial redshift; "
-        "no spectroscopic measurement exists for this burst.} \\\\",
+        "no measured redshift exists for this burst.} \\\\",
         "        \\bottomrule",
         "    \\end{tabular}",
         "    }",

@@ -59,8 +59,8 @@ def load(path):
 
 
 def reference_redshift(group):
-    """The measured z for a spectroscopic burst, otherwise the fiducial one."""
-    if (group.z_source == "spectroscopic").all():
+    """The measured z for a burst that has one, otherwise the fiducial one."""
+    if (group.z_source != "assumed").all():
         return float(group.z.iloc[0])
     assert Z_FIDUCIAL in set(group.z), f"fiducial z = {Z_FIDUCIAL} missing"
     return Z_FIDUCIAL
@@ -147,18 +147,18 @@ def main_table(frame):
             if current is not None:
                 rows += "\\midrule\n"
             z = reference_redshift(group)
-            measured = (group.z_source == "spectroscopic").all()
+            measured = (group.z_source != "assumed").all()
             rows += grb_header(grb, 2 + len(R0_GZ2015_CM), z, measured)
             current = grb
         z = reference_redshift(group)
-        measured = (group.z_source == "spectroscopic").all()
+        measured = (group.z_source != "assumed").all()
         assumed |= not measured
         cells = " & ".join(sigma_cell(at(group, z=z, r0=r0), decimals[r0]) for r0 in R0_GZ2015_CM)
         rows += f"{format_model_name(model)} & {episode} & {cells} \\\\\n"
 
     notes = []
     if assumed:
-        notes.append((r"$\dagger$", f"Assumed fiducial redshift; no spectroscopic measurement exists for this burst."))
+        notes.append((r"$\dagger$", f"Assumed fiducial redshift; no measured redshift exists for this burst."))
     if MISSING in rows.replace("\\\\", ""):
         notes.append(
             (
@@ -171,7 +171,7 @@ def main_table(frame):
         f"Hybrid-outflow inversion of the thermal component following \\citet{{{BIB_GAO}}}: the magnetisation "
         "parameter $1+\\sigma_0$ of the episodes whose best-fit model contains a blackbody, for an assumed "
         "jet-base radius $r_0$.\n"
-        "Only \\grbzeroeightzeroninesixteenC\\ has a spectroscopic redshift; for the remaining bursts values are "
+        "Only \\grbzeroeightzeroninesixteenC\\ has a measured (photometric) redshift; for the remaining bursts values are "
         f"quoted at a fiducial $z={Z_FIDUCIAL:g}$.\n" + caption_tail(frame)
     )
     head = sigma_head(["Model", "Episode"])
@@ -188,7 +188,7 @@ def main_table(frame):
 
 def sweep_table(frame):
     """The assumed-redshift bursts over the z grid, at the single r_0 = R0_SWEEP_CM."""
-    swept = frame[frame.z_source != "spectroscopic"]
+    swept = frame[frame.z_source == "assumed"]
     z_values = sorted(swept.z.unique())
     errors = swept[
         (swept.r0_set == "GZ2015") & np.isclose(swept.r0_cm, R0_SWEEP_CM) & swept.solved
@@ -233,11 +233,11 @@ def partner_table(frame):
             if current is not None:
                 rows += "\\midrule\n"
             z = reference_redshift(group)
-            measured = (group.z_source == "spectroscopic").all()
+            measured = (group.z_source != "assumed").all()
             rows += grb_header(grb, 4 + len(R0_GZ2015_CM), z, measured)
             current = grb
         z = reference_redshift(group)
-        measured = (group.z_source == "spectroscopic").all()
+        measured = (group.z_source != "assumed").all()
         assumed |= not measured
         first = group.iloc[0]
         flag = red if first.bb_status == "MARGINAL" else (lambda text: text)
@@ -256,7 +256,7 @@ def partner_table(frame):
 
     notes = []
     if assumed:
-        notes.append((r"$\dagger$", "Assumed fiducial redshift; no spectroscopic measurement exists for this burst."))
+        notes.append((r"$\dagger$", "Assumed fiducial redshift; no measured redshift exists for this burst."))
     if marginal:
         notes.append(("red", "Blackbody model classed MARGINAL; all other partner models are SAFE."))
     if MISSING in rows.replace("\\\\", ""):

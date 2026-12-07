@@ -1,7 +1,7 @@
 """Convert pe_er_photosphere.csv to the paper's table of photospheric-radius ranges.
 
 For each burst and redshift: the episodes with the smallest and the largest median r_ph, each with its own asymmetric
-1 sigma interval. A burst with a spectroscopic redshift has one row; the others have a row at each of ``Z_SHOWN``
+1 sigma interval. A burst with a measured redshift has one row; the others have a row at each of ``Z_SHOWN``
 (the ends of the swept range and the fiducial value). Pure CSV-in, tex-out: no randomness. Never hand-edit the
 generated .tex.
 
@@ -39,7 +39,7 @@ def select(df):
     """[(grb_name, z, is_measured, smallest row, largest row)] in the CSV's burst order."""
     out = []
     for grb, burst in df.groupby("grb_name", sort=False):
-        measured = bool((burst.z_source == "spectroscopic").all())
+        measured = bool((burst.z_source != "swept").all())
         z_values = sorted(burst.z.unique()) if measured else Z_SHOWN
         n_episodes = burst.episode.nunique()
         for z in z_values:
@@ -78,7 +78,7 @@ def csv_to_latex_table(csv_path=HERE / "pe_er_photosphere.csv", output_path=HERE
         (
             "    \\caption{Smallest and largest photospheric radius $r_\\mathrm{ph}$ among the blackbody-augmented "
             "episodes of each burst, selected by the median value, at $Y = 1$.\n"
-            "        \\grbzeroeightzeroninesixteenC\\ is given at its spectroscopic redshift; the remaining bursts "
+            "        \\grbzeroeightzeroninesixteenC\\ is given at its photometric redshift; the remaining bursts "
             f"at the assumed redshifts $z = {shown}$, of which $z = {Z_FIDUCIAL:g}$ is the fiducial value.\n"
             "        Errors are the asymmetric $1\\sigma$ interval of the listed episode from "
             f"${int(df.n_samples.iloc[0])}$ Monte Carlo samples (seed ${int(df.seed.iloc[0])}$).}}"

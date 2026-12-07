@@ -85,7 +85,7 @@ Minimum bulk Lorentz factor $\Gamma_{\min}$ from Compton scattering off pair-pro
 Unlike Limit A, this bound does not depend on the LAT photon energy, so it applies equally to episodes whose highest-energy photon is a low-significance association.
 $t_{\rm v}$ the variability timescale, $\beta$ the high-energy photon index of the episode's best-fit model, and $\Gamma_{\min}$ the derived lower limit~\citep{Lithwick2001}.
 Errors are the statistical $1\sigma$ interval from $10^{4}$ Monte Carlo draws (seed __SEED__) of the spectral parameters (and, for a $\dagger$-free $t_{\rm v}$, of $t_{\rm v}$'s own measured uncertainty as well); as with Limit A they are far smaller than the systematic uncertainty from the analytic approximation adopted.
-Only \grbzeroeightzeroninesixteenC\ has a confirmed spectroscopic redshift ($z = 4.35$); the other three bursts lack a measured redshift, so $\Gamma_{\min}$ is undetermined for them and they are omitted from this table.
+Only \grbzeroeightzeroninesixteenC\ has a measured (photometric) redshift ($z = 4.35$); the other three bursts lack a measured redshift, so $\Gamma_{\min}$ is undetermined for them and they are omitted from this table.
 }
 \label{tab:lorentz_limit_b}
 \begin{threeparttable}

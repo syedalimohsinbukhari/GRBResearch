@@ -38,7 +38,7 @@ from the published inputs. Run it before trusting any output here.
 
 Redshift
 --------
-Only GRB080916C has a spectroscopic redshift (z = 4.35). For the other three
+Only GRB080916C has a measured redshift, a photometric one (z = 4.35). For the other three
 bursts z is swept over a log grid spanning the bulk of the long-GRB
 distribution, with a fiducial value highlighted, so the redshift sensitivity is
 shown rather than an unmeasured value being invented.
@@ -96,7 +96,8 @@ COSMO = FlatLambdaCDM(H0=H0, Om0=OM0)
 
 GRB_LIST = ["080916C", "131014A", "140206B", "231129C"]
 
-# Spectroscopic redshifts; None means unmeasured and therefore swept.
+# GRB080916C's redshift is photometric (Greiner et al. 2009: z = 4.35 +/- 0.15, GROND).
+# Measured redshifts; None means unmeasured and therefore swept.
 REDSHIFTS = {"080916C": 4.35, "131014A": None, "140206B": None, "231129C": None}
 
 # Redshift sweep for the bursts without a measured z:
@@ -271,7 +272,7 @@ def collect_results():
     for short_name, grb in zip(GRB_LIST, grb_objects):
         measured_z = REDSHIFTS[short_name]
         if measured_z is not None:
-            z_grid, z_source = np.array([measured_z]), "spectroscopic"
+            z_grid, z_source = np.array([measured_z]), "photometric"
         else:
             z_grid = np.logspace(np.log10(Z_MIN), np.log10(Z_MAX), Z_POINTS)
             z_grid = np.unique(np.append(z_grid, (Z_FIDUCIAL, *Z_EXTRA)))
@@ -408,7 +409,7 @@ def make_plot(rows, path_stem="pe_er_photosphere"):
                 m_name = r"$_\text{" + f'{track[0].model_name.replace("_", "+")}' + r"}$"
                 series_label = f"{grb} {episode}{m_name}"
 
-                if track[0].z_source == "spectroscopic":
+                if track[0].z_source != "swept":
                     # Single measured redshift: one point per episode.
                     axis.errorbar(
                         z_values,

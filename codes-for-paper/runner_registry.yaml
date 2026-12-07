@@ -29,7 +29,8 @@ scripts:
     -   path: lorentz_factor/lorentz_factor.py
         note: >-
             Lorentz factor Limit A; reads fitter_GRB*.py's norris_fit_results_GRB*.csv for
-            measured t_v (falls back to episode duration otherwise). Writes lorentz_results.csv,
+            measured t_v (falls back to episode duration otherwise). Writes variability_timescales.csv (every episode,
+            read by outflow_composition/zhang_peer_suppression.py) and lorentz_results.csv,
             then shells out to generate_lorentz_table.py itself (subprocess) to render
             lorentz_table.tex -- that generator is not a separate runner_all.py step, unlike the
             fluence/bb_fraction/photospheric_radius csv_to_latex.py scripts above, which are.
@@ -62,8 +63,8 @@ scripts:
     -   path: variability_analysis/norris_fit_plot.py
         note: >-
             Paper figure of the four Norris fits (norris_fits_all). Reads the four norris_fit_results CSVs, the light curves
-            and the two Limit A result CSVs (it asserts their t_v), so it must run after the fitters and the Lorentz-factor
-            scripts above. Refits nothing; no randomness, hence no seed
+            variability_timescales.csv and the two Limit A result CSVs (it asserts their t_v), so it must run after the
+            fitters and the Lorentz-factor scripts above. Refits nothing; no randomness, hence no seed
     -   path: gamma_min_reconciliation/reconcile_tv.py
         note: >-
             Prints the literature-Gamma_min t_v reconciliation cited in section-6-discussion.tex (imports the solver from
@@ -116,7 +117,7 @@ scripts:
     -   path: outflow_composition/zhang_peer_suppression.py
         note: >-
             Zhang & Pe'er (2009) minimum-sigma suppression bound (Phase 6, in progress) for the episodes whose BEST
-            model has no blackbody. Reads lorentz_factor/lorentz_results.csv for t_v, so it must run after
+            model has no blackbody. Reads lorentz_factor/variability_timescales.csv for t_v, so it must run after
             lorentz_factor.py. Runs its own validation (blackbody normalisation, monotonicity, solver, R_0 convention,
             Abdo et al. epoch-b reproduction) first; takes ~15 minutes (180 bisection solves over 10 000 draws)
     -   path: outflow_composition/zhang_peer_suppression_plot.py

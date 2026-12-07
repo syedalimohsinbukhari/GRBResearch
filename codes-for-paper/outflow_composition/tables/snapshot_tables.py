@@ -81,10 +81,10 @@ def provenance(frame, name):
 
 
 def reference_redshift(burst_frame):
-    """The measured z for a spectroscopic burst, otherwise the fiducial one."""
+    """The measured z for a burst that has one, otherwise the fiducial one."""
     sources = burst_frame.z_source.unique()
     assert len(sources) == 1, f"mixed z_source for {burst_frame.grb_name.iloc[0]}"
-    if sources[0] == "spectroscopic":
+    if sources[0] != "assumed":
         return float(burst_frame.z.iloc[0])
     assert Z_FIDUCIAL in set(burst_frame.z), f"fiducial z = {Z_FIDUCIAL} missing"
     return Z_FIDUCIAL
@@ -131,7 +131,7 @@ def main_tables(frame):
             *[number(v) for v in (straddling(frame)[0], REGIME_FRACTION_FLAG, straddling(frame)[1])]
         ),
         "",
-        f"### 1 + sigma_0, `GZ2015` set, at the measured redshift (spectroscopic bursts) or z = {number(Z_FIDUCIAL)}",
+        f"### 1 + sigma_0, `GZ2015` set, at the measured redshift (bursts with one) or z = {number(Z_FIDUCIAL)}",
         "",
         "| burst (episodes) | z | " + " | ".join(f"r_0 = {exponent(r)}" for r in R0_GZ2015_CM) + " |",
         "|---|---|" + "---|" * len(R0_GZ2015_CM),
@@ -155,7 +155,7 @@ def main_tables(frame):
         "### Redshift dependence, `GZ2015` set, r_0 = $10^{9}$ cm (bursts with an assumed z)",
         "",
     ]
-    swept = gz[(gz.z_source != "spectroscopic") & np.isclose(gz.r0_cm, 1.0e9) & gz.solved]
+    swept = gz[(gz.z_source == "assumed") & np.isclose(gz.r0_cm, 1.0e9) & gz.solved]
     redshifts = sorted(swept.z.unique())
     for quantity, header in (("one_plus_sigma0", "1 + sigma_0"), ("eta", "eta")):
         lines += [
@@ -180,7 +180,7 @@ def partner_tables(frame):
         f"{int(frame.solved.sum())} of {len(frame)} trials have a regime ({counts(frame[frame.solved])}); "
         f"{int((~frame.solved).sum())} have none; {int(frame.physical.sum())} are `physical`.",
         "",
-        f"### 1 + sigma_0, `GZ2015` set, at the measured redshift (spectroscopic bursts) or z = {number(Z_FIDUCIAL)}",
+        f"### 1 + sigma_0, `GZ2015` set, at the measured redshift (bursts with one) or z = {number(Z_FIDUCIAL)}",
         "",
         "| episode (partner) | kT_BB [keV] | delta C-stat vs BEST | "
         + " | ".join(f"r_0 = {exponent(r)}" for r in R0_GZ2015_CM)

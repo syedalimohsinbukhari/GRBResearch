@@ -144,7 +144,7 @@ $E_{\rm GeV}$ is the highest-energy \ac{LAT} photon of that episode, $t_{\rm arr
 % Errors on $\Gamma_{\min}$ are the statistical $1\sigma$ interval from $10^{4}$ Monte Carlo draws (seed __SEED__) of the spectral parameters (and, for a $\dagger$-free $t_{\rm v}$, of $t_{\rm v}$'s own measured uncertainty as well); they are far smaller than the systematic uncertainty from the analytic approximation adopted, and should not be read as the total uncertainty.
 Errors in the table are the statistical $1\sigma$ interval from $10^{4}$ Monte Carlo draws (seed __SEED__) of the spectral parameters;
 the redshift of \grbzeroeightzeroninesixteenC\ is $z = 4.35$.
-% Only \grbzeroeightzeroninesixteenC\ has a confirmed spectroscopic redshift ($z = 4.35$); the other three bursts lack a measured redshift, so $\Gamma_{\min}$ is undetermined for them and they are omitted from this table.
+% Only \grbzeroeightzeroninesixteenC\ has a measured (photometric) redshift ($z = 4.35$); the other three bursts lack a measured redshift, so $\Gamma_{\min}$ is undetermined for them and they are omitted from this table.
 }
 \label{tab:lorentz}
 \resizebox{\columnwidth}{!}{

@@ -50,6 +50,7 @@ delta_T (t_v) precedence, per episode (see ``variability_timescale()``):
 
 Outputs:
     - lorentz_results.csv   — all computed values
+    - variability_timescales.csv — t_v and its source for every episode, with no photon-energy cut
     - lorentz_table.tex     — LaTeX table for paper, rendered by generate_lorentz_table.py
 """
 
@@ -144,6 +145,9 @@ VARIABILITY_ANALYSIS_DIR = find_project_root() / "codes-for-paper" / "variabilit
 # 0.10-0.21). Below the threshold the episode falls back to duration, exactly as before -- see load_norris_tv().
 MC_KEPT_FRACTION_MIN = 0.5
 
+# The complete per-episode t_v record, written by write_variability_timescales().
+TIMESCALES_CSV = Path(__file__).resolve().parent / "variability_timescales.csv"
+
 
 def load_lat_photons(csv_path=LAT_PHOTONS_CSV):
     """Read the LAT table, returning per-episode photon data and the weak detections.
@@ -227,8 +231,8 @@ def load_norris_tv(photons):
     -------
     dict :
         `{(short_name, episode): {"t_v_s", "t_v_err_lower_s", "t_v_err_upper_s", "pulse_index",
-        "mc_kept_fraction", "rejected_reason"}}`. `t_v_s` is `None` when the only candidate(s)
-        failed the quality gate.
+        "mc_kept_fraction", "rejected_reason"}}`, plus the fit's own "n_samples" and "seed" on accepted entries.
+        `t_v_s` is `None` when the only candidate(s) failed the quality gate.
     """
     result = {}
     for short_name, episode_photons in photons.items():
@@ -283,6 +287,8 @@ def load_norris_tv(photons):
                     "pulse_index": int(row["pulse_index"]),
                     "mc_kept_fraction": kept_fraction,
                     "rejected_reason": None,
+                    "n_samples": int(row["n_samples"]),
+                    "seed": int(row["seed"]),
                 }
 
     return result
@@ -290,7 +296,8 @@ def load_norris_tv(photons):
 
 NORRIS_TV = load_norris_tv(LAT_PHOTONS)
 
-# Spectroscopic redshifts; None means Gamma_min cannot be computed.
+# GRB080916C's redshift is photometric (Greiner et al. 2009: z = 4.35 +/- 0.15, GROND).
+# Measured redshifts; None means Gamma_min cannot be computed.
 REDSHIFTS = {"080916C": 4.35, "131014A": None, "140206B": None, "231129C": None}
 
 # Variability timescale precedence: a literature override (this map) beats a measured Norris t_v
@@ -559,6 +566,49 @@ def variability_timescale(short_name, episode, interval):
     return interval.end - interval.start, "duration", None, None
 
 
+def write_variability_timescales(grb_objects):
+    """Write ``variability_timescales.csv``: t_v and its source for every episode of the sample, with no photon cut.
+
+    ``lorentz_results.csv`` is not a complete record of t_v, because it only lists the episodes for which an opacity
+    limit is considered (GRB080916C: those passing ``PHOTON_E_MIN_MEV``).  An analysis that needs t_v itself, such as
+    the Zhang & Pe'er bound in ``outflow_composition/``, reads this file instead (``BUGS.md`` BUG-28).
+
+    t_v depends on neither the redshift nor the cosmology, so no such columns are carried.  ``n_samples`` and ``seed``
+    are those of the Norris fit that produced the value and are empty on duration rows.  No random numbers are drawn.
+    """
+    rows = []
+    for short_name, grb in zip(GRB_LIST, grb_objects):
+        for model in grb.get_all_best_models():
+            episode = episode_label(model.interval)
+            t_v, source, err_lo, err_hi = variability_timescale(short_name, episode, model.interval)
+            norris = NORRIS_TV.get((short_name, episode), {})
+            photon = LAT_PHOTONS[short_name].get(episode)
+            rows.append(
+                {
+                    "grb_name": f"GRB{short_name}",
+                    "episode": episode,
+                    "t_start_s": model.interval.start,
+                    "t_end_s": model.interval.end,
+                    "t_v_s": t_v,
+                    "t_v_source": source,
+                    "t_v_err_lower_s": err_lo,
+                    "t_v_err_upper_s": err_hi,
+                    "lat_t_arr_s": None if photon is None else photon[1],
+                    "assigned_pulse_index": norris.get("pulse_index"),
+                    "mc_kept_fraction": norris.get("mc_kept_fraction"),
+                    "norris_rejected_reason": norris.get("rejected_reason"),
+                    "n_samples": norris.get("n_samples"),
+                    "seed": norris.get("seed"),
+                }
+            )
+    frame = pd.DataFrame(rows)
+    assert not frame.duplicated(["grb_name", "episode"]).any(), "two BEST models share an episode label"
+    integer_columns = ["assigned_pulse_index", "n_samples", "seed"]
+    frame[integer_columns] = frame[integer_columns].astype("Int64")
+    frame.to_csv(TIMESCALES_CSV, index=False)
+    print(f"Saved: {TIMESCALES_CSV.name} ({len(frame)} episodes)")
+
+
 def sample_split_normal(median, err_lower, err_upper, size, rng):
     """Draw `size` samples from a two-piece (split) normal built from an asymmetric 1-sigma interval.
 
@@ -577,6 +627,8 @@ def main():
     """Compute Gamma_min for every episode with LAT coverage, then tabulate."""
     root = find_project_root()
     _, _, grb_objects, _ = prepare_grbs(grb_list=GRB_LIST, result_file=root / "results.json", get_best=True)
+
+    write_variability_timescales(grb_objects)
 
     results = []
     header = f"{'GRB':<12}{'Ep.':<6}{'model':<10}{'alpha':>7}{'f_1':>12}{'dT [s]':>9}{'Gamma_min':>21}"

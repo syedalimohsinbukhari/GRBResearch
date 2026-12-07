@@ -2,7 +2,7 @@
 
 For each burst and band: the episodes with the smallest and the largest median f_BB, each with its own asymmetric
 1 sigma interval. Rows are the observer-frame band (independent of redshift) and the rest-frame band at the redshift of a
-spectroscopic burst, or at each of ``Z_SHOWN`` (the ends of the swept range and the fiducial value) otherwise.
+burst with a measured redshift, or at each of ``Z_SHOWN`` (the ends of the swept range and the fiducial value) otherwise.
 Pure CSV-in, tex-out: no randomness. Never hand-edit the generated .tex.
 
 Run from this folder:  python range_to_latex.py        (after bb_flux_fraction.py)
@@ -26,7 +26,7 @@ def select(df):
     out = []
     for grb, burst in df.groupby("grb_name", sort=False):
         n_episodes = burst.episode.nunique()
-        measured = bool((burst.z_source == "spectroscopic").all())
+        measured = bool((burst.z_source != "swept").all())
         z_values = sorted(burst.z.unique()) if measured else Z_SHOWN
 
         # The observer-frame columns repeat on every redshift row of an episode: take one row each.
@@ -81,7 +81,7 @@ def csv_to_latex_table(csv_path=HERE / "bb_flux_fraction.csv", output_path=HERE 
             "    \\caption{Smallest and largest blackbody fractional flux $f_\\mathrm{BB}$ among the "
             "blackbody-augmented episodes of each burst, selected by the median value.\n"
             "        Both the observer-frame and the rest-frame band run from 1~keV to 10~MeV.\n"
-            "        The rest-frame values are given at the spectroscopic redshift of "
+            "        The rest-frame values are given at the photometric redshift of "
             "\\grbzeroeightzeroninesixteenC\\ and, for the remaining bursts, at the assumed redshifts "
             f"$z = {shown}$, of which $z = {Z_FIDUCIAL:g}$ is the fiducial value.\n"
             "        Errors are the asymmetric $1\\sigma$ interval of the listed episode from "

@@ -66,7 +66,7 @@ def panel_rows(frame, grb):
     subset = frame[frame.grb_name == grb]
     if subset.empty:
         return subset
-    z = float(subset.z.iloc[0]) if subset.z_source.iloc[0] == "spectroscopic" else Z_FIDUCIAL
+    z = float(subset.z.iloc[0]) if subset.z_source.iloc[0] != "assumed" else Z_FIDUCIAL
     return subset[np.isclose(subset.z, z)]
 
 
@@ -128,7 +128,7 @@ def make_figure(csv_path, path_stem, partner):
     for axis, grb in zip(axes, bursts):
         subset = panel_rows(frame, grb)
         z = draw_panel(axis, subset, grb, partner)
-        z_text = f"$z={z:g}$" + ("" if subset.z_source.iloc[0] == "spectroscopic" else ", assumed")
+        z_text = f"$z={z:g}$" + ("" if subset.z_source.iloc[0] != "assumed" else ", assumed")
         axis.set_title(f"{grb} ({z_text})")
         axis.set_xlabel(r"Assumed $r_0$ [cm]")
         axis.set_ylabel(r"$1+\sigma_0$")

@@ -40,6 +40,8 @@ The ratio is strictly decreasing in sigma at every energy (``check_monotonic()``
 bisection is exact. A draw whose ratio is already <= 1 at sigma = 0 needs no suppression: sigma_min = 0, and the
 fraction of draws needing suppression is reported. A draw that cannot be bracketed raises -- it is never defaulted.
 
+t_v and its source are read from lorentz_factor/variability_timescales.csv, so lorentz_factor.py must run first.
+
 Outputs:
     zhang_peer_suppression.csv -- one row per non-blackbody episode per redshift per comparison band
 """
@@ -83,7 +85,8 @@ COSMO = FlatLambdaCDM(H0=H0, Om0=OM0)
 
 GRB_LIST = ["080916C", "131014A", "140206B", "231129C"]
 
-# Spectroscopic redshifts; None means unmeasured and therefore tabulated at Z_VALUES.
+# Measured redshifts; None means unmeasured and therefore tabulated at Z_VALUES.
+# GRB080916C's redshift is photometric (Greiner et al. 2009: z = 4.35 +/- 0.15, GROND).
 REDSHIFTS = {"080916C": 4.35, "131014A": None, "140206B": None, "231129C": None}
 
 # Assumed-redshift grid for the three bursts without a measured z (CLAUDE.md "Output conventions").
@@ -325,11 +328,30 @@ def sample_split_normal(median, err_lower, err_upper, size, rng_):
 
 
 def load_variability_timescales():
-    """{(grb_name, episode): (t_v [s], source, err_lower, err_upper)} from lorentz_results.csv, the one t_v record."""
-    frame = pd.read_csv(find_project_root() / "codes-for-paper" / "lorentz_factor" / "lorentz_results.csv")
-    return {
-        (r.GRB, r.episode): (r.t_v_s, r.t_v_source, r.t_v_err_lower_s, r.t_v_err_upper_s) for r in frame.itertuples()
-    }
+    """{(grb_name, episode): row} from variability_timescales.csv, the complete t_v record (every episode).
+
+    Written by ``lorentz_factor/lorentz_factor.py``.  Not ``lorentz_results.csv``, which lacks the episodes below the
+    photon-energy cut of the opacity limits (BUGS.md BUG-28).
+    """
+    frame = pd.read_csv(
+        find_project_root() / "codes-for-paper" / "lorentz_factor" / "variability_timescales.csv",
+        float_precision="round_trip",
+    )
+    return {(r.grb_name, r.episode): r for r in frame.itertuples()}
+
+
+def variability_timescale(timescales, grb_name, episode, interval):
+    """(t_v [s], source, err_lower, err_upper) of one episode; raises rather than substituting the duration.
+
+    The duration fallback is decided once, in ``lorentz_factor.py``, and arrives here as an ordinary record row.  A
+    missing row, or one written for other interval bounds, means the record is stale and must be regenerated.
+    """
+    if (grb_name, episode) not in timescales:
+        raise KeyError(f"{grb_name} {episode}: no row in variability_timescales.csv; rerun lorentz_factor.py")
+    row = timescales[(grb_name, episode)]
+    if not np.allclose((row.t_start_s, row.t_end_s), (interval.start, interval.end)):
+        raise ValueError(f"{grb_name} {episode}: interval bounds differ from results.json; rerun lorentz_factor.py")
+    return row.t_v_s, row.t_v_source, row.t_v_err_lower_s, row.t_v_err_upper_s
 
 
 def summarise(values):
@@ -363,18 +385,13 @@ def collect_results():
     for short_name, grb in zip(GRB_LIST, grb_objects):
         grb_name = f"GRB{short_name}"
         measured_z = REDSHIFTS[short_name]
-        z_grid, z_source = ((measured_z,), "spectroscopic") if measured_z is not None else (Z_VALUES, "assumed")
+        z_grid, z_source = ((measured_z,), "photometric") if measured_z is not None else (Z_VALUES, "assumed")
 
         for model in grb.get_all_best_models():
             if "BB" in model.name:
                 continue
             episode = episode_label(model.interval)
-            key = (grb_name, episode)
-            if key in timescales:
-                t_v, t_v_source, err_lo, err_hi = timescales[key]
-            else:
-                # No LAT photon, hence no Norris t_v: the duration, an upper bound on the true timescale.
-                t_v, t_v_source, err_lo, err_hi = model.interval.end - model.interval.start, "duration", np.nan, np.nan
+            t_v, t_v_source, err_lo, err_hi = variability_timescale(timescales, grb_name, episode, model.interval)
 
             samples = draw_model_samples(model, n_samples=N_SAMPLES, rng=rng)
             if t_v_source == "norris":

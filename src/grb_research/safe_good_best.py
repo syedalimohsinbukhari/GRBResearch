@@ -148,7 +148,7 @@ def _compare_different_complexity(
     elif is_separate_group == 0:
         required = 28.74
     elif is_separate_group == 1:
-        required = 36.86
+        required = 34.56  # chi2.isf(2 * norm.sf(5), df=4): 5 sigma for four extra parameters
 
     improvement = simple_c - complex_c
     return complex_.name_upper if improvement >= required else simple.name_upper

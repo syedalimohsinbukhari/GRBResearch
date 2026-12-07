@@ -169,7 +169,7 @@ def make_spectra_figure(path_stem="zhang_peer_suppression_spectra"):
     for axis, (grb, episode) in zip(axes, keys):
         model = models[(grb, episode)]
         subset = frame[(frame.grb_name == grb) & (frame.episode == episode)]
-        z_panel = float(subset.z.iloc[0]) if subset.z_source.iloc[0] == "spectroscopic" else Z_FIDUCIAL
+        z_panel = float(subset.z.iloc[0]) if subset.z_source.iloc[0] != "assumed" else Z_FIDUCIAL
         row = subset.iloc[(subset.z - z_panel).abs().argmin()]
 
         values = np.array([[p.value for p in model.parameters]])

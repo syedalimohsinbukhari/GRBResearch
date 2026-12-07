@@ -3,7 +3,7 @@ Phase 6 stage 2 LaTeX table (Zhang & Pe'er 2009 minimum-magnetisation bound)
 ===========================================================================
 Pure CSV-in, tex-out: reads ``../zhang_peer_suppression.csv`` and writes ``outflow_stage2_table.tex`` next to this
 script: 1 + sigma_min of the 13 episodes whose BEST model has no blackbody, over the assumed-redshift grid (one column per
-z) and at the spectroscopic redshift of GRB080916C. Only the primary L_gamma band and test band are tabulated; the
+z) and at the photometric redshift of GRB080916C. Only the primary L_gamma band and test band are tabulated; the
 sensitivity rows stay in the CSV and in ``zhang_peer_tables.generated.md``. No randomness, hence no seed.
 
 Per-cell and per-episode markers: a dagger on the episode when the episode duration stands in for t_v, a double dagger on
@@ -59,9 +59,9 @@ def band_of(frame, column_prefix, name_column, name):
 
 def build(frame, primary):
     """The table text."""
-    spectroscopic = sorted(primary[primary.z_source == "spectroscopic"].z.unique())
-    assumed = sorted(primary[primary.z_source != "spectroscopic"].z.unique())
-    z_columns = spectroscopic + assumed
+    measured = sorted(primary[primary.z_source != "assumed"].z.unique())
+    assumed = sorted(primary[primary.z_source == "assumed"].z.unique())
+    z_columns = measured + assumed
     n_cols = 2 + len(z_columns)
     # Decimals per z column, from the smallest error displayed in that column.
     decimals = {}
@@ -120,7 +120,7 @@ def build(frame, primary):
         f"The test band is the observer-frame {band_si(t_lo, t_hi)}, the gamma-ray luminosity $L_\\gamma$ is integrated "
         f"over the observer-frame {band_si(l_lo, l_hi)}, and $L_\\mathrm{{w}}=L_\\gamma$.\n"
         "The base radius is $R_0=c\\,t_\\mathrm{v}/(1+z)$ and the branch is $\\eta\\geq\\eta_*$.\n"
-        f"Values are quoted at the spectroscopic redshift $z={spectroscopic[0]:g}$ for "
+        f"Values are quoted at the photometric redshift $z={measured[0]:g}$ for "
         "\\grbzeroeightzeroninesixteenC\\ and at the assumed redshifts "
         f"$z={','.join(f'{z:g}' for z in assumed)}$ for the other bursts.\n"
         f"Errors are asymmetric $1\\sigma$ intervals from ${int(row0.n_samples)}$ Monte Carlo samples "

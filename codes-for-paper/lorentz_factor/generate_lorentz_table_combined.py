@@ -60,7 +60,7 @@ def build_latex_table(results):
 Both limits are solved with the fitted non-thermal continuum (\cref{subsubsec:limit-a,subsubsec:limit-b}).
 $E_{\rm GeV}$ and $t_{\rm arr}$ are the energy and arrival time (relative to $T_0$) of the episode's highest-energy \ac{LAT} photon; $t_{\rm v}$ is the variability timescale and $\beta$ the high-energy photon index of the best-fit model.
 Errors are the statistical $1\sigma$ interval from $10^{4}$ Monte Carlo draws (seeds __SEED_A__ for A, __SEED_B__ for B) of the spectral parameters. %; they are far smaller than the systematic uncertainty from the analytic approximation adopted.
-% Only \grbzeroeightzeroninesixteenC\ has a confirmed spectroscopic redshift ($z = 4.35$); the other three bursts lack one and are omitted.
+% Only \grbzeroeightzeroninesixteenC\ has a measured (photometric) redshift ($z = 4.35$); the other three bursts lack one and are omitted.
 }
 \label{tab:lorentz_combined}
 \resizebox{\columnwidth}{!}{

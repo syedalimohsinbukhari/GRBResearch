@@ -618,7 +618,7 @@ def cstat_threshold(delta_k: int, sigma: float = 5.0) -> float:
     >>> cstat_threshold(delta_k=2, sigma=4.56)
     ~25.0
     >>> cstat_threshold(delta_k=4, sigma=5.0)
-    36.86
+    34.56
     """
     p_value = 2 * stats.norm.sf(sigma)  # two-tailed p-value for a given sigma
     threshold = stats.chi2.ppf(1 - p_value, df=delta_k)
