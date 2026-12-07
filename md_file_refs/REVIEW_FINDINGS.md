@@ -1,0 +1,228 @@
+# Review findings (2026-11-27)
+
+Consolidated working list from three read-only reviews of the manuscript, run on `GRBResearchPaper` `9f32dd3` (with the uncommitted `main.tex` build toggle).
+The reviews themselves changed nothing.
+
+**Progress, updated 2026-11-29:** `[x]` means the change is in the working tree (nothing committed) and was checked against the sources.
+The rendered-PDF check of these changes is still pending in `VERIFY.md`.
+`[ ]` means not done.
+Section 1 is done apart from the redshift uncertainty, and section 2 is done; one item in section 7 is also done.
+Line numbers below are from before the edits.
+
+| Full report | Content |
+|---|---|
+| `REVIEW_REFEREE.md` | Strengths, 9 major and 25 minor points, referee questions, suggested LaTeX |
+| `REVIEW_CONSISTENCY.md` | Equations, numbers, tables and figures against code and data, with coverage list |
+| `REVIEW_SPELLING.md` | Spelling (A, 37 items), consistency (B), grammar (C, 47 items) |
+
+**Status tags**
+- **[C]** checked a second time by the coordinating session, against source, data or the cited paper.
+- **[A]** reported by one or more review agents, not re-checked.
+- **[S]** suspected or inferred by an agent.
+
+**Paths:** `s1`–`s7` are `GRBResearchPaper/tex_files/section-N-*.tex`, `abs` is `tex_files/abstract.tex`, `CFP` is `GRBResearchWork/codes-for-paper`.
+Line numbers refer to the sources at the time of review.
+Section numbers in the PDF differ because the abstract is numbered.
+
+## Verdict (referee agent)
+
+Major revision with new spectral fits; not publishable in the present form.
+A journal might return it as reject and resubmit.
+The scientific question and what is new are not stated.
+The question sentences and the "not a complete sample" caveat are commented out at `s1:59,64-65`.
+
+Strengths: full fit tables with C-stat/DOF, consistent Monte Carlo errors and seeds, clearly labelled assumed redshifts, honestly stated limitations, opacity limits solved with the fitted continuum, and the rest-frame $f_\mathrm{BB}$ control.
+
+## 1. Factual and numerical errors (text fixes)
+
+- [x] **[C]** The redshift of GRB080916C is **photometric**, $z = 4.35 \pm 0.15$ ([Greiner et al. 2009](https://arxiv.org/abs/0902.0761), abstract checked by web search).
+  Called spectroscopic at `s2:11`, `abs:11`, `s5:12,196,478`, and in generated captions and CSV `z_source` values.
+  **Done:** Wording fixed in the abstract, sections 2 and 5–7, the generated captions and the CSV labels (also at `s5:479,819` and `s6:12`, which this list missed). The uncertainty is the separate item below.
+- [ ] Redshift uncertainty ($\pm0.15$) is not propagated; `s5` now says so, without numbers.
+  Estimate from scaling relations at best-fit values (not a pipeline output): $E_\mathrm{iso}$ about 5%, thermal $\Gamma$ and Limit A about 2.4%, $r_0$ 1.5%, $r_\mathrm{ph}$ and rest-frame $f_\mathrm{BB}$ about 1%.
+  Open choice: quote these in the paper through a script, or leave the statement as it is.
+- [x] `tv_sensitivity_stage2.csv` regenerated; apart from the label it differs from the committed file by round-off only (at most $9\times10^{-11}$ relative).
+- [x] **[C]** `s6:22` misreports [Guiriec et al. 2015](https://arxiv.org/abs/1501.07028) (ApJ 807, 148) as finding only a weak preference for a blackbody, confined to early episodes.
+  The arXiv text identifies a subdominant blackbody throughout the prompt phase.
+  It also says C+BB is not significantly better than Band in the second of three coarse intervals, and cautions that fine-interval significance is hard to establish.
+  The referee quotes Table A3 for 7.5–71 s (Band 618, Band+BB 569); that range was not confirmed in the second read, so check it in the published paper before rewriting.
+  **Done:** Rewritten from the arXiv paper; its Table A3 confirms Band 618 and Band+BB 569 for 7.5–71 s.
+  The text now says their fits also favor a blackbody in 7.5–71 s, which overlaps our TR2–TR5.
+- [x] **[C]** `s7:25` ratios "1.1 to 3.6" and "2.7 to 9.5" should be **1.1 to 3.0** and **2.7 to 9.4** (recomputed: 1.12–2.99, 2.71–9.39).
+  The six measured-$t_\mathrm{v}$ figures (1.1–2.9, 2.7–6.1) are correct.
+  **Done:** Now 1.1 to 3.0 and 2.7 to 9.4.
+- [x] **[C]** `s4:79` GRB080916C T90 peak "near 300 keV" should be about **1 MeV** ($E_\mathrm{p} = 1006^{+150}_{-162}$ keV, `CFP/model_parameters/peak_energy.csv`).
+  **Done:** Now "near 1 MeV".
+- [x] **[C]** `main.tex:73` says the thermal component persists in every GRB231129C episode; TR2 and EX1 are SBPL without a blackbody.
+  Say this of GRB131014A only.
+  Related **[A]**: `s7:11` and `s6:29` "most" time-resolved intervals is 1 of 2 for GRB231129C.
+  **Done:** Fixed in `main.tex`, `s6:29` and `s7:11`.
+- [x] **[C]** `s5:510` calls the BAND+BB range (0.14–0.19) "narrower than but overlapping" the SBPL+BB range (0.21–0.25).
+  It is lower, does not overlap, and is wider **[A]**.
+  **Done:** Now "both below, and not overlapping" the SBPL+BB ranges, "and slightly wider".
+- [x] **[C]** `s4:28` the $\Delta k = 4$ threshold: the stated $5\sigma$ rule gives **34.56**, not 36.86 ($\Delta k = 2$ gives 28.74 as stated).
+  **[A]** BEST selection is unchanged (closest case: GRB080916C TR3, 32.99).
+  `safe_good_best.py:151` hardcodes 36.86; the `grb_utils.py:620-621` docstring repeats it.
+  **Done:** 34.56 in the text, `safe_good_best.py` and the docstring; rerunning the selection reproduces all 300 model statuses (`BUGS.md` BUG-27).
+  GRB080916C EX0 Band+PL+BB (35.46) lies between the old and new values but is UNSAFE, so 32.99 is only the closest SAFE case.
+  The citations after the number are unchanged (see section 4, method citations).
+- [x] **[C]** `s6:82` ("magnetised outflow is required only if $r_0$ is as large as $10^8$ cm") contradicts `s6:80` (any $r_0$ above the threshold requires $\sigma_0 > 0$).
+  **Done:** Now "at this radius a strongly magnetised outflow is required only for the first pair".
+- [x] **[C]** `s1:22` the key `PeerMR2006` holds a Giannios (2006) entry, so the text does not cite Pe'er, Mészáros & Rees.
+  **Done:** `PeerMR2006` now holds Pe'er, Mészáros & Rees (2006, ApJ 642, 995); the old entry is `Giannios2006`.
+- [x] **[A]** `s2:43` the PROMPT non-detection is cited to the ASIM circular, which does not mention it.
+  **Done:** Confirmed. Now cites GCN 35249 (Corbett et al., new `ref.bib` entry) and says "about T+31 h".
+  The circular's table gives a different start time for the 22.5 limit (11-30 00:53) than its text (12-01 01:56); the paper follows the text.
+
+## 2. Pipeline fix: stage 2 magnetisation (needs a decision and a rerun)
+
+- [x] **Done 2026-11-29** (`BUGS.md` BUG-28): TR4 16.3, EX1 18.7, range 16–63, TR5 kept on duration.
+  The bullets below describe the state before the fix.
+- **[C]** GRB080916C TR4 and EX1 use episode durations although Norris $t_\mathrm{v}$ values exist (1.19 s and 1.60 s).
+  `CFP/outflow_composition/zhang_peer_suppression.py:327,373-377` reads $t_\mathrm{v}$ from `lorentz_results.csv`, which has no rows for TR4, TR5 or EX1 (1 GeV photon floor), and falls back to the duration.
+  The code comment "No LAT photon, hence no Norris $t_\mathrm{v}$" is wrong.
+- **[A]** Rerun by the consistency agent (own random stream, not repeated): $1+\sigma_\mathrm{min}$ 44.0 → 16.5 (TR4) and 38.7 → 18.5 (EX1).
+- **[A]** Affected: "19–63" (`abs:15`, `s5:894`, `s6:86`, `s7:29`) becomes about 16–63; "seventeen of forty-five" (`s5:895`, `s6:91`, `s7:29`) becomes 16; "five duration episodes" (`s5:896`, `s6:91`) becomes 3; the 0.19–0.60 sensitivity factors then apply to TR5 only; `outflow_stage2_table.tex` rows and footnote; `outflow_composition.md` §6.1.
+- **[A]** TR5 stays on duration under the code's rule, because the assigned pulse is not one of its own candidate rows.
+  The text does not state that condition (`s5:281-308`) or list TR5.
+- **Decision:** take $t_\mathrm{v}$ from the Norris loader and regenerate (recommended, matches what the text describes), or keep durations and say why.
+
+## 3. LAT description of the selected models (needs a co-author decision)
+
+- [ ] **[C]** Selected models predict far less 0.1–100 GeV photon flux than `gtlike` measures.
+  Computed from best-fit parameters in `results.json` against `LAT_analysis/lat_photons.csv`; measured flux errors are about 30–60% in these four rows.
+
+| Episode | Selected model | Measured / selected | Measured / plain Band |
+|---|---|---|---|
+| GRB131014A T90 | BAND_BB ($\beta=-2.90$) | 4.7 | 1.0 |
+| GRB131014A TR2 | SBPL_BB ($\beta=-3.11$) | 16 | 1.1 |
+| GRB231129C T90 | SBPL_BB ($\beta=-4.44$) | $1.7\times10^4$ | 4.0 |
+| GRB231129C TR2 | SBPL ($\beta=-2.86$) | 10 (agent: 8.2) | 6.2 |
+
+- **[A]** Other episodes: GRB131014A EX0, TR1, EX1 give 5.1–5.5; GRB231129C EX1 gives 7.7; GRB080916C selected models agree within about 1.6.
+- **[A]** Band+PL+BB reproduces the LAT points and improves by $\Delta$C-stat up to 98, but is rejected as UNSAFE, mainly through the PL amplitude error at a 100 keV pivot.
+- **[A]** Continuum+PL without a blackbody is absent from `results.json` for every burst; `BAND_PL.fit` and `SBPL_PL.fit` exist only for GRB080916C.
+- **[A]** The GBM-only argument (`s6:60-62`) reads the other way: a larger $\Delta$C-stat without LAT suggests LAT disfavours the blackbody solution.
+- **[A]** Affects $\beta$, $f_\mathrm{BB}$, the opacity limits (the 1.2 GeV photon of GRB131014A), $L_\gamma$, stage 2 and Fig. 4.
+- Project record **[A]**: the $\beta$/LAT-index tension and the missing continuum+PL fits were closed earlier (`HISTORIC_PAPER_REVIEW.md` Issue 3, `HANDOFF.md` §12 item 5); the flux deficit itself is not recorded.
+- Proposed fix: fit continuum+PL and continuum+PL+BB with a pivot near the LAT energies, show residuals, re-derive downstream quantities.
+
+## 4. Other major referee points
+
+All **[A]** unless tagged.
+
+- [ ] **Reference continuum** (new analysis): detections depend on whether Band or SBPL is the base.
+  GRB080916C TR3 passes with Band+BB over Band (36.5) but is only 21.6 over the selected SBPL.
+  $f_\mathrm{BB}$ moves by about 3–6 times the quoted errors.
+  GRB080916C TR1 passes by 0.19 and EX0 by 1.8.
+  GRB140206B TR4 partner has $kT = 5$ keV, below the data range.
+  The alternative continuum is tested only for GRB231129C, although GRB131014A TR2 BAND+BB beats the selected model by 26.2.
+- [ ] **Thresholds** are uncalibrated; the Protassov caveat and the $kT$ cut are commented out (`s4:30-38`).
+- [ ] **Conclusions against tables** (`abs:17`, `s6:8,73`, `s7:16`): GRB231129C and GRB080916C share the T90/EX0/TR1 pattern; "needs time-resolved analysis" is supported only by GRB140206B; "first two episodes" (EX0 and TR1) overlap; cooling, expansion and disappearance need $f_\mathrm{BB}$ upper limits; only 5 of 15 time-resolved intervals have a blackbody.
+- [ ] **Missing burst-specific work** (check before citing): Guiriec et al. 2015, ApJ 814, 10 (GRB131014A); Chen et al. 2024, ApJ 972, 132 (GRB231129C, seen only as web summaries); Li 2019, ApJS 242, 16 (GRB140206B **[S]**).
+- [ ] **Method citations**: 28.74 (`s1:61`, `s4:28`), "nine units" via Nava et al. (`s4:22`), Band vs SBPL via a GCN on GRB110731A (`s4:24`), and the SAFE definition (`s4:13-17`) do not support what they are cited for.
+- [ ] **General literature**: Granot et al. 2008 and Hascoët et al. 2012 (opacity), Atwood et al. 2013 (Pass 8), Protassov et al. 2002.
+- [ ] **Goodness of fit**: C-stat/DOF reaches 4.2 (GRB140206B T90) and rises with interval length (background suspected **[S]**).
+- [ ] **Method gaps**: K-edge channel exclusion, LAT spectrum and response preparation, background intervals and Bayesian-block settings are not described.
+- [ ] **Opacity**: the pulse supplying $t_\mathrm{v}$ often carries only 7–17% (up to 30%) of the flux; a largest-flux rule moves GRB080916C TR2 from 741 to 447; the Abdo et al. comparison does not follow; "non-trivial check" is too strong.
+- [ ] **Outflow section**: $R_0 = ct_\mathrm{v}/(1+z)$ reaches $2\times10^{12}$ cm; abstract range endpoints (63, 1.1) are band-limited entries; $1+\sigma_0 < 1$ is quoted; consider shortening the section.
+- [ ] **Hard indices** (`s4:116,121`, `s6:30-32`): most GRB131014A and GRB231129C values violate the line of death, so 2SBPL synchrotron is not an obvious alternative; the thermal/non-thermal split needs this caveat.
+- [ ] **Amati**: applied to time slices; band width depends on the plotted axis range (0.53 dex to 10 MeV moves GRB140206B EX0 outside $2\sigma$); the GRB140206B outliers arise from adding the blackbody.
+
+## 5. Medium and low consistency items
+
+All **[A]** unless tagged.
+
+- [ ] `abs:3`, `s3:4`: fits do not extend to 100 GeV; LAT channels stop at the highest photon (126 MeV to 31.6 GeV). Decide whether intended.
+- [ ] `s4:75`: SEDs reach 10 GeV, not 100 GeV.
+- [ ] `s5:781`, `s6:80`, `s7:28`: "no magnetisation at the pure-fireball $r_0$" holds for the median only (per episode 0.33–1.37).
+- [ ] `s3:105`: GRB140206B light curve and pulse fit also sum detector n3 (deliberate, `BUGS.md` BUG-23, but unstated).
+- [ ] Appendix tables: blackbody amplitude unit should be keV$^{-3}$ (`src/grb_research/log_to_latex_parser.py:560`); rows say "Episode I–VI" and indices $\alpha,\beta$ where the text uses TR$n$ and $\lambda_1,\lambda_2$.
+- [ ] `s6:14`: GRB140206B lies within GRB131014A's rest-frame range from the fiducial $z=2$ (from about 1.9), not $z \gtrsim 3$.
+- [ ] `s5:357-373`: Limit B still depends on the photon through $t_\mathrm{v}$.
+- [ ] `s7:20`: "single dominant pulse" is not the applied rule.
+- [ ] `s5:670-671`: "offset grows towards $z=7$" holds only against GRB080916C.
+- [ ] Captions: `s6:54` "gold" is red (**[C]** text only, colour from agents); `s5:594` "left/middle/right" for a 2×2 grid (**fixed 2026-11-28**, needs a build check); `s5:197` Amati $E_\mathrm{iso}$ error bars are not drawn; `s3:52-54` LAT panels show only T90-window photons.
+- [ ] `abs:9`, `s7:9`: rest-frame $f_\mathrm{BB}$ lower value 0.07 should be 0.08 (0.0751).
+- [ ] `s5:32`: the extra $\lambda_2 < -2.05$ redraw cut is unstated; `s5:209,350`: so is the LAT probability $>0.9$ photon cut.
+- [ ] Fig. peak-energy inset: TR6 duration bar is half length (`peak_energy.py:107`).
+- [ ] `tab:eiso` and Amati axis: "$E^{52}_\mathrm{iso}$ [erg]" should be "$E_\mathrm{iso}$ [$10^{52}$ erg]".
+- [ ] `s6:36`: "four orders of magnitude" is a factor of 2300–3700.
+- [ ] Figs. 5–7: legends list entries with no plotted point.
+- [ ] `s5:147`: say why GRB140206B is excluded (TR5 has no $E_\mathrm{iso}$).
+- [ ] `s3:92`: zenith cut and ROI arithmetic ("~94 at most") to check; see also `BUGS.md` OBS-11.
+- [ ] `s3:33`: promises per-detector time durations that the referenced subsection does not give.
+- [ ] Minimum $\Delta$C-stat selection accepts only SAFE blackbody extensions (`working.py:81-97`); `s4:19-30` does not say so.
+- [ ] Gao & Zhang errors use only draws in the median's regime; unstated.
+- [ ] 231129C: listed maximum photon 122.9 MeV against fitted channels to 200 MeV in EX0/TR1; reconcile photon lists.
+- [ ] Repository ID `GRB231129779` differs from the `.fit` data files (`bn231129799`).
+
+## 6. Presentation (referee, all **[A]**)
+
+- [ ] No table lists, for all 26 episodes, the selected model with $kT$ and the blackbody $\Delta$C-stat.
+- [ ] Figs. 1–2 are unreadable at print size and have empty $>1$ GeV panels; legends and ticks are small in Figs. 3, 5–8, 10–12, 15.
+- [ ] Tables 4, 6, 7, 17–20 use very small type; Table 4 has too many digits.
+- [ ] Fig. 8 caption does not identify the shaded levels or dashed redshift loci.
+- [ ] Sample selection (`s1:46-50`) is not quantified.
+- [ ] Section 2 is mostly GCN narrative; section 5 holds most methods and results.
+- [ ] $\eta$, $r_\mathrm{ph}$ and $\Gamma_\mathrm{ph}$ from the inversion are defined but not tabulated.
+- [ ] Norris fits show no goodness of fit or pulse-count rule **[S]**.
+- [ ] Affiliations, corresponding author and data-availability statement are missing.
+
+## 7. Spelling, consistency and grammar
+
+Full lists are in `REVIEW_SPELLING.md`; all **[A]** unless tagged.
+
+Visible spelling and typo items:
+- [x] `s2:11` `\qty{4.35} through` takes "t" as a unit **[C]** (source).
+  **Done:** Removed by the redshift rewrite.
+- [ ] `s5:123,124,605` missing space after a macro; `s5:153` `E_\text{ iso}`.
+- [ ] `s3:14` polynomial order typeset as angle degrees.
+- [ ] `s1:36` broken 2SBPL sentence; `s4:88` sentence fragment.
+- [ ] `s2:17`; `s3:4,15,33,75,119`; `s4:27,28,52,53,81,104,121`; `s5:76` wording errors (items A8–A23).
+- [ ] `s3:82` Galactic and isotropic template names are swapped; check `v7` against `v07` **[S]**.
+- [ ] Appendix captions "parenthesis are the uncertainty" (`log_to_latex_parser.py:524`).
+- [ ] Light-curve x label (`light_curves/make_lightcurve.py:110`); $\Delta$C-stat y label (`CFP/gbm_only_refit/gbm_only_refit.py:513`).
+- [ ] `ref.bib:685` Mészáros accents; `ref.bib:1209` GECAM.
+- [ ] Source-only and doubtful items A31–A37.
+- [ ] Section B: American spelling dominates ("magnetisation" appears 20 times); 12 British/American rows and 48 other consistency items.
+- [ ] Section C: 47 grammar and punctuation items, 6 doubtful.
+
+## 8. Effect on `PDF_CHECKLIST.md`
+
+**[A]** The numerical expectations that could be tested against data hold, with these caveats.
+- Section 6.5: the sentence at `s5:510` next to the BAND+BB value is wrong (fixed 2026-11-28).
+- Section 6.6: "offset growing towards $z=7$" holds only against GRB080916C.
+- Section 6.7: the stage 2 table changes if section 2 above is applied; the "$\sigma_0 = 0$" threshold wording needs "median".
+- Conclusions: the item does not include the wrong ratios at `s7:25` (fixed 2026-11-28).
+- "Only the thermal flux is called bolometric" holds within that subsection only; $S_\mathrm{bol}$ and the fluence caption use the word for total fluence.
+
+## 9. Likely referee questions
+
+1. How are the selected models of GRB131014A T90 and GRB231129C T90 reconciled with their LAT detections (show residuals)?
+2. What happens to every blackbody detection with continuum+PL, with and without a blackbody?
+3. Why is GRB080916C TR3 not thermal when Band+BB passes the threshold over Band?
+4. Why are the C-stat/DOF values so high for the long intervals?
+5. What is the false-positive rate of $\Delta$C-stat $\geq 28.74$ for these data?
+6. Do detector effects (K-edge, effective area, NaI/BGO normalisation) move $kT$?
+7. What are the $f_\mathrm{BB}$ upper limits for the non-detections?
+8. Which $t_\mathrm{v}$ is physically defended, and what are $\Gamma_\mathrm{min}$ and $\sigma_\mathrm{min}$ with it?
+9. How do the results compare with published work on GRB131014A and GRB231129C?
+10. Would any conclusion change with a differently chosen sample?
+
+## 10. Not checked
+
+- No LaTeX build or `pdftotext` was run; rendering effects inferred from source need a look in the PDF.
+- Most literature values and attributions, including the Gao & Zhang coefficients beyond the three $\sigma_0$ constants.
+- Data-preparation statements (response files, background, detector angles, Fermitools settings, 100 repeated fits).
+- Seeded Monte Carlo outputs, Norris fits and the $t_\mathrm{v}$ sensitivity script were not rerun.
+- Origin of the LAT flux upper limits.
+
+## Suggested order
+
+1. Finish `PDF_CHECKLIST.md`.
+2. Apply section 1 (done except the redshift uncertainty).
+3. Decide section 2 and rerun stage 2.
+4. Decide section 3 before polishing the discussion, since refitting could change the selected models and everything downstream.
+5. Work through sections 4–6.
+6. Apply section 7 last.

@@ -32,7 +32,7 @@ Note that eq. (5) contains $F^\text{ob}_\text{BB}/(Y F^\text{ob}) = f_\text{BB}/
 
 ### 2.1 Redshift handling — *user, at the planning stage*
 
-Only GRB080916C has a spectroscopic redshift ($z = 4.35$). Rather than assume a value for the other three, $z$ is **swept** over a log grid and the sensitivity reported.
+Only GRB080916C has a measured redshift, a photometric one ($z = 4.35$). Rather than assume a value for the other three, $z$ is **swept** over a log grid and the sensitivity reported.
 
 Grid: $z \in [1, 7]$ (lower end raised from 0.5 on 2026-10-02 so every sweep in the paper covers 1--7; see the note at the end of this paragraph), 25 log-spaced points plus the exact points $z = 1, 2, 3, 5$, fiducial $z = 2$ (close to the long-GRB median). **Extended from $[0.5, 5]$ on 2026-10-02 (user decision, knowingly taking the risk the next sentence describes):** the upper end now matches the $z=1,3,5,7$ sweep of the Amati and Lorentz-factor tables so the thermal $\Gamma$ can be compared with the opacity limits at every assumed $z$; $z=1,3,5$ were added as exact grid points. Re-run check: every grid point shared with the old run (0.5, 2, 4.35) is unchanged to $\sim10^{-14}$ relative, `photospheric_table.tex` is byte-identical, and the seed is unchanged, because each episode's draws are fixed and only rescaled in $z$. The paper's "$0.5\le z\le5$", "factor $\approx4.2$" and "$z=5$: $4.8$--$10.7\times10^{12}$ cm" statements were updated to $z=7$ ($\approx4.5$; $5.1$--$11.4\times10^{12}$ cm). The earlier choice: Chosen by the user from three options; the wider $[0.1, 8]$ and tighter $[1, 4]$ alternatives were rejected as, respectively, dominated by physically unlikely tails and an under-exploration of the uncertainty.
 
@@ -198,3 +198,10 @@ This was worth doing numerically: eyeballing had produced 3 decimals where 1 was
 **2026-10-25 (table layout):** `csv_to_latex.py` no longer prints a $z$ column in `photospheric_table.tex`; the redshift is in each burst header row (dagger for an assumed fiducial) and the tabular is one column narrower. No numbers changed. Phase 6 stage 1 recomputes its own pure-fireball $r_0$ anchor in a 10 keV--10 GeV band (`outflow_composition.md` §5a) and reads this note's CSV only for its closure check, so the anchors there differ from the $r_0$ tabulated here by the band change plus Monte Carlo noise.
 
 **2026-11-26 (runner).** `radius_range_to_latex.py` is registered in `runner_registry.yaml` after `csv_to_latex.py` (user request); run through `runner_all.py --only`, it leaves its table unchanged.
+
+## Redshift label of GRB080916C (2026-11-28)
+
+$z = 4.35 \pm 0.15$ is a **photometric** redshift (Greiner et al. 2009, GROND seven-filter photometry; arXiv:0902.0761 abstract read 2026-11-28), not a spectroscopic one.
+Found by the 2026-11-27 review (`md_file_refs/REVIEW_FINDINGS.md` section 1).
+`z_source` is now `"photometric"` or `"swept"`; table and figure code treats anything other than `"swept"` as a measured redshift.
+The $\pm0.15$ is not propagated into any derived quantity, and section 5 now says so.

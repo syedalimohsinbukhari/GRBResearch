@@ -154,10 +154,10 @@ Both figures are drawn for checking; they are not yet in the paper.
 
 For each of the 13 episodes whose BEST model has no blackbody, the smallest $1+\sigma$ for which a pure baryonic fireball's photospheric blackbody lies at or below the *best-fit* spectrum
 (Zhang & Pe'er 2009, §3): $L_\text{th}=L_w/(1+\sigma)$ and $kT_\text{ob}=kT_\text{max}(1+\sigma)^{-1/4}$ with $kT_\text{max}=(L_w/4\pi R_0^2 c\,a)^{1/4}/(1+z)$, $L_w=L_\gamma$ (100% efficiency, as the paper), $\eta\ge\eta_*$,
-$R_0=c\,t_v/(1+z)$. Per MC draw (10 000, the episode's covariance; $t_v$ from `lorentz_results.csv`, the Norris value resampled split-normally where measured), $L_\gamma$, $kT_\text{max}$ and $\eta_*$ are computed
+$R_0=c\,t_v/(1+z)$. Per MC draw (10 000, the episode's covariance; $t_v$ from `lorentz_factor/variability_timescales.csv` (before 2026-11-29 `lorentz_results.csv`, `BUGS.md` BUG-28), the Norris value resampled split-normally where measured), $L_\gamma$, $kT_\text{max}$ and $\eta_*$ are computed
 and $\sigma_\text{min}$ is found by bisection on $\ln(1+\sigma)$ against $\max_E\,[\text{blackbody}/\text{observed }\nu F_\nu]\le1$. A draw that already satisfies this at σ = 0 returns exactly 1; a draw that cannot be bracketed raises.
 The CSV has $2\times2$ rows per episode and redshift: two $L_\gamma$ bands × two test bands (§6.3, §6.4). 180 rows; 13 episodes; $z$ = 4.35 for GRB080916C and 1, 2, 3, 5, 7 for the other two.
-`t_v_is_duration_fallback` marks the five episodes that use their duration (no Norris $t_v$): GRB080916C TR4, EX1, TR5; GRB140206B T90, TR5. A duration overstates $R_0$ and so lowers $kT_\text{max}$; §6.7 shows that the effect on $1+\sigma_\text{min}$ has no consistent direction.
+`t_v_is_duration_fallback` marks the three episodes that use their duration (no pulse-based $t_v$): GRB080916C TR5; GRB140206B T90, TR5. GRB080916C TR4 and EX1 used durations until 2026-11-29 by mistake (BUG-28); TR5 stays on its duration by user decision (`lorentz_factor.md` §22). A duration overstates $R_0$ and so lowers $kT_\text{max}$; §6.7 shows that the effect on $1+\sigma_\text{min}$ has no consistent direction.
 
 **Correction to an earlier statement of this note:** the blackbody's Rayleigh–Jeans $\nu F_\nu$ is *not* σ-independent. At fixed energy it scales as $(1+\sigma)^{-1/4}$ (the coefficient $F/T^4$ is
 σ-independent but the Rayleigh–Jeans tail goes as $T$). The ratio blackbody/observed is strictly decreasing in σ at every energy — $d\ln\nu F_\nu/d\ln(1+\sigma)=-(x/4)\,e^x/(e^x-1)<0$ — so the root is unique
@@ -208,7 +208,7 @@ The upper edge is irrelevant (a blackbody is exponentially suppressed there); th
 
 The results table (per burst and episode: $t_v$ and its source, the fraction of draws needing suppression and the fraction that are edge-limited, $1+\sigma_\text{min}$ in the fit and extrapolated test bands over the redshift grid, $kT_\text{max}$, $\eta_*$), the edge-limited rows and the $L_\gamma$ scaling check are in `tables/zhang_peer_tables.generated.md`, written by `tables/stage2_tables.py` (rerun it after `zhang_peer_suppression.py`; never edited or retyped by hand).
 
-**Edge-limited rows:** the maximum blackbody/spectrum ratio sits exactly at the 10 keV lower edge because $kT_\text{max}$ is only 1–7 keV.
+**Edge-limited rows:** the maximum blackbody/spectrum ratio sits exactly at the 10 keV lower edge because $kT_\text{max}$ is only 1–6 keV.
 For those rows the answer is set by the Wien tail at the band edge and the extrapolated band can differ by a large factor, so they should be reported as band-limited, not as measurements.
 The rows that are not edge-limited are bound by the spectrum inside the band and do not depend on the edge.
 `binding_energy_keV` and `binding_at_lower_edge_fraction` are in the CSV; the generated file lists the flagged rows and the largest fit-to-extrapolated ratio.
@@ -221,22 +221,24 @@ statistical detection, while σ_min is a deterministic comparison with the best-
 
 - `zhang_peer_epoch_b.png/.pdf`: Abdo et al. epoch-b Band spectrum with the fireball blackbody at σ = 0 and σ_min for both $L_\gamma$ bands; the open circle is the binding energy (70 keV). The two suppressed curves (kT ≈ 24 keV) coincide (§6.3).
 - `zhang_peer_suppression_spectra.png/.pdf`: one panel per non-BB episode ($z=4.35$ for GRB080916C, 2 for the others), best-fit spectrum, σ = 0 and σ_min blackbodies (primary configuration), edge-limited rows marked.
-  In the edge-limited panels (GRB140206B T90, TR5, TR6; GRB080916C TR3, EX1) the "suppressed" blackbody peaks at or below the 10 keV edge and lies *above* the best-fit spectrum below it (GRB140206B T90: by roughly an order of magnitude at 4 keV), because the criterion is only tested from 10 keV.
+  In the edge-limited panels (GRB140206B T90, TR5, TR6; GRB080916C TR3) the "suppressed" blackbody peaks at or below the 10 keV edge and lies *above* the best-fit spectrum below it (GRB140206B T90: by roughly an order of magnitude at 4 keV), because the criterion is only tested from 10 keV.
   The best-fit curves use the stored best-fit parameters and the blackbodies the CSV medians, so they can differ from per-draw solutions by Monte Carlo spread.
 
 ### 6.7 Sensitivity to $t_v$ (user request, 2026-10-25)
 
-Five episodes use their duration as $t_v$ (`t_v_is_duration_fallback`). For $\Gamma_\text{min}$ that is a valid upper-bound substitute ($\Gamma_\text{min}\propto t_v^{-1/(2\alpha+2)}$); for $1+\sigma_\text{min}$, where $t_v$ is a physical input through $R_0=c\,t_v/(1+z)$, nothing makes it a floor.
+Three episodes use their duration as $t_v$ (`t_v_is_duration_fallback`). For $\Gamma_\text{min}$ that is a valid upper-bound substitute ($\Gamma_\text{min}\propto t_v^{-1/(2\alpha+2)}$); for $1+\sigma_\text{min}$, where $t_v$ is a physical input through $R_0=c\,t_v/(1+z)$, nothing makes it a floor.
 `tv_sensitivity_stage2.py` (a sensitivity run, not a figure or table pipeline script; the shared `N_SAMPLES` = 10 000 and the production seed 1962439590 at every scale, so the same random stream throughout; first run at 1000 samples on 2026-10-25, rewritten and rerun at 10 000 on the bigger machine 2026-11-24, `[main-minor-120-1]`) rescales $R_0$ by 1, 0.3 and 0.1 and writes `tv_sensitivity_stage2.csv`. Primary $L_\gamma$ band, fit test band, $1+\sigma_\text{min}$ at scale 0.1 and 0.3 divided by scale 1; $kT_\text{max}$ rises by $\sqrt{10}$ at 0.1 by construction:
 
 | episode (duration-based) | edge-limited at scale 1 | 0.3 / 1 | 0.1 / 1 |
 |---|---|---|---|
-| GRB080916C TR4, EX1, TR5 | partly (TR4: 26%), yes (EX1), no (TR5) | 0.41–0.60 | 0.19–0.36 |
+| GRB080916C TR5 | no | 0.56 | 0.34 |
 | GRB140206B T90 | yes, all $z$ | 2.8–3.8 | 3.8–8.9 |
 | GRB140206B TR5 | yes, all $z$ | 1.6–2.7 | 1.7–3.8 |
 
-For the episodes with a measured $t_v$ the ratio at 0.1 ranges over 0.21–1.7 and also changes sign with $z$ (GRB231129C EX1 and TR2: 0.43–0.48 at $z=1$, 1.2–1.4 at $z=7$). The direction is therefore episode- and redshift-dependent: shortening $t_v$ lowers $1+\sigma_\text{min}$ for every GRB080916C episode and raises it for GRB140206B T90, TR5 and (at low $z$) TR6. Being edge-limited does not explain the sign, since GRB080916C TR3 and EX1 are edge-limited and fall; $kT_\text{max}$ is $\approx$6–10 keV there and $\approx$1–2 keV for GRB140206B T90 and TR5. The mechanism has not been worked out.
+For the episodes with a measured $t_v$ the ratio at 0.1 ranges over 0.21–1.7 and also changes sign with $z$ (GRB231129C EX1 and TR2: 0.43–0.48 at $z=1$, 1.2–1.4 at $z=7$). The direction is therefore episode- and redshift-dependent: shortening $t_v$ lowers $1+\sigma_\text{min}$ for every GRB080916C episode and raises it for GRB140206B T90, TR5 and (at low $z$) TR6. Being edge-limited does not explain the sign, since GRB080916C TR3 is edge-limited and falls; $kT_\text{max}$ is $\approx$6 keV there and $\approx$1–2 keV for GRB140206B T90 and TR5. The mechanism has not been worked out.
 Consequence for the paper: the duration-based entries are neither floors nor ceilings, only an indication of the scale, and the $t_v$ footnote and section 5 text say so. **Validation (2026-11-25):** the scale-1 rows of the 10 000-sample run reproduce `zhang_peer_suppression.csv` to a relative 9e-11 (float noise; the band-edge and needs-suppression fractions match exactly), and the script checks this itself after writing and raises beyond 1e-6. The table above is identical, at the precision shown, to the one from the first 1000-sample run (that run's scale-1 values had differed from production by up to 1.0% in the primary band, 1.7% in any row, as expected for a median of 1000 draws).
+
+**Update 2026-11-29 (BUG-28):** rerun with TR4 and EX1 on their Norris $t_v$; the scale-1 rows reproduce production to 1.8e-14. Option A below now covers three duration-based entries, with factors 0.34–0.56 and 1.6–8.9; the text below is the record of the earlier five.
 
 **Decision (user, 2026-11-25): option A, keep the five duration-based entries in the stage 2 table as single values with their dagger (and double-dagger) marks; the sensitivity is reported in the text only, as the factors 0.19–0.60 and 1.6–8.9.** Options considered and not taken, so this is not re-litigated:
 - *B, show the value at 0.1 × duration beside each of the five* (cells like "44.0 (8.4)"): needs no new run, but reads as a lower bound on the true value, which it is not, and for GRB140206B the 0.1 point is far from the physically motivated end (below).
@@ -292,3 +294,10 @@ For GRB080916C the 0.1 scale roughly reaches the measured range (not EX1) and th
 - Stage 2: $\sigma_\text{min}$ compares the suppressed blackbody with the best-fit curve, not with the data's statistical sensitivity (§6.5, §8 item 5); the $\eta<\eta_*$ branch is not computed.
 - Stage 2: $L_\gamma$ over 10 keV – 10 GeV extrapolates the joint-fit model beyond the constrained energies for episodes with shallow high-energy indices (§6.3).
 - Stage 1 partner models: the blackbody amplitude is the best-fit value of a component that is not required; treat the results as conditional (§5a).
+
+## Redshift label of GRB080916C (2026-11-28)
+
+$z = 4.35 \pm 0.15$ is a **photometric** redshift (Greiner et al. 2009, GROND seven-filter photometry; arXiv:0902.0761 abstract read 2026-11-28), not a spectroscopic one.
+Found by the 2026-11-27 review (`md_file_refs/REVIEW_FINDINGS.md` section 1).
+`z_source` is now `"photometric"` or `"assumed"`; table and figure code treats anything other than `"assumed"` as a measured redshift.
+The $\pm0.15$ is not propagated into any derived quantity, and section 5 now says so.

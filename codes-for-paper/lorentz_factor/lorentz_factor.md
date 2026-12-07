@@ -56,7 +56,7 @@ Five episodes have LAT detections with TS < 25 (footnotes a–e of the appendix 
 
 **STALE — kept for historical narrative only, do not read these numbers as current.** Confirmed 2026-09-16: the $\Gamma_\text{min}$ values below (134/78/86/129/137/80/83/71) are the pre-BUG-18 numbers. `lorentz_results.csv` moved on twice since: to 507/350/380/447/504/295/287/260 post-BUG-18 (§8.3's original note), then, as of 2026-09-27 (§11), to **507/361/374/741/585/360/375/308** once measured Norris-fit $t_v$ replaced duration for every episode but T90. See §11 for the full before/after table and the decisions behind it. (Of the eight values in that list, the TR4 / EX1 / TR5 ones — 360 / 375 / 308 — are no longer in `lorentz_results.csv`: §12's 1 GeV floor dropped those three episodes; the current CSV has five GRB080916C rows: 507 / 361 / 374 / 741 / 585, checked 2026-10-20.) The thermal-$\Gamma$ comparison and $Y$-constraint below were computed from the doubly-stale column and have not been redone with the current values; the qualitative conclusion (bounds too weak to constrain $Y$) almost certainly still holds, but the quoted figures should be recomputed from §11's numbers before being cited again.
 
-Only GRB080916C has a spectroscopic redshift, so only it yields values:
+Only GRB080916C has a measured (photometric) redshift, so only it yields values:
 
 All rows use the episode duration as $t_v$ (§4). Errors are statistical only — see §5.
 
@@ -711,3 +711,27 @@ User request: rework the opacity subsection (section 5.4), add mathematics where
 - *Nearest peak* (the pipeline's rule before 2026-10-02): GRB140206B TR4 -20%, GRB231129C EX0/TR1 -3%, GRB231129C EX1/TR2 +9%; GRB080916C TR2 unchanged.
 
 **Photon lists differ.** The fitter's own LAT file has a 169.4 MeV photon at 0.431 s ($P=0.971$), assigned to pulse 1. The per-episode analyses behind `lat_photons.csv` count 2 of the 3 events of EX0/TR1 at $P>0.9$ with a maximum of 122.9 MeV, so they do not count it above 0.9; the pipeline uses the 122.9 MeV photon.
+
+## Redshift label of GRB080916C (2026-11-28)
+
+$z = 4.35 \pm 0.15$ is a **photometric** redshift (Greiner et al. 2009, GROND seven-filter photometry; arXiv:0902.0761 abstract read 2026-11-28), not a spectroscopic one.
+Found by the 2026-11-27 review (`md_file_refs/REVIEW_FINDINGS.md` section 1).
+These CSVs carry no `z_source` column; only the generator comments and captions changed.
+The $\pm0.15$ is not propagated into any derived quantity, and section 5 now says so.
+
+## 22. Complete $t_\text{v}$ record, `variability_timescales.csv` — **2026-11-29, user decision** (`BUGS.md` BUG-28)
+
+**Why.** The Zhang & Pe'er bound (`outflow_composition/`) took $t_\text{v}$ from `lorentz_results.csv`.
+That file lists only the episodes considered for an opacity limit, so GRB080916C TR4, EX1 and TR5 (below the 1 GeV floor of §12) were missing, and the bound silently used their durations although TR4 and EX1 have accepted Norris measurements.
+
+**What.** `lorentz_factor.py::write_variability_timescales()` writes one row for each of the 26 episodes with a BEST model, with no photon-energy cut: interval bounds, `t_v_s` with its asymmetric errors, `t_v_source`, the photon arrival time that selected the pulse, the assigned pulse, its kept fraction, the rejection reason and the Norris fit's `n_samples` and `seed`.
+The values come from the same `variability_timescale()` call as the opacity limits (literature, then Norris, then duration), so there is one precedence rule.
+There is no redshift, cosmology or model column because $t_\text{v}$ depends on none of them.
+No random numbers are drawn, so `lorentz_results.csv` and `lorentz_table.tex` are byte-identical to the previous run (checked 2026-11-29).
+
+**Judgement calls (proposed by Claude, approved by the user, 2026-11-29).**
+- A written record read by the consumer, which raises on a missing episode or on interval bounds that differ from `results.json`. Rejected: copying the roughly 100-line loader into `outflow_composition/`.
+- GRB080916C TR5 stays on its duration (4.736 s). Its highest-energy photon (60.75 s) precedes the onset of pulse 6 (61.44 s), the pulse peaking in TR5, so the §15 rule assigns pulse 5, which peaks in TR4. Rejected: pulse 6 for this one episode (an exception to the rule), and pulse 5 (a pulse from another episode). §15.2 already described this case; it now matters because the bound includes TR5.
+- A pulse belongs to an episode if its peak time lies within the episode's bounds (`shared_utilities.py`, the `matched` line of the results-table builder). The paper now states this condition.
+
+**Limitation.** The pulse is chosen by a LAT photon's arrival, which is motivated by the opacity argument. The magnetisation bound involves no photon, so for it the choice is a convention.

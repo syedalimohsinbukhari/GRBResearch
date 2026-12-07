@@ -11,7 +11,7 @@ Entries that were fixed later carry the resolution first, then **Original diagno
 <!-- INDEX:BEGIN — generated from the ### headings below; regenerate rather than hand-edit. -->
 ## Index
 
-42 entries: 26 bugs, 15 observations, 1 plan note. **All entries closed, resolved, noted as deliberate (OBS-05, OBS-09) or reverted (BUG-16) except OBS-11 (DEFERRED, user's call).** BUG-23 closed 2026-09-23 (superseded by a structural fix — sum all NaI detectors instead of picking one — applied to all four bursts, not just GRB080916C; see the entry for the full writeup, including the GRB131014A iteration-budget fix and the GRB080916C pulse-drop that came out of re-running all four fits with it). BUG-24 closed 2026-09-26 (GRB140206B's toggle-comment `P0` desynced its normalized/unnormalized comparison twice; replaced with two permanent explicit arrays, `P0`/`Q0`, the latter adopted as definitive). BUG-25 closed 2026-09-26 (`norris_fit.py`'s `tv_mc_summary()` defaulted to a hardcoded literal seed instead of this project's per-script `seed_from_name()` convention; fixed across every affected script in `variability_analysis/`). BUG-26 closed 2026-09-27 (`norris_fit.py`'s `norris_pulse()` could overflow to NaN when a fit's optimizer probed an extreme `tau1/tau2` ratio; fixed by porting the already-validated clipped-exponent form from `experiments/new_three_model/pulse3.py` into all 5 copies).
+44 entries: 27 bugs, 16 observations, 1 plan note. **All entries closed, resolved, noted as deliberate (OBS-05, OBS-09) or reverted (BUG-16) except OBS-11 (DEFERRED, user's call).** BUG-23 closed 2026-09-23 (superseded by a structural fix — sum all NaI detectors instead of picking one — applied to all four bursts, not just GRB080916C; see the entry for the full writeup, including the GRB131014A iteration-budget fix and the GRB080916C pulse-drop that came out of re-running all four fits with it). BUG-24 closed 2026-09-26 (GRB140206B's toggle-comment `P0` desynced its normalized/unnormalized comparison twice; replaced with two permanent explicit arrays, `P0`/`Q0`, the latter adopted as definitive). BUG-25 closed 2026-09-26 (`norris_fit.py`'s `tv_mc_summary()` defaulted to a hardcoded literal seed instead of this project's per-script `seed_from_name()` convention; fixed across every affected script in `variability_analysis/`). BUG-26 closed 2026-09-27 (`norris_fit.py`'s `norris_pulse()` could overflow to NaN when a fit's optimizer probed an extreme `tau1/tau2` ratio; fixed by porting the already-validated clipped-exponent form from `experiments/new_three_model/pulse3.py` into all 5 copies).
 
 **Everything else, in discovery order** (the order below is the order found, not ID order):
 
@@ -59,6 +59,8 @@ Entries that were fixed later carry the resolution first, then **Original diagno
 | `OBS-13` | Section 5.5: blackbody-fraction statements disagreed with the CSVs or the code; T90 band errors swapped in the figure | FIXED (2026-11-26) |
 | `OBS-14` | Section 5.4: Limit A's closed form invalid for some episodes; both limits now solve the full spectrum | FIXED (2026-11-26, including the one broken LAT path) |
 | `OBS-15` | Section 5, second review pass: an inverted band factor, a wrong fluence-method statement, Amati outliers, a missing episode, a caption and three axis labels; missing definitions and citations | FIXED (2026-11-26); two side findings open |
+| `BUG-27` | the four-extra-parameter $\Delta$C-stat threshold was 36.86 instead of the stated $5\sigma$ value 34.56 | FIXED (2026-11-28) |
+| `OBS-16` | factual and numerical statements in the paper disagreed with the data or the cited sources (2026-11-27 review, section 1) | FIXED (2026-11-28) |
 
 <!-- INDEX:END -->
 
@@ -787,3 +789,30 @@ Found while auditing the folder in response to a direct question ("do we have se
 **Items 15-18 FIXED later the same day (user).** (15) New `variability_analysis/norris_fit_plot.py` -> `fig:norris_fits` in section 5.4 (`variability_analysis.md`). (16, 17) Subsection 5.1 rewritten from `peak_energy.csv`, `low_index.csv` and `results.json`: no trend drawn from the EX against TR peak energies (at most 1.29 combined errors); the old text said GRB140206B showed the same lower-index shift as GRB080916C at the BAND_BB to BAND change, but it goes the other way (-1.02 to -0.81 against -0.94 to -1.15); GRB231129C's EX1 lower index differs from TR2's by 4.2 combined errors; in all 13 BB episodes the lower index is softer by 0.13-0.37 than in the same continuum without the BB, which replaces the unsupported attribution of the softening over time to the BB. The combined errors add in quadrature although each EX episode contains its TR episode, so they are not a significance test. (18) Grammar, one repeated sentence, the Amati caption, and "LAT-covered bursts" (all four have LAT photons; fraction of the 1 keV-10 GeV flux below 10 MeV recomputed over every best model: 0.535-0.829, 0.969-0.990, 0.781-0.921, 0.980-1.000 in burst order).
 
 **OPEN** (side findings, not requested): `shared_utilities.norris_plotter` labels the peak-normalised light curve "Count rate [counts/s]" and hard-codes "E > 1 GeV" for every burst's photons (these plots are not in the paper); `codes-for-paper/model_parameters/` has no method note.
+
+### BUG-27 — the four-extra-parameter $\Delta$C-stat threshold was 36.86 instead of the stated $5\sigma$ value 34.56 — **FIXED, 2026-11-28**
+
+`safe_good_best.py::_compare_different_complexity` (and the `cstat_threshold` docstring in `grb_utils.py`) used 36.86 for BASE against BASE+PL+BB. `chi2.isf(2*norm.sf(5), 4)` is 34.555; 36.86 corresponds to about $5.2\sigma$.
+
+**Fix.** Both set to 34.56, and `section-4` updated.
+
+**Verified.** `working.py` run in a scratch folder with the new value: all 300 model statuses (31 BEST, including the GBM-only set) are identical to the committed `results.json`. The one comparison between the two values, GRB080916C EX0 Band+PL+BB (35.46), is UNSAFE.
+
+### OBS-16 — factual and numerical statements disagreed with the data or the sources (review of 2026-11-27, section 1) — **FIXED 2026-11-28; redshift uncertainty open**
+
+Item-by-item list with the fixes: `REVIEW_FINDINGS.md` section 1. Covered: the GRB080916C redshift is photometric; the Guiriec et al. (2015) comparison; opacity-ratio ranges; the GRB080916C $T_{90}$ peak energy; where the thermal component is detected; the Band+BB sensitivity sentence; a self-contradicting magnetisation sentence; the `PeerMR2006` entry; the PROMPT citation.
+
+**Code and data.** `z_source` for GRB080916C is now `photometric` in the compute scripts and CSVs. Unmeasured redshifts keep their old labels, which differ by folder: `swept` in `bb_fraction/` and `photospheric_radius/`, `assumed` in `outflow_composition/`. A first pass tested for `assumed` everywhere and broke the four blackbody-fraction and photosphere tables; caught from the table diff and fixed before syncing to the paper. Besides the label, the regenerated `pe_er_photosphere.csv` and `tv_sensitivity_stage2.csv` differ from the committed files by round-off (at most $3\times10^{-10}$ relative); the other four CSVs differ in the label only. Regenerated figures are unchanged, so the committed files were kept.
+
+**Open.** The $\pm0.15$ redshift uncertainty is not propagated (section 5 says so).
+
+
+### BUG-28 — the magnetisation bound used durations for two episodes with measured $t_\text{v}$ — **FIXED, 2026-11-29**
+
+`zhang_peer_suppression.py` read $t_\text{v}$ from `lorentz_results.csv`, which lacks GRB080916C TR4, EX1 and TR5 (1 GeV photon floor of the opacity limits), and silently substituted the duration. TR4 and EX1 have accepted Norris values (1.19 s, 1.60 s).
+
+**Fix (user).** `lorentz_factor.py` writes `variability_timescales.csv` (26 episodes, no photon cut); the bound reads it and raises on a missing or stale row. TR5 stays on duration: its assigned pulse does not peak within it. `norris_fit_plot.py` now highlights pulses 5 and 6. Section 5 states the peak-within-episode condition.
+
+**Effect.** $1+\sigma_\text{min}$: TR4 44.0 to 16.3, EX1 38.7 to 18.7; GRB080916C range 19-63 to 16-63; band-limited 17 to 16 of 45; their $kT_\text{max}$ 1-7 to 1-6 keV; duration episodes 5 to 3; GRB080916C sensitivity factors 0.19-0.60 to 0.34-0.56. Other episodes moved by at most 0.44% (shared random stream).
+
+**Verified.** `lorentz_results.csv` and `lorentz_table.tex` byte-identical; TR2 and TR3 of GRB080916C identical; sensitivity scale-1 rows reproduce production (1.8e-14).

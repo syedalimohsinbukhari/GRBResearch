@@ -1020,3 +1020,42 @@ Status: **PENDING**
 **Source-checked 2026-11-26** (not visual): numbers recomputed from the CSVs; the three figures viewed; a scratch build with every text section on has no errors, undefined citations or overfull boxes (undefined references only to the commented-out appendices).
 
 Status: **PENDING**
+
+### 2026-11-29 — Review findings, section 1: factual and numerical corrections
+
+**What changed:** abstract, sections 2, 4, 5, 6, 7, `main.tex`, `ref.bib` (`PeerMR2006` replaced, `GRB231129C_GCNCircular_PROMPTCorbett` added), eight tables in `tex_files/generated/`. Details in `BUGS.md` OBS-16 and BUG-27.
+
+**What to check** (rendered PDF, full build):
+1. Introduction: `PeerMR2006` renders as Pe'er et al. (2006), ApJ 642, 995.
+2. Section 2: "A photometric redshift of $z = 4.35 \pm 0.15$ was determined ..."; the PROMPT sentence reads "about $T+31$ h" and cites Corbett et al. (GCN 35249).
+3. Section 4: the $\Delta k=4$ threshold is 34.56; the GRB080916C peak is "near 1 MeV".
+4. Section 5 opening: two sentences giving the photometric redshift with its citation and saying its uncertainty is not propagated.
+5. Section 5.5: "both below, and not overlapping, the corresponding SBPL+BB-based ranges".
+6. All captions and footnotes call the GRB080916C redshift "photometric" or "measured (photometric)"; no table calls it spectroscopic. The three other bursts keep the dagger in the blackbody-fraction and photospheric tables.
+7. Discussion: the Guiriec et al. (2015) paragraph reads correctly; the sentence on thermal detections in GRB131014A and GRB231129C; the $10^{8}$ cm sentence ends "required only for the first pair".
+8. Conclusions: ratios "1.1 to 3.0" and "2.7 to 9.4"; the rewritten thermal-component sentence.
+9. Appendix, "GRB parameters" introduction: GRB231129C is described as detected in $T_{90}$, TR1 and EX0, not in TR2 or EX1.
+
+**Why:** a failed check means a statement still disagrees with the data or the cited source, or a layout fault from the longer text.
+
+**Source-checked 2026-11-29** (not visual): a build of an isolated copy has no errors and no undefined citations or references (one older duplicate-label warning); table differences are caption wording only.
+
+Status: **PENDING**
+
+---
+
+### 2026-11-29 — Review findings, section 2: stage 2 timescales (BUG-28)
+
+**What changed:** abstract, sections 5-7, stage 2 table, `fig:norris_fits`.
+
+**What to check:**
+
+1. Abstract, section 6 and conclusions read $16$--$63$ for GRB080916C; no "19--63", "seventeen" or "five episodes that use" remains (the sentence on GRB080916C's five episodes without a blackbody stays).
+2. Stage 2 table: TR4 $16.3_{-5.2}^{+5.6}$ and EX1 $18.7_{-3.2}^{+3.6}$ with no dagger or double dagger; TR5 $24.8_{-5.2}^{+6.7}$ with dagger.
+3. Section 5 (outflow): TR4/EX1 timescales $1.19_{-0.47}^{+0.24}$ and $1.60_{-0.22}^{+0.21}$ s; sixteen of forty-five; $1$--$6$ keV; "three episodes"; factors $0.34$--$0.56$ and $1.6$--$8.9$.
+4. Section 5 (opacity): the "peaks within the episode" sentence, and the duration list including GRB080916C TR5.
+5. `fig:norris_fits`, GRB080916C panel: five coloured pulses (2-6), legend clear of the data.
+
+**Why:** a miss means text, table and figure disagree.
+
+Status: **PENDING**
