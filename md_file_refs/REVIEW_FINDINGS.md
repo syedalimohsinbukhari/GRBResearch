@@ -7,6 +7,7 @@ The reviews themselves changed nothing.
 The rendered-PDF check of these changes is still pending in `VERIFY.md`.
 `[ ]` means not done.
 Section 1 is done apart from the redshift uncertainty, and section 2 is done; one item in section 7 is also done.
+*2026-12-07:* section 3 is closed by user decision (the `gtlike` comparison is withdrawn, no refit); the joint-fit LAT-residual check is logged there as deferred.
 Line numbers below are from before the edits.
 
 | Full report | Content |
@@ -87,9 +88,9 @@ Strengths: full fit tables with C-stat/DOF, consistent Monte Carlo errors and se
   The text does not state that condition (`s5:281-308`) or list TR5.
 - **Decision:** take $t_\mathrm{v}$ from the Norris loader and regenerate (recommended, matches what the text describes), or keep durations and say why.
 
-## 3. LAT description of the selected models (needs a co-author decision)
+## 3. LAT description of the selected models (closed 2026-12-07; one deferred item at the end)
 
-- [ ] **[C]** Selected models predict far less 0.1–100 GeV photon flux than `gtlike` measures.
+- [x] **[C]** Selected models predict far less 0.1–100 GeV photon flux than `gtlike` measures.
   Computed from best-fit parameters in `results.json` against `LAT_analysis/lat_photons.csv`; measured flux errors are about 30–60% in these four rows.
 
 | Episode | Selected model | Measured / selected | Measured / plain Band |
@@ -106,6 +107,19 @@ Strengths: full fit tables with C-stat/DOF, consistent Monte Carlo errors and se
 - **[A]** Affects $\beta$, $f_\mathrm{BB}$, the opacity limits (the 1.2 GeV photon of GRB131014A), $L_\gamma$, stage 2 and Fig. 4.
 - Project record **[A]**: the $\beta$/LAT-index tension and the missing continuum+PL fits were closed earlier (`HISTORIC_PAPER_REVIEW.md` Issue 3, `HANDOFF.md` §12 item 5); the flux deficit itself is not recorded.
 - Proposed fix: fit continuum+PL and continuum+PL+BB with a pivot near the LAT energies, show residuals, re-derive downstream quantities.
+
+**Closed 2026-12-07 (user decision): the comparison above is withdrawn; no refit.**
+- The "measured" flux is a LAT-only `gtlike` PowerLaw2 fit (`LAT_analysis/*/*_fit_results_*.txt`). All 26 files have fixed bounds of 100 MeV and 100 GeV and fit the integral flux and index; the quoted `Flux (0.1 - 100.0) GeV` equals the fitted integral within 1%.
+- The "selected" flux comes from the joint GBM+LAT model. User: a LAT-only fit used to prepare the LAT data should not be compared with a joint GBM+LAT fit made with other models, so the ratios in the table above do not test the selected models.
+- The band is not the cause either way. Every joint fit uses LAT channels from 100 MeV up to an episode-specific edge, never 100 GeV: GRB080916C 316 MeV–31.6 GeV, GRB131014A 1.26 GeV, GRB140206B 126–794 MeV, GRB231129C 200–794 MeV, read from `FITCHAN`/`E_EDGES` in the `.fit` files; all models of an episode share the edge. Cutting the comparison at the fitted edge changes the ratios by at most about 20%.
+
+- [ ] **Deferred: residuals of the joint fits in their own LAT channels** (kept so the underlying issue is not lost; not a comparison with `gtlike`).
+  The `.fit` files' deconvolved LAT points (`PHTCNTS`) against the same fit's model (`PHTMODL`), over the fitted LAT channels only, give data/model of about 4–12 for GRB131014A, about 8 for GRB231129C EX1/TR2 and about $2\times10^{4}$ for GRB231129C T90; GRB080916C and GRB140206B lie at about 0.3–1.6.
+  The selected models of these two bursts have soft $\beta$ (−2.8 to −4.4), so their LAT channels sit well above the model.
+  Deconvolved points depend on the model, so the clean version is observed against predicted LAT counts and the LAT share of the C-stat, which needs the original count spectra and responses.
+  Possible outcomes: the residuals are acceptable for the few LAT counts and the paper says so, or the paper states that these models are constrained mainly by GBM.
+  A likely referee question (section 9, question 1).
+  Check script: `LAT_analysis/lat_residual_check.py` (`LAT_analysis.md` section 7).
 
 ## 4. Other major referee points
 
@@ -133,10 +147,15 @@ All **[A]** unless tagged.
 
 All **[A]** unless tagged.
 
-- [ ] `abs:3`, `s3:4`: fits do not extend to 100 GeV; LAT channels stop at the highest photon (126 MeV to 31.6 GeV). Decide whether intended.
-- [ ] `s4:75`: SEDs reach 10 GeV, not 100 GeV.
-- [ ] `s5:781`, `s6:80`, `s7:28`: "no magnetisation at the pure-fireball $r_0$" holds for the median only (per episode 0.33–1.37).
-- [ ] `s3:105`: GRB140206B light curve and pulse fit also sum detector n3 (deliberate, `BUGS.md` BUG-23, but unstated).
+- [x] `abs:3`, `s3:4`: fits do not extend to 100 GeV; LAT channels stop at the highest photon (126 MeV to 31.6 GeV). Decide whether intended.
+  **Done 2026-12-07:** intended (user). Checked from the `.fit` files: in 23 of 26 selected fits the LAT channels end at the first edge above the highest P > 0.9 photon; the three TS < 25 episodes run one or two channels further (see the 231129C photon-list item below). The abstract now says "from 10 keV upward, using the LAT data of each interval up to its highest-energy photon (at most 27.4 GeV)"; `s3` keeps 10 keV–100 GeV as the data range and adds a sentence giving the fitted LAT range (100 MeV to an edge set by the highest photon, 126 MeV to 31.6 GeV).
+- [x] `s4:75`: SEDs reach 10 GeV, not 100 GeV.
+  **Done 2026-12-07:** confirmed, `plot_all_models` draws on `np.logspace(1, 7)` keV (`src/grb_research/grb_calculations.py`) with no wider axis limit; the text now says 10 keV to 10 GeV.
+- [x] `s5:781`, `s6:80`, `s7:28`: "no magnetisation at the pure-fireball $r_0$" holds for the median only (per episode 0.33–1.37).
+  **Done 2026-12-07:** confirmed from `gao_zhang_inversion.csv` (`r0_set = project_anchor`, multiplier 1): 13 episodes, $1+\sigma_0 = 0.326$–$1.369$, the same at every assumed $z$. `s5` now says $\sigma_0\approx0$ "for the median episode of the burst", says "pure-fireball radius of that episode" where it meant the episode's own radius, and adds the 0.33–1.37 sentence after the list of thresholds; `s6` and `s7` say the median episode needs no magnetisation (`s6` also gives 0.33–1.37 and "well above" for larger $r_0$).
+- [ ] `s3:105`: GRB140206B light curve and pulse fit also sum detector n3 (the paper names n0 and n1 only).
+  **Checked 2026-12-07:** `light_curves/GRB140206275/` held n0, n1 and n3, and both `light_curves/GRB140206B.py` and `shared_utilities.get_summed_lc` sum every `n*.dat`, while the `.fit` files use NAI_00, NAI_01 and BGO_00 only (built from `glg_tte_n0/n1/b0`); the other three bursts use the same NaI set in both.
+  **Provenance checked 2026-12-07: no reason is recorded** for n3 being in the light-curve set or absent from the spectral fits. The `.fit` files were built from `glg_tte_n0/n1/b0` only; `n0.dat`, `n1.dat` and `n3.dat` arrived together in `[main-minor-92]` (2026-09-22, the resync of BUG-23). BUG-23's fix (user, 2026-09-23) was to sum every NaI file in the folder, so n3 entered the Norris sum by that rule, not by a choice of n3; before it, the single-detector fit happened to use n3. n3 supplies about 30% of the summed peak (9056 against 13038 counts/s, `REVIEW_CONSISTENCY.md` B6). **Decision (user, 2026-12-07): keep the original spectral selection, n0, n1 and b0.** `n3.dat` was deleted from `light_curves/GRB140206275/` (recoverable from git, `[main-minor-92]`), so the unchanged code now sums n0 and n1; no paper text changes. **Pending, user:** refit GRB140206B's Norris pulses on n0+n1 (the user runs this fit; the burst is known to be difficult), then rerun everything that reads its t_v: `lorentz_factor.py` (`variability_timescales.csv`), both redshift sweeps, `opacity_validity_check.py`, `norris_fit_plot.py`, `reconcile_tv.py`, stage 2 and its plot and tables, `gamma_comparison_unknown_z_plot.py`, and the light-curve figure (`light_curves/GRB140206B.py`, not in the runner); then check the GRB140206B numbers in the text. Until then, `norris_fit_results_GRB140206B.csv` and everything after it still reflect n0+n1+n3.
 - [ ] Appendix tables: blackbody amplitude unit should be keV$^{-3}$ (`src/grb_research/log_to_latex_parser.py:560`); rows say "Episode I–VI" and indices $\alpha,\beta$ where the text uses TR$n$ and $\lambda_1,\lambda_2$.
 - [ ] `s6:14`: GRB140206B lies within GRB131014A's rest-frame range from the fiducial $z=2$ (from about 1.9), not $z \gtrsim 3$.
 - [ ] `s5:357-373`: Limit B still depends on the photon through $t_\mathrm{v}$.
@@ -156,6 +175,7 @@ All **[A]** unless tagged.
 - [ ] Gao & Zhang errors use only draws in the median's regime; unstated.
 - [ ] 231129C: listed maximum photon 122.9 MeV against fitted channels to 200 MeV in EX0/TR1; reconcile photon lists.
 - [ ] Repository ID `GRB231129779` differs from the `.fit` data files (`bn231129799`).
+  **Checked 2026-12-07:** the correct trigger is **bn231129799**. Every `light_curves/GRB231129779/*.dat` header says `Event: GRB231129799`, and `TRIGTIME` 722977823.115 is 2023-11-29 19:10:18 UTC, day fraction 0.799; the other three bursts' IDs match their trigger times (0.009, 0.215, 0.275). The paper never uses the ID. In `GRBResearchWork` the transposed `231129779` is in the burst folder names, `results.json` and 51 `.py`/`.yaml`/`.md` files. Open: rename everywhere, or keep the folder ID and note the typo in `CLAUDE.md` (user decision).
 
 ## 6. Presentation (referee, all **[A]**)
 
@@ -223,6 +243,6 @@ Visible spelling and typo items:
 1. Finish `PDF_CHECKLIST.md`.
 2. Apply section 1 (done except the redshift uncertainty).
 3. Decide section 2 and rerun stage 2.
-4. Decide section 3 before polishing the discussion, since refitting could change the selected models and everything downstream.
+4. ~~Decide section 3 before polishing the discussion, since refitting could change the selected models and everything downstream.~~ Closed 2026-12-07, no refit; the LAT-residual check is deferred (section 3).
 5. Work through sections 4–6.
 6. Apply section 7 last.

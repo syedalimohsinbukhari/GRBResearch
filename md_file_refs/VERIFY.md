@@ -1059,3 +1059,21 @@ Status: **PENDING**
 **Why:** a miss means text, table and figure disagree.
 
 Status: **PENDING**
+
+---
+
+### 2026-12-07 — Review findings, section 5 items 1-3: fitted energy range, SED range, median pure-fireball threshold
+
+**What changed:** abstract, section 3 (opening), section 4 (`fig:butterfly` paragraph), section 5 (outflow composition), section 6, conclusions. No number from the pipeline changed.
+
+**What to check:**
+
+1. Abstract: "spectral fitting from 10 keV upward, using the LAT data of each interval up to its highest-energy photon (at most 27.4 GeV)"; no "10 keV--100 GeV" remains in the abstract.
+2. Section 3, second sentence: the fitted LAT range, from 100 MeV to an upper channel edge set by the highest-energy photon, "between 126 MeV and 31.6 GeV, so no fit extends to 100 GeV"; units render.
+3. Section 4: the SEDs of `fig:butterfly` are described over 10 keV to 10 GeV (the figure's x-axis also ends at $10^7$ keV).
+4. Section 5 (outflow): "$\sigma_0\approx0$ for the median episode of the burst"; "pure-fireball radius of that episode"; the new sentence "individual episodes evaluated at it give $1+\sigma_0=0.33$--$1.37$" after the list of thresholds.
+5. Section 6 and conclusions: the median episode needs no magnetisation at the pure-fireball $r_0$; section 6 gives $0.33$--$1.37$ and "an $r_0$ well above it".
+
+**Why:** a miss means the text still claims a 100 GeV fit or SED range, or a threshold that holds for every episode.
+
+Status: **PENDING**
