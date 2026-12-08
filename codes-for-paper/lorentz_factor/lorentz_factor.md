@@ -735,3 +735,39 @@ No random numbers are drawn, so `lorentz_results.csv` and `lorentz_table.tex` ar
 - A pulse belongs to an episode if its peak time lies within the episode's bounds (`shared_utilities.py`, the `matched` line of the results-table builder). The paper now states this condition.
 
 **Limitation.** The pulse is chosen by a LAT photon's arrival, which is motivated by the opacity argument. The magnetisation bound involves no photon, so for it the choice is a convention.
+
+## 23. Envelope pulses take no part in photon assignment — **user decision, 2026-12-08** (amends §15 and §21)
+
+**Rule.** `assigned_pulse()` now runs only over pulses whose $t_v$ is shorter than the duration of at least one
+episode their peak lies in. A pulse whose $t_v$ exceeds the duration of *every* episode it belongs to is an envelope
+pulse (`envelope_pulses()`), and it is dropped before the latest-onset rule is applied. The excluded pulse indices
+are recorded per entry (`NORRIS_TV[...]["envelope_pulses"]`, the `norris_envelope_pulses` column of
+`variability_timescales.csv`). The fitters' own `assign_pulse()` is unchanged, so the photon counts in the
+`norris_fit_results_GRB*.csv` files still include envelope pulses.
+
+**Why.**
+1. **Consistent with the existing fallback.** `variability_timescale()` already treats an episode's duration as an
+   upper bound on its $t_v$. A pulse longer than every episode it lies in therefore carries no variability
+   information about any of them. It describes the slowly varying emission under the episodes, not a pulse within
+   one.
+2. **The latest-onset rule needs a measured onset.** §21 motivates the rule by the photon arriving with the onset
+   of its pulse. An envelope pulse's onset $t_s$ is the parameter the data constrain least: it is hidden under the
+   brighter pulses it overlaps, or slides along the Norris $\tau_1\gg\tau_2$ direction. In three GRB140206B n0+n1
+   refits of 2026-12-08, with near-identical starting values, the same component started at 12.03, 15.79 and
+   20.26 s. That alone moved the TR2 photon between pulse 3 ($t_v$ 1.65 s) and this component (20.4 s), and in
+   the third run also the TR6 photon (to a pulse peaking in TR3, so TR6 fell back to its duration).
+3. **Not an exception for one burst.** It is a criterion applied to every burst. It excludes only the GRB140206B
+   component: no pulse of GRB080916C, GRB131014A or GRB231129C meets it, and none of their selections changes
+   (checked against the committed `variability_timescales.csv`, all Norris rows identical). GRB080916C pulse 2
+   exceeds TR1 (4.03 against 3.58 s) but not EX0 (4.99 s), so it is kept. That is why the criterion reads
+   "every episode". The bayesian experiment found the same long-tail component in every model
+   (`variability_analysis/experiments/bayesian_norris_GRB140206275/bayesian_norris.md`).
+
+**Durations** come from the LAT table's episode bounds (`lat_photons.csv`, `t_stop_s - t_start_s`). These are
+the same windows as the fitters' `episode_bounds`. A pulse lying in an episode without a LAT row is kept.
+
+**Not addressed.** The latest-onset rule still depends on $t_s$ for ordinary pulses. In the 13:00 GRB140206B fit,
+the TR4 photon (27.50 s) goes to pulse 5 (peak in TR3, onset 22.14 s) rather than pulse 6 (peak 30.08 s, onset
+20.98 s, $\tau_1=104$), so TR4 falls back to its duration. That is an onset drift of pulse 6, for the fit to
+settle, not for this rule.
+

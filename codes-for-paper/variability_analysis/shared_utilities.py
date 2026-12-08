@@ -372,7 +372,9 @@ def assign_pulse(t_arr: float, parameters: NDArray, n_pulses: int):
     among those still active at `t_arr` (own value >= `ACTIVE_THRESHOLD_FRAC` of own peak).
 
     (Not "dominant flux": that earlier rule was replaced -- see variability_analysis.md. `lorentz_factor.py` reimplements
-    this rule in `assigned_pulse()` and must stay in sync with it.)
+    this rule in `assigned_pulse()` and must stay in sync with it.  One difference, by design: `lorentz_factor.py`
+    first drops envelope pulses, whose t_v exceeds every episode they lie in (`envelope_pulses()`, user decision
+    2026-12-08). This function does not, so the per-pulse photon counts in the results CSVs include them.)
 
     Parameters
     ----------

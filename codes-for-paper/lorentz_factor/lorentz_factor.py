@@ -205,6 +205,36 @@ def assigned_pulse(pulses, t_arr):
     return max(active, key=lambda j: pulses.loc[j].t_s) if active else None
 
 
+def load_episode_durations(csv_path=LAT_PHOTONS_CSV):
+    """``{(short_name, episode): duration [s]}`` from the LAT table's episode bounds (``t_stop_s - t_start_s``)."""
+    table = pd.read_csv(csv_path)
+    return {(row.grb_name.removeprefix("GRB"), row.episode): row.t_stop_s - row.t_start_s for row in table.itertuples()}
+
+
+def envelope_pulses(table, short_name, durations):
+    """Pulses of one burst whose t_v exceeds the duration of every episode their peak lies in (envelope components).
+
+    Such a pulse cannot be the variability timescale of any episode it belongs to: the pipeline already treats an
+    episode's duration as an upper bound on its t_v (the fallback of ``variability_timescale()``), and a pulse longer
+    than that describes the slowly varying emission under the episode, not a pulse within it.  Its onset t_s is also
+    the parameter the fit constrains least (it slides along the Norris tau1 >> tau2 direction, or is hidden under the
+    brighter pulses it overlaps), and the latest-onset rule of ``assigned_pulse()`` ranks pulses by exactly that
+    parameter.  User decision 2026-12-08 (``lorentz_factor.md`` section 23), after GRB140206B's n0+n1 refit put such
+    a pulse (t_v 20-25 s, decay ~55-65 s) in TR2 or TR3, depending on the run, and its onset decided which.
+
+    ``table`` holds the burst's per-(pulse, episode) rows.  A pulse with any episode whose duration is unknown is kept.
+    """
+    excluded = set()
+    for index, rows in table.groupby("pulse_index"):
+        spans = [durations.get((short_name, episode)) for episode in rows["episode"]]
+        if all(span is not None and t_v > span for span, t_v in zip(spans, rows["t_v_s"])):
+            excluded.add(int(index))
+    return excluded
+
+
+EPISODE_DURATIONS = load_episode_durations()
+
+
 def load_norris_tv(photons):
     """Per-episode measured t_v from the manual Norris-pulse fits, one row selected per episode.
 
@@ -216,7 +246,8 @@ def load_norris_tv(photons):
     2026-10-02 (user decision: the fitter is the primary selector); it changes five GRB231129C/GRB140206B episodes
     and none of GRB080916C's tabulated ones -- ``lorentz_factor.md`` section 15.  If the assigned pulse is not one of
     the episode's own candidate rows (or no pulse is active), the episode falls back to its duration with the reason
-    recorded, never silently.
+    recorded, never silently.  Envelope pulses (``envelope_pulses()``, t_v longer than every episode they lie in) take
+    no part in the assignment; those excluded are listed in each of the burst's entries (``envelope_pulses``).
 
     A selected candidate is only used if its `mc_kept_fraction` is at least `MC_KEPT_FRACTION_MIN`;
     otherwise the rejection is recorded (`rejected_reason`) and the caller falls back to duration --
@@ -245,6 +276,9 @@ def load_norris_tv(photons):
         # One row per distinct pulse of the burst (a pulse repeats across every episode window it falls in); the fitters'
         # assignment rule looks at all of a burst's pulses, not just those of one episode.
         pulses = table.drop_duplicates("pulse_index").set_index("pulse_index").sort_index()
+        excluded = envelope_pulses(table, short_name, EPISODE_DURATIONS)
+        pulses = pulses.drop(index=sorted(excluded))
+        excluded_label = ",".join(str(index) for index in sorted(excluded)) or None
 
         for episode, t_arr in ((ep, t) for ep, (_, t) in episode_photons.items()):
             candidates = table[table["episode"] == episode]
@@ -264,6 +298,7 @@ def load_norris_tv(photons):
                         "no pulse is active at the photon's arrival" if assigned is None
                         else f"assigned pulse {int(assigned)} is not one of this episode's pulse rows"
                     ),
+                    "envelope_pulses": excluded_label,
                 }
                 continue
 
@@ -278,6 +313,7 @@ def load_norris_tv(photons):
                     "pulse_index": int(row["pulse_index"]),
                     "mc_kept_fraction": kept_fraction,
                     "rejected_reason": f"mc_kept_fraction={kept_fraction:.4f} < {MC_KEPT_FRACTION_MIN}",
+                    "envelope_pulses": excluded_label,
                 }
             else:
                 result[(short_name, episode)] = {
@@ -289,6 +325,7 @@ def load_norris_tv(photons):
                     "rejected_reason": None,
                     "n_samples": int(row["n_samples"]),
                     "seed": int(row["seed"]),
+                    "envelope_pulses": excluded_label,
                 }
 
     return result
@@ -597,6 +634,7 @@ def write_variability_timescales(grb_objects):
                     "assigned_pulse_index": norris.get("pulse_index"),
                     "mc_kept_fraction": norris.get("mc_kept_fraction"),
                     "norris_rejected_reason": norris.get("rejected_reason"),
+                    "norris_envelope_pulses": norris.get("envelope_pulses"),
                     "n_samples": norris.get("n_samples"),
                     "seed": norris.get("seed"),
                 }

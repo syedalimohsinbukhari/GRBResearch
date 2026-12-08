@@ -250,4 +250,49 @@ nohup bash -c 'for m in B7w B7u; do ../../../../.venv/bin/python -W ignore dynes
 
 ### Results
 
-*(pending: Xeon run of B7w and B7u, 1000 live points)*
+Xeon run, pushed as `fe31670` and `91de56b` on `grb140206b-n0n1-bayesian`, 1000 live points. The run logs were
+not committed; these numbers are from `dynesty_summary_B7{w,u}.csv`.
+
+| | $\ln Z$ | $\ln B$ vs B6 | max lnL | $H$ |
+|---|---|---|---|---|
+| B6 | $-1972.46\pm0.31$ | — | $-1872.2$ | 92 |
+| B7 | $-1947.18\pm0.33$ | 25.3 | $-1833.6$ | 105 |
+| B7r | $-1940.95\pm0.33$ | 31.5 | $-1828.1$ | 104 |
+| **B7w** | $-1903.83\pm0.34$ | **68.6** | $-1783.0$ | 111 |
+| B7u | $-1913.36\pm0.36$ | 59.1 | $-1775.9$ (best) | 128 |
+
+Both runs pass the stuck-mode check, ending 45 and 52 above the reference of $-1828.1$.
+
+**Where the seventh component goes.** It moves every time its prior is relaxed, and always into TR4
+(26.75–59.78 s):
+
+- B7: 25 s, forced there by the window.
+- B7r: 28 s, at the window edge.
+- **B7w: 30.1 s**, $t_v=1.72\pm0.07$ s. It takes the TR4 peak, and "TR4" becomes a broad $t_v=8.7$ s pulse
+  ($t_\text{peak}$ 31.75 s, near its 32 s edge).
+- **B7u, free: 38.6 s**, unimodal (99% within 36.1–40.0 s), $t_v=4.7$ s. This is the TR4 decay shoulder
+  (35–48 s); TR4 becomes 2.35 s.
+
+The free component never goes near 24 s. With n0+n1 there is no support for a TR3 spike, and the clear need is
+for a second component in the 27–48 s TR4 complex. B7u fits best (max lnL), yet B7w has the higher evidence by
+9.5. That gap is the Occam cost of B7u's 200 s-wide $t_\text{peak}$ prior with no $t_v$ cap, not evidence that
+30 s is the right place.
+
+**Photon assignment under the actual downstream rule.** This is `lorentz_factor.assigned_pulse`: the latest-onset
+pulse still active at $t_\text{arr}$. It was applied to 1500 posterior samples per model:
+
+| photon | B6 | B7 | B7r | B7w | B7u |
+|---|---|---|---|---|---|
+| TR2 (17.9 s) | narrow, 1.73 | narrow, 1.91 | narrow, 1.72 | narrow, 1.82 | narrow, 1.69 |
+| TR3 753 MeV (24.0 s) | TR3 broad, 17.5 | spike 80%, 2.9 | TR3 broad, 17.5 | TR3 broad, 29.0 | TR3 broad, 18.6 |
+| TR4 (27.5 s) | TR4, 3.57 | TR4, 4.33 | broad 77% / extra 23% | broad 55% / extra 45% | TR4 51% / broad 49% |
+| TR6 (105.5 s) | **TR3 broad 99%** | TR3 broad 58% | **TR3 broad 100%** | **TR3 broad 100%** | **TR3 broad 100%** |
+
+**The assignment rule is fragile.** It picks the pulse with the *latest onset* $t_s$, which is the least
+constrained Norris parameter. In these posteriors, TR6's $t_s$ wanders over about $-10^{+12}_{-7}$ s, the flat
+direction, so TR3 broad (onset about 23 s), whose long tail is still "active" at 105 s, wins the TR6 photon. The
+least-squares fits avoid this only because TR6's $t_s$ happened to land later: 28.4 s unbounded, 55 s bounded.
+The user's 6-pulse unbounded run, with TR6 at $t_s=-46$ s, likewise gave TR6 zero LAT photons. The TR4 photon is
+similarly split about 50/50 in B7r, B7w and B7u. A rule based on $t_\text{peak}$ or flux share would not depend on
+$t_s$. The rule was a user decision (2026-10-02). Follow-up (2026-12-08, user decision): `lorentz_factor.py` now drops envelope pulses, whose $t_v$ exceeds every episode they lie in, before applying it (`lorentz_factor.md` §23). This settles the long-tail component; the $t_s$ dependence for ordinary pulses remains.
+
