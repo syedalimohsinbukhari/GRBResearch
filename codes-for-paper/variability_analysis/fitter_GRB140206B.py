@@ -38,25 +38,19 @@ PLOT_PAD_S = 25.0
 t, (y, max_y_cps), dat_NaI = get_summed_lc(GRB_LC, norm=True)
 t_min, t_max = float(np.min(t)), float(np.max(t))
 
-# t_s bounds (1-indexed pulse -> (low, high), s since trigger) for the two pulses whose t_s otherwise drifts along the
-# Norris tau1 >> tau2 flat direction (unbounded: pulse 2 to t_s = -8.3 s, pulse 7 to -46 s or -133 s, the first data
-# bin). See variability_analysis.md, "Optional per-pulse t_s bounds".
-TS_BOUNDS = {
-    2: (-3.0, 6.0),  # TR2 broad pulse: starts with the main emission, after the precursor
-    7: (40.0, 100.0),  # TR6 late pulse: starts after the TR4 emission has decayed
-}
-
 fitter = NorrisFitter(x_values=t, y_values=y)
 
+# (A_norm, t_s, tau1, tau2) per pulse; the fitted pulse each converges to, 2026-12-08 n0+n1 fit (variability_analysis.md,
+# "GRB140206B n0+n1 refit: 8 pulses"). No t_s bounds: this p0 converges without them, and reproducibly.
 p0 = [
-    (0.18, -6e-4, 1e-4, 1.5),
-    (0.4, 0.6, 28, 5),
-    (0.1, 11, 2, 1.9),
-    (0.1, 19, 4.48, 22),
-    (0.05, 23, 0.15, 2.17),
-    (0.25, 26, 3, 4),
-    (0.08, 1.79, 1372, 0.968),
-    (0.05, 57, 364, 11),
+    (0.18, -6e-4, 1e-4, 1.5),  # 1 precursor (peak ~0 s, tau1 ends on its 1e-4 floor; no episode)
+    (0.4, 0.6, 28, 5),  # 2 TR2 broad (peak 12.8 s)
+    (0.1, 11, 2, 1.9),  # 3 TR2 narrow (peak 13.9 s): TR2's t_v
+    (0.1, 19, 4.48, 22),  # 4 long tail from 12 s (decay ~57 s): an envelope pulse, excluded from photon assignment
+    (0.05, 23, 0.15, 2.17),  # 5 TR3 spike (peak 24.6 s): TR3's t_v
+    (0.25, 26, 3, 4),  # 6 TR4 peak (30.2 s): TR4's t_v
+    (0.08, 1.79, 1372, 0.968),  # 7 TR4 shoulder (38.6 s), seeded from the dynesty B7u best-fit sample
+    (0.05, 57, 364, 11),  # 8 TR6 (peak 123 s): TR6's t_v
 ]
 
 p0 = np.array(p0)
