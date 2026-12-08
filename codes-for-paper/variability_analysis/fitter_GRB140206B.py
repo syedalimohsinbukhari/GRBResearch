@@ -38,12 +38,20 @@ PLOT_PAD_S = 25.0
 t, (y, max_y_cps), dat_NaI = get_summed_lc(GRB_LC, norm=True)
 t_min, t_max = float(np.min(t)), float(np.max(t))
 
-fitter = NorrisFitter(t, y, max_iterations=20000)
+# t_s bounds (1-indexed pulse -> (low, high), s since trigger) for the two pulses whose t_s otherwise drifts along the
+# Norris tau1 >> tau2 flat direction (unbounded: pulse 2 to t_s = -8.3 s, pulse 7 to -46 s or -133 s, the first data
+# bin). See variability_analysis.md, "Optional per-pulse t_s bounds".
+TS_BOUNDS = {
+    2: (-3.0, 6.0),  # TR2 broad pulse: starts with the main emission, after the precursor
+    7: (40.0, 100.0),  # TR6 late pulse: starts after the TR4 emission has decayed
+}
+
+fitter = NorrisFitter(x_values=t, y_values=y)
 
 p0 = [
     (0.18, -6e-4, 1e-4, 1.5),
     (0.4, 0.6, 28, 5),
-    (0.5, 11, 2.74, 1.9),
+    (0.1, 11, 2, 1.9),
     (0.1, 19, 4.48, 22),
     (0.05, 23, 0.15, 2.17),
     (0.25, 26, 3, 4),
