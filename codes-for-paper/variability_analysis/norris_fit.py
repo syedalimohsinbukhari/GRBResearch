@@ -44,16 +44,46 @@ def tv_value(tau1, tau2):
 
 
 class NorrisFitter(BaseFitter):
-    """Fits a sum of N Norris (2005) pulses to background-subtracted count-rate data."""
+    """Fits a sum of N Norris (2005) pulses to background-subtracted count-rate data.
 
-    def __init__(self, x_values: OneDArray, y_values: OneDArray, max_iterations: int = 1000):
+    `ts_bounds` (optional) maps a 1-indexed pulse number to a `(low, high)` bound on that pulse's start time t_s, in
+    seconds since trigger. Pulses not named keep the default bound, the data's full time range. It exists because a
+    Norris pulse with tau1 >> tau2 has a flat direction in (t_s, tau1, tau2): t_s can slide far before the pulse while
+    t_peak and t_v barely change, so an unbounded fit drifts there slowly and stops wherever it happens to stop
+    (GRB140206B's late pulse went to t_s = -46 s, then to the data's first bin at -133 s, with t_v 22.1 then 19.8 s).
+    Default None: every pulse uses the full-range bound, exactly as before this option existed.
+    """
+
+    def __init__(
+        self,
+        x_values: OneDArray,
+        y_values: OneDArray,
+        max_iterations: int = 1000,
+        ts_bounds: dict[int, tuple[float, float]] | None = None,
+    ):
         super().__init__(x_values=x_values, y_values=y_values, max_iterations=max_iterations)
         self.n_par = 4  # amplitude, t_s, tau1, tau2
+        self.ts_bounds = dict(ts_bounds or {})
+        for pulse, (low, high) in self.ts_bounds.items():
+            if not low < high:
+                raise ValueError(f"ts_bounds for pulse {pulse}: low ({low}) must be below high ({high}).")
 
     def fit_boundaries(self):
         x_min, x_max = self.x_values.min(), self.x_values.max()
         lb = (0.0, x_min, 1e-4, 1e-4)
         ub = (np.inf, x_max, np.inf, np.inf)
+        if not self.ts_bounds:
+            return lb, ub
+
+        # per-pulse bounds need the full-length arrays; pymultifit's np.resize leaves arrays of this length unchanged
+        n_fits = self.n_fits
+        lb = np.tile(lb, n_fits).astype(float)
+        ub = np.tile(ub, n_fits).astype(float)
+        for pulse, (low, high) in self.ts_bounds.items():
+            if not 1 <= pulse <= n_fits:
+                raise ValueError(f"ts_bounds names pulse {pulse}, but the fit has pulses 1..{n_fits}.")
+            lb[(pulse - 1) * self.n_par + 1] = low
+            ub[(pulse - 1) * self.n_par + 1] = high
         return lb, ub
 
     @staticmethod

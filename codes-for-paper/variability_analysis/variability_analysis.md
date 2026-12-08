@@ -929,6 +929,12 @@ suppresses a later one, the decomposition is inherently non-unique \citep{Hakkil
 
 ### 2. Which pulse does each episode's $\Gamma_{\min}$ actually use
 
+> **Superseded (note added 2026-12-08).** This subsection describes the nearest-$t_\text{peak}$ rule, which `load_norris_tv()` no longer
+> uses. Since 2026-10-02 it applies the fitters' latest-onset rule (§3 below; `lorentz_factor.md` §15, §21). Since 2026-12-08 it first
+> drops envelope pulses (`lorentz_factor.md` §23). The GRB140206B rows are also from the n0+n1+n3 fit, replaced on 2026-12-08 (see
+> "GRB140206B n0+n1 refit: 8 pulses" below). The table is kept as a record of the 2026-10-02 state; the current selection is in
+> `lorentz_factor/variability_timescales.csv` (once rerun).
+
 `lorentz_factor.py::load_norris_tv()` takes, among the episode's candidate pulse rows in `norris_fit_results_GRB*.csv`, the pulse whose `t_peak_s` is
 closest to the episode's LAT photon arrival time, gated at `mc_kept_fraction >= 0.5`; otherwise the episode duration. Columns below: `share@peak` =
 fraction of the *total* fitted model flux at that pulse's peak that comes from that pulse (low = overlapped/suppressed); `share@t_arr` = same, at the
@@ -993,3 +999,40 @@ other rule; GRB080916C's table is unaffected.
 - The pulse assignment is imported from `lorentz_factor.py` (a `sys.path` insertion) rather than copied.
 
 **Checks.** The script asserts that every fitted pulse is in the CSV, that each highlighted pulse's $t_v$ equals the recorded value, and that the two Limit A result files agree with the record on $t_v$ and the photon arrival wherever they list the episode; figure viewed (again on 2026-11-29). Visible in the figure and not investigated: the total fit departs from the data near $t\approx25$ s in GRB080916C and between about 2.1 and 2.4 s in GRB131014A.
+
+## Optional per-pulse $t_s$ bounds in `NorrisFitter` (`ts_bounds`) — **added 2026-12-07**
+
+**What changed.** `NorrisFitter(x, y, max_iterations, ts_bounds=None)` now takes an optional dict mapping a 1-indexed pulse number (the same convention as `tv_mc_summary`) to a `(low, high)` bound on that pulse's $t_s$, in seconds since trigger. Pulses not named keep the default bound, the data's full time range. With `ts_bounds=None`, `fit_boundaries()` returns the same tuples as before. Checked: an early-window GRB140206B fit gives bit-identical parameters and covariance to the committed `norris_fit.py`. Out-of-range pulse numbers and `low >= high` raise `ValueError`; a p0 outside its bound is rejected by `curve_fit` itself. The user asked for this; the design is Claude's.
+
+**Why.** A Norris pulse with $\tau_1\gg\tau_2$ has a flat direction: $t_s$ can slide far before the pulse with $\tau_1$ rising and $\tau_2$ falling, while $t_\text{peak}$ and $t_v$ hardly change. For GRB140206B's late pulse (n0+n1), with $t_s$ fixed anywhere from $-46$ to $60$ s and the other pulses held at the 2026-12-07 6-pulse fit, the residual sum changed by only 1.5%. Over the same range $t_\text{peak}$ moved between 122 and 125 s and $t_v$ between 22.7 and 23.1 s. Unbounded, the optimizer drifts along this direction slowly, and stops wherever it stops. In the user's 2026-12-07 runs that was $t_s=-46$ s ($t_v$ 22.1 s), then the first data bin at $-133$ s ($t_v$ 19.8 s); the TR2 broad pulse moved the same way ($t_s=-8.3$ s, $\tau_1=193$, $t_v$ 6.2 s, against 8.1 s the run before). A 7-pulse joint fit unbounded often did not finish. With every pulse's $t_s$ bounded, a 6-pulse GRB140206B fit converged in 2-5 s.
+
+**Caveat.** A pulse that ends on its bound has a $t_s$ set by the bound, not by the data. Its $t_v$ then depends on that bound, though weakly here (late pulse: 21.7 s at $t_s\ge40$, 20.4 s at $t_s\ge60$, both in 7-pulse joint fits). The bound itself is a judgement call and belongs in the fitter script beside the p0. No fitter uses `ts_bounds`: the final GRB140206B fit (2026-12-08, below) converges without it, and its unused `TS_BOUNDS` dict was removed from `fitter_GRB140206B.py`. The `norris_fit.py` copies under `experiments/window_sensitivity_*/` and `norris..py` were not changed.
+
+## GRB140206B n0+n1 refit: 8 pulses, TR4 shoulder, envelope pulse — **2026-12-08**
+
+**Context.** GRB140206B was refit with n0+n1 only, after n3 was dropped (user decision 2026-12-07). With 7 pulses, the 23-25 s TR3 feature came out weak: $A=0.029$, `mc_kept_fraction` 0.47, below the 0.5 gate. TR3 would then fall back to its duration, 6.72 s. The Bayesian experiment (`experiments/bayesian_norris_GRB140206275/bayesian_norris.md`) found that the data need a second component in TR4. A free extra pulse (dynesty B7u) went to the TR4 decay shoulder, $t_\text{peak}=38.55^{+0.62}_{-0.77}$ s, $t_v=4.67^{+0.52}_{-0.42}$ s.
+
+**Fit (user's p0; the shoulder is seeded from the B7u best-fit sample).** Unbounded, default `max_iterations`. It is reproducible: two runs from this p0, at 10:38 and 14:35, gave identical parameters.
+
+| pulse | role | $t_s$ | $t_\text{peak}$ [s] | $t_v$ [s] | kept | used for |
+|---|---|---|---|---|---|---|
+| 1 | precursor ($\tau_1$ on the $10^{-4}$ floor) | $-0.06$ | $-0.05$ | 0.60 | 0.51 | — |
+| 2 | TR2 broad | $-0.24$ | 12.84 | 6.41 | 1.00 | — |
+| 3 | TR2 narrow | 12.10 | 13.91 | $1.653\pm0.04$ | 1.00 | TR2 |
+| 4 | long tail, decay 57 s ($\tau_1$ on the floor) | 12.03 | 12.11 | 20.0 | 0.51 | none (envelope) |
+| 5 | TR3 spike | 21.48 | 24.58 | $2.30^{+0.41}_{-0.67}$ | 0.83 | TR3 (753 MeV) |
+| 6 | TR4 peak | 23.88 | 30.15 | $2.37^{+0.20}_{-0.38}$ | 0.94 | TR4 |
+| 7 | TR4 shoulder | $-6.2$ | 38.63 | 4.16 | 0.27 | — (no photon) |
+| 8 | TR6 | 47.24 | 123.38 | $20.83^{+0.68}_{-1.01}$ | 0.99 | TR6 |
+
+With the shoulder modelled, the TR3 spike passes the gate again, and TR4 narrows from 3.33 to 2.37 s. That agrees with B7u's TR4, $2.35\pm0.15$ s.
+
+**The envelope pulse (pulse 4).** This long-tail component appears in every fit and in every Bayesian model. Its onset is not constrained. In three runs with near-identical p0 it started at 12.03, 15.79 and 20.26 s. Under the latest-onset rule, that alone moved the TR2 photon between pulse 3 (1.65 s) and pulse 4 (20.4 s), and in one run also the TR6 photon. User decision (2026-12-08): `lorentz_factor.py` drops a pulse from photon assignment when its $t_v$ exceeds the duration of every episode it lies in (`envelope_pulses()`, `lorentz_factor.md` §23). This excludes only this pulse in the sample. The fitters' own `assign_pulse()` is unchanged, so this CSV still credits pulse 4 with 4 LAT photons.
+
+**Comparison** with the committed n0+n1+n3 values: TR2 1.882 → 1.653, TR3 1.022 → 2.30, TR4 3.230 → 2.37, TR6 22.64 → 20.83 s.
+
+**Caveats.**
+- TR3's $t_v$ depends on the decomposition. Here the 22-27 s bump is its own pulse. In the Bayesian models it is the rising edge of the long-tail pulse, which would give TR3 17-29 s (more than the episode). An 8-component dynesty run (B7u plus a TR3 spike) would test this; it is not run.
+- Pulses 1 and 4 end on the $\tau_1$ floor. The covariance is less reliable for a parameter at a bound, so the errors of the neighbouring pulses 3 and 5 may be slightly underestimated.
+- The alternative p0 (pulse 2 $t_s$ 1.5 rather than 0.6) took pulse 4 off the floor. It gave TR2 1.615, TR3 2.39, TR4 2.36 and TR6 21.17 s, all within the errors above, but put a visible kink in the total model at 16 s. The user kept the 0.6 p0.
+
