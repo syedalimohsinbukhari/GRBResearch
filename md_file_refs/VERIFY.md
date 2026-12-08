@@ -1077,3 +1077,28 @@ Status: **PENDING**
 **Why:** a miss means the text still claims a 100 GeV fit or SED range, or a threshold that holds for every episode.
 
 Status: **PENDING**
+
+---
+
+### 2026-12-08 — GRB140206B n0+n1 Norris refit: envelope-pulse sentence, regenerated tables and figures, stage 2 range
+
+**What changed:**
+- Section 5.4 (variability timescale): three new sentences after "We use the onset on the expectation...". A pulse whose $t_\text{v}$ exceeds the duration of every episode it peaks in takes no part in the assignment; this excludes one pulse, in GRB140206B.
+- Synced from the pipeline after the n0+n1 refit: `lorentz_table_unknown_z`, `lorentz_table_limit_b_unknown_z`, `outflow_stage2_table`, `norris_fits_all.png` and `GRB140206B_lightcurve.png`.
+- GRB140206B stage 2 range "1.1--25" changed to "1.1--23" in the abstract, section 5 (outflow, after `tab:outflow_stage2`) and the conclusions.
+
+**What to check:**
+
+1. Section 5.4: the three sentences render and read correctly. `\grbfourteenzerotwozerosixB` expands.
+2. `fig:norris_fits`, GRB140206B panel: four highlighted pulses (3: TR2, 5: TR3, 6: TR4, 8: TR6), with peak count rate about $9\times10^3$ counts/s (n0+n1, was about $13\times10^3$). The caption still matches the figure.
+3. GRB140206B light-curve figure: top panel peaks near 9000 counts/s.
+4. GRB140206B rows of the two unknown-z $\Gamma_\text{min}$ tables at $z=1$:
+   - Limit A: TR2 138.5, TR3 150.7, TR4 120.3.
+   - Limit B: TR2 102.2, TR3 73.3, TR4 55.9.
+   - The $t_\text{v}$ column: 1.653, 2.297, 2.371 and 20.83 s (TR6, if shown).
+5. `tab:outflow_stage2`, GRB140206B, $z=1$: TR2 22.768, TR3 9.139, TR4 7.614, TR6 8.384. The double daggers are unchanged (T90, TR5, TR6), so "sixteen of the forty-five" still holds.
+6. The range is "1.1--23" in all three places, and no "1.1--25" remains.
+
+**Why:** a miss means the text, tables and figures disagree after the refit.
+
+Status: **PENDING**
