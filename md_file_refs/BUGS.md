@@ -11,7 +11,7 @@ Entries that were fixed later carry the resolution first, then **Original diagno
 <!-- INDEX:BEGIN — generated from the ### headings below; regenerate rather than hand-edit. -->
 ## Index
 
-44 entries: 27 bugs, 16 observations, 1 plan note. **All entries closed, resolved, noted as deliberate (OBS-05, OBS-09) or reverted (BUG-16) except OBS-11 (DEFERRED, user's call).** BUG-23 closed 2026-09-23 (superseded by a structural fix — sum all NaI detectors instead of picking one — applied to all four bursts, not just GRB080916C; see the entry for the full writeup, including the GRB131014A iteration-budget fix and the GRB080916C pulse-drop that came out of re-running all four fits with it). BUG-24 closed 2026-09-26 (GRB140206B's toggle-comment `P0` desynced its normalized/unnormalized comparison twice; replaced with two permanent explicit arrays, `P0`/`Q0`, the latter adopted as definitive). BUG-25 closed 2026-09-26 (`norris_fit.py`'s `tv_mc_summary()` defaulted to a hardcoded literal seed instead of this project's per-script `seed_from_name()` convention; fixed across every affected script in `variability_analysis/`). BUG-26 closed 2026-09-27 (`norris_fit.py`'s `norris_pulse()` could overflow to NaN when a fit's optimizer probed an extreme `tau1/tau2` ratio; fixed by porting the already-validated clipped-exponent form from `experiments/new_three_model/pulse3.py` into all 5 copies).
+46 entries: 29 bugs, 16 observations, 1 plan note. **All entries closed, resolved, noted as deliberate (OBS-05, OBS-09) or reverted (BUG-16) except OBS-11 (DEFERRED, user's call).** BUG-23 closed 2026-09-23 (superseded by a structural fix — sum all NaI detectors instead of picking one — applied to all four bursts, not just GRB080916C; see the entry for the full writeup, including the GRB131014A iteration-budget fix and the GRB080916C pulse-drop that came out of re-running all four fits with it). BUG-24 closed 2026-09-26 (GRB140206B's toggle-comment `P0` desynced its normalized/unnormalized comparison twice; replaced with two permanent explicit arrays, `P0`/`Q0`, the latter adopted as definitive). BUG-25 closed 2026-09-26 (`norris_fit.py`'s `tv_mc_summary()` defaulted to a hardcoded literal seed instead of this project's per-script `seed_from_name()` convention; fixed across every affected script in `variability_analysis/`). BUG-26 closed 2026-09-27 (`norris_fit.py`'s `norris_pulse()` could overflow to NaN when a fit's optimizer probed an extreme `tau1/tau2` ratio; fixed by porting the already-validated clipped-exponent form from `experiments/new_three_model/pulse3.py` into all 5 copies).
 
 **Everything else, in discovery order** (the order below is the order found, not ID order):
 
@@ -60,6 +60,8 @@ Entries that were fixed later carry the resolution first, then **Original diagno
 | `OBS-14` | Section 5.4: Limit A's closed form invalid for some episodes; both limits now solve the full spectrum | FIXED (2026-11-26, including the one broken LAT path) |
 | `OBS-15` | Section 5, second review pass: an inverted band factor, a wrong fluence-method statement, Amati outliers, a missing episode, a caption and three axis labels; missing definitions and citations | FIXED (2026-11-26); two side findings open |
 | `BUG-27` | the four-extra-parameter $\Delta$C-stat threshold was 36.86 instead of the stated $5\sigma$ value 34.56 | FIXED (2026-11-28) |
+| `BUG-28` | the magnetisation bound used durations for two episodes with measured $t_\text{v}$ | FIXED (2026-11-29) |
+| `BUG-29` | `_sbpl_pl_bb_valid` in `grb_calculations.py` has its mask inverted | FIXED (2026-12-11) |
 | `OBS-16` | factual and numerical statements in the paper disagreed with the data or the cited sources (2026-11-27 review, section 1) | FIXED (2026-11-28) |
 
 <!-- INDEX:END -->
@@ -816,3 +818,13 @@ Item-by-item list with the fixes: `REVIEW_FINDINGS.md` section 1. Covered: the G
 **Effect.** $1+\sigma_\text{min}$: TR4 44.0 to 16.3, EX1 38.7 to 18.7; GRB080916C range 19-63 to 16-63; band-limited 17 to 16 of 45; their $kT_\text{max}$ 1-7 to 1-6 keV; duration episodes 5 to 3; GRB080916C sensitivity factors 0.19-0.60 to 0.34-0.56. Other episodes moved by at most 0.44% (shared random stream).
 
 **Verified.** `lorentz_results.csv` and `lorentz_table.tex` byte-identical; TR2 and TR3 of GRB080916C identical; sensitivity scale-1 rows reproduce production (1.8e-14).
+
+### BUG-29 — `_sbpl_pl_bb_valid` in `grb_calculations.py` has its mask inverted — **FIXED, 2026-12-11 (user); no paper number affected**
+
+`ModelResampler._resampler` treats `extra_mask_fn` as returning `True` for *valid* rows (its docstring, and `_sbpl_valid` for SBPL and SBPL+BB, which returns `index1 > -2 and index2 < -2.05`). The mask for SBPL+PL+BB, `_sbpl_pl_bb_valid` (`grb_calculations.py:288-291`), returns `~np.logical_and(s[:, 5] > -2, s[:, 8] < -2.05)`, so it marks the rows that *violate* the condition as valid, against its own comment ("rows where the SBPL physical condition is NOT satisfied are invalid"). Column indices 5 and 8 are correct (`index1_sbpl`, `index2_sbpl` of the 11-column SBPL+PL+BB layout).
+
+**Test (2026-12-11, synthetic model, well inside the condition, $\lambda_1=-1.0$, $\lambda_2=-2.5$, 10% errors):** 96% of the raw draws satisfy the condition; `run_resampler` redraws every satisfying row for all 100 rounds, prints "The number of resampled parameters" 100 times, warns that the maximum number of rounds was reached, and returns draws of which 3% satisfy the condition.
+
+**Effect on the paper: none found.** None of the 26 best-fit models of the four bursts is SBPL+PL+BB (checked 2026-12-11 from `get_all_best_models()`), and `beta_lat_consistency.py`, the only other script that names SBPL+PL+BB, draws no samples. Any future use of SBPL+PL+BB draws would be wrong.
+
+**Fix (user, 2026-12-11).** The `~` is dropped, and the comment in `_sbpl_pl_bb_valid` says the mask is `True` for valid rows. The same synthetic test now converges in 3 rounds with no warning, and every final draw satisfies the condition; a harder case with the best-fit $\lambda_2=-2.02$ (inside the margin band, 42% of raw draws pass) converges in 22 rounds, again with every draw valid. The `SBPL` and `SBPL+BB` resamplers were not touched. No committed CSV names `SBPL_PL_BB`, so no output changes; the test is not kept as a script.

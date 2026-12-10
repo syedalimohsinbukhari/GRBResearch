@@ -60,8 +60,9 @@ FLUX_UPPER_LIMITS = {
 CAPTION_SENTENCES = [
     r"Time-resolved spectral analysis episodes for four Fermi-GBM gamma-ray bursts.",
     r"For each GRB, we show the episode type, time interval relative to trigger, "
-    r"total number of events and high-probability events, characteristic photon "
-    r"energy, arrival time, test statistic (TS), and LAT photon index.",
+    r"total number of events and high-probability events (association probability $P>0.9$), "
+    r"the energy and arrival time of the highest-energy high-probability photon, "
+    r"test statistic (TS), and LAT photon index.",
     r"Time-integrated episodes (\tnty) represent the standard burst duration, "
     r"while time-resolved episodes (TR, and EX) enable spectral evolution studies "
     r"within individual bursts.",

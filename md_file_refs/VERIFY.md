@@ -12,7 +12,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 
 ## Index
 
-36 entries, 8 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-037`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
+37 entries, 9 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-038`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
 
 | ID | Date | Entry | Status | Where |
 |---|---|---|---|---|
@@ -52,6 +52,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 | V-034 | 2026-12-10 | Carried over from V-023, V-025, V-026 and V-027: sections 6 and 7 (current wording) | PENDING | here |
 | V-035 | 2026-12-10 | Size of GRB080916C's redshift uncertainty quoted in section 5 | PENDING | here |
 | V-036 | 2026-12-11 | Appendix header and episode labels, E_iso axis, light-curve, peak-energy and ΔC-stat labels | PENDING | here |
+| V-037 | 2026-12-11 | Unstated cuts and selection rules now stated in sections 4 and 5; LAT table caption | PENDING | here |
 
 ---
 
@@ -370,5 +371,24 @@ Status: **PENDING**
 **Why:** misses mean the figure or table copy in the paper repo is stale.
 
 **Source-checked 2026-12-11** (not visual of the PDF): the four appendix tables, regenerated from `cstat_run_20260906_042217.log`, differ from the committed ones only in the lines listed in item 1 (the unmodified generator reproduced the committed tables byte for byte first); Roman numeral $n$ equals TR$n$ by interval for all four bursts; the Amati and peak-energy CSVs reproduce the committed ones to within 2e-9 (restored, not committed); the regenerated PNGs of items 2 to 5 were opened and show the new labels; a scratch build with the appendix tables enabled gives no errors.
+
+Status: **PENDING**
+
+### V-037 — 2026-12-11 — Unstated cuts and selection rules now stated in sections 4 and 5; LAT table caption
+
+**What changed:** `section-4-joint-analysis-results.tex` (BEST models, two additions), `section-5-data-analysis.tex` (peak-energy paragraph, the draws paragraph of 5.x "bb-fraction", the $\Gamma_\text{min}$ draws sentence, the opacity-condition sentence, the Gao & Zhang regime paragraph) and the caption of the LAT table `tab:burst_table` (`tex_files/generated/lat_info_table.tex`, from `LAT_analysis/csv_to_latex.py`).
+
+**What to check** (rendered PDF):
+1. Section 4, BEST models: after the opening sentence, "Only SAFE models take part: at every step below, a candidate that is not SAFE (section ref) is removed before its C-stat is compared, and MARGINAL models are not eligible either."; at the end of that part, the sentence on the five PL-augmented models (BAND+PL+BB in GRB131014A T90 and EX1; SBPL+PL+BB in GRB231129C T90, EX1, TR2; improvement 28.8--81.4; PL amplitude error 411--751%).
+2. Section 5, peak energy: the new sentence "The other Monte Carlo quantities ... slightly stricter cut, described in" the BB-fraction subsection, with a working reference.
+3. Section 5, BB fraction, after "share the same underlying draws": three sentences on the constraints, the redraw and the margin ($0.05$; 2--8% of draws in GRB080916C TR4, EX1, TR5; none in the other eight SBPL episodes; median $E_p$ within 1%).
+4. Section 5, $\Gamma_\text{min}$ uncertainties: "under the constraints of" the BB-fraction subsection.
+5. Section 5, opacity condition: "highest-energy LAT photon of an episode that is associated with the burst at a probability above $0.9$ in that episode's likelihood analysis, since an insecure association would inflate the bound".
+6. Section 5, Gao & Zhang: after "reported as having no regime", two sentences: regime from the median inputs, draws in that regime only; 290 of 318 combinations have at least 90% of draws in it, lowest 55% (GRB131014A TR1, regime III).
+7. `tab:burst_table` caption: "(association probability $P>0.9$)" and "the energy and arrival time of the highest-energy high-probability photon".
+
+**Why:** these are statements of what the code does that the paper did not make; a miss means a stale copy or a broken reference.
+
+**Source-checked 2026-12-11** (not visual): the constraint list from `build_composite_schema` and `ModelResampler`; the margin fractions from $2\times10^5$ covariance draws of every SBPL best-fit model (strict condition: GRB080916C TR4 0.3%, EX1 1.0%, TR5 0.6% fail; with the margin 1.9%, 9.3%, 2.8%; all other SBPL episodes 0.00%); median $E_p$ of the Amati path (margin) against `peak_energy.csv` (strict) for GRB080916C SBPL episodes differs by 0.01--1.0%; the five rejected extensions and their $\Delta$C-stat from `cstat_run_20260906_042217.log` (thresholds 28.74 against an accepted BB model and 34.56 against a base model, from `compare_models`), their failing parameters from the `.fit` files; the regime fractions from `gao_zhang_inversion.csv` (`regime_fraction`; 28 of 318 rows below 0.9, minimum 0.554); a scratch build gives no errors. The referee's figures for GRB231129C (97.7, 69.6, 61.7) are reproduced exactly as `BAND_PL_BB` against the selected SBPL models, a cross-family comparison; the pipeline only tests the preferred base's own extension (`pl_bb_map` in `working.py`: SBPL to `SBPL_PL_BB`), so the paper uses the same-family values above (81.4, 62.9, 51.5).
 
 Status: **PENDING**

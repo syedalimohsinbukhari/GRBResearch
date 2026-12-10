@@ -153,7 +153,7 @@ All **[A]** unless tagged.
   **Done 2026-12-07:** confirmed, `plot_all_models` draws on `np.logspace(1, 7)` keV (`src/grb_research/grb_calculations.py`) with no wider axis limit; the text now says 10 keV to 10 GeV.
 - [x] `s5:781`, `s6:80`, `s7:28`: "no magnetisation at the pure-fireball $r_0$" holds for the median only (per episode 0.33–1.37).
   **Done 2026-12-07:** confirmed from `gao_zhang_inversion.csv` (`r0_set = project_anchor`, multiplier 1): 13 episodes, $1+\sigma_0 = 0.326$–$1.369$, the same at every assumed $z$. `s5` now says $\sigma_0\approx0$ "for the median episode of the burst", says "pure-fireball radius of that episode" where it meant the episode's own radius, and adds the 0.33–1.37 sentence after the list of thresholds; `s6` and `s7` say the median episode needs no magnetisation (`s6` also gives 0.33–1.37 and "well above" for larger $r_0$).
-- [ ] `s3:105`: GRB140206B light curve and pulse fit also sum detector n3 (the paper names n0 and n1 only).
+- [x] `s3:105`: GRB140206B light curve and pulse fit also sum detector n3 (the paper names n0 and n1 only). **Resolved 2026-12-07/08 (user): n3 dropped, Norris refit on n0+n1, downstream reruns done; ticked 2026-12-11 after checking that `light_curves/GRB140206275/` holds n0, n1 and b0 only.**
   **Checked 2026-12-07:** `light_curves/GRB140206275/` held n0, n1 and n3, and both `light_curves/GRB140206B.py` and `shared_utilities.get_summed_lc` sum every `n*.dat`, while the `.fit` files use NAI_00, NAI_01 and BGO_00 only (built from `glg_tte_n0/n1/b0`); the other three bursts use the same NaI set in both.
   **Provenance checked 2026-12-07: no reason is recorded** for n3 being in the light-curve set or absent from the spectral fits. The `.fit` files were built from `glg_tte_n0/n1/b0` only; `n0.dat`, `n1.dat` and `n3.dat` arrived together in `[main-minor-92]` (2026-09-22, the resync of BUG-23). BUG-23's fix (user, 2026-09-23) was to sum every NaI file in the folder, so n3 entered the Norris sum by that rule, not by a choice of n3; before it, the single-detector fit happened to use n3. n3 supplies about 30% of the summed peak (9056 against 13038 counts/s, `REVIEW_CONSISTENCY.md` B6). **Decision (user, 2026-12-07): keep the original spectral selection, n0, n1 and b0.** `n3.dat` was deleted from `light_curves/GRB140206275/` (recoverable from git, `[main-minor-92]`), so the unchanged code now sums n0 and n1; no paper text changes. **Pending, user:** refit GRB140206B's Norris pulses on n0+n1 (the user runs this fit; the burst is known to be difficult), then rerun everything that reads its t_v: `lorentz_factor.py` (`variability_timescales.csv`), both redshift sweeps, `opacity_validity_check.py`, `norris_fit_plot.py`, `reconcile_tv.py`, stage 2 and its plot and tables, `gamma_comparison_unknown_z_plot.py`, and the light-curve figure (`light_curves/GRB140206B.py`, not in the runner); then check the GRB140206B numbers in the text. Until then, `norris_fit_results_GRB140206B.csv` and everything after it still reflect n0+n1+n3. **Done 2026-12-08.** The n0+n1 refit has 8 pulses: a TR4 shoulder was added, and the long-tail pulse 4 is excluded from photon assignment by a new envelope-pulse rule (user decision, `lorentz_factor.md` §23; `variability_analysis.md`, "GRB140206B n0+n1 refit"). New $t_v$: TR2 1.653, TR3 2.297, TR4 2.371, TR6 20.83 s (were 1.882, 1.022, 3.230, 22.64). At $z=1$, Γ_min changes as follows:
 
@@ -169,18 +169,18 @@ Every listed downstream script has been rerun, plus the light-curve figure. Only
 - [ ] `s5:357-373`: Limit B still depends on the photon through $t_\mathrm{v}$.
 - [x] `s7:20`: "single dominant pulse" is not the applied rule.
 - [x] `s5:670-671`: "offset grows towards $z=7$" holds only against GRB080916C.
-- [ ] Captions: `s6:54` "gold" is red (**[C]** text only, colour from agents); `s5:594` "left/middle/right" for a 2×2 grid (**fixed 2026-11-28**, needs a build check); `s5:197` Amati $E_\mathrm{iso}$ error bars are not drawn; `s3:52-54` LAT panels show only T90-window photons.
+- [ ] Captions: `s6:54` "gold" is red (**fixed**, now "red", V-033); `s5:594` "left/middle/right" for a 2×2 grid (**fixed**, now "top left" etc.; text checked 2026-12-11); `s5:197` Amati $E_\mathrm{iso}$ error bars are not drawn; `s3:52-54` LAT panels show only T90-window photons.
 - [x] `abs:9`, `s7:9`: rest-frame $f_\mathrm{BB}$ lower value 0.07 should be 0.08 (0.0751).
-- [ ] `s5:32`: the extra $\lambda_2 < -2.05$ redraw cut is unstated; `s5:209,350`: so is the LAT probability $>0.9$ photon cut.
+- [x] `s5:32`: the extra $\lambda_2 < -2.05$ redraw cut is unstated; `s5:209,350`: so is the LAT probability $>0.9$ photon cut (2026-12-11, V-037). **Done:** `s5` now lists the draw constraints and the margin (2--8% of draws in GRB080916C TR4, EX1, TR5; none in the other eight SBPL episodes; median $E_p$ changes by at most 1%), and the photon cut is stated at the opacity condition and in the LAT table caption.
 - [x] Fig. peak-energy inset (2026-12-11, V-036): TR6 duration bar is half length (`peak_energy.py:107`; `diff` is already the half-duration, so the extra `/2` is removed).
 - [x] `tab:eiso` and Amati axis (2026-12-11, V-036): "$E^{52}_\mathrm{iso}$ [erg]" should be "$E_\mathrm{iso}$ [$10^{52}$ erg]".
 - [x] `s6:36`: "four orders of magnitude" is a factor of 2300–3700.
 - [ ] Figs. 5–7: legends list entries with no plotted point.
-- [ ] `s5:147`: say why GRB140206B is excluded (TR5 has no $E_\mathrm{iso}$).
+- [x] `s5:147`: say why GRB140206B is excluded (TR5 has no $E_\mathrm{iso}$): already stated since the section 5 review pass (commit `9f32dd3`): TR5 is a PL with no peak energy, so it is absent from the table and the figure (checked 2026-12-11, V-037).
 - [ ] `s3:92`: zenith cut and ROI arithmetic ("~94 at most") to check; see also `BUGS.md` OBS-11.
 - [ ] `s3:33`: promises per-detector time durations that the referenced subsection does not give.
-- [ ] Minimum $\Delta$C-stat selection accepts only SAFE blackbody extensions (`working.py:81-97`); `s4:19-30` does not say so.
-- [ ] Gao & Zhang errors use only draws in the median's regime; unstated.
+- [x] Minimum $\Delta$C-stat selection accepts only SAFE blackbody extensions (`working.py:81-97`); `s4:19-30` does not say so (2026-12-11, V-037). **Done:** `s4` now says only SAFE models are eligible at every step, MARGINAL ones included, and names the five PL+BB extensions this overrides: GRB131014A T90 (36.6) and EX1 (28.8), GRB231129C T90 (81.4), EX1 (51.5), TR2 (62.9), all with a PL amplitude error of 411--751%.
+- [x] Gao & Zhang errors use only draws in the median's regime; unstated (2026-12-11, V-037). **Done:** `s5` states the rule and the fraction (290 of 318 combinations at least 90%; lowest 55%, GRB131014A TR1).
 - [ ] 231129C: listed maximum photon 122.9 MeV against fitted channels to 200 MeV in EX0/TR1; reconcile photon lists.
 - [ ] Repository ID `GRB231129779` differs from the `.fit` data files (`bn231129799`).
   **Checked 2026-12-07:** the correct trigger is **bn231129799**. Every `light_curves/GRB231129779/*.dat` header says `Event: GRB231129799`, and `TRIGTIME` 722977823.115 is 2023-11-29 19:10:18 UTC, day fraction 0.799; the other three bursts' IDs match their trigger times (0.009, 0.215, 0.275). The paper never uses the ID. In `GRBResearchWork` the transposed `231129779` is in the burst folder names, `results.json` and 51 `.py`/`.yaml`/`.md` files. Open: rename everywhere, or keep the folder ID and note the typo in `CLAUDE.md` (user decision).
@@ -205,10 +205,10 @@ Visible spelling and typo items:
 - [x] `s2:11` `\qty{4.35} through` takes "t" as a unit **[C]** (source).
   **Done:** Removed by the redshift rewrite.
 - [x] `s5:123,124,605` missing space after a macro; `s5:153` `E_\text{ iso}`.
-- [ ] `s3:14` polynomial order typeset as angle degrees.
-- [ ] `s1:36` broken 2SBPL sentence; `s4:88` sentence fragment.
-- [ ] `s2:17`; `s3:4,15,33,75,119`; `s4:27,28,52,53,81,104,121`; `s5:76` wording errors (items A8–A23).
-- [ ] `s3:82` Galactic and isotropic template names are swapped; check `v7` against `v07` **[S]**.
+- [x] `s3:14` polynomial order typeset as angle degrees (V-033; text checked against the sources 2026-12-11).
+- [x] `s1:36` broken 2SBPL sentence; `s4:88` sentence fragment (V-033; text checked against the sources 2026-12-11).
+- [x] `s2:17`; `s3:4,15,33,75,119`; `s4:27,28,52,53,81,104,121`; `s5:76` wording errors, items A8–A23 (V-033; text checked against the sources 2026-12-11).
+- [ ] `s3:82` Galactic and isotropic template names: the order is fixed (V-033); still open: check `gll_iem_v7` against `gll_iem_v07` **[S]**.
 - [x] Appendix captions (2026-12-11, V-036) "parenthesis are the uncertainty" (`log_to_latex_parser.py:524`).
 - [x] Light-curve x label (2026-12-11, V-036) (`light_curves/make_lightcurve.py:110`, now "Time since $T_0$ [s]"); $\Delta$C-stat y label (`CFP/gbm_only_refit/gbm_only_refit.py:513`).
 - [ ] `ref.bib:685` Mészáros accents; `ref.bib:1209` GECAM.

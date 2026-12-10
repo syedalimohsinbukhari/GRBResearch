@@ -287,8 +287,9 @@ class ModelResampler:
         # amp_sbpl, e_piv_sbpl, index1_sbpl, e_break_sbpl, break_scale_sbpl, index2_sbpl
         # amp_bb, kT_bb
         def _sbpl_pl_bb_valid(s: NDArray) -> NDArray:
-            # rows where the SBPL physical condition is NOT satisfied are invalid
-            return ~np.logical_and(s[:, 5] > -2, s[:, 8] < -2.05)
+            # True for valid rows, like _sbpl_valid: the SBPL physical condition must be satisfied (BUG-29: this
+            # used to return the negation, which kept the violating rows and redrew the good ones)
+            return np.logical_and(s[:, 5] > -2, s[:, 8] < -2.05)
 
         return self.__runner(samples, extra_mask_fn=_sbpl_pl_bb_valid)
 
