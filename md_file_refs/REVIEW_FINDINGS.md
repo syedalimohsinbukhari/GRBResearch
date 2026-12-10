@@ -165,16 +165,16 @@ All **[A]** unless tagged.
 
 Every listed downstream script has been rerun, plus the light-curve figure. Only GRB140206B rows changed. The paper copies are synced. The stage 2 range changed from 1.1–25 to 1.1–23 in the abstract, section 5 and the conclusions; the section 5.4 rule sentence was added. `VERIFY.md` has the 2026-12-08 entry, PENDING.
 - [ ] Appendix tables: blackbody amplitude unit should be keV$^{-3}$ (`src/grb_research/log_to_latex_parser.py:560`); rows say "Episode I–VI" and indices $\alpha,\beta$ where the text uses TR$n$ and $\lambda_1,\lambda_2$.
-- [ ] `s6:14`: GRB140206B lies within GRB131014A's rest-frame range from the fiducial $z=2$ (from about 1.9), not $z \gtrsim 3$.
+- [x] `s6:14`: GRB140206B lies within GRB131014A's rest-frame range from the fiducial $z=2$ (from about 1.9), not $z \gtrsim 3$.
 - [ ] `s5:357-373`: Limit B still depends on the photon through $t_\mathrm{v}$.
-- [ ] `s7:20`: "single dominant pulse" is not the applied rule.
-- [ ] `s5:670-671`: "offset grows towards $z=7$" holds only against GRB080916C.
+- [x] `s7:20`: "single dominant pulse" is not the applied rule.
+- [x] `s5:670-671`: "offset grows towards $z=7$" holds only against GRB080916C.
 - [ ] Captions: `s6:54` "gold" is red (**[C]** text only, colour from agents); `s5:594` "left/middle/right" for a 2×2 grid (**fixed 2026-11-28**, needs a build check); `s5:197` Amati $E_\mathrm{iso}$ error bars are not drawn; `s3:52-54` LAT panels show only T90-window photons.
-- [ ] `abs:9`, `s7:9`: rest-frame $f_\mathrm{BB}$ lower value 0.07 should be 0.08 (0.0751).
+- [x] `abs:9`, `s7:9`: rest-frame $f_\mathrm{BB}$ lower value 0.07 should be 0.08 (0.0751).
 - [ ] `s5:32`: the extra $\lambda_2 < -2.05$ redraw cut is unstated; `s5:209,350`: so is the LAT probability $>0.9$ photon cut.
 - [ ] Fig. peak-energy inset: TR6 duration bar is half length (`peak_energy.py:107`).
 - [ ] `tab:eiso` and Amati axis: "$E^{52}_\mathrm{iso}$ [erg]" should be "$E_\mathrm{iso}$ [$10^{52}$ erg]".
-- [ ] `s6:36`: "four orders of magnitude" is a factor of 2300–3700.
+- [x] `s6:36`: "four orders of magnitude" is a factor of 2300–3700.
 - [ ] Figs. 5–7: legends list entries with no plotted point.
 - [ ] `s5:147`: say why GRB140206B is excluded (TR5 has no $E_\mathrm{iso}$).
 - [ ] `s3:92`: zenith cut and ROI arithmetic ("~94 at most") to check; see also `BUGS.md` OBS-11.
@@ -204,7 +204,7 @@ Full lists are in `REVIEW_SPELLING.md`; all **[A]** unless tagged.
 Visible spelling and typo items:
 - [x] `s2:11` `\qty{4.35} through` takes "t" as a unit **[C]** (source).
   **Done:** Removed by the redshift rewrite.
-- [ ] `s5:123,124,605` missing space after a macro; `s5:153` `E_\text{ iso}`.
+- [x] `s5:123,124,605` missing space after a macro; `s5:153` `E_\text{ iso}`.
 - [ ] `s3:14` polynomial order typeset as angle degrees.
 - [ ] `s1:36` broken 2SBPL sentence; `s4:88` sentence fragment.
 - [ ] `s2:17`; `s3:4,15,33,75,119`; `s4:27,28,52,53,81,104,121`; `s5:76` wording errors (items A8–A23).

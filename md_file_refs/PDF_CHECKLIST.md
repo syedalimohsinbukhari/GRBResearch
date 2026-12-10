@@ -1,5 +1,7 @@
 # PDF checklist (2026-11-26)
 
+**Status 2026-12-10:** every ticked item is recorded in `VERIFY.md` (V-023 to V-028); the unticked items of "Discussion and conclusions" moved to V-034, and this file is no longer the working list.
+
 Consolidates the six PENDING entries of `VERIFY.md` into one pass, with expectations overtaken by later changes removed.
 Written against `GRBResearchPaper` `9f32dd3`. `VERIFY.md` remains the record; this file is the working list.
 
