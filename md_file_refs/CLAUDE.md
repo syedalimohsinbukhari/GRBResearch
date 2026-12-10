@@ -104,6 +104,8 @@ Running `pdflatex`/`bibtex` and especially `pdftotext | grep` through the Bash t
 
 **Don't log an entry after every individual edit.** Keep editing — through a whole subsection, a whole set of related sentence rewords, a whole multi-file consistency pass — and batch the resulting checks into one `VERIFY.md` entry (or a few, if the edits genuinely touch unrelated claims) once that unit of work is done. Ping the user at that point, not per-edit. The trigger is "a substantial piece of work just landed" or "something crucial needs checking" — a single word fix or a one-line rewording doesn't clear that bar on its own; let it ride until it's part of something worth a ping.
 
+Each `VERIFY.md` entry has an ID of the form `V-XXX` (three digits, next free number, never reused or renumbered), used in its heading: `### V-033 — <date> — <title>`. Add a row for it to the index table at the top of `VERIFY.md` (ID, date, entry, status) and keep that row's status in step with the entry's last `Status:` line. IDs were assigned in date order on 2026-12-10 (V-001 to V-032); new entries go at the bottom of the file and take the next number. Refer to entries by ID (e.g. "V-027 is PENDING") in other documents.
+
 Each `VERIFY.md` entry states:
 - **What changed** — files/sections touched, one line.
 - **What to check** — the exact section/page and the exact string or number expected (or not expected) to appear in the rendered PDF.

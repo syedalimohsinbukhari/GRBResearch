@@ -10,7 +10,48 @@ needs a fix).
 
 ---
 
-### 2026-09-06 — Time-integrated/time-resolved duration table (`table:time-integrated-duration`) automated; one numeric error fixed
+## Index
+
+32 entries, 10 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in this file); the next new entry is `V-033`. Entries below keep their original positions, so the file is not in ID order. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry.
+
+| ID | Date | Entry | Status |
+|---|---|---|---|
+| V-001 | 2026-08-31 | Protassov caveat for ΔC-stat threshold (weakness #4) | CONFIRMED (2026-09-03) |
+| V-002 | 2026-08-31 | Rest-frame f_BB, revised "3-4x" claim, new table/figure (weakness #2) | CONFIRMED (2026-09-04) |
+| V-003 | 2026-08-31 | Synchrotron/multi-break alternative caveat (weakness #3) | CONFIRMED (2026-09-03) |
+| V-004 | 2026-08-31 | Supplementary-PL clarification (weakness #5) | CONFIRMED (2026-09-04) |
+| V-005 | 2026-09-01 | Priority 3 editorial/consistency pass (all 8 items) | CONFIRMED (2026-09-03) |
+| V-006 | 2026-09-01 | GRB080916C-vs-literature paragraph, Amati softening, N=4 overclaiming pass, one citation fix (weaknesses #8, #9, #10) | CONFIRMED (2026-09-03) |
+| V-007 | 2026-09-01 | GRB131014A off-axis-angle robustness write-up (weakness #6) | CONFIRMED (2026-09-04) |
+| V-008 | 2026-09-03 | RNG-seeding paper integration: paragraph, caption seeds, appendix table | CONFIRMED (2026-09-04) |
+| V-009 | 2026-09-04 | Third panel ($r_\mathrm{ph}$ vs $z$) added to Figure 10 (`fig:photospheric`) | CONFIRMED (2026-09-06) |
+| V-010 | 2026-09-04 | r_ph "mild" z-dependence contradiction fixed with explicit z=0.5/z=5 numbers (quick-fixes item 4) | CONFIRMED (2026-09-06) |
+| V-011 | 2026-09-04 | GRB231129C stepwise-selection sensitivity check (quick-fixes item 1) | CONFIRMED (2026-09-06) |
+| V-012 | 2026-09-04 | kT rejection criterion (§4.2) + 2SBPL added to Conclusions future work (quick-fixes items 2, 5) | CONFIRMED (2026-09-06) |
+| V-013 | 2026-09-06 | Time-integrated/time-resolved duration table (`table:time-integrated-duration`) automated; one numeric error fixed | CONFIRMED |
+| V-014 | 2026-09-06 | Amati relation constants (Eq. 4/§5.2) corrected to match Fig. 8 and cited source | CONFIRMED (2026-09-06) |
+| V-015 | 2026-09-06 | Removed per-table wrapper files; main.tex/section-3 now `\input` generated tables directly | CONFIRMED (2026-09-06) |
+| V-016 | 2026-10-01 | Amati caption/prose edit, and Lorentz-factor redshift-sweep tables (`tab:lorentz_unknown_z`, `tab:lorentz_limit_b_unknown_z`) | CONFIRMED (2026-10-02) |
+| V-017 | 2026-10-02 | Line ~221 rewording, and the thermal-vs-limits redshift figure (`fig:gamma_comparison_unknown_z`) | CONFIRMED (2026-10-24) |
+| V-018 | 2026-10-02 | Sweep-table values changed for five episodes (pulse-selection rule now the fitters') | CONFIRMED (2026-10-24) |
+| V-019 | 2026-10-02 | redshift-grid unification (z = 1, 2, 3, 5, 7; curves over 1-7) | CONFIRMED (2026-10-24) |
+| V-020 | 2026-10-24 | Phase 4 narrative re-read of the abstract and sections 5-7: seven rewordings | CONFIRMED (2026-11-24) |
+| V-021 | 2026-10-24 | Phase 6 (outflow composition) stages 1-2: open decisions, nothing in the paper yet | CONFIRMED (2026-11-24) |
+| V-022 | 2026-10-25 | Phase 6 outflow composition drafted into section 5 (subsection 5.7), appendix and registries | CONFIRMED (2026-11-24) |
+| V-023 | 2026-11-25 | f_gamma / Y wording and the pure-fireball r_0 threshold made explicit (section 5.7, 5.7 caveats, section 6) | PENDING |
+| V-024 | 2026-11-26 | Equations added to the outflow composition subsection (section 5.7) | PENDING |
+| V-025 | 2026-11-26 | Equations added to the photospheric radius subsection (section 5.6) | PENDING |
+| V-026 | 2026-11-26 | Blackbody fraction subsection reworked (section 5.5) | PENDING |
+| V-027 | 2026-11-26 | Opacity-limit subsection reworked (section 5.4) | PENDING |
+| V-028 | 2026-11-26 | Section 5, second review pass: corrections, SBPL peak energy, Norris citation, axis labels | PENDING |
+| V-029 | 2026-11-29 | Review findings, section 1: factual and numerical corrections | PENDING |
+| V-030 | 2026-11-29 | Review findings, section 2: stage 2 timescales (BUG-28) | PENDING |
+| V-031 | 2026-12-07 | Review findings, section 5 items 1-3: fitted energy range, SED range, median pure-fireball threshold | PENDING |
+| V-032 | 2026-12-08 | GRB140206B n0+n1 Norris refit: envelope-pulse sentence, regenerated tables and figures, stage 2 range | PENDING |
+
+---
+
+### V-013 — 2026-09-06 — Time-integrated/time-resolved duration table (`table:time-integrated-duration`) automated; one numeric error fixed
 
 **What changed:**
 
@@ -55,7 +96,7 @@ Status: **CONFIRMED**
 
 ---
 
-### 2026-09-06 — Amati relation constants (Eq. 4/§5.2) corrected to match Fig. 8 and cited source
+### V-014 — 2026-09-06 — Amati relation constants (Eq. 4/§5.2) corrected to match Fig. 8 and cited source
 
 **What changed:** `GRBResearchPaper/tex_files/section-5-data-analysis.tex`, the paragraph right after Equation~\ref{eq:
 amati_linear} (§"Amati relationship").
@@ -87,7 +128,7 @@ Status: **CONFIRMED** (2026-09-06, user checked rendered PDF)
 
 ---
 
-### 2026-09-06 — Removed per-table wrapper files; main.tex/section-3 now `\input` generated tables directly
+### V-015 — 2026-09-06 — Removed per-table wrapper files; main.tex/section-3 now `\input` generated tables directly
 
 **What changed:** Pure plumbing, no table content touched.
 
@@ -114,7 +155,7 @@ Status: **CONFIRMED** (2026-09-06, user checked rendered PDF)
 
 ---
 
-### 2026-09-04 — Third panel ($r_\mathrm{ph}$ vs $z$) added to Figure 10 (`fig:photospheric`)
+### V-009 — 2026-09-04 — Third panel ($r_\mathrm{ph}$ vs $z$) added to Figure 10 (`fig:photospheric`)
 
 **What changed:**
 
@@ -156,7 +197,7 @@ Status: **CONFIRMED** (2026-09-06, user checked rendered PDF)
 
 ---
 
-### 2026-09-04 — r_ph "mild" z-dependence contradiction fixed with explicit z=0.5/z=5 numbers (quick-fixes item 4)
+### V-010 — 2026-09-04 — r_ph "mild" z-dependence contradiction fixed with explicit z=0.5/z=5 numbers (quick-fixes item 4)
 
 **What changed:** `section-5-data-analysis.tex`, §5.2 (`subsec:photospheric`):
 
@@ -196,7 +237,7 @@ Status: **CONFIRMED** (2026-09-06, user checked rendered PDF)
 
 ---
 
-### 2026-09-04 — GRB231129C stepwise-selection sensitivity check (quick-fixes item 1)
+### V-011 — 2026-09-04 — GRB231129C stepwise-selection sensitivity check (quick-fixes item 1)
 
 **What changed:**
 
@@ -238,7 +279,7 @@ Status: **CONFIRMED** (2026-09-06, user checked rendered PDF)
 
 ---
 
-### 2026-09-04 — kT rejection criterion (§4.2) + 2SBPL added to Conclusions future work (quick-fixes items 2, 5)
+### V-012 — 2026-09-04 — kT rejection criterion (§4.2) + 2SBPL added to Conclusions future work (quick-fixes items 2, 5)
 
 **What changed:**
 
@@ -275,7 +316,7 @@ Status: **CONFIRMED** (2026-09-06, source read; visual PDF layout not separately
 
 ---
 
-### 2026-09-03 — RNG-seeding paper integration: paragraph, caption seeds, appendix table
+### V-008 — 2026-09-03 — RNG-seeding paper integration: paragraph, caption seeds, appendix table
 
 **What changed:**
 
@@ -329,7 +370,7 @@ Status: **CONFIRMED** (2026-09-04, source + user visual confirmation)
 
 ---
 
-### 2026-08-31 — Protassov caveat for ΔC-stat threshold (weakness #4)
+### V-001 — 2026-08-31 — Protassov caveat for ΔC-stat threshold (weakness #4)
 
 **What changed:** `GRBResearchPaper/tex_files/section-4-joint-analysis-results.tex`, end of §4.2
 (`subsec:best-models`) — two new sentences after the existing ΔC-stat threshold paragraph. New bib entry `Protassov2002`
@@ -350,7 +391,7 @@ Status: **CONFIRMED** (2026-09-03)
 
 ---
 
-### 2026-08-31 — Rest-frame f_BB, revised "3-4x" claim, new table/figure (weakness #2)
+### V-002 — 2026-08-31 — Rest-frame f_BB, revised "3-4x" claim, new table/figure (weakness #2)
 
 **What changed:**
 
@@ -403,7 +444,7 @@ Status: **CONFIRMED** (2026-09-04, source and user visual confirmation — one s
 
 ---
 
-### 2026-08-31 — Synchrotron/multi-break alternative caveat (weakness #3)
+### V-003 — 2026-08-31 — Synchrotron/multi-break alternative caveat (weakness #3)
 
 **What changed:** `GRBResearchPaper/tex_files/section-1-introduction.tex` (new paragraph after the photospheric-evidence
 literature review, before the Amati-relation paragraph); `GRBResearchPaper/tex_files/section-6-discussion.tex` (one new
@@ -431,7 +472,7 @@ Status: **CONFIRMED** (2026-09-03, source + build-artifact check)
 
 ---
 
-### 2026-08-31 — Supplementary-PL clarification (weakness #5)
+### V-004 — 2026-08-31 — Supplementary-PL clarification (weakness #5)
 
 **What changed:** `GRBResearchPaper/tex_files/section-4-joint-analysis-results.tex`, §4 opening paragraph — one
 ambiguous sentence expanded into two: the Fermitools origin of the supplementary power-law term, and the statistical
@@ -466,7 +507,7 @@ paper-text change needed)
 
 ---
 
-### 2026-09-01 — Priority 3 editorial/consistency pass (all 8 items)
+### V-005 — 2026-09-01 — Priority 3 editorial/consistency pass (all 8 items)
 
 **What changed:**
 
@@ -520,7 +561,7 @@ Status: **CONFIRMED** (2026-09-03, source + build-artifact check — no visual-o
 
 ---
 
-### 2026-09-01 — GRB080916C-vs-literature paragraph, Amati softening, N=4 overclaiming pass, one citation fix (weaknesses #8, #9, #10)
+### V-006 — 2026-09-01 — GRB080916C-vs-literature paragraph, Amati softening, N=4 overclaiming pass, one citation fix (weaknesses #8, #9, #10)
 
 **What changed:**
 
@@ -569,7 +610,7 @@ Status: **CONFIRMED** (2026-09-03, source + build-artifact check)
 
 ---
 
-### 2026-09-01 — GRB131014A off-axis-angle robustness write-up (weakness #6)
+### V-007 — 2026-09-01 — GRB131014A off-axis-angle robustness write-up (weakness #6)
 
 **What changed:**
 
@@ -610,7 +651,7 @@ Status: **CONFIRMED** (2026-09-04, source + user visual confirmation)
 
 ---
 
-### 2026-10-01 — Amati caption/prose edit, and Lorentz-factor redshift-sweep tables (`tab:lorentz_unknown_z`, `tab:lorentz_limit_b_unknown_z`)
+### V-016 — 2026-10-01 — Amati caption/prose edit, and Lorentz-factor redshift-sweep tables (`tab:lorentz_unknown_z`, `tab:lorentz_limit_b_unknown_z`)
 
 **What changed** (all in `GRBResearchPaper/tex_files/section-5-data-analysis.tex` unless noted):
 
@@ -644,7 +685,7 @@ Status: **CONFIRMED** (2026-10-02, user reports the paper compiles properly; ite
 
 ---
 
-### 2026-10-02 — Line ~221 rewording, and the thermal-vs-limits redshift figure (`fig:gamma_comparison_unknown_z`)
+### V-017 — 2026-10-02 — Line ~221 rewording, and the thermal-vs-limits redshift figure (`fig:gamma_comparison_unknown_z`)
 
 **What changed:**
 
@@ -679,7 +720,7 @@ Status: **CONFIRMED** (2026-10-24, user visual check of the rendered PDF; stale 
 
 ---
 
-### 2026-10-02 — Sweep-table values changed for five episodes (pulse-selection rule now the fitters')
+### V-018 — 2026-10-02 — Sweep-table values changed for five episodes (pulse-selection rule now the fitters')
 
 **What changed:** `lorentz_factor.py::load_norris_tv()` now selects the pulse with the fitters' photon-to-pulse rule (`lorentz_factor.md` §15). The Limit A / Limit B sweep tables
 (`tab:lorentz_unknown_z`, `tab:lorentz_limit_b_unknown_z`) were regenerated and synced to `tex_files/generated/`; five rows changed (GRB140206B TR4; GRB231129C EX0, TR1, TR2, EX1). GRB080916C's tables are identical.
@@ -698,7 +739,7 @@ Status: **CONFIRMED** (2026-10-24, user visual check of the rendered PDF; stale 
 
 Status: **CONFIRMED** (2026-10-24, user visual check of the rendered PDF; stale items noted in the source-check bullets above)
 
-### 2026-10-02 — redshift-grid unification (z = 1, 2, 3, 5, 7; curves over 1-7)
+### V-019 — 2026-10-02 — redshift-grid unification (z = 1, 2, 3, 5, 7; curves over 1-7)
 
 **What changed:** every no-redshift sweep (Amati, Limit A/B, f_BB, photospheric) now tabulates z = 1, 2, 3, 5, 7 and draws curves over 1 <= z <= 7; section 5 has one consolidated redshift paragraph, other mentions point to `\cref{sec:physics}`. The Lorentz and Amati sweep tables gained a z = 2 column; f_BB, the photospheric and the comparison figures were redrawn.
 
@@ -722,7 +763,7 @@ Status: **CONFIRMED** (2026-10-24, user visual check of the rendered PDF; stale 
 
 ---
 
-### 2026-10-24 — Phase 4 narrative re-read of the abstract and sections 5-7: seven rewordings
+### V-020 — 2026-10-24 — Phase 4 narrative re-read of the abstract and sections 5-7: seven rewordings
 
 **What changed** (`GRBResearchPaper`; no numbers changed, all quoted values re-derived from the CSVs first):
 
@@ -755,7 +796,7 @@ Status: **CONFIRMED** (2026-11-24, user checked rendered PDF; source-checked the
 
 ---
 
-### 2026-10-24 — Phase 6 (outflow composition) stages 1-2: open decisions, nothing in the paper yet
+### V-021 — 2026-10-24 — Phase 6 (outflow composition) stages 1-2: open decisions, nothing in the paper yet
 
 **What changed:** nothing in `GRBResearchPaper`. This entry logs the open decisions from `GRBResearchWork/codes-for-paper/
 outflow_composition/outflow_composition.md` §8, so they are not lost. Stage 1 (`gao_zhang_inversion.py`, main and partner
@@ -810,7 +851,7 @@ Status: **CONFIRMED** (2026-11-24, superseded by the 2026-10-25 entry; source-ch
 
 ---
 
-### 2026-10-25 — Phase 6 outflow composition drafted into section 5 (subsection 5.7), appendix and registries
+### V-022 — 2026-10-25 — Phase 6 outflow composition drafted into section 5 (subsection 5.7), appendix and registries
 
 **What changed** (`GRBResearchPaper`, `GRBResearchWork`; main.tex now `\input`s every section):
 
@@ -856,7 +897,7 @@ Status: **CONFIRMED** (2026-11-24, user checked rendered PDF; source-checked the
 
 ---
 
-### 2026-11-25 — f_gamma / Y wording and the pure-fireball r_0 threshold made explicit (section 5.7, 5.7 caveats, section 6)
+### V-023 — 2026-11-25 — f_gamma / Y wording and the pure-fireball r_0 threshold made explicit (section 5.7, 5.7 caveats, section 6)
 
 **What changed** (`GRBResearchPaper`, `tex_files/`; no number changed):
 
@@ -879,7 +920,7 @@ Status: **PENDING**
 
 ---
 
-### 2026-11-26 — Equations added to the outflow composition subsection (section 5.7)
+### V-024 — 2026-11-26 — Equations added to the outflow composition subsection (section 5.7)
 
 **What changed:** `GRBResearchPaper/tex_files/section-5-data-analysis.tex`, `subsec:outflow-composition` only; no number changed. New numbered equations: `eq:eta_sigma0`, `eq:fth`, `eq:fgamma`, `eq:gz_sigma0`, `eq:sigma0_scaling`, `eq:r0_threshold` (inversion) and `eq:zp_lgamma`, `eq:zp_r0`, `eq:zp_eta_star`, `eq:zp_ktmax`, `eq:zp_suppression`, `eq:zp_bb`, `eq:zp_criterion` (bound), with the surrounding sentences rewritten around them. "at which the inversion returns $\sigma_0=0$" now reads "$\sigma_0\approx0$".
 
@@ -909,7 +950,7 @@ Status: **PENDING**
 
 ---
 
-### 2026-11-26 — Equations added to the photospheric radius subsection (section 5.6)
+### V-025 — 2026-11-26 — Equations added to the photospheric radius subsection (section 5.6)
 
 **What changed:** `GRBResearchPaper/tex_files/section-5-data-analysis.tex`, `subsec:photospheric` only; no number changed. New numbered equations: `eq:peer_radii` ($r_\mathrm{ph}$ and $r_s$), `eq:y_ratio`, `eq:y_scaling`, `eq:z_scaling` (redshift dependence of $\Gamma$, $r_0$, $r_\mathrm{ph}$), `eq:gamma_ratios` and `eq:gamma_ratios_unknown_z` (the ratio ranges, moved from running text into displays). The sentences around them were reworded to fit.
 
@@ -937,7 +978,7 @@ Status: **PENDING**
 
 ---
 
-### 2026-11-26 — Blackbody fraction subsection reworked (section 5.5)
+### V-026 — 2026-11-26 — Blackbody fraction subsection reworked (section 5.5)
 
 **What changed:** `section-5-data-analysis.tex`, `subsec:bb-fraction` (method text, two figure captions, results text); `tex_files/generated/seed_table.tex` (one new row, seed 873328032).
 
@@ -967,7 +1008,7 @@ Status: **PENDING**
 
 ---
 
-### 2026-11-26 — Opacity-limit subsection reworked (section 5.4)
+### V-027 — 2026-11-26 — Opacity-limit subsection reworked (section 5.4)
 
 **What changed:** `section-5-data-analysis.tex`, `sec:lorentz` (text, equations, five subsubsections); caption of `tab:lorentz_combined` (from `generate_lorentz_table_combined.py`).
 
@@ -996,7 +1037,7 @@ Status: **PENDING**
 
 Status: **PENDING**
 
-### 2026-11-26 — Section 5, second review pass: corrections, SBPL peak energy, Norris citation, axis labels
+### V-028 — 2026-11-26 — Section 5, second review pass: corrections, SBPL peak energy, Norris citation, axis labels
 
 **What changed:** `section-5-data-analysis.tex` (5.1-5.4, 5.6, 5.7), `ref.bib` (`Norris2005`), figures `low_index_best__all`, `high_index_best__all`, `amati_relationship`. Details in `BUGS.md` OBS-15.
 
@@ -1021,7 +1062,7 @@ Status: **PENDING**
 
 Status: **PENDING**
 
-### 2026-11-29 — Review findings, section 1: factual and numerical corrections
+### V-029 — 2026-11-29 — Review findings, section 1: factual and numerical corrections
 
 **What changed:** abstract, sections 2, 4, 5, 6, 7, `main.tex`, `ref.bib` (`PeerMR2006` replaced, `GRB231129C_GCNCircular_PROMPTCorbett` added), eight tables in `tex_files/generated/`. Details in `BUGS.md` OBS-16 and BUG-27.
 
@@ -1044,7 +1085,7 @@ Status: **PENDING**
 
 ---
 
-### 2026-11-29 — Review findings, section 2: stage 2 timescales (BUG-28)
+### V-030 — 2026-11-29 — Review findings, section 2: stage 2 timescales (BUG-28)
 
 **What changed:** abstract, sections 5-7, stage 2 table, `fig:norris_fits`.
 
@@ -1062,7 +1103,7 @@ Status: **PENDING**
 
 ---
 
-### 2026-12-07 — Review findings, section 5 items 1-3: fitted energy range, SED range, median pure-fireball threshold
+### V-031 — 2026-12-07 — Review findings, section 5 items 1-3: fitted energy range, SED range, median pure-fireball threshold
 
 **What changed:** abstract, section 3 (opening), section 4 (`fig:butterfly` paragraph), section 5 (outflow composition), section 6, conclusions. No number from the pipeline changed.
 
@@ -1080,7 +1121,7 @@ Status: **PENDING**
 
 ---
 
-### 2026-12-08 — GRB140206B n0+n1 Norris refit: envelope-pulse sentence, regenerated tables and figures, stage 2 range
+### V-032 — 2026-12-08 — GRB140206B n0+n1 Norris refit: envelope-pulse sentence, regenerated tables and figures, stage 2 range
 
 **What changed:**
 - Section 5.4 (variability timescale): three new sentences after "We use the onset on the expectation...". A pulse whose $t_\text{v}$ exceeds the duration of every episode it peaks in takes no part in the assignment; this excludes one pulse, in GRB140206B.
