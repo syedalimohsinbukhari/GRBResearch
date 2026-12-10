@@ -299,6 +299,7 @@ def save_data(
     photon_summary,
     n_pulses,
     seed_number: int,
+    envelope_pulses=frozenset(),
 ):
     """Build the per-(pulse, episode) results table and write it to CSV.
 
@@ -321,6 +322,8 @@ def save_data(
         Number of pulses in the joint fit.
     seed_number :
         Per-script deterministic seed (`grb_research.seed_from_name`) for the MC propagation of `t_v`.
+    envelope_pulses :
+        1-indexed pulses from `get_envelope_pulses()`; flagged in the `is_envelope_pulse` column.
     """
     episode_bounds, _, _energy = grb_bounds[grb_paper_name]()
     e_low, e_high = _energy
@@ -355,6 +358,7 @@ def save_data(
                     "mc_kept_fraction": mc["kept_fraction"],
                     "n_samples": mc["n_samples"],
                     "seed": mc["seed"],
+                    "is_envelope_pulse": (i + 1) in envelope_pulses,
                     "n_lat_photons_assigned": photon_summary[i + 1]["n_photons"],
                     "photon_e_max_MeV": photon_summary[i + 1]["photon_e_max_MeV"],
                     "photon_t_arr_at_e_max_s": photon_summary[i + 1]["photon_t_arr_at_e_max_s"],
@@ -367,14 +371,54 @@ def save_data(
     print(f"wrote {csv_path} ({len(results_df)} rows)")
 
 
-def assign_pulse(t_arr: float, parameters: NDArray, n_pulses: int):
+def get_envelope_pulses(fitter: NorrisFitter, parameters, n_pulses, grb_paper_name, seed_number: int):
+    """Envelope pulses of one burst: those whose `t_v` exceeds the duration of every episode their peak lies in.
+
+    Such a pulse cannot be the variability timescale of any episode it belongs to (an episode's duration is already the
+    upper bound on its `t_v`), and its onset `t_s` -- which the latest-onset rule of `assign_pulse()` ranks by -- is the
+    parameter the fit constrains least.  A pulse whose peak lies in no episode is kept.  User decision 2026-12-08
+    (`lorentz_factor.md` section 23); `lorentz_factor.py` reimplements this in `envelope_pulses()`, from the results
+    CSV and the LAT table's episode durations, and must stay in sync with it.
+
+    Parameters
+    ----------
+    fitter :
+        The converged joint fit, for the MC `t_v` of each pulse.
+    parameters :
+        Fitted parameters reshaped to `(n_pulses, 4)`.
+    n_pulses :
+        Number of pulses.
+    grb_paper_name :
+        The burst's paper name; selects its episode boundaries from `grb_bounds`.
+    seed_number :
+        The same per-script seed `save_data()` is given, so the `t_v` here is the one written to the CSV.
+
+    Returns
+    -------
+    set[int] :
+        1-indexed envelope pulse numbers.
+    """
+    episode_bounds, _, _ = grb_bounds[grb_paper_name]()
+    excluded = set()
+    for i in range(n_pulses):
+        _, ts, tau1, tau2 = parameters[i]
+        tp = t_peak(t_s=ts, tau1=tau1, tau2=tau2)
+        durations = [end - start for start, end in episode_bounds.values() if start <= tp <= end]
+        if not durations:
+            continue
+        t_v = tv_mc_summary(fitter=fitter, pulse_index=i + 1, seed=seed_number)["t_v_s"]
+        if all(t_v > duration for duration in durations):
+            excluded.add(i + 1)
+    return excluded
+
+
+def assign_pulse(t_arr: float, parameters: NDArray, n_pulses: int, excluded_pulses=frozenset()):
     """Assign one photon arrival time to a pulse by temporal proximity: the pulse with the latest onset `t_s <= t_arr`
     among those still active at `t_arr` (own value >= `ACTIVE_THRESHOLD_FRAC` of own peak).
 
     (Not "dominant flux": that earlier rule was replaced -- see variability_analysis.md. `lorentz_factor.py` reimplements
-    this rule in `assigned_pulse()` and must stay in sync with it.  One difference, by design: `lorentz_factor.py`
-    first drops envelope pulses, whose t_v exceeds every episode they lie in (`envelope_pulses()`, user decision
-    2026-12-08). This function does not, so the per-pulse photon counts in the results CSVs include them.)
+    this rule in `assigned_pulse()` and must stay in sync with it, including the exclusion of envelope pulses
+    (`get_envelope_pulses()`, user decision 2026-12-08), which the fitters pass in as `excluded_pulses`.)
 
     Parameters
     ----------
@@ -384,6 +428,8 @@ def assign_pulse(t_arr: float, parameters: NDArray, n_pulses: int):
         Fitted parameters reshaped to `(n_pulses, 4)`.
     n_pulses :
         Number of pulses.
+    excluded_pulses :
+        1-indexed pulses that take no part in the assignment (the envelope pulses).
 
     Returns
     -------
@@ -399,7 +445,7 @@ def assign_pulse(t_arr: float, parameters: NDArray, n_pulses: int):
     candidates = []
     for i, p in enumerate(pulse_params):
         ts = p[1]
-        if ts > t_arr:
+        if (i + 1) in excluded_pulses or ts > t_arr:
             continue
         val = norris_pulse(np.array([t_arr]), p)[0]
         if pulse_peak_values[i] > 0 and (val / pulse_peak_values[i]) >= ACTIVE_THRESHOLD_FRAC:
@@ -407,7 +453,9 @@ def assign_pulse(t_arr: float, parameters: NDArray, n_pulses: int):
     return (max(candidates, key=lambda j: pulse_params[j][1]) + 1) if candidates else None
 
 
-def get_pulse_summary(lat_t_arr: NDArray, parameters: NDArray, n_pulses: int, photon_energy: NDArray):
+def get_pulse_summary(
+    lat_t_arr: NDArray, parameters: NDArray, n_pulses: int, photon_energy: NDArray, excluded_pulses=frozenset()
+):
     """Summarize LAT photons per pulse: count and the highest-energy photon.
 
     Parameters
@@ -420,6 +468,8 @@ def get_pulse_summary(lat_t_arr: NDArray, parameters: NDArray, n_pulses: int, ph
         Number of pulses.
     photon_energy :
         Photon energies in MeV, same order as `lat_t_arr`.
+    excluded_pulses :
+        1-indexed envelope pulses, passed to `assign_pulse()`; they are assigned no photons.
 
     Returns
     -------
@@ -427,7 +477,10 @@ def get_pulse_summary(lat_t_arr: NDArray, parameters: NDArray, n_pulses: int, ph
         Each value has keys `"n_photons"`, `"photon_e_max_MeV"`, and  `"photon_t_arr_at_e_max_s"`
         (the latter two are `None` when no photon is assigned to that pulse).
     """
-    photon_pulse = [assign_pulse(t_arr=t, parameters=parameters, n_pulses=n_pulses) for t in lat_t_arr]
+    photon_pulse = [
+        assign_pulse(t_arr=t, parameters=parameters, n_pulses=n_pulses, excluded_pulses=excluded_pulses)
+        for t in lat_t_arr
+    ]
 
     photon_summary = {}
     for i in range(1, n_pulses + 1):

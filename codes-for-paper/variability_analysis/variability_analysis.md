@@ -1027,7 +1027,7 @@ other rule; GRB080916C's table is unaffected.
 
 With the shoulder modelled, the TR3 spike passes the gate again, and TR4 narrows from 3.33 to 2.37 s. That agrees with B7u's TR4, $2.35\pm0.15$ s.
 
-**The envelope pulse (pulse 4).** This long-tail component appears in every fit and in every Bayesian model. Its onset is not constrained. In three runs with near-identical p0 it started at 12.03, 15.79 and 20.26 s. Under the latest-onset rule, that alone moved the TR2 photon between pulse 3 (1.65 s) and pulse 4 (20.4 s), and in one run also the TR6 photon. User decision (2026-12-08): `lorentz_factor.py` drops a pulse from photon assignment when its $t_v$ exceeds the duration of every episode it lies in (`envelope_pulses()`, `lorentz_factor.md` §23). This excludes only this pulse in the sample. The fitters' own `assign_pulse()` is unchanged, so this CSV still credits pulse 4 with 4 LAT photons.
+**The envelope pulse (pulse 4).** This long-tail component appears in every fit and in every Bayesian model. Its onset is not constrained. In three runs with near-identical p0 it started at 12.03, 15.79 and 20.26 s. Under the latest-onset rule, that alone moved the TR2 photon between pulse 3 (1.65 s) and pulse 4 (20.4 s), and in one run also the TR6 photon. User decision (2026-12-08): `lorentz_factor.py` drops a pulse from photon assignment when its $t_v$ exceeds the duration of every episode it lies in (`envelope_pulses()`, `lorentz_factor.md` §23). This excludes only this pulse in the sample. The fitters apply the same rule since 2026-12-10 (see the section below).
 
 **Comparison** with the committed n0+n1+n3 values: TR2 1.882 → 1.653, TR3 1.022 → 2.30, TR4 3.230 → 2.37, TR6 22.64 → 20.83 s.
 
@@ -1036,3 +1036,10 @@ With the shoulder modelled, the TR3 spike passes the gate again, and TR4 narrows
 - Pulses 1 and 4 end on the $\tau_1$ floor. The covariance is less reliable for a parameter at a bound, so the errors of the neighbouring pulses 3 and 5 may be slightly underestimated.
 - The alternative p0 (pulse 2 $t_s$ 1.5 rather than 0.6) took pulse 4 off the floor. It gave TR2 1.615, TR3 2.39, TR4 2.36 and TR6 21.17 s, all within the errors above, but put a visible kink in the total model at 16 s. The user kept the 0.6 p0.
 
+## Envelope rule adopted in the fitters — **2026-12-10**
+
+**What changed (user decision).** `shared_utilities.py` gained `get_envelope_pulses()`: a pulse is an envelope pulse when its MC $t_v$ exceeds the duration of every episode its peak lies in (a pulse in no episode is kept). `assign_pulse()` and `get_pulse_summary()` take `excluded_pulses`, and each `fitter_GRB*.py` passes the set through. `save_data()` writes an `is_envelope_pulse` column to `norris_fit_results_GRB*.csv`. This is the same rule as `lorentz_factor.py`'s `envelope_pulses()` (`lorentz_factor.md` §23), now implemented in both places; the two must stay in sync.
+
+**Effect.** Only GRB140206B pulse 4 is an envelope pulse; the other three bursts have none, so their photon assignments are unchanged. Of pulse 4's four photons, the 316 MeV photon (49.9 s) goes to pulse 7 (the TR4 shoulder), and the 285, 167 and 195 MeV photons (60.5, 63.4 and 81.6 s) are assigned to no pulse, because no other pulse is above the 1% active threshold there. Pulse 4 now shows 0 photons, pulse 7 one. The envelope sets agree with `lorentz_factor.py`'s for all four bursts, and no limit changes (its inputs do not include these columns).
+
+**Rerun note.** All four fitters were rerun. GRB080916C and GRB140206B reproduced the committed fit parameters and $t_v$ exactly. GRB131014A and GRB231129C reproduced them only to $\le0.15\%$ in $t_v$ (optimizer-level noise on this machine), so their committed CSV values and figures were kept, with the new column added and the photon columns checked identical to the rerun. Rerunning those two fitters here will therefore rewrite their CSVs and figures with changes at that level.

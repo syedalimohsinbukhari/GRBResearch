@@ -742,8 +742,11 @@ No random numbers are drawn, so `lorentz_results.csv` and `lorentz_table.tex` ar
 episode their peak lies in. A pulse whose $t_v$ exceeds the duration of *every* episode it belongs to is an envelope
 pulse (`envelope_pulses()`), and it is dropped before the latest-onset rule is applied. The excluded pulse indices
 are recorded per entry (`NORRIS_TV[...]["envelope_pulses"]`, the `norris_envelope_pulses` column of
-`variability_timescales.csv`). The fitters' own `assign_pulse()` is unchanged, so the photon counts in the
-`norris_fit_results_GRB*.csv` files still include envelope pulses.
+`variability_timescales.csv`). Since 2026-12-10 the fitters apply the same rule (`get_envelope_pulses()` and the
+`excluded_pulses` argument of `assign_pulse()` in `shared_utilities.py`; user decision), so the photon counts in
+`norris_fit_results_GRB*.csv` no longer include envelope pulses, and the CSVs carry an `is_envelope_pulse` column.
+The two implementations give the same set for all four bursts (checked 2026-12-10: pulse 4 of GRB140206B, none
+elsewhere). Nothing in `lorentz_factor.py` reads the photon columns of those CSVs, so no limit changed.
 
 **Why.**
 1. **Consistent with the existing fallback.** `variability_timescale()` already treats an episode's duration as an

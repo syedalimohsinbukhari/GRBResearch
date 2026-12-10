@@ -13,6 +13,7 @@ from shared_utilities import (
     lat_details,
     save_data,
     get_pulse_summary,
+    get_envelope_pulses,
     norris_plotter,
     grb140206B_bounds,
 )
@@ -62,8 +63,16 @@ photon_energy_MeV, photon_t_arr_s = lat_details(
     lat_fit_path=LAT_FITS, t0_met=T0_MET_S, min_photon_energy=PHOTON_E_MIN_MEV
 )
 
+envelope_pulses = get_envelope_pulses(
+    fitter=fitter, parameters=parameters, n_pulses=n_pulses, grb_paper_name=GRB_PAPER_NAME, seed_number=SEED
+)
+
 photon_summary = get_pulse_summary(
-    lat_t_arr=photon_t_arr_s, parameters=parameters, n_pulses=n_pulses, photon_energy=photon_energy_MeV
+    lat_t_arr=photon_t_arr_s,
+    parameters=parameters,
+    n_pulses=n_pulses,
+    photon_energy=photon_energy_MeV,
+    excluded_pulses=envelope_pulses,
 )
 
 save_data(
@@ -75,6 +84,7 @@ save_data(
     photon_summary=photon_summary,
     n_pulses=n_pulses,
     seed_number=SEED,
+    envelope_pulses=envelope_pulses,
 )
 
 SAVE_NAME = f"norris_fitted_{GRB_PAPER_NAME}"
