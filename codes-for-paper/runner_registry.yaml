@@ -176,6 +176,12 @@ scripts:
         note: >-
             Time-integrated/time-resolved duration appendix table (no MC/N_GRID; reads results.json
             interval strings directly, no CSV involved -- included for a complete rebuild)
+    -   path: redshift_uncertainty/redshift_uncertainty_080916c.py
+        note: >-
+            Size of GRB080916C's photometric-redshift uncertainty (z = 4.35 +/- 0.15) in E_iso, rest-frame f_BB, thermal
+            Gamma, r_0, r_ph and both opacity limits, at the best-fit parameters (no MC, no seed); reads the committed
+            amati_relationship, bb_flux_fraction, pe_er_photosphere and lorentz_results*.csv, so it must run after all of
+            them. Quoted in section 5 of the paper; no table or figure
 
 # Deliberately excluded, not forgotten -- the same active / unused / dormant-style transparency as seed_registry.yaml:
 #   variability_analysis/norris..py -- dormant, no caller anywhere in codes-for-paper/.

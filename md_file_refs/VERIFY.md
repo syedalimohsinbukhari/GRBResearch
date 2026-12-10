@@ -12,7 +12,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 
 ## Index
 
-34 entries, 6 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-035`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
+35 entries, 7 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-036`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
 
 | ID | Date | Entry | Status | Where |
 |---|---|---|---|---|
@@ -50,6 +50,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 | V-032 | 2026-12-08 | GRB140206B n0+n1 Norris refit: envelope-pulse sentence, regenerated tables and figures, stage 2 range | PENDING | here |
 | V-033 | 2026-12-10 | Review findings, sections 5-7: wording, number and spelling corrections | PENDING | here |
 | V-034 | 2026-12-10 | Carried over from V-023, V-025, V-026 and V-027: sections 6 and 7 (current wording) | PENDING | here |
+| V-035 | 2026-12-10 | Size of GRB080916C's redshift uncertainty quoted in section 5 | PENDING | here |
 
 ---
 
@@ -335,5 +336,21 @@ Status: **PENDING**
 **Why:** a miss means the discussion or conclusions still carry a pre-rework statement.
 
 **Source-checked 2026-12-10** (not visual): every string above is present in `section-6-discussion.tex` and `section-7-conclusion.tex` as written (radii, $377$--$412$, $1.2$ s and $8.9$ s, the third limitation, $3.0$--$4.9$, $2.1$--$3.3$, $377$--$741$, "$1.8$ to $2.3$", "$3.9$ to $6.6$"), and "same photon" occurs in neither file.
+
+Status: **PENDING**
+
+### V-035 — 2026-12-10 — Size of GRB080916C's redshift uncertainty quoted in section 5
+
+**What changed:** `tex_files/section-5-data-analysis.tex`, the opening paragraph of section 5: four sentences added after "...the redshift uncertainty is not propagated into their errors." The numbers come from the new `codes-for-paper/redshift_uncertainty/redshift_uncertainty_080916c.py` (`redshift_uncertainty_080916c.csv`, method note `redshift_uncertainty.md`).
+
+**What to check** (rendered PDF):
+1. The four sentences follow the redshift sentence and read in order; `\text` subscripts and the macros render.
+2. The shifts read: at most $4.8\%$ for $E_\text{iso}$, $2.4\%$ for the thermal $\Gamma$ and for both opacity limits, $1.5\%$ for $r_0$, $1.2\%$ for $r_\text{ph}$ and the rest-frame $f_\text{BB}$.
+3. The comparison with the statistical errors: well below those of $r_0$, $r_\text{ph}$ and $f_\text{BB}$; comparable to or larger than those of $E_\text{iso}$ ($2$--$8\%$), the thermal $\Gamma$ ($2$--$4\%$) and the opacity limits ($0.4$--$6\%$).
+4. The last sentence gives at most $0.23\%$ for the thermal $\Gamma$ over either limit.
+
+**Why:** a miss means the sentences are missing or an expression is broken.
+
+**Source-checked 2026-12-10** (not visual): every number was recomputed from `redshift_uncertainty_080916c.csv`; at $z=4.35$ the script reproduces the committed Limit A and B values exactly and the other quantities to within 4.9% of the committed medians (best-fit value against a median); two runs give a byte-identical CSV; a scratch build of the sources has no errors.
 
 Status: **PENDING**

@@ -798,13 +798,13 @@ Found while auditing the folder in response to a direct question ("do we have se
 
 **Verified.** `working.py` run in a scratch folder with the new value: all 300 model statuses (31 BEST, including the GBM-only set) are identical to the committed `results.json`. The one comparison between the two values, GRB080916C EX0 Band+PL+BB (35.46), is UNSAFE.
 
-### OBS-16 — factual and numerical statements disagreed with the data or the sources (review of 2026-11-27, section 1) — **FIXED 2026-11-28; redshift uncertainty open**
+### OBS-16 — factual and numerical statements disagreed with the data or the sources (review of 2026-11-27, section 1) — **FIXED 2026-11-28; redshift uncertainty sized 2026-12-10**
 
 Item-by-item list with the fixes: `REVIEW_FINDINGS.md` section 1. Covered: the GRB080916C redshift is photometric; the Guiriec et al. (2015) comparison; opacity-ratio ranges; the GRB080916C $T_{90}$ peak energy; where the thermal component is detected; the Band+BB sensitivity sentence; a self-contradicting magnetisation sentence; the `PeerMR2006` entry; the PROMPT citation.
 
 **Code and data.** `z_source` for GRB080916C is now `photometric` in the compute scripts and CSVs. Unmeasured redshifts keep their old labels, which differ by folder: `swept` in `bb_fraction/` and `photospheric_radius/`, `assumed` in `outflow_composition/`. A first pass tested for `assumed` everywhere and broke the four blackbody-fraction and photosphere tables; caught from the table diff and fixed before syncing to the paper. Besides the label, the regenerated `pe_er_photosphere.csv` and `tv_sensitivity_stage2.csv` differ from the committed files by round-off (at most $3\times10^{-10}$ relative); the other four CSVs differ in the label only. Regenerated figures are unchanged, so the committed files were kept.
 
-**Open.** The $\pm0.15$ redshift uncertainty is not propagated (section 5 says so).
+**Redshift uncertainty (2026-12-10).** The $\pm0.15$ is still not propagated into any error bar, but its size is now measured and quoted in section 5: `codes-for-paper/redshift_uncertainty/redshift_uncertainty_080916c.py` (method note `redshift_uncertainty.md`, check `V-035`). Shifts at $z=4.20$ and $4.50$: $E_\mathrm{iso}$ up to 4.8%, thermal $\Gamma$ and both opacity limits about 2.4%, $r_0$ 1.5%, $r_\mathrm{ph}$ and rest-frame $f_\mathrm{BB}$ about 1%. They are below the statistical errors for $r_0$, $r_\mathrm{ph}$ and $f_\mathrm{BB}$ and not for $E_\mathrm{iso}$, the thermal $\Gamma$ and the opacity limits; the thermal-to-limit ratio moves by at most 0.23%.
 
 
 ### BUG-28 — the magnetisation bound used durations for two episodes with measured $t_\text{v}$ — **FIXED, 2026-11-29**

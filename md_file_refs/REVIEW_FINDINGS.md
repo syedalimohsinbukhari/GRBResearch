@@ -6,7 +6,7 @@ The reviews themselves changed nothing.
 **Progress, updated 2026-11-29:** `[x]` means the change is in the working tree (nothing committed) and was checked against the sources.
 The rendered-PDF check of these changes is still pending in `VERIFY.md`.
 `[ ]` means not done.
-Section 1 is done apart from the redshift uncertainty, and section 2 is done; one item in section 7 is also done.
+Sections 1 and 2 are done; some items of sections 5 and 7 are also done.
 *2026-12-07:* section 3 is closed by user decision (the `gtlike` comparison is withdrawn, no refit); the joint-fit LAT-residual check is logged there as deferred.
 Line numbers below are from before the edits.
 
@@ -39,9 +39,9 @@ Strengths: full fit tables with C-stat/DOF, consistent Monte Carlo errors and se
 - [x] **[C]** The redshift of GRB080916C is **photometric**, $z = 4.35 \pm 0.15$ ([Greiner et al. 2009](https://arxiv.org/abs/0902.0761), abstract checked by web search).
   Called spectroscopic at `s2:11`, `abs:11`, `s5:12,196,478`, and in generated captions and CSV `z_source` values.
   **Done:** Wording fixed in the abstract, sections 2 and 5–7, the generated captions and the CSV labels (also at `s5:479,819` and `s6:12`, which this list missed). The uncertainty is the separate item below.
-- [ ] Redshift uncertainty ($\pm0.15$) is not propagated; `s5` now says so, without numbers.
+- [x] Redshift uncertainty ($\pm0.15$) is not propagated; `s5` now says so, and (2026-12-10, user chose to quote the size) gives the size.
   Estimate from scaling relations at best-fit values (not a pipeline output): $E_\mathrm{iso}$ about 5%, thermal $\Gamma$ and Limit A about 2.4%, $r_0$ 1.5%, $r_\mathrm{ph}$ and rest-frame $f_\mathrm{BB}$ about 1%.
-  Open choice: quote these in the paper through a script, or leave the statement as it is.
+  **Done 2026-12-10:** `codes-for-paper/redshift_uncertainty/redshift_uncertainty_080916c.py` evaluates each quantity at the best-fit parameters for $z=4.20$ and $4.50$ with the pipeline's own functions (no Monte Carlo). Shifts: $E_\mathrm{iso}$ 4.2-4.8%, thermal $\Gamma$ 2.4%, Limits A and B 2.2-2.4%, $r_0$ 1.5%, $r_\mathrm{ph}$ 0.9%, rest-frame $f_\mathrm{BB}$ 0.9-1.2%; thermal $\Gamma$ over a limit at most 0.23%. The estimate above holds, but the shifts are not below the statistical errors for $E_\mathrm{iso}$, the thermal $\Gamma$ and the opacity limits (errors as small as 0.4% for Limit A), so the paper states both (`s5`, opening paragraph; V-035).
 - [x] `tv_sensitivity_stage2.csv` regenerated; apart from the label it differs from the committed file by round-off only (at most $9\times10^{-11}$ relative).
 - [x] **[C]** `s6:22` misreports [Guiriec et al. 2015](https://arxiv.org/abs/1501.07028) (ApJ 807, 148) as finding only a weak preference for a blackbody, confined to early episodes.
   The arXiv text identifies a subdominant blackbody throughout the prompt phase.
@@ -249,7 +249,7 @@ Visible spelling and typo items:
 ## Suggested order
 
 1. Finish `PDF_CHECKLIST.md`.
-2. Apply section 1 (done except the redshift uncertainty).
+2. ~~Apply section 1.~~ Done 2026-12-10, including the size of the redshift uncertainty (`V-035`).
 3. Decide section 2 and rerun stage 2.
 4. ~~Decide section 3 before polishing the discussion, since refitting could change the selected models and everything downstream.~~ Closed 2026-12-07, no refit; the LAT-residual check is deferred (section 3).
 5. Work through sections 4–6.
