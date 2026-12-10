@@ -64,7 +64,7 @@ def csv_to_latex_table(csv_path="amati_relationship_unknown_z.csv",
     latex_lines.append("        \\toprule")
     latex_lines.append(
         "        Model & Episode & $E_{\\mathrm{p}}$ [MeV] & "
-        "\\multicolumn{5}{c}{$E^{52}_{\\mathrm{iso}}$ [erg]} \\\\"
+        "\\multicolumn{5}{c}{$E_{\\mathrm{iso}}$ [$10^{52}$ erg]} \\\\"
     )
     latex_lines.append(
         "         & & & $z=1$ & $z=2$ & $z=3$ & $z=5$ & $z=7$ \\\\"

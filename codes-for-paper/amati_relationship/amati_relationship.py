@@ -247,7 +247,7 @@ for a in ax[2:]:
     a.set_xlabel(r"$E_{i,\mathrm{peak}}$ [MeV]", fontsize=LABEL_FONT_SIZE)
     # a.tick_params(axis="both")
 for a in ax[::2]:
-    a.set_ylabel(r"$E_\mathrm{iso}^{52}$ [erg]", fontsize=LABEL_FONT_SIZE)
+    a.set_ylabel(r"$E_\mathrm{iso}$ [$10^{52}$ erg]", fontsize=LABEL_FONT_SIZE)
 #     a.tick_params(axis="both")
 
 save_fig(f, "amati_relationship")

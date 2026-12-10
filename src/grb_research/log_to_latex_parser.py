@@ -220,25 +220,13 @@ class LogParser:
                 episode_name = f"Episode EX--{ep_suffix}"
         elif ep_suffix in ["X", "Y", "Z"]:
             # X, Y, Z are sub-episodes, treat as regular episodes
-            roman = self._to_roman(int(ep_num))
-            episode_name = f"Episode {roman}-{ep_suffix}"
+            episode_name = f"Episode TR{int(ep_num)}-{ep_suffix}"
         else:
-            # Convert to Roman numerals for regular episodes
-            roman = self._to_roman(int(ep_num))
-            episode_name = f"Episode {roman}"
+            # Regular episodes carry the paper's TR<n> label (directory number n; checked against the interval
+            # bounds of all four paper bursts, 2026-12-10), not the Roman numeral the tables used to show.
+            episode_name = f"Episode TR{int(ep_num)}"
 
         return episode_name, (start_time, end_time)
-
-    def _to_roman(self, num: int) -> str:
-        """Convert integer to a Roman numeral."""
-        val_to_roman = [(10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
-        result = []
-        for value, numeral in val_to_roman:
-            count = num // value
-            if count:
-                result.append(numeral * count)
-                num -= value * count
-        return "".join(result)
 
     def _extract_safe_models(self, block_content: str, type_: str) -> List[str]:
         """Extract the list of SAFE models from the block content.
@@ -521,7 +509,7 @@ class LaTeXTableGenerator:
         lines.append(
             f"         Fitted parameters for time-integrated and time-resolved spectral analysis of {display_name}."
         )
-        lines.append("         The values in parenthesis are the uncertainty in the measured parameter.")
+        lines.append("         The values in parentheses are the uncertainties in the measured parameters.")
         lines.append("         The BEST models are highlighted with a light gray strip.")
         lines.append(
             "         The marked parameters in red indicate the values that are just beyond the error "
@@ -542,7 +530,7 @@ class LaTeXTableGenerator:
 
         # Column headers
         lines.append("     \\multicolumn{1}{c}{\\multirow{2}{*}{}} &")
-        lines.append("     \\multicolumn{4}{c}{\\sbpl/\\band/\\cpl} &")
+        lines.append("     \\multicolumn{4}{c}{\\band/\\cpl/\\sbpl} &")
         lines.append("     &")
         lines.append("     \\multicolumn{2}{c}{\\pl} &")
         lines.append("     &")
@@ -550,14 +538,18 @@ class LaTeXTableGenerator:
         lines.append("     &")
         lines.append("     \\multirow{4}{*}{C-Stat/DOF} \\\\ \\cline{2-5} \\cline{7-8} \\cline{10-11}")
         lines.append("     \\multicolumn{1}{c}{} & \\twoRs{Amplitude [$\\times10^{-3}$]}{\\,[\\si{\\phcmskev}]} &")
-        lines.append("     $\\alpha$ &")
-        lines.append("     $\\beta$ &")
-        lines.append("     \\twoRs{Break/Peak Energy}{\\,[keV]} &")
+        lines.append("     $\\alpha$\\,/\\,$\\lambda_1$ &")
+        lines.append("     $\\beta$\\,/\\,$\\lambda_2$ &")
+        lines.append("     \\twoRs{Peak/Break Energy}{\\,[keV]} &")
         lines.append("     &")
         lines.append("     \\twoRs{Amplitude [$\\times10^{-3}$]}{\\,[\\si{\\phcmskev}]} &")
         lines.append("     $\\alpha$ &")
         lines.append("     &")
-        lines.append("     \\twoRs{Amplitude [$\\times10^{-6}$]}{\\,[\\si{\\phcmskev}]} &")
+        # The blackbody amplitude A in A E^2 / (exp(E/kT) - 1) carries ph cm^-2 s^-1 keV^-3, not keV^-1 like the others.
+        lines.append(
+            "     \\twoRs{Amplitude [$\\times10^{-6}$]}{\\,[\\si{\\ph\\per\\centi\\meter\\squared\\per\\second"
+            + "\\per\\kilo\\electronvolt\\cubed}]} &"
+        )
         lines.append("     \\twoRs{kT}{\\,[keV]} &")
         lines.append("     & \\\\")
         lines.append("    \\midrule")

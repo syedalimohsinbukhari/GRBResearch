@@ -12,7 +12,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 
 ## Index
 
-35 entries, 7 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-036`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
+36 entries, 8 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-037`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
 
 | ID | Date | Entry | Status | Where |
 |---|---|---|---|---|
@@ -51,6 +51,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 | V-033 | 2026-12-10 | Review findings, sections 5-7: wording, number and spelling corrections | PENDING | here |
 | V-034 | 2026-12-10 | Carried over from V-023, V-025, V-026 and V-027: sections 6 and 7 (current wording) | PENDING | here |
 | V-035 | 2026-12-10 | Size of GRB080916C's redshift uncertainty quoted in section 5 | PENDING | here |
+| V-036 | 2026-12-11 | Appendix header and episode labels, E_iso axis, light-curve, peak-energy and ΔC-stat labels | PENDING | here |
 
 ---
 
@@ -352,5 +353,22 @@ Status: **PENDING**
 **Why:** a miss means the sentences are missing or an expression is broken.
 
 **Source-checked 2026-12-10** (not visual): every number was recomputed from `redshift_uncertainty_080916c.csv`; at $z=4.35$ the script reproduces the committed Limit A and B values exactly and the other quantities to within 4.9% of the committed medians (best-fit value against a median); two runs give a byte-identical CSV; a scratch build of the sources has no errors.
+
+Status: **PENDING**
+
+### V-036 — 2026-12-11 — Appendix header and episode labels, E_iso axis, light-curve, peak-energy and ΔC-stat labels
+
+**What changed** (generators in `GRBResearchWork`; outputs synced to `GRBResearchPaper`): `REVIEW_FINDINGS.md` section 5 items on labels and units.
+
+**What to check** (rendered PDF):
+1. Appendix B tables (`appendices/table_{080916C,131014A,140206B,231129C}_large.tex`; `main.tex` has them commented out, so enable them to see this): the caption says "values in parentheses are the uncertainties in the measured parameters" (no sentence about $\lambda_1$, $\lambda_2$; section 5 defines them); the group heading reads "BAND/CPL/SBPL" (was SBPL/BAND/CPL), and the fourth column heading "Peak/Break Energy" (was Break/Peak); the shared index columns read "$\alpha$ / $\lambda_1$" and "$\beta$ / $\lambda_2$"; the blackbody amplitude column reads $\times10^{-6}$ with unit ph cm$^{-2}$ s$^{-1}$ keV$^{-3}$; the episode rows read "Episode TR1" to "TR6" (and EX0, EX1, "Time integrated" as before), with the same time ranges as before.
+2. `tab:eiso` and the Amati figure (and the three-redshift Amati table): the $E_\text{iso}$ label reads "$E_\text{iso}$ [$10^{52}$ erg]".
+3. Peak-energy figure, GRB140206B inset: the TR6 horizontal bar spans the whole interval, 100 to 154 s.
+4. Light-curve figures (all four): the x label reads "Time since $T_0$ [s]".
+5. $\Delta C$-stat figure: the y label reads "$\Delta C$-stat (BASE $\to$ BASE+BB)" with a hyphen, not a minus sign.
+
+**Why:** misses mean the figure or table copy in the paper repo is stale.
+
+**Source-checked 2026-12-11** (not visual of the PDF): the four appendix tables, regenerated from `cstat_run_20260906_042217.log`, differ from the committed ones only in the lines listed in item 1 (the unmodified generator reproduced the committed tables byte for byte first); Roman numeral $n$ equals TR$n$ by interval for all four bursts; the Amati and peak-energy CSVs reproduce the committed ones to within 2e-9 (restored, not committed); the regenerated PNGs of items 2 to 5 were opened and show the new labels; a scratch build with the appendix tables enabled gives no errors.
 
 Status: **PENDING**

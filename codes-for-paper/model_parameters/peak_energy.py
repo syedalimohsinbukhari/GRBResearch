@@ -104,7 +104,7 @@ axins = ax[2].inset_axes([100, 1500, 55, 1300], transform=ax[2].transData)
 axins.errorbar(
     panel_140206.midpoint[-1:],
     values_140206[-1:],
-    xerr=panel_140206.diff[-1:] / 2,
+    xerr=panel_140206.diff[-1:],  # diff is already the half-duration
     yerr=[errors_lo_140206[-1:], errors_hi_140206[-1:]],
     fmt=panel_140206.markers[-1],
     capsize=5,

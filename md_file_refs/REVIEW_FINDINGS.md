@@ -164,7 +164,7 @@ All **[A]** unless tagged.
 | TR4 | +4.6% | +5.9% |
 
 Every listed downstream script has been rerun, plus the light-curve figure. Only GRB140206B rows changed. The paper copies are synced. The stage 2 range changed from 1.1–25 to 1.1–23 in the abstract, section 5 and the conclusions; the section 5.4 rule sentence was added. `VERIFY.md` has the 2026-12-08 entry, PENDING.
-- [ ] Appendix tables: blackbody amplitude unit should be keV$^{-3}$ (`src/grb_research/log_to_latex_parser.py:560`); rows say "Episode I–VI" and indices $\alpha,\beta$ where the text uses TR$n$ and $\lambda_1,\lambda_2$.
+- [x] Appendix tables (2026-12-11, V-036): blackbody amplitude unit should be keV$^{-3}$ (`src/grb_research/log_to_latex_parser.py:560`); rows say "Episode I–VI" and indices $\alpha,\beta$ where the text uses TR$n$ and $\lambda_1,\lambda_2$. **Done:** rows now read "Episode TR$n$" (Roman $n$ = TR$n$ checked by interval for all four bursts); the shared index columns read $\alpha/\lambda_1$ and $\beta/\lambda_2$ the group heading is ordered BAND/CPL/SBPL (no caption sentence, by the user's choice; $\lambda_1,\lambda_2$ are defined in section 5).
 - [x] `s6:14`: GRB140206B lies within GRB131014A's rest-frame range from the fiducial $z=2$ (from about 1.9), not $z \gtrsim 3$.
 - [ ] `s5:357-373`: Limit B still depends on the photon through $t_\mathrm{v}$.
 - [x] `s7:20`: "single dominant pulse" is not the applied rule.
@@ -172,8 +172,8 @@ Every listed downstream script has been rerun, plus the light-curve figure. Only
 - [ ] Captions: `s6:54` "gold" is red (**[C]** text only, colour from agents); `s5:594` "left/middle/right" for a 2×2 grid (**fixed 2026-11-28**, needs a build check); `s5:197` Amati $E_\mathrm{iso}$ error bars are not drawn; `s3:52-54` LAT panels show only T90-window photons.
 - [x] `abs:9`, `s7:9`: rest-frame $f_\mathrm{BB}$ lower value 0.07 should be 0.08 (0.0751).
 - [ ] `s5:32`: the extra $\lambda_2 < -2.05$ redraw cut is unstated; `s5:209,350`: so is the LAT probability $>0.9$ photon cut.
-- [ ] Fig. peak-energy inset: TR6 duration bar is half length (`peak_energy.py:107`).
-- [ ] `tab:eiso` and Amati axis: "$E^{52}_\mathrm{iso}$ [erg]" should be "$E_\mathrm{iso}$ [$10^{52}$ erg]".
+- [x] Fig. peak-energy inset (2026-12-11, V-036): TR6 duration bar is half length (`peak_energy.py:107`; `diff` is already the half-duration, so the extra `/2` is removed).
+- [x] `tab:eiso` and Amati axis (2026-12-11, V-036): "$E^{52}_\mathrm{iso}$ [erg]" should be "$E_\mathrm{iso}$ [$10^{52}$ erg]".
 - [x] `s6:36`: "four orders of magnitude" is a factor of 2300–3700.
 - [ ] Figs. 5–7: legends list entries with no plotted point.
 - [ ] `s5:147`: say why GRB140206B is excluded (TR5 has no $E_\mathrm{iso}$).
@@ -209,8 +209,8 @@ Visible spelling and typo items:
 - [ ] `s1:36` broken 2SBPL sentence; `s4:88` sentence fragment.
 - [ ] `s2:17`; `s3:4,15,33,75,119`; `s4:27,28,52,53,81,104,121`; `s5:76` wording errors (items A8–A23).
 - [ ] `s3:82` Galactic and isotropic template names are swapped; check `v7` against `v07` **[S]**.
-- [ ] Appendix captions "parenthesis are the uncertainty" (`log_to_latex_parser.py:524`).
-- [ ] Light-curve x label (`light_curves/make_lightcurve.py:110`); $\Delta$C-stat y label (`CFP/gbm_only_refit/gbm_only_refit.py:513`).
+- [x] Appendix captions (2026-12-11, V-036) "parenthesis are the uncertainty" (`log_to_latex_parser.py:524`).
+- [x] Light-curve x label (2026-12-11, V-036) (`light_curves/make_lightcurve.py:110`, now "Time since $T_0$ [s]"); $\Delta$C-stat y label (`CFP/gbm_only_refit/gbm_only_refit.py:513`).
 - [ ] `ref.bib:685` Mészáros accents; `ref.bib:1209` GECAM.
 - [ ] Source-only and doubtful items A31–A37.
 - [ ] Section B: American spelling dominates ("magnetisation" appears 20 times); 12 British/American rows and 48 other consistency items.

@@ -510,7 +510,7 @@ def make_delta_cstat_plot(df, episode_markers, path_stub="gbm_only_refit_delta_c
     ax.set_xticks(x)
     _ff = lambda x: x.replace("_", "+")
     ax.set_xticklabels([f"{row['episode']}\n({_ff(row['model_name_joint'])})" for _, row in plotted.iterrows()])
-    ax.set_ylabel(r"$\Delta C\mathrm{-stat}$ (BASE $\to$ BASE+BB)", fontsize=LABEL_FONT_SIZE)
+    ax.set_ylabel(r"$\Delta C$-stat (BASE $\to$ BASE+BB)", fontsize=LABEL_FONT_SIZE)
     ax.tick_params(labelsize=TICK_FONT_SIZE)
 
     fit_handles = [

@@ -120,7 +120,7 @@ def csv_to_latex_table(csv_path="amati_relationship.csv", output_path="amati_rel
     latex_lines.append("    \\begin{tabular}{lccc}")
     latex_lines.append("        \\toprule")
     latex_lines.append(
-        "        Model & Episode & " "$E_{i,\\mathrm{peak}}$ [MeV] & $E^{52}_{\\mathrm{iso}}$ [erg] \\\\"
+        "        Model & Episode & " "$E_{i,\\mathrm{peak}}$ [MeV] & $E_{\\mathrm{iso}}$ [$10^{52}$ erg] \\\\"
     )
     latex_lines.append("        \\midrule")
 

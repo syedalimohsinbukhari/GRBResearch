@@ -107,7 +107,7 @@ def make_lightcurves(
     else:
         [i.set_ylabel("Counts/s") for i in ax]
 
-    ax[-1].set_xlabel("Time since trigger " + r"[T$_0$]")
+    ax[-1].set_xlabel(r"Time since $T_0$ [s]")
     [i.legend(loc=1, frameon=False) for i in ax]
     f.tight_layout()
 
