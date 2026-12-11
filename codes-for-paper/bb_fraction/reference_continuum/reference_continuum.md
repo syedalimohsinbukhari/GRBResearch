@@ -29,6 +29,8 @@ Where an episode is detected under a base, $f_\text{BB}$ is drawn by Monte Carlo
 
 Outputs: `reference_continuum_cstat.csv` (episode × base, with `base_cstat_above_best_base`, how much worse the base continuum fits than the best eligible base), `..._flips.csv`, `..._fbb.csv`.
 
+Figure: `reference_continuum_plot.py` reads the two CSVs (no Monte Carlo, no seed) and writes `reference_continuum_fbb.png/.pdf`: observer-frame $f_\text{BB}$ per episode and base, one panel per burst, marker = base (CPL faint), black ring = base selected in the paper, grey band = detection differs between Band and SBPL. The legend is shared and grey because colour is the burst (named in the panel title). Episodes without a marker have no detection under any base. Checked by eye against the CSV on 2026-12-11 (selected-base markers and the four grey episodes match).
+
 ## 3. Decisions and who made them
 
 | Decision | By | Rejected alternative |
