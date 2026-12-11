@@ -75,9 +75,31 @@ All other episodes give the same verdict under Band and SBPL.
 - GRB231129C: the Band base lowers $f_\text{BB}$ by $4.1\sigma$ (T90, 0.142 against 0.227), $2.2\sigma$ (TR1) and $1.5\sigma$ (EX0), reproducing V-011.
 - Compared at the *same* base, GRB231129C stays above GRB131014A with no overlap, for Band against Band (0.142–0.195 against 0.072–0.116) and for SBPL against SBPL (0.206–0.247 against 0.092–0.127). The paper's ratios mix bases (each burst's selected base).
 
+## 6b. Matched-base thermal-fraction ratio (`matched_base_ratios.py`, 2026-12-11)
+
+The paper's $\rho$ and $\rho_\text{rest}$ (`eq:fbb_ratio`: GRB231129C over GRB080916C, minimum over maximum and maximum over minimum of the episode medians) put each burst on its own selected base. Here both bursts use the same base. The "selected" row reproduces the paper (3.01–4.92 and 2.12–3.32 against the quoted 3.0–4.9 and 2.1–3.3), which checks the script and this experiment's own Monte Carlo stream.
+
+| Base | Episodes | $\rho$ (observer) | $\rho_\text{rest}$ |
+|---|---|---|---|
+| each burst's selected base (paper) | T90, EX0, TR1 | 3.0–4.9 | 2.1–3.3 |
+| SBPL | T90, EX0, TR1 | 3.0–4.35 | 2.1–3.0 |
+| BAND, paper's episodes only | T90, EX0, TR1 | 2.0–3.9 | 1.4–2.6 |
+| BAND, every detection | adds GRB080916C TR3 | 1.3–3.9 | 0.97–2.6 |
+| CPL (bracketing), paper's episodes only | GRB231129C T90, EX0; GRB080916C EX0 | 2.6–3.1 | 1.9–2.3 |
+
+Same episode in both bursts, paired (all bases, all episodes with both detected): $\rho=2.0$–4.4, $\rho_\text{rest}=1.4$–3.0; Band gives the lowest values (T90: 2.04 and 1.40).
+
+- The ranking (ratio above one) survives matching in the observer frame under every base and in the rest frame whenever the comparison is restricted to the episodes the paper treats as thermal.
+- The multiplier does not: with Band for both bursts the lower end falls from 3.0 to 2.0 (observer) and from 2.1 to 1.4 (rest). With SBPL for both only the upper end moves (4.9 to 4.35, 3.3 to 3.0). The paper's range is therefore the envelope of a mixed-base comparison, not a base-independent number.
+- The only case with $\rho_\text{rest}<1$ (0.97) uses the hypothetical GRB080916C TR3 detection under a base that fits 14.8 C-stat units worse than the selected one; it is a consequence of that detection, not of matching the base.
+- The CPL row has too few episodes to say anything (one GRB080916C episode).
+- Medians only, as in the paper; the Monte Carlo errors are not propagated into $\rho$ in either version.
+
+Figure: `matched_base_ratios_plot.py` reads the two ratio CSVs and writes `matched_base_ratios.png/.pdf` (floating bars: the range of $\rho$ over the detected episodes, which pairs different episodes of the two bursts; markers: the same episode in both bursts; dotted lines: the paper's range). The paired CSV now also carries the "selected" rows.
+
 ## 7. Known limitations and open questions
 
 - The $f_\text{BB}$ shift in $\sigma$ treats the two estimates as independent although they come from fits of the same data.
 - An alternative base is judged here by the paper's thresholds, which are uncalibrated (`REVIEW_FINDINGS.md` section 4, "Thresholds").
 - GRB080916C TR3 under Band has $f_\text{BB}=0.106$, about twice the three selected episodes; it is a hypothetical detection, not a result.
-- Not yet done: a figure, a matched-base version of the 3.0–4.9 and 2.1–3.3 ratios, and a decision on whether any of this goes into the paper (suggestion: one appendix table and one sentence in the BB-fraction subsection).
+- Not yet done: a decision on whether any of this goes into the paper (suggestion: one appendix table and one sentence in the BB-fraction subsection, giving the matched-base ranges of section 6b).
