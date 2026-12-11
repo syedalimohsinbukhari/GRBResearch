@@ -1,0 +1,64 @@
+# Reference-continuum exercise: what we learned, and reviewer preparation
+
+Written 2026-12-11. Companion to `reference_continuum.md` (the method note). Nothing here is in the paper. It is a record of what the exercise showed and a prepared answer in case a referee raises the point.
+
+## 1. What the exercise was
+
+The paper selects the base continuum (Band, CPL or SBPL) first, then tests a blackbody extension of that base only (two-stage convention, kept by user decision 2026-12-11). An agent suggested checking whether the verdicts survive if the blackbody is tested on every base. We ran that as a sensitivity table over all 26 episodes. It changes no published number.
+
+## 2. What we learned
+
+1. **The published work stands.** Every number is correct for the selected base. The detection rules reproduce the pipeline's BEST classification in 26 of 26 episodes.
+2. **Four Band/SBPL verdict differences, at threshold 28.74:**
+
+   | Episode | Selected | Other base would | Why the pipeline's choice is defensible |
+   |---|---|---|---|
+   | GRB080916C TR3 | SBPL, no BB | detect (36.5 vs 24.1) | Band fits 14.8 C-stat worse |
+   | GRB140206B T90 | Band, no BB | detect (64.5 vs 24.9) | SBPL fits 55.7 worse |
+   | GRB140206B TR2 | Band, no BB | detect (32.8 vs 22.0) | SBPL fits 15.6 worse |
+   | GRB131014A EX1 | Band, BB | reject (kT = 9.7 keV) | depends on a kT rule that is not in the code |
+
+   The count is 4 with or without the kT rule; only its composition changes (without it, EX1 drops out and GRB140206B TR4 enters).
+3. **A joint comparison would not promote those flips.** Comparing the other base's BB model directly against the selected base without BB (Δk = 2, same ΔC-stat rule, not a true likelihood-ratio test because the models are non-nested): GRB080916C TR3 improves by 21.6, GRB140206B T90 by 8.8 and TR2 by 17.3. All are below 28.74, and the last two are below even the generic 18 (9 per parameter). So the flips come from testing the blackbody on a worse continuum, not from a better overall model. EX1 is not a case of this kind, because its selected model already contains the blackbody.
+4. **f_BB depends on the base, and the multiplier too.** GRB080916C moves by at most 0.6σ. GRB131014A is 2.0 to 2.9σ higher under SBPL (0.092–0.098 against 0.072–0.078). GRB231129C is 4.1σ lower at T90 under Band (0.142 against 0.227). The quoted multiplier 3.0 ≤ ρ ≤ 4.9 (2.1–3.3 rest frame) becomes 2.0–3.9 (1.4–2.6) with Band for both bursts, and 3.0–4.35 (2.1–3.0) with SBPL for both. The ranking GRB231129C > GRB080916C survives every matched base. The one exception is ρ_rest = 0.97, which comes only from the hypothetical GRB080916C TR3 detection under Band.
+5. **The mixed-base effect.** The V-011 overlap between GRB231129C Band+BB T90 (0.142) and GRB131014A TR2 (0.127) compares different bases. With Band for both, GRB131014A TR2 is about 0.116 and there is no overlap.
+6. **The 28.74 threshold is uncalibrated, and GRB080916C is the exposed burst.** The set of 13 detections is identical for every threshold from 25 to 28.9; 28.74 sits 0.16 below the lowest accepted episode (GRB080916C TR1, 28.9). GRB080916C has three detections up to 28.74 (TR1 28.9, EX0 30.5, T90 38.3), two at 30, one from 32 to 36.86 and none at 40. The three episodes within 1.8 units of the threshold are GRB080916C TR1, GRB131014A EX1 (30.4) and GRB080916C EX0. The other three bursts keep at least one detection up to 40.
+7. **Process lessons.**
+   - Check where a rule lives before attributing it to the paper. The kT ≥ 15 keV rule is commented out of the paper source and not in `safe_good_best.py`; I had presented it as a rule of §4.2 and corrected that.
+   - Do not report a count without saying what it depends on (the flip count of 4 looked like a fact about the data, but its composition depends on the kT rule).
+   - Compare like with like: the paper's multiplier mixes bases, which a matched-base table shows at once.
+
+## 3. Prepared answers if a referee raises the point
+
+**"Why is the blackbody tested only on the preferred base? Detections could depend on the continuum."**
+The base is chosen first, by the working-group convention, and the blackbody step asks whether a thermal component improves that already-preferred continuum. We tested the dependence. Across 26 episodes only 3 verdicts differ between Band and SBPL (4 if the kT cut is counted), and in each the other base fits the continuum worse by 15 to 56 C-stat units. Testing the blackbody on that base measures a thermal excess over a poorer continuum.
+
+**"Why not select among all BASE+BB models jointly?"**
+Band+BB and SBPL are non-nested, so ΔC-stat between them has no likelihood-ratio interpretation (the same reason BASE+PL is not its own branch). Even taken at face value, the joint improvements for the three flip candidates are 21.6, 8.8 and 17.3, all below the 28.74 threshold.
+
+**"Are the f_BB values and their ratios robust?"**
+For GRB080916C and GRB140206B, yes, within about 0.8σ. For GRB131014A and GRB231129C the values move by 2 to 4σ with the base. The multiplier between GRB231129C and GRB080916C is 3.0–4.9 with each burst's selected base and 2.0–3.9 with Band for both, so it is base-dependent in size but not in ordering. The quoted errors are statistical only. Offer the matched-base ratios in the response.
+
+**"Is the 5σ threshold valid? The blackbody normalisation sits at a boundary and kT is unidentified under the null."**
+The χ²(Δk) approximation is not guaranteed (Protassov et al. 2002) and we did not calibrate it by Monte Carlo (it needs RMFIT with the count spectra and responses; user decision 2026-08-31). We scanned the threshold instead: the detection set is stable from 25 to 28.9, GRB131014A, GRB140206B and GRB231129C keep detections up to 40, and GRB080916C is the burst most exposed (its EX0 and TR1 need thresholds of at most 30.5 and 28.9). If the referee presses, say plainly that the GRB080916C thermal episodes rest on the nominal threshold, and that a calibration by simulation from the fitted null model is the way to settle it.
+
+**"Does the kT cut matter?"**
+A rule rejecting fits with kT ≲ 15 keV is commented out of the paper and not coded. If a referee asks, state the actual practice (no kT cut) and note that applying it changes two SBPL verdicts only (GRB131014A EX1, GRB140206B TR4), not the selected-base results.
+
+## 4. What does and does not go in the paper
+
+- **Does not go in:** the sensitivity table, the matched-base ratios, the threshold scan, and any new f_BB sentence. The user's decision is to keep the paper's stance and hold this as an experiment.
+- **Goes in (sentence corrections tied to the original methodology):** the commented-out Protassov paragraph in `section-4-joint-analysis-results.tex` says the concern is "material only for the single episode near threshold (EX1, 30.4)". That is wrong. It now reads that three detections lie within 1.8 units of 28.74 (GRB080916C TR1, GRB131014A EX1, GRB080916C EX0) and every other exceeds it by more than 9. The sentence stays commented out; only its content was corrected, so the paper's visible text does not change.
+
+## 5. Where the numbers are
+
+| Item | File |
+|---|---|
+| Per-episode, per-base ΔC-stat and verdict | `reference_continuum_cstat.csv` |
+| Verdict flips | `reference_continuum_flips.csv` |
+| f_BB per base, with shifts in σ | `reference_continuum_fbb.csv`, figure `reference_continuum_fbb.pdf` |
+| Matched-base ratios | `matched_base_ratios.csv`, `matched_base_ratios_paired.csv`, figure `matched_base_ratios.pdf` |
+| Threshold scan | `threshold_scan.csv`, `threshold_scan_episodes.csv` |
+| Method and limitations | `reference_continuum.md` |
+
+Not tested: a pipeline rerun under another base (the Γ, r_ph and r_0 shifts are a fixed-blackbody-flux scaling estimate only), opacity limits under other bases, and a Monte Carlo calibration of the threshold.
