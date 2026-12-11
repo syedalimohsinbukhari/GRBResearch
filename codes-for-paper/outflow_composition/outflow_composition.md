@@ -91,7 +91,7 @@ Applied to the 13 non-BB episodes (status and $\Delta C$-stat from `results.json
 | GRB231129C EX1 | SBPL | SBPL_BB | SAFE | 21.2 | 53.1 keV | yes |
 | GRB231129C TR2 | SBPL | SBPL_BB | UNSAFE | 5.2 | 8.6 keV | no |
 
-Stage 2 runs on all 13 (it uses the BEST spectrum, so no blackbody model is involved); stage 1 runs on the 7 usable partners only. The partner rows carry
+Stage 2 runs on all 13 (it uses the BEST spectrum, so no blackbody model is involved); stage 1 runs on the 7 usable partners only. **Table filter (user, 2026-12-11):** the paper's partner table (`tables/stage1_to_latex.py`, `KT_MIN_KEV = 10`) lists 6 of the 7, leaving out GRB140206B TR4 (kT = 5.0 keV, below the lower edge of the NaI range, the §4.2 rule); the CSV, the partner figure and the snapshot tables still hold all 7, and the table's number format (decimals) is now set by the 6 listed rows. The partner rows carry
 `best_model`, `bb_status`, `delta_cstat_vs_best`, `delta_dof_vs_best`, `bb_threshold_delta_cstat` and `bb_required` (False for all 162 rows).
 
 ## 4. Validation (run by `main()` before any output; all numbers from the 2026-10-24 run)

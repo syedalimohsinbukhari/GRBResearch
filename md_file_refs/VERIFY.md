@@ -12,7 +12,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 
 ## Index
 
-38 entries, 10 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-039`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
+40 entries, 12 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-041`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
 
 | ID | Date | Entry | Status | Where |
 |---|---|---|---|---|
@@ -54,6 +54,8 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 | V-036 | 2026-12-11 | Appendix header and episode labels, E_iso axis, light-curve, peak-energy and ΔC-stat labels | PENDING | here |
 | V-037 | 2026-12-11 | Unstated cuts and selection rules now stated in sections 4 and 5; LAT table caption | PENDING | here |
 | V-038 | 2026-12-11 | kT ≲ 10 keV sentence restored in section 4.2 (it had been commented out at 15 keV) | PENDING | here |
+| V-039 | 2026-12-11 | GRB140206B TR4 partner row dropped from the appendix partner table (`tab:outflow_partner`) | PENDING | here |
+| V-040 | 2026-12-11 | Section 4.3 (SEDs): three wording corrections against the fit tables, and the matching sentence in section 6 | PENDING | here |
 
 ---
 
@@ -404,5 +406,35 @@ Status: **PENDING**
 **What to check** (rendered PDF): the sentence appears as a short paragraph of its own in section 4.2, directly after the paragraph that ends "... to the blackbody or to the power law alone", with `\dcstat` rendered and no stray `%`. If a standalone one-sentence paragraph reads badly, say so and I will move it into that paragraph.
 
 **Why:** user decision (RMFIT also takes about 10 keV as the NaI lower boundary). No fit in the sample has kT between 10 and 15 keV, so the value changes no result; the 13 selected detections have kT of 27 keV or more. The rule is not coded in `safe_good_best.py`.
+
+Status: **PENDING**
+
+---
+
+### V-039 — 2026-12-11 — GRB140206B TR4 partner row dropped from the appendix partner table
+
+**What changed:** `tex_files/generated/outflow_partner_table.tex` (regenerated, synced) lists 6 partners instead of 7: GRB140206B TR4 is gone. `main.tex` (appendix "Blackbody partner models") has one new sentence naming it.
+
+**What to check** (rendered PDF, appendix "Blackbody partner models" and `tab:outflow_partner`): (1) the table has GRB080916C TR2 and TR3, GRB140206B T90, TR2 and TR3 (red, MARGINAL), and GRB231129C EX1, and no TR4; (2) the caption has the new sentence "A partner whose blackbody has $kT<10$\,keV, the lower edge of the NaI range, is not listed."; (3) the new sentence in the appendix text reads "... is not listed either (GRB140206B TR4, $kT=5.0$\,keV)"; (4) numbers in the remaining rows are unchanged, except that three values print one decimal fewer (GRB140206B T90 and TR2 at $r_0=10^9$ cm: 107.3, 38.7; GRB231129C EX1: 11.7), because the number format follows the listed rows.
+
+**Why:** user decision; the fit's kT is below the 10 keV rule of section 4.2 and a referee already raised it. The partner CSV and figure still hold the row.
+
+Status: **PENDING**
+
+---
+
+### V-040 — 2026-12-11 — Section 4.3 (SEDs): three wording corrections against the fit tables
+
+**What changed:** `section-4-joint-analysis-results.tex`, subsection "Spectral Energy Distributions" (GRB080916C, GRB131014A and GRB231129C paragraphs), and one sentence of `section-6-discussion.tex`.
+
+**What to check** (rendered PDF, §4.3):
+1. GRB080916C, third sentence: "In the later episodes the blackbody extension does not clear the $\Delta C$-stat criterion: it improves the fit by 11.4 C-stat units in TR2 and 24.1 in TR3, and its fits to TR4, EX1 and TR5 are UNSAFE, with improvements of only 0.7--5.4 units."
+2. GRB131014A: "... sits only a factor of 2.5 to 3.2 below the peak energy of the Band (or SBPL) continuum." (the old text said "break energy").
+3. GRB231129C: "... consistent with the low-energy indices of EX0 and TR1, $-0.48\pm0.04$ and $-0.50\pm0.04$, lying beyond the synchrotron line of death ($\alpha=-2/3$), while that of $T_{90}$ ($-0.73\pm0.03$) lies just below it."
+4. Closing paragraph: "... at or beyond the synchrotron line of death ($\alpha=-2/3$): of their eight blackbody-bearing intervals, five have indices harder than it by more than $3\sigma$, two are consistent with it, and one (GRB231129C $T_{90}$) is softer than it by about $2\sigma$."
+
+5. `section-6-discussion.tex` (the paragraph after the GRB231129C TR2/EX1 limitation): "Both bursts also show low-energy indices at or beyond the synchrotron line of death ($\alpha=-2/3$) in seven of their eight blackbody-bearing intervals (section reference to 4.3), which further reduces the spectral leverage ...", with the cross-reference resolving.
+
+**Why:** the old text said the indices were "close to" the line of death and that the other GRB080916C episodes "show the presence of a thermal component"; the fit tables do not support either. Source-checked 2026-12-11 against `results.json` (indices and errors; GRB080916C blackbody statuses and $\Delta C$) and `peak_energy.csv`.
 
 Status: **PENDING**

@@ -46,6 +46,9 @@ R0_GZ2015_CM = (1.0e8, 1.0e9, 1.0e10)
 # r_0 at which the redshift sweep is tabulated (the middle trial; the sweep over r_0 is the main table's job).
 R0_SWEEP_CM = 1.0e9
 CONSTANT_COLUMNS = ("f_gamma", "delta", "e_min_keV", "e_max_keV", "n_samples", "seed")
+# A partner whose blackbody returns kT below the lower edge of the NaI range is not listed (user, 2026-12-11; the section 4.2
+# sentence). Only the table is filtered: gao_zhang_inversion_partner.csv keeps every usable partner, with its kT.
+KT_MIN_KEV = 10.0
 
 
 def load(path):
@@ -226,6 +229,10 @@ def sweep_table(frame):
 
 def partner_table(frame):
     """The X_BB partner of every non-BB episode: separate from the main table, MARGINAL rows in red."""
+    below = frame[frame.kt_bb_keV < KT_MIN_KEV][["grb_name", "episode", "model_name", "kt_bb_keV"]].drop_duplicates()
+    for row in below.itertuples():
+        print(f"  partner not listed (kT {row.kt_bb_keV:.2f} keV < {KT_MIN_KEV:g} keV): {row.grb_name} {row.episode} {row.model_name}")
+    frame = frame[frame.kt_bb_keV >= KT_MIN_KEV]
     decimals = sigma_decimals(frame, R0_GZ2015_CM, reference_redshift)
     rows, current, assumed, marginal = "", None, False, False
     for (grb, episode, model), group in frame.groupby(["grb_name", "episode", "model_name"], sort=False):
@@ -266,7 +273,9 @@ def partner_table(frame):
         f"Hybrid-outflow inversion following \\citet{{{BIB_GAO}}} applied to the blackbody-bearing partner of the "
         "episodes whose best-fit model has no blackbody: the best-fit continuum plus a blackbody.\n"
         f"Every partner improves the fit by less than the blackbody-selection threshold of $\\Delta C={threshold:g}$ "
-        "(column $\\Delta C$ gives the improvement over the best-fit model).\n" + caption_tail(frame)
+        "(column $\\Delta C$ gives the improvement over the best-fit model).\n"
+        + (f"A partner whose blackbody has $kT<{KT_MIN_KEV:g}$\\,keV, the lower edge of the NaI range, is not listed.\n" if len(below) else "")
+        + caption_tail(frame)
     )
     head = sigma_head(["Episode", "Best model", "Partner", "$\\Delta C$"])
     assert (frame.delta_cstat_vs_best < threshold).all(), "a partner above the selection threshold would be BEST"
