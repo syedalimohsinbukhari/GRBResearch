@@ -23,7 +23,7 @@ with the paper's detection rule (section 4.2), applied per base:
 
 1. both $X$ and $X$+BB are SAFE (the BEST model counts as SAFE; MARGINAL and UNSAFE are not eligible);
 2. $\Delta C_X \ge 28.74$ (`safe_good_best.py`, $\Delta k=2$, $5\sigma$);
-3. $kT \ge 15$ keV (section 4.2; this rule lives only in the paper text, not in `safe_good_best.py`, so it is written out here as `KT_MIN_KEV` and each criterion is a separate column).
+3. $kT \ge 15$ keV. **This rule is not in the code (`safe_good_best.py`) and, as of 2026-12-11, its sentence in `section-4-joint-analysis-results.tex` is commented out**, so it is not currently a stated rule of the paper. It is applied here as `KT_MIN_KEV` with its own column, and it changes two SBPL verdicts: GRB131014A EX1 ($kT=9.7$ keV) is rejected, and GRB140206B TR4 ($kT=5.1$ keV, $\Delta C=30.1$) is rejected. Without the rule EX1 stops being a Band/SBPL flip and TR4 becomes one, so the count stays at 4 and only its composition changes.
 
 Where an episode is detected under a base, $f_\text{BB}$ is drawn by Monte Carlo exactly as in `bb_flux_fraction.py`: observer-frame 1 keV–10 MeV, plus the rest-frame band at $z=4.35$ (GRB080916C) or the fiducial $z=2$ (others). Shifts are $\Delta f=f_\text{alt}-f_\text{sel}$ in units of $\sqrt{\sigma_\text{sel}^2+\sigma_\text{alt}^2}$, with $\sigma=\tfrac12(\sigma_\text{lower}+\sigma_\text{upper})$ per value (a symmetric approximation, as the errors are mildly asymmetric).
 
@@ -61,7 +61,7 @@ Observer-frame band and the $z$ values as above; shifts use symmetrised errors; 
 | GRB080916C TR3 | SBPL, no BB | Band: detected ($\Delta C=36.5$; SBPL: 24.1) | the Band base fits 14.8 C-stat units worse than SBPL |
 | GRB140206B T90 | Band, no BB | SBPL: detected ($\Delta C=64.5$; Band: 24.9) | the SBPL base fits 55.7 worse |
 | GRB140206B TR2 | Band, no BB | SBPL: detected (32.8; Band: 22.0) | the SBPL base fits 15.6 worse |
-| GRB131014A EX1 | Band, BB | SBPL: not detected | $\Delta C=62.2$ but $kT=9.7$ keV, below the 15 keV cut |
+| GRB131014A EX1 | Band, BB | SBPL: not detected | $\Delta C=62.2$ but $kT=9.7$ keV, below the 15 keV cut (a rule currently commented out of the paper, section 3) |
 
 All other episodes give the same verdict under Band and SBPL.
 **In every flip where the alternative base *adds* a detection, that base is the poorer continuum by 15–56 C-stat units**, which is the situation in which the blackbody can absorb continuum misfit. The selected base is the better fit in each such case, which is the reason for choosing the continuum first.
@@ -96,6 +96,26 @@ Same episode in both bursts, paired (all bases, all episodes with both detected)
 - Medians only, as in the paper; the Monte Carlo errors are not propagated into $\rho$ in either version.
 
 Figure: `matched_base_ratios_plot.py` reads the two ratio CSVs and writes `matched_base_ratios.png/.pdf` (floating bars: the range of $\rho$ over the detected episodes, which pairs different episodes of the two bursts; markers: the same episode in both bursts; dotted lines: the paper's range). The paired CSV now also carries the "selected" rows.
+
+## 6c. Threshold scan (`threshold_scan.py`, 2026-12-11)
+
+Section 4.2's $\Delta C\ge28.74$ is the nominal $5\sigma$ value of $\chi^2(2)$ and is not calibrated (no Monte Carlo null distribution, user decision 2026-08-31; the Protassov caveat and the no-calibration sentence are commented out of the paper source). The scan applies the pipeline's own test (blackbody extension of the selected base, SAFE only) at other thresholds, with and without the kT rule; it reads `reference_continuum_cstat.csv` and fits nothing. Outputs: `threshold_scan.csv`, `threshold_scan_episodes.csv`.
+
+Selected-base $\Delta C$, sorted (kT rule on): non-detections 11.4 (GRB080916C TR2), 21.2 (GRB231129C EX1), 22.0 (GRB140206B TR2), 24.1 (GRB080916C TR3), 24.9 (GRB140206B T90); detections **28.9 (GRB080916C TR1), 30.4 (GRB131014A EX1), 30.5 (GRB080916C EX0)**, then 38.3 (GRB080916C T90), 38.4 (GRB140206B TR1), 45.6, 58.2, 74.3 and above. GRB140206B TR4 (23.6) has $kT=5.0$ keV.
+
+| Threshold | Detections (kT rule on) | Change relative to 28.74 |
+|---|---|---|
+| 16, 18 (9 per parameter), 20 | 17 | adds GRB080916C TR3, GRB140206B T90 and TR2, GRB231129C EX1 (18 without the kT rule: also GRB140206B TR4) |
+| 25 to 28.74 | 13 | the paper's set; no episode has $\Delta C$ between 24.9 and 28.9 |
+| 30 | 12 | loses GRB080916C TR1 |
+| 32 to 36.86 (34.56 is the $\Delta k=4$ value) | 10 | also loses GRB080916C EX0 and GRB131014A EX1 |
+| 40 | 8 | also loses GRB080916C T90 and GRB140206B TR1 |
+
+- The set of 13 is the same for every threshold from 25 to 28.9, and 28.74 lies 0.16 below the lowest accepted episode (GRB080916C TR1).
+- GRB131014A, GRB140206B and GRB231129C keep detections up to 40 (at least one episode each); GRB131014A and GRB231129C keep four and three at 34.56.
+- **GRB080916C has three detections up to 28.74, two at 30, one (T90) from 32 to 36.86, and none at 40.** Its EX0 and TR1, and so the thermal $\Gamma$ and stage 1 inversion built on them, need a threshold of at most 30.5 and 28.9.
+- The number of episodes on which Band and SBPL disagree is 4 at 28.74, 2 at 16 to 20 and 5 at 30 to 32 (kT rule on).
+- The sentence commented out of section 4.2 ("the concern is material only for the single episode near threshold (EX1, 30.4); every other detection exceeds it by a wide margin") is not correct: three detections lie within 1.8 units of 28.74.
 
 ## 7. Known limitations and open questions
 

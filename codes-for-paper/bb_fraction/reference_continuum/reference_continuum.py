@@ -49,9 +49,11 @@ REDSHIFTS = {"080916C": 4.35, "131014A": 2.0, "140206B": 2.0, "231129C": 2.0}
 BASES = ("BAND", "SBPL", "CPL")
 BRACKETING = {"CPL"}
 
-# Detection rules exactly as stated in section 4.2 of the paper.
+# Detection rules of section 4.2 of the paper (the kT criterion: see the note at KT_MIN_KEV).
 DELTA_CSTAT_THRESHOLD = 28.74  # 5 sigma for 2 extra parameters; same constant as safe_good_best.py
-KT_MIN_KEV = 15.0  # unphysically low blackbody temperatures are rejected (section 4.2, kT criterion); not in code
+# kT >= 15 keV: the criterion of the paper's section 4.2 text, which is COMMENTED OUT of section-4 in the paper source
+# as of 2026-12-11 and is not coded in safe_good_best.py. It changes two SBPL verdicts here (GRB131014A EX1, GRB140206B TR4).
+KT_MIN_KEV = 15.0
 ELIGIBLE = ("SAFE", "BEST")  # only SAFE models take part; MARGINAL and UNSAFE are not eligible
 
 # Observer-frame band of bb_flux_fraction.py [keV]; the rest-frame columns use the same numbers at the rest frame.
