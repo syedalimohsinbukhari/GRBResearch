@@ -12,7 +12,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 
 ## Index
 
-40 entries, 12 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-041`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
+41 entries, 13 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-042`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
 
 | ID | Date | Entry | Status | Where |
 |---|---|---|---|---|
@@ -56,6 +56,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 | V-038 | 2026-12-11 | kT ≲ 10 keV sentence restored in section 4.2 (it had been commented out at 15 keV) | PENDING | here |
 | V-039 | 2026-12-11 | GRB140206B TR4 partner row dropped from the appendix partner table (`tab:outflow_partner`) | PENDING | here |
 | V-040 | 2026-12-11 | Section 4.3 (SEDs): three wording corrections against the fit tables, and the matching sentence in section 6 | PENDING | here |
+| V-041 | 2026-12-11 | Conclusions against the tables: abstract, sections 6 and 7 reworded (first time-resolved episode, persistence, time resolution, cooling/disappearance, one stale range) | PENDING | here |
 
 ---
 
@@ -431,10 +432,33 @@ Status: **PENDING**
 1. GRB080916C, third sentence: "In the later episodes the blackbody extension does not clear the $\Delta C$-stat criterion: it improves the fit by 11.4 C-stat units in TR2 and 24.1 in TR3, and its fits to TR4, EX1 and TR5 are UNSAFE, with improvements of only 0.7--5.4 units."
 2. GRB131014A: "... sits only a factor of 2.5 to 3.2 below the peak energy of the Band (or SBPL) continuum." (the old text said "break energy").
 3. GRB231129C: "... consistent with the low-energy indices of EX0 and TR1, $-0.48\pm0.04$ and $-0.50\pm0.04$, lying beyond the synchrotron line of death ($\alpha=-2/3$), while that of $T_{90}$ ($-0.73\pm0.03$) lies just below it."
+4a. GRB080916C, second paragraph: "As the burst evolves, the later episodes transition to purely non-thermal models (Band and SBPL), with progressively lower fluxes and lower peak energies, from $E_\mathrm{p}\approx1.3$ MeV in TR1 to $\approx0.24$--$0.27$ MeV in TR4, EX1 and TR5, while the spectral indices show no systematic trend." (the old text said "lower peak fluxes and slightly softer spectral shapes"; the indices do not soften).
 4. Closing paragraph: "... at or beyond the synchrotron line of death ($\alpha=-2/3$): of their eight blackbody-bearing intervals, five have indices harder than it by more than $3\sigma$, two are consistent with it, and one (GRB231129C $T_{90}$) is softer than it by about $2\sigma$."
 
 5. `section-6-discussion.tex` (the paragraph after the GRB231129C TR2/EX1 limitation): "Both bursts also show low-energy indices at or beyond the synchrotron line of death ($\alpha=-2/3$) in seven of their eight blackbody-bearing intervals (section reference to 4.3), which further reduces the spectral leverage ...", with the cross-reference resolving.
 
 **Why:** the old text said the indices were "close to" the line of death and that the other GRB080916C episodes "show the presence of a thermal component"; the fit tables do not support either. Source-checked 2026-12-11 against `results.json` (indices and errors; GRB080916C blackbody statuses and $\Delta C$) and `peak_energy.csv`.
+
+Status: **PENDING**
+
+---
+
+### V-041 — 2026-12-11 — Conclusions against the tables
+
+**What changed:** `abstract.tex` (last sentence), `section-6-discussion.tex` (five places plus the stage 2 range) and `section-7-conclusion.tex` (five places).
+
+**What to check** (rendered PDF):
+1. Abstract, last sentence: "Locating it within a burst, and in GRB 140206B detecting it at all, requires time-resolved analysis with stringent model-selection criteria."
+2. Section 6, bursts paragraph: GRB231129C "is thermally strong, carrying $f_\mathrm{BB}\approx0.21$--$0.25$ in every episode in which a blackbody is detected, but the component is confined to its first episodes ($T_{90}$, EX0 and TR1) and is not detected in TR2 or EX1." (no "persistent" for this burst; GRB131014A keeps "intermediate and persistent").
+3. Section 6, GRB080916C paragraph: "the blackbody is detected in the early, highest-flux episodes and not above threshold in the later ones, which is compatible with a photosphere becoming optically thin ... although the detected temperatures ($kT\approx40$--$44$ keV in $T_{90}$, EX0 and TR1) come from nested intervals and do not allow a cooling trend to be tested, and the later non-detections do not exclude ..." (no "cooling and expanding photosphere", no "show no cooling trend").
+4. Section 6, GRB140206B: "so a detectable photospheric contribution is confined to ..."; "What distinguishes this burst is therefore that the thermal component is not detected above threshold after the earliest episodes, rather than its weakness where it is detected; ... or a thermal fraction below our detection threshold in the later episodes, including TR2 and TR3, which are at least as bright as TR1 in photon flux; our fits cannot separate these possibilities." (no "rapid disappearance", and no "lower signal-to-noise" for this burst).
+5. Section 6, intermittency sentence: "may indicate ... although a non-detection can also reflect a lower signal-to-noise."
+6. Section 6, value of time resolution: "Time-resolved analysis locates the thermal emission in GRB080916C: ... confined to the first time-resolved episode, TR1, and its extension, EX0." and a new sentence "In GRB140206B it is needed to detect the component at all, since the time-integrated spectrum is best fit by a Band model alone."
+7. Section 6, stage 2 sentence: the GRB140206B bound reads $1.1$--$23$ (was 25), "... to explain the non-detection of its thermal component after the earliest episodes".
+8. Section 7: GRB080916C "not made above threshold in the later decay phases, which is compatible with ... although the detected temperatures, which come from nested intervals, do not allow a cooling trend to be tested"; GRB140206B "distinguished by the lack of a detection after its earliest episodes rather than by weakness where the component is detected ... or a thermal fraction below our detection threshold in the later episodes, including TR2 and TR3, which are at least as bright as TR1"; GRB080916C "confined to the first time-resolved episode, TR1, and its extension, EX0"; the new sentence on GRB140206B ending "... can underestimate the incidence of photospheric emission"; the list item "The lack of a detected BB component in GRB140206B after its earliest episodes could reflect a genuinely suppressed photosphere."; and the intermittency sentence with "may indicate ... although a non-detection can also reflect a lower signal-to-noise."
+
+**Revised after discussion (2026-12-11):** the first draft of items 3, 4 and 8 said "lower signal-to-noise" for GRB140206B and "show no cooling trend" for GRB080916C; photon fluxes show GRB140206B TR2 (29.2) and TR3 (15.5) are at least as bright as TR1 (15.1), and GRB080916C's blackbody episodes are nested, so both phrases were replaced as above. No numbers were added to the paper by decision.
+
+**Why:** the old wording said "first two emission episodes" for nested episodes, called GRB231129C persistent, said time-integrated spectra miss GRB080916C's blackbody, and read non-detections as disappearance and cooling; the tables support none of these. Source-checked 2026-12-11 against `bb_flux_fraction.csv`, `reference_continuum_cstat.csv`, `flux_fluence.csv`, `zhang_peer_suppression.csv` and `results.json`.
 
 Status: **PENDING**

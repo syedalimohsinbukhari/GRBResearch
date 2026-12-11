@@ -166,8 +166,8 @@ The problems are in one pipeline input (A1), in prose that disagrees with the da
 3. `s5:670-671` "offset is smaller at lower z ... grows towards z=7" holds only against GRB080916C (fixed z). Against GRB140206B at the same z the factor is 4.6-13.7 at every z.
 4. `s5:147` lists three bursts whose TR intervals tile T90. GRB140206B's also do; it is excluded because TR5 (PL) has no E_iso. Say so.
 5. `s5:36` "< 1.3 combined errors": 1.29 from `peak_energy.csv`; 1.30-1.31 from the Amati table's independent draws (GRB231129C EX1/TR2).
-6. `s6:73`, `s7:16` "first two emission episodes" means EX0 and TR1, which overlap; TR2 has no BB.
-7. `s4:83` "slightly softer spectral shapes": TR4's lower index (-0.92) is harder than TR2/TR3, and `s5:74` says the higher index goes soft to hard.
+6. `s6:73`, `s7:16` "first two emission episodes" means EX0 and TR1, which overlap; TR2 has no BB. **Done 2026-12-11 (V-041):** reworded to "the first time-resolved episode, TR1, and its extension, EX0".
+7. (**Done 2026-12-11, V-040**: now "progressively lower fluxes and lower peak energies, from $E_\text{p}\approx1.3$ MeV in TR1 to $\approx0.24$--$0.27$ MeV in TR4, EX1 and TR5, while the spectral indices show no systematic trend"; checked: energy flux 8.8, 4.4, 1.9, 1.0, 0.76 $\times10^{-6}$ erg cm$^{-2}$ s$^{-1}$ for TR1 to TR5, $E_\text{p}$ 1331, 886, 421, 238, 257 keV, $\alpha$ $-0.94$, $-1.15$, $-1.12$, $-0.92$, $-1.22$, $\beta$ $-2.51$, $-2.12$, $-2.22$, $-2.21$, $-2.21$) `s4:83` "slightly softer spectral shapes": TR4's lower index (-0.92) is harder than TR2/TR3, and `s5:74` says the higher index goes soft to hard.
 8. `abstract.tex:12` "two independent gamma-gamma limits": they share spectrum and t_v (`s5:357`).
 9. `s3:92` zenith ~84 deg with a 12 deg ROI gives 96 deg at the outer edge, not "~94 at most" (largest event zenith 93.6 deg). Check the pointing history.
 10. `s3:33` "time durations for each GBM detector are given in" the LAT subsection: that section gives detectors, angles and T90 intervals. Intended reference or wording is unclear.
