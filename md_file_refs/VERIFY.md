@@ -12,7 +12,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 
 ## Index
 
-37 entries, 9 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-038`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
+38 entries, 10 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-039`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
 
 | ID | Date | Entry | Status | Where |
 |---|---|---|---|---|
@@ -53,6 +53,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 | V-035 | 2026-12-10 | Size of GRB080916C's redshift uncertainty quoted in section 5 | PENDING | here |
 | V-036 | 2026-12-11 | Appendix header and episode labels, E_iso axis, light-curve, peak-energy and ΔC-stat labels | PENDING | here |
 | V-037 | 2026-12-11 | Unstated cuts and selection rules now stated in sections 4 and 5; LAT table caption | PENDING | here |
+| V-038 | 2026-12-11 | kT ≲ 10 keV sentence restored in section 4.2 (it had been commented out at 15 keV) | PENDING | here |
 
 ---
 
@@ -391,5 +392,17 @@ Status: **PENDING**
 **Why:** these are statements of what the code does that the paper did not make; a miss means a stale copy or a broken reference.
 
 **Source-checked 2026-12-11** (not visual): the constraint list from `build_composite_schema` and `ModelResampler`; the margin fractions from $2\times10^5$ covariance draws of every SBPL best-fit model (strict condition: GRB080916C TR4 0.3%, EX1 1.0%, TR5 0.6% fail; with the margin 1.9%, 9.3%, 2.8%; all other SBPL episodes 0.00%); median $E_p$ of the Amati path (margin) against `peak_energy.csv` (strict) for GRB080916C SBPL episodes differs by 0.01--1.0%; the five rejected extensions and their $\Delta$C-stat from `cstat_run_20260906_042217.log` (thresholds 28.74 against an accepted BB model and 34.56 against a base model, from `compare_models`), their failing parameters from the `.fit` files; the regime fractions from `gao_zhang_inversion.csv` (`regime_fraction`; 28 of 318 rows below 0.9, minimum 0.554); a scratch build with every section enabled (stale aux files removed) gives no errors, and the new references resolve (the remaining undefined ones, such as `tab:seed_table`, live in appendix blocks that `main.tex` has commented out). The referee's figures for GRB231129C (97.7, 69.6, 61.7) are reproduced exactly as `BAND_PL_BB` against the selected SBPL models, a cross-family comparison; the pipeline only tests the preferred base's own extension (`pl_bb_map` in `working.py`: SBPL to `SBPL_PL_BB`), so the paper uses the same-family values above (81.4, 62.9, 51.5).
+
+Status: **PENDING**
+
+---
+
+### V-038 — 2026-12-11 — kT ≲ 10 keV sentence restored in section 4.2
+
+**What changed:** `section-4-joint-analysis-results.tex`: the sentence that had been commented out (at 15 keV) is uncommented and now reads "We impose an additional lower bound on the blackbody temperature: fits returning $kT \lesssim 10$\,keV, the lower edge of the NaI energy range, are not accepted as blackbody detections, regardless of their \dcstat\ or SAFE status." The same commit corrects the still-commented Protassov paragraph (three near-threshold detections), which does not show in the PDF.
+
+**What to check** (rendered PDF): the sentence appears as a short paragraph of its own in section 4.2, directly after the paragraph that ends "... to the blackbody or to the power law alone", with `\dcstat` rendered and no stray `%`. If a standalone one-sentence paragraph reads badly, say so and I will move it into that paragraph.
+
+**Why:** user decision (RMFIT also takes about 10 keV as the NaI lower boundary). No fit in the sample has kT between 10 and 15 keV, so the value changes no result; the 13 selected detections have kT of 27 keV or more. The rule is not coded in `safe_good_best.py`.
 
 Status: **PENDING**

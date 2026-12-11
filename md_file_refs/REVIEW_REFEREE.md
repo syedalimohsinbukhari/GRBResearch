@@ -119,7 +119,7 @@ Consequences.
 - Under the paper's own rule GRB080916C TR1 passes by 0.19 units (28.93) and EX0 by 1.8 units (the gains are 30-38 with SBPL+BB). These carry two of the three measured-redshift Gamma and r_ph values. Calling this a "clear BB detection" (`section-6:20`) is not justified.
 - The thresholds are uncalibrated. The BB normalisation is on a parameter boundary, and the caveat that said so is commented out [K].
 - The Delta k = 4 threshold is wrong. The two-sided 5 sigma value of chi-square with 4 degrees of freedom is 34.56, not 36.86 (`section-4:28`). `src/grb_research/grb_utils.py` quotes 36.86 in a docstring, but its own formula gives 34.55. I found no selection that changes.
-- Appendix C and Table 21 use a "partner" fit for GRB140206B TR4 with kT = 4.97 keV, below the 10 keV edge of the data, and derive 1+sigma_0 = 1.1-24 from it. The kT cut that would have removed it is commented out.
+- Appendix C and Table 21 use a "partner" fit for GRB140206B TR4 with kT = 4.97 keV, below the 10 keV edge of the data, and derive 1+sigma_0 = 1.1-24 from it. The kT cut that would have removed it was commented out; restored on 2026-12-11 at 10 keV, worded as "not accepted as blackbody detections", so the partner row (a non-selected model) is still in the appendix table. Open: keep, footnote or drop the TR4 partner row.
 
 Fix (new analysis plus text).
 Either compare all composite models of equal complexity (or use BIC with all bases), or report every thermal quantity under both continua and quote the spread as a systematic.

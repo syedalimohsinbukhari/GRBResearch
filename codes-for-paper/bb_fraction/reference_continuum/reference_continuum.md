@@ -23,7 +23,7 @@ with the paper's detection rule (section 4.2), applied per base:
 
 1. both $X$ and $X$+BB are SAFE (the BEST model counts as SAFE; MARGINAL and UNSAFE are not eligible);
 2. $\Delta C_X \ge 28.74$ (`safe_good_best.py`, $\Delta k=2$, $5\sigma$);
-3. $kT \ge 15$ keV. **This rule is not in the code (`safe_good_best.py`) and, as of 2026-12-11, its sentence in `section-4-joint-analysis-results.tex` is commented out**, so it is not currently a stated rule of the paper. It is applied here as `KT_MIN_KEV` with its own column, and it changes two SBPL verdicts: GRB131014A EX1 ($kT=9.7$ keV) is rejected, and GRB140206B TR4 ($kT=5.1$ keV, $\Delta C=30.1$) is rejected. Without the rule EX1 stops being a Band/SBPL flip and TR4 becomes one, so the count stays at 4 and only its composition changes.
+3. $kT \ge 10$ keV, the lower edge of the NaI range (user decision, 2026-12-11: the sentence in `section-4-joint-analysis-results.tex` was uncommented with 10 keV instead of the earlier 15 keV, since RMFIT also takes about 10 keV as the NaI lower boundary; no fit in this sample has $kT$ between 10 and 15 keV, so both values give identical results). **This rule is not in the code (`safe_good_best.py`)**; it was a commented-out sentence of the paper until 2026-12-11 and now is a stated rule of §4.2. It is applied here as `KT_MIN_KEV` with its own column, and it changes two SBPL verdicts: GRB131014A EX1 ($kT=9.7$ keV) is rejected, and GRB140206B TR4 ($kT=5.1$ keV, $\Delta C=30.1$) is rejected. Without the rule EX1 stops being a Band/SBPL flip and TR4 becomes one, so the count stays at 4 and only its composition changes.
 
 Where an episode is detected under a base, $f_\text{BB}$ is drawn by Monte Carlo exactly as in `bb_flux_fraction.py`: observer-frame 1 keV–10 MeV, plus the rest-frame band at $z=4.35$ (GRB080916C) or the fiducial $z=2$ (others). Shifts are $\Delta f=f_\text{alt}-f_\text{sel}$ in units of $\sqrt{\sigma_\text{sel}^2+\sigma_\text{alt}^2}$, with $\sigma=\tfrac12(\sigma_\text{lower}+\sigma_\text{upper})$ per value (a symmetric approximation, as the errors are mildly asymmetric).
 
@@ -61,7 +61,7 @@ Observer-frame band and the $z$ values as above; shifts use symmetrised errors; 
 | GRB080916C TR3 | SBPL, no BB | Band: detected ($\Delta C=36.5$; SBPL: 24.1) | the Band base fits 14.8 C-stat units worse than SBPL |
 | GRB140206B T90 | Band, no BB | SBPL: detected ($\Delta C=64.5$; Band: 24.9) | the SBPL base fits 55.7 worse |
 | GRB140206B TR2 | Band, no BB | SBPL: detected (32.8; Band: 22.0) | the SBPL base fits 15.6 worse |
-| GRB131014A EX1 | Band, BB | SBPL: not detected | $\Delta C=62.2$ but $kT=9.7$ keV, below the 15 keV cut (a rule currently commented out of the paper, section 3) |
+| GRB131014A EX1 | Band, BB | SBPL: not detected | $\Delta C=62.2$ but $kT=9.7$ keV, below the 10 keV cut (the §4.2 rule, stated in the paper since 2026-12-11, not coded in the pipeline) |
 
 All other episodes give the same verdict under Band and SBPL.
 **In every flip where the alternative base *adds* a detection, that base is the poorer continuum by 15–56 C-stat units**, which is the situation in which the blackbody can absorb continuum misfit. The selected base is the better fit in each such case, which is the reason for choosing the continuum first.

@@ -2,7 +2,7 @@ r"""
 Reference-continuum sensitivity of the blackbody detections and of f_BB  (EXPERIMENT, branch experiment/reference-continuum)
 ==========================================================================================================================
 The pipeline fixes the continuum first (Band, CPL or SBPL, whichever the C-stat and complexity rules prefer) and then
-tests only that continuum's own blackbody extension (Delta C-stat >= 28.74, SAFE models only, kT >= 15 keV).
+tests only that continuum's own blackbody extension (Delta C-stat >= 28.74, SAFE models only, kT >= 10 keV).
 This script repeats the test with every continuum family as the base, for all episodes, to show
 
 1. which blackbody detections change when the base changes (``reference_continuum_cstat.csv``, ``..._flips.csv``), and
@@ -51,9 +51,10 @@ BRACKETING = {"CPL"}
 
 # Detection rules of section 4.2 of the paper (the kT criterion: see the note at KT_MIN_KEV).
 DELTA_CSTAT_THRESHOLD = 28.74  # 5 sigma for 2 extra parameters; same constant as safe_good_best.py
-# kT >= 15 keV: the criterion of the paper's section 4.2 text, which is COMMENTED OUT of section-4 in the paper source
-# as of 2026-12-11 and is not coded in safe_good_best.py. It changes two SBPL verdicts here (GRB131014A EX1, GRB140206B TR4).
-KT_MIN_KEV = 15.0
+# kT >= 10 keV: the lower edge of the NaI range, stated in section 4.2 of the paper since 2026-12-11 (it was 15 keV in an
+# earlier, commented-out version of the sentence). It is not coded in safe_good_best.py. Values between 10 and 15 keV do not
+# occur in this sample, so 10 and 15 give identical results. It changes two SBPL verdicts here (GRB131014A EX1, GRB140206B TR4).
+KT_MIN_KEV = 10.0
 ELIGIBLE = ("SAFE", "BEST")  # only SAFE models take part; MARGINAL and UNSAFE are not eligible
 
 # Observer-frame band of bb_flux_fraction.py [keV]; the rest-frame columns use the same numbers at the rest frame.

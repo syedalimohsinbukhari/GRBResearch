@@ -125,13 +125,8 @@ Strengths: full fit tables with C-stat/DOF, consistent Monte Carlo errors and se
 
 All **[A]** unless tagged.
 
-- [ ] **Reference continuum** (new analysis): detections depend on whether Band or SBPL is the base.
-  GRB080916C TR3 passes with Band+BB over Band (36.5) but is only 21.6 over the selected SBPL.
-  $f_\mathrm{BB}$ moves by about 3–6 times the quoted errors.
-  GRB080916C TR1 passes by 0.19 and EX0 by 1.8.
-  GRB140206B TR4 partner has $kT = 5$ keV, below the data range.
-  The alternative continuum is tested only for GRB231129C, although GRB131014A TR2 BAND+BB beats the selected model by 26.2.
-- [ ] **Thresholds** are uncalibrated; the Protassov caveat and the $kT$ cut are commented out (`s4:30-38`).
+- [x] **Reference continuum**: detections depend on whether Band or SBPL is the base. **Done as an experiment 2026-12-11; the paper keeps its two-stage selection** (user decision: it was the convention of a previous paper, and Band+BB against SBPL is non-nested). The sensitivity table over all 26 episodes is in `codes-for-paper/bb_fraction/reference_continuum/` (`reference_continuum.md`; `LESSONS_AND_REVIEWER_PREP.md` has the prepared referee answers). Nothing published is invalidated. Four Band/SBPL verdicts differ at 28.74: GRB080916C TR3, GRB140206B T90 and TR2 would be detections under the non-selected base, which fits the continuum 15 to 56 C-stat units worse; GRB131014A EX1 differs only through a kT rule that is not in the code. A joint comparison would not promote the three (improvements 21.6, 8.8 and 17.3, all under 28.74). $f_\mathrm{BB}$ moves 2 to 4σ with the base for GRB131014A and GRB231129C; the 3.0–4.9 multiplier becomes 2.0–3.9 with Band for both bursts (ordering unchanged). Corrections to the earlier wording of this item: GRB080916C TR1 and EX0 pass under their own base by 0.16 and 1.8; the alternative base is now tested for every episode, not only GRB231129C. No paper text added. CPL is kept as a flagged bracketing case.
+- [ ] **Thresholds** are uncalibrated; the Protassov caveat is commented out (`s4:30-38`); the $kT$ sentence was restored 2026-12-11 at 10 keV (the NaI lower edge; no fit has kT between 10 and 15 keV, so the old 15 keV gives the same result; affects no selected model, and is not coded in `safe_good_best.py`). **Open:** the appendix partner row for GRB140206B TR4 has kT = 4.97 keV (see `REVIEW_REFEREE.md` Appendix C point). **Scanned 2026-12-11** (`threshold_scan.py`, `reference_continuum.md` §6c): the 13 detections are identical for every threshold from 25 to 28.9 (28.74 is 0.16 below the lowest accepted episode); at 30 GRB080916C TR1 drops, from 32 to 36.86 EX0 and GRB131014A EX1 go as well, and at 40 GRB080916C has no detection. GRB080916C is the exposed burst; the other three keep detections up to 40. The commented sentence claiming the concern is material only for EX1 was wrong and is corrected in the source (still commented out, `GRBResearchPaper` 4c34c54). No Monte Carlo calibration (RMFIT needed, user-only); the paper text is unchanged.
 - [ ] **Conclusions against tables** (`abs:17`, `s6:8,73`, `s7:16`): GRB231129C and GRB080916C share the T90/EX0/TR1 pattern; "needs time-resolved analysis" is supported only by GRB140206B; "first two episodes" (EX0 and TR1) overlap; cooling, expansion and disappearance need $f_\mathrm{BB}$ upper limits; only 5 of 15 time-resolved intervals have a blackbody.
 - [ ] **Missing burst-specific work** (check before citing): Guiriec et al. 2015, ApJ 814, 10 (GRB131014A); Chen et al. 2024, ApJ 972, 132 (GRB231129C, seen only as web summaries); Li 2019, ApJS 242, 16 (GRB140206B **[S]**).
 - [ ] **Method citations**: 28.74 (`s1:61`, `s4:28`), "nine units" via Nava et al. (`s4:22`), Band vs SBPL via a GCN on GRB110731A (`s4:24`), and the SAFE definition (`s4:13-17`) do not support what they are cited for.
@@ -229,9 +224,9 @@ Visible spelling and typo items:
 
 1. How are the selected models of GRB131014A T90 and GRB231129C T90 reconciled with their LAT detections (show residuals)?
 2. What happens to every blackbody detection with continuum+PL, with and without a blackbody?
-3. Why is GRB080916C TR3 not thermal when Band+BB passes the threshold over Band?
+3. Why is GRB080916C TR3 not thermal when Band+BB passes the threshold over Band? Prepared answer: Band fits 14.8 C-stat units worse than the selected SBPL, and Band+BB improves on SBPL by only 21.6 (`LESSONS_AND_REVIEWER_PREP.md` §3).
 4. Why are the C-stat/DOF values so high for the long intervals?
-5. What is the false-positive rate of $\Delta$C-stat $\geq 28.74$ for these data?
+5. What is the false-positive rate of $\Delta$C-stat $\geq 28.74$ for these data? Not measured (no calibration); the threshold scan is the partial answer (`LESSONS_AND_REVIEWER_PREP.md` §3).
 6. Do detector effects (K-edge, effective area, NaI/BGO normalisation) move $kT$?
 7. What are the $f_\mathrm{BB}$ upper limits for the non-detections?
 8. Which $t_\mathrm{v}$ is physically defended, and what are $\Gamma_\mathrm{min}$ and $\sigma_\mathrm{min}$ with it?

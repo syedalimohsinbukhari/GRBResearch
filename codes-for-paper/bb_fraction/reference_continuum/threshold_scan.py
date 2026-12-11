@@ -6,8 +6,8 @@ calibrated against these data (no Monte Carlo null distribution, by decision of 
 This script shows how the set of detections depends on it, with no new fits.
 
 Tests: the blackbody extension of each episode's *selected* base continuum (the pipeline's own test), SAFE models only.
-Two variants of the kT rule: ``kt_cut = True`` rejects kT < 15 keV (the section 4.2 sentence that is commented out of the
-paper source on 2026-12-11 and is not coded), ``kt_cut = False`` ignores kT.
+Two variants of the kT rule: ``kt_cut = True`` rejects kT < 10 keV (the section 4.2 sentence, stated in the paper from
+2026-12-11 and not coded in the pipeline), ``kt_cut = False`` ignores kT.
 
 Outputs
     threshold_scan.csv           -- one row per threshold and kT variant: detections in total and per burst, the episodes

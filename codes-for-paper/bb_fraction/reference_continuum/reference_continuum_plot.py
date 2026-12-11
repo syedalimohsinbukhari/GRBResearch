@@ -3,7 +3,7 @@ f_BB under each base continuum -- figure for the reference-continuum experiment 
 =============================================================================================
 One panel per burst. x: episode, in the order of ``reference_continuum.py``; y: observer-frame f_BB (1 keV - 10 MeV)
 with its 16-84% Monte Carlo interval, for every base continuum under which the episode's blackbody extension is
-detected by the paper's rule (SAFE models, Delta C-stat >= 28.74, kT >= 15 keV).
+detected by the paper's rule (SAFE models, Delta C-stat >= 28.74, kT >= 10 keV).
 
 Marker shape gives the base: Band circle, SBPL square, CPL triangle (the flagged bracketing case, drawn fainter).
 All markers are hollow, the project convention for BB-augmented models.
