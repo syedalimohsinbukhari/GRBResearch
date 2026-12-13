@@ -12,7 +12,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 
 ## Index
 
-41 entries, 13 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-042`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
+47 entries, 19 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-048`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
 
 | ID | Date | Entry | Status | Where |
 |---|---|---|---|---|
@@ -57,6 +57,12 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 | V-039 | 2026-12-11 | GRB140206B TR4 partner row dropped from the appendix partner table (`tab:outflow_partner`) | PENDING | here |
 | V-040 | 2026-12-11 | Section 4.3 (SEDs): three wording corrections against the fit tables, and the matching sentence in section 6 | PENDING | here |
 | V-041 | 2026-12-11 | Conclusions against the tables: abstract, sections 6 and 7 reworded (first time-resolved episode, persistence, time resolution, cooling/disappearance, one stale range) | PENDING | here |
+| V-042 | 2026-12-12 | Section 3: K-edge exclusion sentence and LAT spectrum, response and background sentences | PENDING | here |
+| V-043 | 2026-12-12 | Method citations: abstract, section 1 and section 4; new `Nava2011` bib entry | PENDING | here |
+| V-044 | 2026-12-13 | General literature: Pass 8 and opacity citations, single-zone wording in sections 3, 5, 6, 7 | PENDING | here |
+| V-045 | 2026-12-13 | EX episode rule and GRB140206B first pulse: sections 3 and 6 | PENDING | here |
+| V-046 | 2026-12-13 | Opacity point: pulse sensitivity, Abdo comparison and consistency wording in sections 5, 6, 7 | PENDING | here |
+| V-047 | 2026-12-13 | Outflow point: values of 1+sigma_0 below unity reworded in abstract and sections 5, 6, 7 | PENDING | here |
 
 ---
 
@@ -460,5 +466,94 @@ Status: **PENDING**
 **Revised after discussion (2026-12-11):** the first draft of items 3, 4 and 8 said "lower signal-to-noise" for GRB140206B and "show no cooling trend" for GRB080916C; photon fluxes show GRB140206B TR2 (29.2) and TR3 (15.5) are at least as bright as TR1 (15.1), and GRB080916C's blackbody episodes are nested, so both phrases were replaced as above. No numbers were added to the paper by decision.
 
 **Why:** the old wording said "first two emission episodes" for nested episodes, called GRB231129C persistent, said time-integrated spectra miss GRB080916C's blackbody, and read non-detections as disappearance and cooling; the tables support none of these. Source-checked 2026-12-11 against `bb_flux_fraction.csv`, `reference_continuum_cstat.csv`, `flux_fluence.csv`, `zhang_peer_suppression.csv` and `results.json`.
+
+Status: **PENDING**
+
+---
+
+### V-042 — 2026-12-12 — Method gaps in section 3
+
+**What changed:** three sentences added to `section-3-data-preparation-and-analysis.tex`.
+
+**What to check** (rendered PDF):
+1. GBM data: "For the NaI detectors, the channels between 30-40 keV, around the iodine K-edge, were excluded from the spectral fits."
+2. LAT data: "For the joint spectral fits, the LAT counts of each episode were binned with gtbin into 30 logarithmically spaced channels between 100 MeV and 100 GeV, and the corresponding response file was generated with gtrspgen."
+3. LAT data: "The LAT background spectrum was computed with gtbkg from the best-fit likelihood model, excluding the GRB itself."
+(The `V2` in the wrapper's `LAT_config.yaml` needs no check: the user confirmed it is an old reference file.)
+
+**Why:** none of this was described. Source: user (K-edge range), the `.fit` files (channel counts, PHA/RSP per interval), `FermiAnalysisWrapper/LAT/LAT_unbinned_likelihood.py` (tasks and settings).
+
+Status: **PENDING**
+
+---
+
+### V-043 — 2026-12-12 — Method citations
+
+**What changed:** `abstract.tex`, `section-1-introduction.tex`, `section-4-joint-analysis-results.tex`, `ref.bib` (new `Nava2011`).
+
+**What to check** (rendered PDF):
+1. No undefined citations; "Nava et al. 2011" appears in the reference list, distinct from Nava et al. 2012.
+2. Section 4.1: "We assess the reliability ... adapting the cuts of Kaneko et al. and of the GOOD sample of Gruber et al. Unlike those works, we apply a relative limit to every parameter, including the spectral indices."
+3. Section 4.2: nine units cites Nava et al. 2011; Band vs SBPL cites Gruber et al. 2014; 28.74 cites Siddique et al. 2022; 34.56 has no citation.
+4. Abstract and section 1 read correctly with the reworded SAFE/UNSAFE sentences.
+
+Status: **PENDING**
+
+---
+
+### V-044 — 2026-12-13 — General literature
+
+**What changed:** `section-3`, `section-5`, `section-6`, `section-7` `.tex`; `ref.bib` (new `Atwood2013`, `Bruel2018`, `Granot2008`, `Hascoet2012`).
+
+**What to check** (rendered PDF):
+1. No undefined citations; Atwood et al. 2013, Bruel et al. 2018, Granot et al. 2008 and Hascoët et al. 2012 appear in the reference list, with Atwood et al. 2013 distinct from 2009.
+2. Section 3: "we used Pass 8 data" cites Atwood et al. 2013 and Bruel et al. 2018.
+3. Section 5, Limit A assumptions: "order unity" is gone; the replacement sentence cites Granot et al. 2008 (build-up) and Hascoët et al. 2012 (factor of 2-3); the larger-radius sentence cites Hascoët et al.
+4. Section 5, end of the thermal comparison: "single-zone estimates, which for Limit A are likely to be too high rather than too low (Section ...)", with a section number and no "??".
+5. Section 6, after the Abdo comparison: the sentence giving a minimum mean Lorentz factor of about 340.
+6. Section 7: "evaluated in a single-zone estimate"; "conservative lower limits" is gone.
+
+Status: **PENDING**
+
+---
+
+### V-045 — 2026-12-13 — EX episode rule and the GRB140206B first pulse
+
+**What changed:** `section-3-data-preparation-and-analysis.tex`, `section-6-discussion.tex`, `ref.bib` (new `Li2019`).
+
+**What to check** (rendered PDF):
+1. Section 3, episode list: the EX entry names the onset leading into T05 and the tail following T95; "without gaps" and "returns to background" are gone.
+2. Section 3, GRB140206B subsection: two new sentences on the faint pulse at T0 (less than 2% of the net counts, not in EX0); T05 and the 10-400 keV range render with no stray spacing.
+3. Section 6, GRB140206B paragraph: "so within our episodes a detectable photospheric contribution is confined to the rise of the main emission, before its brightest peak".
+4. Section 3 reads "A distinct, faint pulse"; section 6 then says the preceding pulse is well described by a blackbody alone, citing Li 2019, which appears in the reference list with no undefined citation.
+
+Status: **PENDING**
+
+---
+
+### V-046 — 2026-12-13 — Opacity referee point
+
+**What changed:** `section-5-data-analysis.tex`, `section-6-discussion.tex`, `section-7-conclusion.tex`.
+
+**What to check** (rendered PDF):
+1. Section 5, variability timescale: after "Where pulses overlap ...", a sentence giving 447 rather than 741 for TR2 of GRB080916C.
+2. Section 5, end of the thermal comparison: "a necessary condition for consistency"; "non-trivial check" is gone.
+3. Section 6, Abdo paragraph: "has two parts", then First / Second / "With their spectral fits" / "Allowing for both"; the equation references and the section reference render with no "??"; no "likely explanation" or "As a further check" left.
+4. Section 7: the TR2 sentence ends with "which pulse is assigned to its highest-energy photon" and a section number.
+
+Status: **PENDING**
+
+---
+
+### V-047 — 2026-12-13 — $1+\sigma_0$ below unity
+
+**What changed:** `abstract.tex`, `section-5-data-analysis.tex`, `section-6-discussion.tex`, `section-7-conclusion.tex`.
+
+**What to check** (rendered PDF):
+1. Abstract: "1.6--14", then the sentence about four episodes with no physical solution at $10^8$ cm.
+2. Section 5, after the stage 1 numbers: "cannot be smaller than unity" and the sentence giving the radii needed by TR2 of GRB131014A and by GRB231129C; the figure caption says "below which there is no physical solution".
+3. Section 6: "consistent with $\sigma_0=0$" at the thresholds; no "compatible with a baryon-dominated fireball" left.
+4. Section 7: same range and exception, burst names render.
+5. After running `stage1_to_latex.py` and the sync: the stage 1 table marks 0.70, 0.57, 0.58 and 0.45 with a section sign and a note.
 
 Status: **PENDING**

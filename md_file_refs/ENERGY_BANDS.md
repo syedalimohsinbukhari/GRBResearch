@@ -27,7 +27,7 @@ There are three different "bolometric" bands in play, and they are easy to mix u
 
 | Band | Where | Rationale | Decided by |
 |---|---|---|---|
-| **10 – 400 keV**, NaI detectors summed, background-subtracted | the light curves used for episode boundaries (Bayesian blocks) and for the Norris pulse fits for $t_v$ (`variability_analysis/`) | the paper states the episode boundaries come from the light-curve structure in 10–400 keV. Bukhari et al. (2022) also fit their pulse in 10–400 keV (`HANDOFF.md` §6b). The notes do not give a separate reason for using it for the Norris fits | project convention, not a recorded single decision |
+| **10 – 400 keV**, NaI detectors summed, background-subtracted | the light curves used for episode boundaries and for the Norris pulse fits for $t_v$ (`variability_analysis/`) | the paper states the episode boundaries come from the light-curve structure in 10–400 keV. Bukhari et al. (2022) also fit their pulse in 10–400 keV (`HANDOFF.md` §6b). The notes do not give a separate reason for using it for the Norris fits | project convention, not a recorded single decision |
 
 ## 3. Bolometric bands for the Phase 1–2 and Amati quantities
 

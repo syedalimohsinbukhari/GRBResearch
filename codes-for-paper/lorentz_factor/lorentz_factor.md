@@ -774,3 +774,44 @@ the TR4 photon (27.50 s) goes to pulse 5 (peak in TR3, onset 22.14 s) rather tha
 20.98 s, $\tau_1=104$), so TR4 falls back to its duration. That is an onset drift of pulse 6, for the fit to
 settle, not for this rule.
 
+## 24. Single-zone bias of the limits: literature comparison — **2026-12-13**
+
+Both limits are single-zone estimates (`s5`, Limit A assumptions). Hascoët et al. 2012 (MNRAS 421, 525) compute the
+γγ opacity with the time-, space- and direction-dependent photon field of an internal-shock outflow and find minimum
+Lorentz factors lower than single-zone values by about 2–3; against the Lithwick & Sari form the normalisation alone
+gives 1.3–1.5 (their §3.3.2). For a synthetic burst reproducing the GRB080916C time bin that gave 887 (Abdo et al.
+2009) they find a mean of about 340. Read on pp. 10–11 and in the conclusions of arXiv:1107.5737v4.
+
+- **What it means here:** Limit A is likely high, not "conservative"; the paper's wording was changed (`s5`, `s6`, `s7`).
+  No number was recomputed. The direction is supported for Limit A only; nothing was checked for Limit B.
+- **Still true:** a duration used as $t_\mathrm{v}$ is an upper bound on $t_\mathrm{v}$ and so weakens the limit. That is a
+  separate effect from the single-zone bias.
+
+## 25. Abdo et al. comparison and pulse-choice sensitivity — **2026-12-13**
+
+**Defining equation of theirs** (Abdo et al. 2009, Science 323, 1688, supporting online material, eq. 8), with
+$R = c\,\Delta t\,\Gamma^2/(1+z)$:
+$$\tau_{\gamma\gamma} = \sigma_\mathrm{T}\left(\frac{d_L}{c\,\Delta t}\right)^2 E_c f(E_c)\,F(\beta)\,(1+z)^{-2(\beta+1)}\,\Gamma^{2(\beta-1)}
+\left(\frac{E_0E_c}{m_e^2c^4}\right)^{-\beta-1},$$
+with $f$ the **fluence of the whole time bin**, $E_c$ the Band break, $E_0$ the high-energy photon and $F(\beta)$ the exact
+angle-averaged cross-section integral (eq. 7). Their printed eq. 9 has the wrong sign in the $(1+z)$ exponent.
+
+**Two differences from ours** (`opacity_abdo_comparison.py` / `.csv`): the cross-section coefficient, and the photon count
+(their bin, about twice $\Delta t$; ours flux $\times\,t_\mathrm{v}$). On their inputs (bins b, d): ours 716 / 484, with $F(\beta)$ 792 / 550,
+with the bin fluence 886 / 610, published 887 / 608. Our TR3 at their bin-d $\Delta t$ and photon gives 472, against 484.
+
+**Pulse choice** (`opacity_pulse_sensitivity.py` / `.csv`): in 8 of the 15 pulse-based limits the assigned pulse is not
+the largest in the episode; the only large change is GRB080916C TR2, 741 → 447.
+
+**Judgement calls.** Keep the latest-onset rule (user, 2026-11-26, not reopened). Keep the Lithwick & Sari equation for
+Limit A (proposed by Claude, accepted with the paper wording). State the two differences without per-factor percentages
+(user). Paper wording proposed by Claude, approved by the user.
+
+**Validation.** Their equation reproduces both published values to 0.3%. The GRB090510 limits (Ackermann et al. 2010)
+do **not** follow the bin-fluence count; they need $2F(\beta)$ with flux $\times\,t_\mathrm{v}$ (`opacity_090510_check.py`), origin not
+established. An earlier reading on the same day that rejected the bin fluence for GRB080916C was wrong.
+
+**Limitations.** Best-fit values only, no Monte Carlo errors on any number in this section. Project cosmology, not theirs.
+The script's output is not registered for the paper as a table; the three quoted numbers (447, 20%, 3%) are typed into
+`s5` and `s6` by hand.
+

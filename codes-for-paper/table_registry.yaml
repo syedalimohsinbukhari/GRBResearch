@@ -78,6 +78,9 @@ active:
     outflow_stage2_table:
         source: codes-for-paper/outflow_composition/tables/outflow_stage2_table.tex
         dest: tex_files/generated/outflow_stage2_table.tex
+    outflow_stage2_unknown_z_table:
+        source: codes-for-paper/outflow_composition/tables/outflow_stage2_unknown_z_table.tex
+        dest: tex_files/generated/outflow_stage2_unknown_z_table.tex
     photospheric_radius_range_table:
         source: codes-for-paper/photospheric_radius/photospheric_radius_range_table.tex
         dest: tex_files/generated/photospheric_radius_range_table.tex

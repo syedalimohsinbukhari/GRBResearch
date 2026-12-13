@@ -128,7 +128,8 @@ The tables and every number read off the two CSVs live in `tables/outflow_compos
 The sample counts, regime counts, `GZ2015` $1+\sigma_0$ per burst and $r_0$, the project-anchor range and the redshift dependence are all there, with the band, $f_\gamma$, $\delta$, cosmology, `n_samples` and seed that produced them.
 The reading below is qualitative and does not quote values.
 
-Values below 1 mean the assumed $r_0$ is *below* the pure-fireball threshold for that episode: no magnetisation is needed and the data prefer a larger $r_0$ (consistent with the Phase 2 Pe'er $r_0$ of those bursts, `pe_er_photosphere.csv`).
+Values below 1 would need $\sigma_0<0$, which is impossible ($\sigma_0=L_c/L_h$): **there is no physical solution at that $r_0$** for $f_\gamma=0.5$; the radius is below the
+pure-fireball value of the episode and is excluded (wording corrected 2026-12-13; it used to read "no magnetisation is needed"). `stage1_to_latex.py` marks such cells with §.
 The inferred σ₀ rises with the assumed $r_0$ (∝ $r_0^{2/3}$) until the regime degenerates (`none`, i.e. $r_\text{ph}$ falls below $r_\text{ra}$ or no criterion holds).
 The $z$ dependence of $1+\sigma_0$ at fixed $r_0$ is modest while η and $\Gamma_\text{ph}$ rise strongly with $z$.
 
@@ -149,6 +150,21 @@ Every curve has slope 2/3 in log–log (§5: $1+\sigma_0\propto r_0^{2/3}$ in ev
 Both figures are drawn for checking; they are not yet in the paper.
 
 ## 6. Stage 2 — Zhang & Pe'er (2009) suppression bound (`zhang_peer_suppression.py`, CSV `zhang_peer_suppression.csv`)
+
+### 6.0 Change of base radius — 2026-12-13 (code changed, **not yet rerun**)
+
+**$R_0$ is now fixed at $10^8$, $10^9$ and $10^{10}$ cm** (`R0_VALUES_CM`), replacing $R_0=c\,t_v/(1+z)$. **Judgement call: user, 2026-12-13**, on Claude's
+recommendation. Reason: the timescales put $R_0$ at $2\times10^{9}$–$2\times10^{12}$ cm, against $10^6$–$10^8$ cm from the thermal method, at the top end beyond the
+photosphere. Zhang & Pe'er's own $R_0=c\,\delta t$ uses the 0.5 s minimum variability, not a pulse width or an episode duration; it is still what
+`validate_epoch_b()` uses. The bound no longer reads `variability_timescales.csv`; `tv_sensitivity_stage2.py` is retired. Alternative not taken: keep
+the $t_v$ table, quote ranges without the band-limited entries and add a sensitivity sentence.
+
+Outputs: CSV column `r0_cm` replaces `t_v_s`, `t_v_source`, `t_v_is_duration_fallback`; `stage2_to_latex.py` now writes `outflow_stage2_table.tex`
+(three radii at $z=4.35$ or 2) and `outflow_stage2_unknown_z_table.tex` ($z$ grid at $10^9$ cm). 540 bisection solves.
+
+**Everything numerical below in §6 and §8, and everything on $t_v$, describes the former run** (`zhang_peer_suppression.csv` of 2026-11-29 still holds it
+until the rerun). A preliminary scratchpad check (2000 draws, $z=4.35$ or 2) gave $1+\sigma_\mathrm{min}\approx2.4$–$40$ over the three radii with no
+band-limited entry; it is not a pipeline output and must not be quoted.
 
 ### 6.1 What it computes
 
@@ -260,8 +276,8 @@ For GRB080916C the 0.1 scale roughly reaches the measured range (not EX1) and th
 
 - Composition results are **conditional on $r_0$** (stage 1; $1+\sigma_0\propto r_0^{2/3}/f_\gamma$) and, for three bursts, on the **assumed redshift**; the $\sigma_0=0$ pure-fireball $r_0$ is the reference.
 - The main table contains BEST-BB episodes only; blackbody models that are not BEST are reported separately and flagged (§3a); UNSAFE blackbody models are never used.
-- Stage 2 is a **floor** ("the minimum Poynting-flux fraction for the fireball blackbody to fall below the best-fit spectrum"), conditional on the $\eta\ge\eta_*$ branch, $L_w=L_\gamma$, $R_0=c\,t_v/(1+z)$, and on the stated $L_\gamma$ and test bands;
-  edge-limited rows (§6.5) and duration-fallback $t_v$ episodes are labelled.
+- Stage 2 is a **floor** ("the minimum Poynting-flux fraction for the fireball blackbody to fall below the best-fit spectrum"), conditional on the $\eta\ge\eta_*$ branch, $L_w=L_\gamma$, the assumed $R_0$ (§6.0), and on the stated $L_\gamma$ and test bands;
+  edge-limited rows (§6.5) are labelled.
 - Stage 1 takes $f_\gamma=0.5$ ($L_w=2L_\gamma$); stage 2 takes $L_w=L_\gamma$ as Zhang & Pe'er do. The two stages' luminosity assumptions differ and the text must say so (for stage 2, $L_w=2L_\gamma$ would raise $kT_\text{max}$ by $2^{1/4}$ and so σ_min).
 - Stage 1's $F_\text{BB}$ and $F_\text{ob}$ are observer-frame 10 keV – 10 GeV, not the Phase 1/2 band (1 keV – 10 MeV), and the text must say so. For GRB080916C, where 17–46% of the 1 keV – 10 GeV flux lies above 10 MeV, the wider band raised $1+\sigma_0$ by 20–50% at $r_0=10^8$ cm
   (T90 9.6 → 14.2, EX0 7.3 → 8.8, TR1 8.2 → 10.2); GRB140206B rose by about 16% and the other two bursts by 3% or less. The $L_\gamma$ band of stage 2 is a different quantity from the Amati $E_\text{iso}$ (rest-frame 1 – 10⁴ keV).
@@ -280,7 +296,7 @@ For GRB080916C the 0.1 scale roughly reaches the measured range (not EX1) and th
 - *δ sensitivity: option (a).* The paper cites Gao & Zhang's §6 statement that $T_\text{ob}$ and $F_\text{BB}$ at δ = 1/3 are upper limits for δ < 1/3 over the range relevant to GRBs; Phase 6 carries no numerical δ check. **Option (b)**, deriving general-δ top-down formulae
   (new, unvalidated algebra; Gao & Zhang's Table 3 gives the general-δ regime criteria in $(\eta,\sigma_0,L_w)$ to check against), is a possible later experimental setup, an `experiments/`-style study outside the paper's pipeline; nothing is built for it.
 - *$f_\gamma=0.5$.* Confirmed.
-- *Stage 2 defaults:* $\eta\ge\eta_*$ branch, $R_0=c\,t_v/(1+z)$, fit band from 10 keV with the 1 keV extension as sensitivity.
+- *Stage 2 defaults:* $\eta\ge\eta_*$ branch, $R_0=c\,t_v/(1+z)$ (replaced 2026-12-13, §6.0), fit band from 10 keV with the 1 keV extension as sensitivity.
 - *Model sets:* §3a (all three rules and the SAFE/MARGINAL admission confirmed).
 
 ## 9. Known limitations

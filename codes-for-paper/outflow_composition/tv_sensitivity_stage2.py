@@ -1,6 +1,9 @@
 """
 Stage 2 sensitivity test: how does 1 + sigma_min move when R_0 (hence t_v) is scaled?
 =====================================================================================
+RETIRED 2026-12-13: the bound now takes fixed base radii and no longer depends on t_v. ``main()`` refuses to run; the
+script and ``tv_sensitivity_stage2.csv`` are kept as the record of the former R_0 = c t_v / (1 + z) results.
+
 ``zhang_peer_suppression.py`` is run at the project's shared ``N_SAMPLES`` (``grb_constants``) with its
 ``base_radius_cm`` scaled by 1, 0.3 and 0.1, i.e. R_0 = c * (scale * t_v) / (1 + z).  The random generator is reset to
 the production script's own seed (``zhang_peer_suppression.SEED``) before every scale, so the three runs share one
@@ -91,6 +94,7 @@ def check_against_production(frame):
 
 
 def main():
+    raise SystemExit("retired 2026-12-13: the bound no longer depends on t_v (see the module docstring)")
     original = m.base_radius_cm
     frames = []
     try:

@@ -81,19 +81,21 @@ def select(frame, l_band, band):
 
 
 def results_table(frame):
-    """Per (burst, episode): 1 + sigma_min in the primary and the extrapolated test band, over the z grid."""
-    primary = select(frame, PRIMARY_L_BAND, PRIMARY_TEST_BAND.replace("extrapolated", "fit"))
+    """Per (burst, episode, R_0): 1 + sigma_min in the primary and the extrapolated test band, over the z grid."""
+    primary = select(frame, PRIMARY_L_BAND, PRIMARY_TEST_BAND)
     extrapolated = select(frame, PRIMARY_L_BAND, SENSITIVITY_TEST_BAND)
     lines = [
-        "| burst (z) | episode (model) | t_v [s] (source) | draws needing suppression | "
+        "| burst (z) | episode (model) | R_0 [cm] | draws needing suppression | "
         "edge-limited draws | 1 + sigma_min, fit band | 1 + sigma_min, extrapolated band | kT_max [keV] | eta* |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
-    for (burst, episode, model), group in primary.groupby(["grb_name", "episode", "model_name"], sort=False):
-        other = extrapolated[(extrapolated.grb_name == burst) & (extrapolated.episode == episode)]
-        sources = "/".join(sorted(group.t_v_source.unique()))
+    keys = ["grb_name", "episode", "model_name", "r0_cm"]
+    for (burst, episode, model, r0), group in primary.groupby(keys, sort=False):
+        other = extrapolated[
+            (extrapolated.grb_name == burst) & (extrapolated.episode == episode) & (extrapolated.r0_cm == r0)
+        ]
         lines.append(
-            f"| {burst} ({redshift_label(group)}) | {episode} ({model}) | {span(group.t_v_s)} ({sources}) | "
+            f"| {burst} ({redshift_label(group)}) | {episode} ({model}) | {r0:.0e} | "
             f"{span(group.needs_suppression_fraction)} | {span(group.binding_at_lower_edge_fraction)} | "
             f"{span(group.one_plus_sigma_min)} | {span(other.one_plus_sigma_min)} | {span(group.kT_max_keV)} | "
             f"{span(group.eta_star)} |"
@@ -104,19 +106,20 @@ def results_table(frame):
 def edge_limited(frame):
     """Lines on the rows whose binding point sits at the lower edge of the primary test band."""
     primary = select(frame, PRIMARY_L_BAND, PRIMARY_TEST_BAND)
-    extrapolated = select(frame, PRIMARY_L_BAND, SENSITIVITY_TEST_BAND).set_index(["grb_name", "episode", "z"])
+    extrapolated = select(frame, PRIMARY_L_BAND, SENSITIVITY_TEST_BAND).set_index(["grb_name", "episode", "z", "r0_cm"])
     flagged = primary[primary.binding_at_lower_edge_fraction >= EDGE_LIMITED_THRESHOLD]
     lines = [
         f"{len(flagged)} of {len(primary)} fit-band rows are edge-limited (`binding_at_lower_edge_fraction` >= "
         f"{number(EDGE_LIMITED_THRESHOLD)}).",
         "",
-        "| burst | episode | rows (z values) |",
-        "|---|---|---|",
+        "| burst | episode | R_0 [cm] | rows (z values) |",
+        "|---|---|---|---|",
     ]
-    for (burst, episode), group in flagged.groupby(["grb_name", "episode"], sort=False):
-        lines.append(f"| {burst} | {episode} | {len(group)} ({', '.join(number(z) for z in sorted(group.z))}) |")
+    for (burst, episode, r0), group in flagged.groupby(["grb_name", "episode", "r0_cm"], sort=False):
+        zs = ", ".join(number(z) for z in sorted(group.z))
+        lines.append(f"| {burst} | {episode} | {r0:.0e} | {len(group)} ({zs}) |")
 
-    keys = list(zip(primary.grb_name, primary.episode, primary.z))
+    keys = list(zip(primary.grb_name, primary.episode, primary.z, primary.r0_cm))
     ratio = pd.Series(
         [extrapolated.loc[k].one_plus_sigma_min / row for k, row in zip(keys, primary.one_plus_sigma_min)],
         index=primary.index,
@@ -136,7 +139,7 @@ def edge_limited(frame):
 
 def l_gamma_scaling(frame):
     """The exact proportionality 1 + sigma_min ~ L_gamma between the two L_gamma bands, and the factor between them."""
-    keys = ["grb_name", "episode", "z", "band"]
+    keys = ["grb_name", "episode", "z", "r0_cm", "band"]
     primary = select(frame, PRIMARY_L_BAND, PRIMARY_TEST_BAND).merge(
         select(frame, SENSITIVITY_L_BAND, PRIMARY_TEST_BAND), on=keys, suffixes=("_zp09", "_rest")
     )
@@ -151,7 +154,7 @@ def l_gamma_scaling(frame):
     exact = sigma_ratio / l_ratio
     primary["factor"] = primary.one_plus_sigma_min_zp09 / primary.one_plus_sigma_min_rest
     lines = [
-        f"Over all {len(both)} (episode, z, test band) pairs, [1 + sigma_min({PRIMARY_L_BAND}) / "
+        f"Over all {len(both)} (episode, z, R_0, test band) pairs, [1 + sigma_min({PRIMARY_L_BAND}) / "
         f"1 + sigma_min({SENSITIVITY_L_BAND})] divided by [L_gamma({PRIMARY_L_BAND}) / L_gamma({SENSITIVITY_L_BAND})] is "
         f"{number(exact.median())} (range {number(exact.min())} – {number(exact.max())}).",
         "",

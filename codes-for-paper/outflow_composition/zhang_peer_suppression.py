@@ -18,14 +18,17 @@ With a Poynting flux, "the above photosphere derivations can be modified by repl
     L_th = L_w / (1 + sigma),     kT_ob = kT_max * (1 + sigma)^(-1/4)
 
 and sigma_min is the smallest sigma for which this blackbody lies below the observed spectrum. This script uses the
-eta >= eta_* branch (the paper's thick curve), L_w = L_gamma (100% efficiency, as the paper does), and
-R_0 = c * t_v / (1 + z) with t_v the observer-frame variability timescale.
+eta >= eta_* branch (the paper's thick curve), L_w = L_gamma (100% efficiency, as the paper does), and a base
+radius R_0 fixed at 1e8, 1e9 and 1e10 cm (R0_VALUES_CM), the radii of the Gao & Zhang inversion of stage 1.
 
 Decisions (user, 2026-10-24: "go with those defaults")
 -----------------------------------------------------
     * eta >= eta_* branch; the paper's eta < eta_* curves are not computed (they need an extra parameter).
-    * R_0 = c t_v / (1 + z). ``validate_r0_convention()`` shows this is what the paper's own numbers imply: it gives
-      eta_* = 812 for the quoted kT_max = 50 keV (quoted 850), while R_0 = c t_v gives 1235.
+    * R_0 fixed at R0_VALUES_CM (user, 2026-12-13), replacing R_0 = c t_v / (1 + z): the pulse and episode timescales
+      put R_0 at 2e9 - 2e12 cm, far above the 1e6 - 1e8 cm of the thermal method, and up to beyond the photosphere.
+      R_0 = c dt / (1 + z) is still used to reproduce Zhang & Pe'er's epoch b (dt = 0.5 s);
+      ``validate_r0_convention()`` shows the (1 + z) convention is what their numbers imply: it gives eta_* = 812
+      for the quoted kT_max = 50 keV (quoted 850), while R_0 = c dt gives 1235.
     * L_gamma is integrated over 10 keV - 10 GeV in the observer frame, the band of Abdo et al. (2009)'s fluence that
       Zhang & Pe'er's L_gamma comes from. ``validate_epoch_b()`` shows this is what reproduces their numbers: with
       Abdo's own epoch-b spectrum it gives kT_max = 53 keV (quoted 50), eta_* = 866 (850) and sigma = 22 (about 20);
@@ -40,10 +43,8 @@ The ratio is strictly decreasing in sigma at every energy (``check_monotonic()``
 bisection is exact. A draw whose ratio is already <= 1 at sigma = 0 needs no suppression: sigma_min = 0, and the
 fraction of draws needing suppression is reported. A draw that cannot be bracketed raises -- it is never defaulted.
 
-t_v and its source are read from lorentz_factor/variability_timescales.csv, so lorentz_factor.py must run first.
-
 Outputs:
-    zhang_peer_suppression.csv -- one row per non-blackbody episode per redshift per comparison band
+    zhang_peer_suppression.csv -- one row per non-blackbody episode per redshift, R_0, L_gamma band and test band
 """
 
 from __future__ import annotations
@@ -100,6 +101,9 @@ SED_FUNCTIONS = {
     gmC.SBPL: smoothly_broken_power_law,
 }
 
+# Assumed base radii [cm]: Gao & Zhang (2015)'s case-study values, as in gao_zhang_inversion.py (user, 2026-12-13).
+R0_VALUES_CM = (1.0e8, 1.0e9, 1.0e10)
+
 # Band over which L_gamma is integrated, as (frame, low, high) in keV. "zp09" is Zhang & Pe'er's (Abdo et al. 2009's
 # fluence band, observer frame); "rest_1_1e4" is the project's E_iso band in the Amati analysis (observer-frame limits
 # divided by 1 + z).
@@ -148,7 +152,7 @@ def eta_star(l_w, r0_cm):
 
 
 def base_radius_cm(t_v_s, z):
-    """R_0 = c t_v / (1 + z), t_v in the observer frame."""
+    """R_0 = c t_v / (1 + z), t_v in the observer frame; used only to reproduce Zhang & Pe'er's epoch b."""
     return C_LIGHT * np.asarray(t_v_s) / (1 + z)
 
 
@@ -320,51 +324,16 @@ def bolometric_flux(l_w, z):
     return l_w / (4 * np.pi * COSMO.luminosity_distance(z).cgs.value ** 2)
 
 
-def sample_split_normal(median, err_lower, err_upper, size, rng_):
-    """Two-piece normal draws from an asymmetric 1-sigma interval, clipped positive (copied from lorentz_factor.py)."""
-    u = rng_.standard_normal(size)
-    sigma = np.where(u < 0.0, err_lower, err_upper)
-    return np.clip(median + u * sigma, 1e-6, None)
-
-
-def load_variability_timescales():
-    """{(grb_name, episode): row} from variability_timescales.csv, the complete t_v record (every episode).
-
-    Written by ``lorentz_factor/lorentz_factor.py``.  Not ``lorentz_results.csv``, which lacks the episodes below the
-    photon-energy cut of the opacity limits (BUGS.md BUG-28).
-    """
-    frame = pd.read_csv(
-        find_project_root() / "codes-for-paper" / "lorentz_factor" / "variability_timescales.csv",
-        float_precision="round_trip",
-    )
-    return {(r.grb_name, r.episode): r for r in frame.itertuples()}
-
-
-def variability_timescale(timescales, grb_name, episode, interval):
-    """(t_v [s], source, err_lower, err_upper) of one episode; raises rather than substituting the duration.
-
-    The duration fallback is decided once, in ``lorentz_factor.py``, and arrives here as an ordinary record row.  A
-    missing row, or one written for other interval bounds, means the record is stale and must be regenerated.
-    """
-    if (grb_name, episode) not in timescales:
-        raise KeyError(f"{grb_name} {episode}: no row in variability_timescales.csv; rerun lorentz_factor.py")
-    row = timescales[(grb_name, episode)]
-    if not np.allclose((row.t_start_s, row.t_end_s), (interval.start, interval.end)):
-        raise ValueError(f"{grb_name} {episode}: interval bounds differ from results.json; rerun lorentz_factor.py")
-    return row.t_v_s, row.t_v_source, row.t_v_err_lower_s, row.t_v_err_upper_s
-
-
 def summarise(values):
     """(median, minus, plus) from the 16/50/84 percentiles."""
     lo, med, hi = np.percentile(values, PERCENTILES)
     return med, med - lo, hi - med
 
 
-def suppression_bound(model, samples, z, t_v_draws, band, l_band):
-    """Draw-wise (1 + sigma_min, L_gamma, kT_max, eta_*, binding energy) of one episode at one z and band."""
+def suppression_bound(model, samples, z, r0_cm, band, l_band):
+    """Draw-wise (1 + sigma_min, L_gamma, kT_max, eta_*, binding energy) of one episode at one z, R_0 and band."""
     l_gamma = isotropic_luminosity(model.name, samples, z, l_band)
-    r0 = base_radius_cm(t_v_draws, z)
-    kt0 = kt_max_kev(l_gamma, r0, z)
+    kt0 = kt_max_kev(l_gamma, r0_cm, z)
     flux0 = bolometric_flux(l_gamma, z)
 
     energy = np.logspace(*np.log10(band), N_COMPARE)
@@ -372,13 +341,12 @@ def suppression_bound(model, samples, z, t_v_draws, band, l_band):
 
     usable = np.isfinite(l_gamma) & (l_gamma > 0) & np.all(np.isfinite(obs) & (obs > 0), axis=1)
     one_plus, binding = solve_one_plus_sigma(kt0[usable], flux0[usable], obs[usable], energy)
-    return one_plus, l_gamma[usable], kt0[usable], eta_star(l_gamma[usable], r0[usable]), energy[binding]
+    return one_plus, l_gamma[usable], kt0[usable], eta_star(l_gamma[usable], r0_cm), energy[binding]
 
 
 def collect_results():
-    """Suppression bound for every BEST model without a blackbody, every assumed z, both comparison bands."""
+    """Suppression bound for every BEST model without a blackbody: every assumed z, R_0 and band choice."""
     root = find_project_root()
-    timescales = load_variability_timescales()
     _, _, grb_objects, _ = prepare_grbs(grb_list=GRB_LIST, result_file=root / "results.json", get_best=True)
 
     rows = []
@@ -391,20 +359,12 @@ def collect_results():
             if "BB" in model.name:
                 continue
             episode = episode_label(model.interval)
-            t_v, t_v_source, err_lo, err_hi = variability_timescale(timescales, grb_name, episode, model.interval)
-
             samples = draw_model_samples(model, n_samples=N_SAMPLES, rng=rng)
-            if t_v_source == "norris":
-                t_v_draws = sample_split_normal(t_v, err_lo, err_hi, samples.shape[0], rng)
-            else:
-                t_v_draws = np.full(samples.shape[0], t_v)
 
-            for z in z_grid:
+            for z, r0_cm in itertools.product(z_grid, R0_VALUES_CM):
                 for l_band, band_name in itertools.product(L_BANDS, COMPARISON_BANDS):
                     band = COMPARISON_BANDS[band_name]
-                    one_plus, l_gamma, kt0, eta_s, binding = suppression_bound(
-                        model, samples, z, t_v_draws, band, l_band
-                    )
+                    one_plus, l_gamma, kt0, eta_s, binding = suppression_bound(model, samples, z, r0_cm, band, l_band)
                     needs = one_plus > 1.0
                     rows.append(
                         {
@@ -416,7 +376,8 @@ def collect_results():
                             "H0": H0,
                             "Om0": OM0,
                             "branch": "eta>=eta_star",
-                            "r0_convention": "c*t_v/(1+z)",
+                            "r0_convention": "fixed",
+                            "r0_cm": r0_cm,
                             "l_w_over_l_gamma": 1.0,
                             "l_band": l_band,
                             "l_band_frame": L_BANDS[l_band][0],
@@ -425,9 +386,6 @@ def collect_results():
                             "band": band_name,
                             "band_lo_keV": band[0],
                             "band_hi_keV": band[1],
-                            "t_v_s": t_v,
-                            "t_v_source": t_v_source,
-                            "t_v_is_duration_fallback": t_v_source == "duration",
                             "needs_suppression_fraction": float(np.mean(needs)),
                             "binding_energy_keV": float(np.median(binding[needs])) if needs.any() else np.nan,
                             "binding_at_lower_edge_fraction": (
@@ -441,10 +399,13 @@ def collect_results():
                             },
                         }
                     )
-            print(
-                f"  {grb_name:<11}{episode:<5}{model.name:<10}t_v={t_v:8.3f} s ({t_v_source:<8}) "
-                f"1+sigma_min(zp09, fit band, last z) = {rows[-4]['summary']['one_plus_sigma_min'][0]:9.2f}"
+            shown = ", ".join(
+                f"R0={r['r0_cm']:.0e}: {r['summary']['one_plus_sigma_min'][0]:.2f}"
+                for r in rows
+                if (r["grb_name"], r["episode"], r["z"], r["l_band"], r["band"])
+                == (grb_name, episode, float(z_grid[-1]), "zp09", "fit")
             )
+            print(f"  {grb_name:<11}{episode:<5}{model.name:<10}1+sigma_min(zp09, fit band, last z): {shown}")
     return rows
 
 
@@ -534,8 +495,7 @@ def main():
     print(f"\nZhang & Pe'er (2009) suppression bound ({N_SAMPLES} MC samples)\n")
     rows = collect_results()
     frame = write_csv(rows)
-    fallback = frame[frame.t_v_is_duration_fallback].drop_duplicates(["grb_name", "episode"])
-    print(f"\n{len(frame)} rows; t_v duration fallback: {', '.join(fallback.grb_name + ' ' + fallback.episode)}")
+    print(f"\n{len(frame)} rows")
 
 
 if __name__ == "__main__":

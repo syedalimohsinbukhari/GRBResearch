@@ -36,6 +36,7 @@ CSV_PATH = "zhang_peer_suppression.csv"
 PRIMARY_L_BAND = "zp09"
 PRIMARY_TEST_BAND = "fit"
 Z_FIDUCIAL = 2.0  # panel redshift for the bursts without a measured z
+R0_PANEL_CM = 1.0e9  # base radius shown in the per-episode panels (the middle of zp.R0_VALUES_CM)
 
 # Plot window [keV]: the test bands (1 or 10 keV to 10 MeV) with a margin either side.
 E_PLOT_MIN_KEV, E_PLOT_MAX_KEV = 0.5, 2.0e4
@@ -156,6 +157,7 @@ def make_spectra_figure(path_stem="zhang_peer_suppression_spectra"):
     update_style()
     frame = pd.read_csv(CSV_PATH)
     frame = frame[(frame.l_band == PRIMARY_L_BAND) & (frame.band == PRIMARY_TEST_BAND)]
+    frame = frame[np.isclose(frame.r0_cm, R0_PANEL_CM)]
     models = best_fit_models()
 
     keys = sorted(models, key=lambda k: (k[0], episode_order(k[1])))
@@ -184,7 +186,10 @@ def make_spectra_figure(path_stem="zhang_peer_suppression_spectra"):
         episode_axis(axis, energy, observed, [unsuppressed, suppressed], test_lo)
 
         edge = row.binding_at_lower_edge_fraction > EDGE_LIMITED_FRACTION
-        axis.set_title(f"{grb} {episode} ({model.name}), $z$ = {row.z:g}", fontsize=LEGEND_FONT_SIZE)
+        axis.set_title(
+            f"{grb} {episode} ({model.name}), $z$ = {row.z:g}, $R_0$ = {R0_PANEL_CM:.0e} cm",
+            fontsize=LEGEND_FONT_SIZE - 2,
+        )
         axis.text(
             0.97, 0.95,
             rf"$1+\sigma_\mathrm{{min}}$ = {row.one_plus_sigma_min:.1f}" + ("\n(edge-limited)" if edge else ""),

@@ -24,7 +24,7 @@ Episode labels come from the interval strings in `GRBResearchWork/results.json`,
 They are **not** derived from the per-GRB directory names, which use a different scheme (`Ep0`, `Ep1`, `Ep1A`, …).
 
 - **`T90`** — the time-integrated interval covering the burst's $T_{90}$.
-- **`TRn`** — time-resolved Bayesian-block interval *n*, numbered from 1 in time order. Carries an index.
+- **`TRn`** — time-resolved interval *n* (boundaries from the light-curve structure), numbered from 1 in time order. Carries an index.
 - **`EX0` / `EX1`** — **excess episodes**: emission falling *outside* the $T_{90}$ window, captured by extending an adjacent `TR` interval past the $T_{90}$ boundary while holding its other edge fixed.
   - `EX0` is the **leading** excess — it shares `TR1`'s end time and starts before $T_{90}$ does. GRB080916C: `EX0 -0.128_4.864` against `TR1 1.280_4.864`, with $T_{90}$ starting at 1.280.
   - `EX1` is the **trailing** excess — it shares the last covered `TR`'s start time and ends after $T_{90}$ does. GRB080916C: `EX1 59.520_67.904` against `TR5 59.520_64.256`, with $T_{90}$ ending at 64.256.

@@ -1,0 +1,3 @@
+GRB,abdo_bin,z,H0,Om0,beta,dt_s,bin_length_s,E_max_keV,Gamma_min_ours_full_continuum,Gamma_min_ours_power_law,Gamma_min_F_beta,Gamma_min_F_beta_bin_fluence,Gamma_min_published,our_episode,Gamma_min_ours_episode_at_their_dt_and_photon
+GRB080916C,b,4.35,69.6,0.286,-2.21,2.0,4.1,3000000.0,715.9165407032546,715.9163883362886,792.1927404176765,885.9121331880667,887,,
+GRB080916C,d,4.35,69.6,0.286,-2.22,20.0,38.910000000000004,13200000.0,483.8906643570966,497.3769105719428,549.9918052912825,609.8694027294198,608,TR3,472.292002793678
