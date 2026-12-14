@@ -2,7 +2,7 @@
 
 # Phase 6 stage 2 — Zhang & Pe'er suppression bound (generated)
 
-`zhang_peer_suppression.csv`: 180 rows; branch `eta>=eta_star`, R_0 = `c*t_v/(1+z)`, L_w / L_gamma = 1; H0 = 69.6, Om0 = 0.286; n_samples = 10000, seed = 1962439590.
+`zhang_peer_suppression.csv`: 540 rows; branch `eta>=eta_star`, R_0 = `fixed`, L_w / L_gamma = 1; H0 = 69.6, Om0 = 0.286; n_samples = 10000, seed = 1962439590.
 
 L_gamma bands: `zp09` = observer-frame 10 keV – 10 GeV; `rest_1_1e4` = rest-frame 1 keV – 10 MeV. Test bands: `fit` = observer-frame 10 keV – 10 MeV; `extrapolated` = observer-frame 1 keV – 10 MeV.
 Primary: `zp09` L_gamma, `fit` test band; every other row is a sensitivity row.
@@ -10,39 +10,61 @@ Cells that span the redshift grid read `min – max`.
 
 ## Results (primary L_gamma band; 1 + sigma_min, median)
 
-| burst (z) | episode (model) | t_v [s] (source) | draws needing suppression | edge-limited draws | 1 + sigma_min, fit band | 1 + sigma_min, extrapolated band | kT_max [keV] | eta* |
+| burst (z) | episode (model) | R_0 [cm] | draws needing suppression | edge-limited draws | 1 + sigma_min, fit band | 1 + sigma_min, extrapolated band | kT_max [keV] | eta* |
 |---|---|---|---|---|---|---|---|---|
-| GRB080916C (z = 4.35) | TR2 (BAND) | 0.432 (norris) | 1 | 0 | 19.4 | 19.4 | 47.8 | 749 |
-| GRB080916C (z = 4.35) | TR3 (SBPL) | 15.4 (norris) | 1 | 1 | 63.4 | 91.2 | 6.24 | 239 |
-| GRB080916C (z = 4.35) | TR4 (SBPL) | 1.19 (norris) | 0.994 | 0 | 16.3 | 16.3 | 19.5 | 393 |
-| GRB080916C (z = 4.35) | EX1 (SBPL) | 1.6 (norris) | 1 | 0 | 18.7 | 18.7 | 15.3 | 333 |
-| GRB080916C (z = 4.35) | TR5 (SBPL) | 4.74 (duration) | 1 | 0.0008 | 24.8 | 24.8 | 8.85 | 252 |
-| GRB140206B (z = 1 … 7) | T90 (BAND) | 147 (duration) | 1 | 1 | 1.73 – 5.13 | 46.8 – 67.1 | 1.13 – 1.83 | 36.4 – 167 |
-| GRB140206B (z = 1 … 7) | TR2 (BAND) | 1.65 (norris) | 1 | 0 | 11.1 – 22.8 | 11.1 – 22.8 | 18.1 – 29.3 | 189 – 868 |
-| GRB140206B (z = 1 … 7) | TR3 (BAND) | 2.3 (norris) | 1 | 0 | 6.46 – 9.14 | 6.46 – 9.14 | 10.9 – 17.7 | 124 – 568 |
-| GRB140206B (z = 1 … 7) | TR4 (BAND) | 2.37 (norris) | 1 | 0 | 5.45 – 7.61 | 5.45 – 7.61 | 8.56 – 13.9 | 98 – 450 |
-| GRB140206B (z = 1 … 7) | TR5 (PL) | 40.3 (duration) | 0.717 – 1 | 1 | 1.09 – 2.55 | 3.44 – 3.71 | 1.26 – 2.04 | 29.2 – 134 |
-| GRB140206B (z = 1 … 7) | TR6 (CPL) | 20.8 (norris) | 1 | 1 | 8.38 – 14.3 | 15.7 – 17.6 | 2.61 – 4.24 | 51.5 – 237 |
-| GRB231129C (z = 1 … 7) | EX1 (SBPL) | 0.824 (norris) | 1 | 0 | 2.42 – 5.25 | 2.42 – 5.25 | 21 – 34.1 | 185 – 850 |
-| GRB231129C (z = 1 … 7) | TR2 (SBPL) | 0.824 (norris) | 1 | 0 | 2.14 – 4.81 | 2.14 – 4.81 | 23.5 – 38.2 | 207 – 951 |
+| GRB080916C (z = 4.35) | TR2 (BAND) | 1e+08 | 1 | 0 | 5.95 | 5.95 | 235 | 1.66e+03 |
+| GRB080916C (z = 4.35) | TR2 (BAND) | 1e+09 | 1 | 0 | 13 | 13 | 74.2 | 932 |
+| GRB080916C (z = 4.35) | TR2 (BAND) | 1e+10 | 1 | 0 | 40 | 40 | 23.5 | 524 |
+| GRB080916C (z = 4.35) | TR3 (SBPL) | 1e+08 | 1 | 0 | 4.53 | 4.52 | 183 | 1.29e+03 |
+| GRB080916C (z = 4.35) | TR3 (SBPL) | 1e+09 | 1 | 0 | 7.54 | 7.54 | 57.9 | 728 |
+| GRB080916C (z = 4.35) | TR3 (SBPL) | 1e+10 | 1 | 0 | 26.9 | 26.9 | 18.3 | 409 |
+| GRB080916C (z = 4.35) | TR4 (SBPL) | 1e+08 | 1 | 0 | 4.79 | 4.79 | 156 | 1.1e+03 |
+| GRB080916C (z = 4.35) | TR4 (SBPL) | 1e+09 | 1 | 0 | 5.39 | 5.39 | 49.4 | 620 |
+| GRB080916C (z = 4.35) | TR4 (SBPL) | 1e+10 | 1 | 0 | 23.2 | 23.2 | 15.6 | 349 |
+| GRB080916C (z = 4.35) | EX1 (SBPL) | 1e+08 | 1 | 0 | 6.03 | 6.03 | 145 | 1.02e+03 |
+| GRB080916C (z = 4.35) | EX1 (SBPL) | 1e+09 | 1 | 0 | 7.39 | 7.39 | 45.9 | 576 |
+| GRB080916C (z = 4.35) | EX1 (SBPL) | 1e+10 | 1 | 0 | 19.7 | 19.7 | 14.5 | 324 |
+| GRB080916C (z = 4.35) | TR5 (SBPL) | 1e+08 | 1 | 0 | 4.82 | 4.82 | 144 | 1.02e+03 |
+| GRB080916C (z = 4.35) | TR5 (SBPL) | 1e+09 | 1 | 0 | 5.84 | 5.84 | 45.6 | 573 |
+| GRB080916C (z = 4.35) | TR5 (SBPL) | 1e+10 | 1 | 0 | 15.6 | 15.6 | 14.4 | 322 |
+| GRB140206B (z = 1 … 7) | T90 (BAND) | 1e+08 | 1 | 0 | 3.05 – 3.12 | 3.05 – 3.12 | 136 – 172 | 443 – 1.44e+03 |
+| GRB140206B (z = 1 … 7) | T90 (BAND) | 1e+09 | 1 | 0 | 4.42 – 5.05 | 4.42 – 5.05 | 43 – 54.3 | 249 – 808 |
+| GRB140206B (z = 1 … 7) | T90 (BAND) | 1e+10 | 1 | 0 | 9.16 – 10.8 | 9.16 – 10.8 | 13.6 – 17.2 | 140 – 454 |
+| GRB140206B (z = 1 … 7) | TR2 (BAND) | 1e+08 | 1 | 0 | 3.86 – 4.17 | 3.86 – 4.16 | 231 – 291 | 750 – 2.43e+03 |
+| GRB140206B (z = 1 … 7) | TR2 (BAND) | 1e+09 | 1 | 0 | 3.42 – 3.93 | 3.42 – 3.93 | 72.9 – 92 | 422 – 1.37e+03 |
+| GRB140206B (z = 1 … 7) | TR2 (BAND) | 1e+10 | 1 | 0 | 11.2 – 15.7 | 11.2 – 15.7 | 23.1 – 29.1 | 237 – 770 |
+| GRB140206B (z = 1 … 7) | TR3 (BAND) | 1e+08 | 1 | 0 | 4.92 – 5.23 | 4.92 – 5.23 | 163 – 205 | 529 – 1.72e+03 |
+| GRB140206B (z = 1 … 7) | TR3 (BAND) | 1e+09 | 1 | 0 | 3.97 – 4.02 | 3.97 – 4.02 | 51.4 – 65 | 298 – 966 |
+| GRB140206B (z = 1 … 7) | TR3 (BAND) | 1e+10 | 1 | 0 | 5.91 – 6.89 | 5.91 – 6.89 | 16.3 – 20.5 | 167 – 543 |
+| GRB140206B (z = 1 … 7) | TR4 (BAND) | 1e+08 | 1 | 0 | 4.25 – 4.64 | 4.25 – 4.64 | 130 – 164 | 424 – 1.37e+03 |
+| GRB140206B (z = 1 … 7) | TR4 (BAND) | 1e+09 | 1 | 0 | 3.24 – 3.32 | 3.24 – 3.32 | 41.2 – 52 | 238 – 773 |
+| GRB140206B (z = 1 … 7) | TR4 (BAND) | 1e+10 | 1 | 0 | 4.92 – 5.7 | 4.92 – 5.7 | 13 – 16.4 | 134 – 435 |
+| GRB140206B (z = 1 … 7) | TR5 (PL) | 1e+08 | 1 | 0 | 6.58 – 6.82 | 6.58 – 6.82 | 79.3 – 100 | 258 – 837 |
+| GRB140206B (z = 1 … 7) | TR5 (PL) | 1e+09 | 1 | 0 | 5.5 – 5.7 | 5.5 – 5.7 | 25.1 – 31.6 | 145 – 471 |
+| GRB140206B (z = 1 … 7) | TR5 (PL) | 1e+10 | 1 | 0 | 4.6 – 4.76 | 4.6 – 4.76 | 7.93 – 10 | 81.6 – 265 |
+| GRB140206B (z = 1 … 7) | TR6 (CPL) | 1e+08 | 1 | 0 | 6.79 – 7.16 | 6.79 – 7.16 | 118 – 149 | 385 – 1.25e+03 |
+| GRB140206B (z = 1 … 7) | TR6 (CPL) | 1e+09 | 1 | 0 | 8.86 – 9.35 | 8.86 – 9.35 | 37.4 – 47.2 | 216 – 702 |
+| GRB140206B (z = 1 … 7) | TR6 (CPL) | 1e+10 | 1 | 0 | 11.6 – 12.3 | 11.6 – 12.3 | 11.8 – 14.9 | 122 – 395 |
+| GRB231129C (z = 1 … 7) | EX1 (SBPL) | 1e+08 | 1 | 0 | 4.24 – 4.96 | 4.24 – 4.95 | 190 – 240 | 617 – 2e+03 |
+| GRB231129C (z = 1 … 7) | EX1 (SBPL) | 1e+09 | 1 | 0 | 2.16 – 2.4 | 2.16 – 2.4 | 60 – 75.7 | 347 – 1.13e+03 |
+| GRB231129C (z = 1 … 7) | EX1 (SBPL) | 1e+10 | 1 | 0 | 4.16 – 6.37 | 4.16 – 6.37 | 19 – 24 | 195 – 633 |
+| GRB231129C (z = 1 … 7) | TR2 (SBPL) | 1e+08 | 1 | 0 | 4.52 – 5.33 | 4.52 – 5.32 | 212 – 268 | 691 – 2.24e+03 |
+| GRB231129C (z = 1 … 7) | TR2 (SBPL) | 1e+09 | 1 | 0 | 2.17 – 2.46 | 2.17 – 2.46 | 67.1 – 84.7 | 388 – 1.26e+03 |
+| GRB231129C (z = 1 … 7) | TR2 (SBPL) | 1e+10 | 1 | 0 | 3.71 – 5.96 | 3.71 – 5.96 | 21.2 – 26.8 | 218 – 709 |
 
 ## Edge-limited rows and the test-band lower edge
 
-16 of 45 fit-band rows are edge-limited (`binding_at_lower_edge_fraction` >= 0.5).
+0 of 135 fit-band rows are edge-limited (`binding_at_lower_edge_fraction` >= 0.5).
 
-| burst | episode | rows (z values) |
-|---|---|---|
-| GRB080916C | TR3 | 1 (4.35) |
-| GRB140206B | T90 | 5 (1, 2, 3, 5, 7) |
-| GRB140206B | TR5 | 5 (1, 2, 3, 5, 7) |
-| GRB140206B | TR6 | 5 (1, 2, 3, 5, 7) |
+| burst | episode | R_0 [cm] | rows (z values) |
+|---|---|---|---|
 
-Largest extrapolated-band / fit-band ratio of 1 + sigma_min over all 45 rows: 38.9 (GRB140206B T90, z = 1: 1.73 fit vs 67.1 extrapolated).
-Among the 29 rows that are not edge-limited the largest ratio is 1.
+Largest extrapolated-band / fit-band ratio of 1 + sigma_min over all 135 rows: 1 (GRB140206B T90, z = 3: 9.42 fit vs 9.42 extrapolated).
+Among the 135 rows that are not edge-limited the largest ratio is 1.
 
 ## Exact scaling with L_gamma
 
-Over all 90 (episode, z, test band) pairs, [1 + sigma_min(zp09) / 1 + sigma_min(rest_1_1e4)] divided by [L_gamma(zp09) / L_gamma(rest_1_1e4)] is 1 (range 0.985 – 1).
+Over all 270 (episode, z, R_0, test band) pairs, [1 + sigma_min(zp09) / 1 + sigma_min(rest_1_1e4)] divided by [L_gamma(zp09) / L_gamma(rest_1_1e4)] is 1 (range 0.993 – 1.01).
 
 Factor 1 + sigma_min(zp09) / 1 + sigma_min(rest_1_1e4) in the fit band, per episode:
 
@@ -50,14 +72,14 @@ Factor 1 + sigma_min(zp09) / 1 + sigma_min(rest_1_1e4) in the fit band, per epis
 |---|---|---|
 | GRB080916C | TR2 | 2.83 |
 | GRB080916C | TR3 | 1.97 |
-| GRB080916C | TR4 | 1.78 |
-| GRB080916C | EX1 | 2.08 |
-| GRB080916C | TR5 | 1.72 |
+| GRB080916C | TR4 | 1.81 |
+| GRB080916C | EX1 | 2.08 – 2.11 |
+| GRB080916C | TR5 | 1.7 – 1.73 |
 | GRB140206B | T90 | 1.08 – 1.31 |
-| GRB140206B | TR2 | 1.32 – 1.69 |
-| GRB140206B | TR3 | 1.21 – 1.43 |
+| GRB140206B | TR2 | 1.31 – 1.69 |
+| GRB140206B | TR3 | 1.22 – 1.45 |
 | GRB140206B | TR4 | 1.05 – 1.18 |
-| GRB140206B | TR5 | 0.564 – 0.704 |
+| GRB140206B | TR5 | 0.566 – 0.708 |
 | GRB140206B | TR6 | 1.33 – 1.78 |
 | GRB231129C | EX1 | 1.02 – 1.11 |
 | GRB231129C | TR2 | 1.02 – 1.1 |

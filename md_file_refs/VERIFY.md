@@ -12,7 +12,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 
 ## Index
 
-47 entries, 19 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-048`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
+51 entries, 23 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-052`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`; their rows stay in this table, and new entries are added here, at the bottom. Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
 
 | ID | Date | Entry | Status | Where |
 |---|---|---|---|---|
@@ -63,6 +63,10 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 | V-045 | 2026-12-13 | EX episode rule and GRB140206B first pulse: sections 3 and 6 | PENDING | here |
 | V-046 | 2026-12-13 | Opacity point: pulse sensitivity, Abdo comparison and consistency wording in sections 5, 6, 7 | PENDING | here |
 | V-047 | 2026-12-13 | Outflow point: values of 1+sigma_0 below unity reworded in abstract and sections 5, 6, 7 | PENDING | here |
+| V-048 | 2026-12-13 | Magnetisation bound at fixed R_0: abstract, sections 5, 6, 7, stage 1 and 2 tables, seed table | PENDING | here |
+| V-049 | 2026-12-13 | Magnetisation bound: the eta >= eta_* condition stated, side check of the other branch added | PENDING | here |
+| V-050 | 2026-12-13 | Four text fixes: detector sentence, diffuse-model name, GRB080916C zenith edge, Limit B flag sentence | PENDING | here |
+| V-051 | 2026-12-14 | LAT zenith and off-axis angles from the pointing files: sections 3 and 6 | PENDING | here |
 
 ---
 
@@ -246,6 +250,17 @@ Status: **CONFIRMED** (all items, ticked in `PDF_CHECKLIST.md` (2026-11-26 pass)
 8. Conclusions: ratios "1.1 to 3.0" and "2.7 to 9.4"; the rewritten thermal-component sentence.
 9. Appendix, "GRB parameters" introduction: GRB231129C is described as detected in $T_{90}$, TR1 and EX0, not in TR2 or EX1.
 
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s1:22` p.2, `s1:62` p.3
+- 2: `s2:11` p.3, `s2:43` p.4
+- 3: `s4:30` p.8, `s4:84` p.9
+- 4: `s5:13` p.10
+- 5: `s5:524` p.21
+- 6: `photospheric_table.tex:7` p.23, `bb_fraction_table.tex:8` p.20, `abs:11` p.1, `s2:11` p.3, `s5:12` p.10, `s5:202` p.14, `s5:493` p.21, `s5:838` p.28, `s6:12` p.31, `bb_fraction_range_table.tex:7` p.21, `outflow_stage1_table.tex:6` p.29, `photospheric_radius_range_table.tex:6` p.26
+- 7: `s6:18` p.31, `s6:22` p.31, `s6:80` p.34, `s6:94` p.34
+- 8: `s7:25` p.36
+- 9: `main:73` p.42
+
 **Why:** a failed check means a statement still disagrees with the data or the cited source, or a layout fault from the longer text.
 
 **Source-checked 2026-11-29** (not visual): a build of an isolated copy has no errors and no undefined citations or references (one older duplicate-label warning); table differences are caption wording only.
@@ -266,6 +281,13 @@ Status: **PENDING**
 4. Section 5 (opacity): the "peaks within the episode" sentence, and the duration list including GRB080916C TR5.
 5. `fig:norris_fits`, GRB080916C panel: five coloured pulses (2-6), legend clear of the data.
 
+**Superseded in part (2026-12-13, V-048):** do not check items 1-3. The bound now uses fixed base radii, so the range ($16$--$63$), the stage 2 table values and the timescale paragraph are gone from the sources; check them through V-048. Items 4 and 5 still apply.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1-3: superseded
+- 4: `s5:297` p.15
+- 5: `s5:308` p.17
+
 **Why:** a miss means text, table and figure disagree.
 
 Status: **PENDING**
@@ -283,6 +305,15 @@ Status: **PENDING**
 3. Section 4: the SEDs of `fig:butterfly` are described over 10 keV to 10 GeV (the figure's x-axis also ends at $10^7$ keV).
 4. Section 5 (outflow): "$\sigma_0\approx0$ for the median episode of the burst"; "pure-fireball radius of that episode"; the new sentence "individual episodes evaluated at it give $1+\sigma_0=0.33$--$1.37$" after the list of thresholds.
 5. Section 6 and conclusions: the median episode needs no magnetisation at the pure-fireball $r_0$; section 6 gives $0.33$--$1.37$ and "an $r_0$ well above it".
+
+**Superseded in part (2026-12-13, V-047):** in item 4, "$\sigma_0\approx0$ for the median episode of the burst" is no longer in section 5; "pure-fireball radius of that episode" and $0.33$--$1.37$ still apply. In item 5, section 6 now reads "the median episode is consistent with $\sigma_0=0$", and the conclusions say the median episode has no physical solution below the burst's pure-fireball radius. Items 1-3 still apply.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `abs:3` p.1
+- 2: `s3:5` p.4
+- 3: `s4:72` p.9
+- 4: `s5:443` p.19, `s5:832` p.27
+- 5: `s6:92` p.34, `s7:28` p.36
 
 **Why:** a miss means the text still claims a 100 GeV fit or SED range, or a threshold that holds for every episode.
 
@@ -309,6 +340,15 @@ Status: **PENDING**
 5. `tab:outflow_stage2`, GRB140206B, $z=1$: TR2 22.768, TR3 9.139, TR4 7.614, TR6 8.384. The double daggers are unchanged (T90, TR5, TR6), so "sixteen of the forty-five" still holds.
 6. The range is "1.1--23" in all three places, and no "1.1--25" remains.
 
+**Superseded in part (2026-12-13, V-048):** do not check items 5 and 6 (the stage 2 values, "sixteen of the forty-five" and the range "1.1--23"); the table now has three fixed base radii and the GRB140206B range is $3.1$--$16$. Items 1-4 still apply.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s5:294` p.15
+- 2: `s5:308` p.17
+- 3: `s3:73` p.7
+- 4: `lorentz_table_unknown_z.tex:24` p.18, `lorentz_table_limit_b_unknown_z.tex:24` p.18
+- 5-6: superseded
+
 **Why:** a miss means the text, tables and figures disagree after the refit.
 
 Status: **PENDING**
@@ -328,6 +368,19 @@ Status: **PENDING**
 8. Section 4: "criterion" and "units" in the $\Delta k=2$ and $\Delta k=4$ sentences, "BEST models", "blackbody augmentation", "show the presence", "a statistically better fit in all but the two remaining intervals", "both bursts have statistically significant BB components", and the GRB 131014A paragraph opening with a complete sentence ("... the GRB shows a preference toward BB-augmented models").
 9. Sections 1 and 2: the 2SBPL sentence reads "They described this low-energy break with a triple power law, which they term 2SBPL, and interpreted it ..."; "on-ground analysis ... \radec{100.5}{-19.1}, with" (no "respectively").
 
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `abs:9` p.1, `s7:9` p.35
+- 2: `s6:14` p.31
+- 3: `s6:45` p.32, `s6:66` p.33
+- 4: `s5:685` p.25
+- 5: `s7:20` p.35, `s7:21` p.35, `s7:23` p.36
+- 6: `s5:129` p.12, `s5:130` p.12
+- 7: `s3:16` p.5, `s3:17` p.5, `s3:87` p.5, `s3:126` p.7
+- 8: `s4:29` p.8, `s4:32` p.8, `s4:97` p.9, `s4:30` p.8, `s4:93` p.9
+- 9: `s1:36` p.2, `s2:17` p.4
+
+**Superseded in part (2026-12-13, V-050):** in item 7 the Galactic template now reads `gll_iem_v07.fits`, not `gll_iem_v7.fits`; the rest of that item still applies.
+
 **Why:** a miss means a correction did not reach the PDF or a macro now renders wrongly.
 
 **Source-checked 2026-12-10** (not visual): rest-frame $f_\mathrm{BB}$, the $z$ at which GRB 140206B enters GRB 131014A's range, the $r_\mathrm{ph}$ ratios against GRB 080916C and GRB 140206B, and the marker colour in `gbm_only_refit_delta_cstat.png` were rechecked against the CSVs and the figure; a scratch build of the sources has no errors.
@@ -345,6 +398,15 @@ Status: **PENDING**
 4. Section 6, third limitation: both luminosity conventions are stated, $f_\gamma=0.5$ ($Y=2$) for the inversion and $L_\mathrm{w}=L_\gamma$ ($f_\gamma=1$, $Y=1$) for the bound (V-023).
 5. Section 7: the ratios $3.0$--$4.9$ and $2.1$--$3.3$, $\Gamma_{\min}$ of $377$--$741$, and the thermal-over-limit ratios $1.8$--$2.3$ and $3.9$--$6.6$ (V-026, V-027). V-029 and V-033 check other sentences of the same section.
 
+**Superseded in part (2026-12-13, V-046):** in item 3, the "$t_\mathrm{v}\approx1.2$ s and $8.9$ s" comparison was replaced by the rewritten Abdo et al. paragraph; check that through V-046. $377$--$412$ and the absence of "same photon" still apply, as do the other items.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s6:11` p.31
+- 2: `s6:18` p.31
+- 3: `s6:33` p.32
+- 4: `s6:110` p.35
+- 5: `s7:9` p.35, `s7:20` p.35
+
 **Why:** a miss means the discussion or conclusions still carry a pre-rework statement.
 
 **Source-checked 2026-12-10** (not visual): every string above is present in `section-6-discussion.tex` and `section-7-conclusion.tex` as written (radii, $377$--$412$, $1.2$ s and $8.9$ s, the third limitation, $3.0$--$4.9$, $2.1$--$3.3$, $377$--$741$, "$1.8$ to $2.3$", "$3.9$ to $6.6$"), and "same photon" occurs in neither file.
@@ -360,6 +422,10 @@ Status: **PENDING**
 2. The shifts read: at most $4.8\%$ for $E_\text{iso}$, $2.4\%$ for the thermal $\Gamma$ and for both opacity limits, $1.5\%$ for $r_0$, $1.2\%$ for $r_\text{ph}$ and the rest-frame $f_\text{BB}$.
 3. The comparison with the statistical errors: well below those of $r_0$, $r_\text{ph}$ and $f_\text{BB}$; comparable to or larger than those of $E_\text{iso}$ ($2$--$8\%$), the thermal $\Gamma$ ($2$--$4\%$) and the opacity limits ($0.4$--$6\%$).
 4. The last sentence gives at most $0.23\%$ for the thermal $\Gamma$ over either limit.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1-3: `s5:15` p.10
+- 4: `s5:17` p.11
 
 **Why:** a miss means the sentences are missing or an expression is broken.
 
@@ -377,6 +443,13 @@ Status: **PENDING**
 3. Peak-energy figure, GRB140206B inset: the TR6 horizontal bar spans the whole interval, 100 to 154 s.
 4. Light-curve figures (all four): the x label reads "Time since $T_0$ [s]".
 5. $\Delta C$-stat figure: the y label reads "$\Delta C$-stat (BASE $\to$ BASE+BB)" with a hyphen, not a minus sign.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `table_080916C_large.tex:5` p.42, `table_131014A_large.tex:5` p.44, `table_140206B_large.tex:5` p.45, `table_231129C_large.tex:5` p.46
+- 2: `amati_relationship_table.tex:5` p.13, `amati_relationship_table.tex:7` p.13, `amati_relationship_table.tex:12` p.13, `amati_relationship_unknown_z_table.tex:5` p.13, `amati_relationship_unknown_z_table.tex:7` p.13, `amati_relationship_unknown_z_table.tex:12` p.13, `s5:206` p.14
+- 3: `s5:50` p.11
+- 4: `s3:58` p.6, `s3:73` p.7
+- 5: `s6:66` p.33
 
 **Why:** misses mean the figure or table copy in the paper repo is stale.
 
@@ -398,6 +471,16 @@ Status: **PENDING**
 7. Section 6.1, after "... does not manifest as a resolved second peak": two sentences saying the absence of a blackbody in GRB231129C TR2 and EX1 rests on the SAFE criterion (SBPL+PL+BB improves the C-stat by 62.9 and 51.5, above 34.56, but is not selected), and that the thermal conclusion for these two episodes is conditional on it; the reference to the BEST-models subsection resolves.
 8. `tab:burst_table` caption: "(association probability $P>0.9$)" and "the energy and arrival time of the highest-energy high-probability photon".
 
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s4:22` p.8, `s4:33` p.8
+- 2: `s5:38` p.11
+- 3: `s5:472` p.19
+- 4: `s5:359` p.16
+- 5: `s5:215` p.14
+- 6: `s5:721` p.26
+- 7: `s6:37` p.32
+- 8: `lat_info_table.tex:7` p.41, `lat_info_table.tex:32` p.41, `lat_info_table.tex:46` p.41
+
 **Why:** these are statements of what the code does that the paper did not make; a miss means a stale copy or a broken reference.
 
 **Source-checked 2026-12-11** (not visual): the constraint list from `build_composite_schema` and `ModelResampler`; the margin fractions from $2\times10^5$ covariance draws of every SBPL best-fit model (strict condition: GRB080916C TR4 0.3%, EX1 1.0%, TR5 0.6% fail; with the margin 1.9%, 9.3%, 2.8%; all other SBPL episodes 0.00%); median $E_p$ of the Amati path (margin) against `peak_energy.csv` (strict) for GRB080916C SBPL episodes differs by 0.01--1.0%; the five rejected extensions and their $\Delta$C-stat from `cstat_run_20260906_042217.log` (thresholds 28.74 against an accepted BB model and 34.56 against a base model, from `compare_models`), their failing parameters from the `.fit` files; the regime fractions from `gao_zhang_inversion.csv` (`regime_fraction`; 28 of 318 rows below 0.9, minimum 0.554); a scratch build with every section enabled (stale aux files removed) gives no errors, and the new references resolve (the remaining undefined ones, such as `tab:seed_table`, live in appendix blocks that `main.tex` has commented out). The referee's figures for GRB231129C (97.7, 69.6, 61.7) are reproduced exactly as `BAND_PL_BB` against the selected SBPL models, a cross-family comparison; the pipeline only tests the preferred base's own extension (`pl_bb_map` in `working.py`: SBPL to `SBPL_PL_BB`), so the paper uses the same-family values above (81.4, 62.9, 51.5).
@@ -412,6 +495,9 @@ Status: **PENDING**
 
 **What to check** (rendered PDF): the sentence appears as a short paragraph of its own in section 4.2, directly after the paragraph that ends "... to the blackbody or to the power law alone", with `\dcstat` rendered and no stray `%`. If a standalone one-sentence paragraph reads badly, say so and I will move it into that paragraph.
 
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s4:43` p.8
+
 **Why:** user decision (RMFIT also takes about 10 keV as the NaI lower boundary). No fit in the sample has kT between 10 and 15 keV, so the value changes no result; the 13 selected detections have kT of 27 keV or more. The rule is not coded in `safe_good_best.py`.
 
 Status: **PENDING**
@@ -423,6 +509,10 @@ Status: **PENDING**
 **What changed:** `tex_files/generated/outflow_partner_table.tex` (regenerated, synced) lists 6 partners instead of 7: GRB140206B TR4 is gone. `main.tex` (appendix "Blackbody partner models") has one new sentence naming it.
 
 **What to check** (rendered PDF, appendix "Blackbody partner models" and `tab:outflow_partner`): (1) the table has GRB080916C TR2 and TR3, GRB140206B T90, TR2 and TR3 (red, MARGINAL), and GRB231129C EX1, and no TR4; (2) the caption has the new sentence "A partner whose blackbody has $kT<10$\,keV, the lower edge of the NaI range, is not listed."; (3) the new sentence in the appendix text reads "... is not listed either (GRB140206B TR4, $kT=5.0$\,keV)"; (4) numbers in the remaining rows are unchanged, except that three values print one decimal fewer (GRB140206B T90 and TR2 at $r_0=10^9$ cm: 107.3, 38.7; GRB231129C EX1: 11.7), because the number format follows the listed rows.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1, 2, 4: `outflow_partner_table.tex:5` p.47
+- 3: `main:88` p.47
 
 **Why:** user decision; the fit's kT is below the 10 keV rule of section 4.2 and a referee already raised it. The partner CSV and figure still hold the row.
 
@@ -442,6 +532,14 @@ Status: **PENDING**
 4. Closing paragraph: "... at or beyond the synchrotron line of death ($\alpha=-2/3$): of their eight blackbody-bearing intervals, five have indices harder than it by more than $3\sigma$, two are consistent with it, and one (GRB231129C $T_{90}$) is softer than it by about $2\sigma$."
 
 5. `section-6-discussion.tex` (the paragraph after the GRB231129C TR2/EX1 limitation): "Both bursts also show low-energy indices at or beyond the synchrotron line of death ($\alpha=-2/3$) in seven of their eight blackbody-bearing intervals (section reference to 4.3), which further reduces the spectral leverage ...", with the cross-reference resolving.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s4:86` p.9
+- 2: `s4:100` p.10
+- 3: `s4:120` p.10
+- 4a: `s4:88` p.9
+- 4: `s4:125` p.10
+- 5: `s6:40` p.32
 
 **Why:** the old text said the indices were "close to" the line of death and that the other GRB080916C episodes "show the presence of a thermal component"; the fit tables do not support either. Source-checked 2026-12-11 against `results.json` (indices and errors; GRB080916C blackbody statuses and $\Delta C$) and `peak_energy.csv`.
 
@@ -465,6 +563,18 @@ Status: **PENDING**
 
 **Revised after discussion (2026-12-11):** the first draft of items 3, 4 and 8 said "lower signal-to-noise" for GRB140206B and "show no cooling trend" for GRB080916C; photon fluxes show GRB140206B TR2 (29.2) and TR3 (15.5) are at least as bright as TR1 (15.1), and GRB080916C's blackbody episodes are nested, so both phrases were replaced as above. No numbers were added to the paper by decision.
 
+**Superseded in part (2026-12-13, V-048):** in item 7 the GRB140206B bound now reads $3.1$--$16$, not $1.1$--$23$; the rest of that sentence and the other items still apply.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `abs:18` p.1
+- 2: `s6:8` p.31
+- 3: `s6:16` p.31, `s6:76` p.33
+- 4: `s6:76` p.33
+- 5: `s6:81` p.34
+- 6: `s6:83` p.34
+- 7: `s6:102` p.34
+- 8: `s7:10` p.35, `s7:54` p.37
+
 **Why:** the old wording said "first two emission episodes" for nested episodes, called GRB231129C persistent, said time-integrated spectra miss GRB080916C's blackbody, and read non-detections as disappearance and cooling; the tables support none of these. Source-checked 2026-12-11 against `bb_flux_fraction.csv`, `reference_continuum_cstat.csv`, `flux_fluence.csv`, `zhang_peer_suppression.csv` and `results.json`.
 
 Status: **PENDING**
@@ -480,6 +590,11 @@ Status: **PENDING**
 2. LAT data: "For the joint spectral fits, the LAT counts of each episode were binned with gtbin into 30 logarithmically spaced channels between 100 MeV and 100 GeV, and the corresponding response file was generated with gtrspgen."
 3. LAT data: "The LAT background spectrum was computed with gtbkg from the best-fit likelihood model, excluding the GRB itself."
 (The `V2` in the wrapper's `LAT_config.yaml` needs no check: the user confirmed it is an old reference file.)
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s3:10` p.4
+- 2: `s3:84` p.5
+- 3: `s3:85` p.5
 
 **Why:** none of this was described. Source: user (K-edge range), the `.fit` files (channel counts, PHA/RSP per interval), `FermiAnalysisWrapper/LAT/LAT_unbinned_likelihood.py` (tasks and settings).
 
@@ -497,6 +612,12 @@ Status: **PENDING**
 3. Section 4.2: nine units cites Nava et al. 2011; Band vs SBPL cites Gruber et al. 2014; 28.74 cites Siddique et al. 2022; 34.56 has no citation.
 4. Abstract and section 1 read correctly with the reworded SAFE/UNSAFE sentences.
 
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `main:51` p.37
+- 2: `s4:14` p.8
+- 3: `s4:24` p.8, `s4:29` p.8, `s4:32` p.8, `s4:97` p.9, `s4:30` p.8
+- 4: `abs:6` p.1, `s1:60` p.3
+
 Status: **PENDING**
 
 ---
@@ -513,6 +634,14 @@ Status: **PENDING**
 5. Section 6, after the Abdo comparison: the sentence giving a minimum mean Lorentz factor of about 340.
 6. Section 7: "evaluated in a single-zone estimate"; "conservative lower limits" is gone.
 
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `main:51` p.37
+- 2: `s3:78` p.5
+- 3: `s5:270` p.15, `s5:271` p.15
+- 4: `s5:270` p.15, `s5:645` p.24
+- 5: `s6:34` p.32
+- 6: `s7:20` p.35
+
 Status: **PENDING**
 
 ---
@@ -526,6 +655,12 @@ Status: **PENDING**
 2. Section 3, GRB140206B subsection: two new sentences on the faint pulse at T0 (less than 2% of the net counts, not in EX0); T05 and the 10-400 keV range render with no stray spacing.
 3. Section 6, GRB140206B paragraph: "so within our episodes a detectable photospheric contribution is confined to the rise of the main emission, before its brightest peak".
 4. Section 3 reads "A distinct, faint pulse"; section 6 then says the preceding pulse is well described by a blackbody alone, citing Li 2019, which appears in the reference list with no undefined citation.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s3:25` p.5
+- 2: `s3:113` p.7
+- 3: `s6:73` p.33
+- 4: `s6:74` p.33
 
 Status: **PENDING**
 
@@ -541,6 +676,12 @@ Status: **PENDING**
 3. Section 6, Abdo paragraph: "has two parts", then First / Second / "With their spectral fits" / "Allowing for both"; the equation references and the section reference render with no "??"; no "likely explanation" or "As a further check" left.
 4. Section 7: the TR2 sentence ends with "which pulse is assigned to its highest-energy photon" and a section number.
 
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s5:300` p.16
+- 2: `s5:643` p.24
+- 3: `s6:28` p.32
+- 4: `s7:21` p.35
+
 Status: **PENDING**
 
 ---
@@ -555,5 +696,102 @@ Status: **PENDING**
 3. Section 6: "consistent with $\sigma_0=0$" at the thresholds; no "compatible with a baryon-dominated fireball" left.
 4. Section 7: same range and exception, burst names render.
 5. After running `stage1_to_latex.py` and the sync: the stage 1 table marks 0.70, 0.57, 0.58 and 0.45 with a section sign and a note.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `abs:14` p.1
+- 2: `s5:829` p.27, `s5:840` p.28
+- 3: `s6:91` p.34, `s6:92` p.34
+- 4: `s7:28` p.36
+- 5: `outflow_stage1_table.tex:39` p.29
+
+Status: **PENDING**
+
+---
+
+### V-048 — 2026-12-13 — Magnetisation bound at fixed $R_0$
+
+**What changed:** `abstract.tex`, `section-5-data-analysis.tex`, `section-6-discussion.tex`, `section-7-conclusion.tex`; synced `outflow_stage2_table.tex`, the new `outflow_stage2_unknown_z_table.tex`, `outflow_stage1_table.tex` and `seed_table.tex`.
+
+**What to check** (rendered PDF):
+1. Abstract and Section 7: $4.5$--$40$, $3.1$--$16$, $2.2$--$6.4$; no $16$--$63$ and no "sixteen of the forty-five" left.
+2. Section 5, the bound: the $R_0=c\,t_\mathrm{v}/(1+z)$ equation is gone; the paragraph giving the three fixed radii reads well; the Abdo check states $R_0\approx2.8\times10^9$ cm; the paragraph after the two tables.
+3. Both stage 2 tables appear (three radii; redshift sweep at $10^9$ cm), fit their width and resolve with no "??".
+4. Section 6: the bound paragraphs and the first limitation.
+5. Stage 1 table: section sign and note on 0.70, 0.57, 0.58 and 0.45.
+6. Seed table: the bound's row lists both stage 2 tables.
+7. Section 5, after the paragraph on the floor: the radius-free limit ($4.5$, $3.1$, $2.0$; $1.8$ on the rest-frame band).
+8. Section 6, first limitation: the new sentence that $\sigma>0$ does not depend on the choice of $R_0$.
+
+**Superseded in part (2026-12-13, V-049):** do not check item 8; that sentence now carries the condition $\eta\geq\eta_*$. Check it through V-049.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `abs:15` p.1, `s7:29` p.36
+- 2: `s5:865` p.28, `s5:906` p.29
+- 3: `outflow_stage2_table.tex:5` p.30, `outflow_stage2_unknown_z_table.tex:5` p.30
+- 4: `s6:98` p.34, `s6:106` p.34
+- 5: `outflow_stage1_table.tex:39` p.29
+- 6: `seed_table.tex:33` p.48
+- 7: `s5:926` p.30
+- 8: superseded
+
+Status: **PENDING**
+
+### V-049 — 2026-12-13 — The $\eta\geq\eta_*$ condition of the magnetisation bound
+
+**What changed:** `abstract.tex`, `section-5-data-analysis.tex`, `section-6-discussion.tex`, `section-7-conclusion.tex` (drafts A–H of `OUTFLOW_TO_DO.md`).
+
+**What to check** (rendered PDF):
+1. Abstract: "which takes the dimensionless entropy of the outflow to be at least its critical value", then "For two episodes of GRB 080916C ... without that assumption."; no "each of these episodes requires a magnetised outflow". The abstract got longer, so check any journal word limit.
+2. Section 5, after the $\eta_*$ equation: "holds for no episode at $R_0=10^8$ or $10^9$ cm" and "We adopt it for the bound and examine the other branch below"; the opacity section reference resolves.
+3. Section 5, after the two stage 2 tables: "With $\eta\geq\eta_*$, all thirteen episodes require ..." and "With $\eta\geq\eta_*$, the values are also conditional on $R_0$ ...".
+4. Section 5, new paragraph "On the other branch, $\eta<\eta_*$ ..." before Caveats: the exponent $8/3$; TR2 and TR3; "at the fiducial $z=2$ two at $10^9$ cm and six at $10^{10}$ cm"; the factor-of-3 sentence. No "??".
+5. Caveats: "$\eta\geq\eta_*$ in the bound" in the list of assumptions.
+6. Section 6: "and $\eta\geq\eta_*$" in the GRB140206B sentence, the sentence ending "a pure fireball with $\eta<\eta_*$", and the first limitation ("only for TR2 and TR3").
+7. Section 7: "when the dimensionless entropy is at least its critical value", then "Without that assumption, ... TR2 and TR3".
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `abs:15` p.1
+- 2: `s5:871` p.28
+- 3: `s5:916` p.30, `s5:924` p.30
+- 4: `s5:930` p.30
+- 5: `s5:940` p.31
+- 6: `s6:102` p.34, `s6:103` p.34, `s6:108` p.34
+- 7: `s7:29` p.36
+
+Status: **PENDING**
+
+### V-050 — 2026-12-13 — Four text fixes in sections 3 and 5
+
+**What changed:** `section-3-data-preparation-and-analysis.tex` (three sentences), `section-5-data-analysis.tex` (one).
+
+**What to check** (rendered PDF):
+1. Section 3, before the duration table: "The GBM detectors selected for each GRB, and their angular separations from the source, are given in Section ..." with no "??".
+2. Section 3, LAT data: "gll_iem_v07.fits". Also confirm that this is the file your LAT run used; no file in the repos records it.
+3. Section 3, GRB080916C: the region's outer boundary reaches "$\sim96^\circ$ at most" (source zenith $83.4$--$83.7^\circ$ from the spacecraft position, plus $12^\circ$).
+4. Section 5, the unknown-redshift limits: "Limit B does not use the photon energy, although where $t_\mathrm{v}$ comes from a pulse fit the flagged photon's arrival time still selects the pulse."
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s3:36` p.5
+- 2: `s3:87` p.5
+- 3: `s3:97` p.5
+- 4: `s5:384` p.17
+
+Status: **PENDING**
+
+### V-051 — 2026-12-14 — LAT zenith and off-axis angles from the pointing files
+
+**What changed:** `section-3-data-preparation-and-analysis.tex` (five values), `section-6-discussion.tex` (one).
+
+**What to check** (rendered PDF):
+1. Section 3, GRB131014A: zenith angle "$\sim76^\circ$" and off-axis angle "$\sim73^\circ$".
+2. Section 6, the off-axis discussion: "$\sim73^\circ$"; no "$70^\circ$" left for this burst.
+3. Section 3, off-axis angles of the other bursts: GRB080916C "$\sim49^\circ$", GRB140206B "$46^\circ$, decreasing to $34^\circ$", GRB231129C "$49^\circ$".
+
+Computed from `gll_ft2_tr_bn131014215_v00.fit` (zenith 75.5 to 76.3, off-axis 72.5 to 73.6 over T0 to T95, for the analysis and file positions). The other bursts, from their `gll_ft2` files: GRB080916C off-axis 48.8 to 48.9 at trigger, GRB140206B 46.2 at trigger and 33.8 to 33.9 at T95, GRB231129C 49.0 to 49.1 at trigger.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+- 1: `s3:105` p.6, `s3:106` p.6
+- 2: `s6:43` p.32
+- 3: `s3:96` p.5, `s3:106` p.6, `s3:116` p.7
 
 Status: **PENDING**

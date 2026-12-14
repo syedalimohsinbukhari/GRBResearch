@@ -87,9 +87,12 @@ active:
     outflow_composition_stage2:
         script: outflow_composition/zhang_peer_suppression.py
         item: "Outflow composition, Zhang \\& Pe'er bound"
-        cref: "\\cref{tab:outflow_stage2}"
+        cref: "\\cref{tab:outflow_stage2,tab:outflow_stage2_unknown_z}"
 
 unused:
+    gamma_min_untested:
+        script: lorentz_factor/gamma_min_untested.py
+        note: "limits for four episodes without a tabulated Gamma_min; feeds the eta < eta_* side check only, no paper table"
     kt_epeak_correlation:
         script: model_parameters/epeak_vs_kt.py
         note: "not referenced by any figure or table in the current draft"

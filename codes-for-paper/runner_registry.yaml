@@ -126,7 +126,7 @@ scripts:
         note: >-
             Zhang & Pe'er (2009) minimum-sigma suppression bound (Phase 6, in progress) for the episodes whose BEST
             model has no blackbody, at base radii fixed at 1e8, 1e9 and 1e10 cm. Runs its own validation (blackbody normalisation, monotonicity, solver, R_0 convention,
-            Abdo et al. epoch-b reproduction) first; 540 bisection solves over 10 000 draws, about three times the former ~15 minutes
+            Abdo et al. epoch-b reproduction) first; 540 bisection solves over 10 000 draws, run on N_WORKERS = 8 processes; also writes the radius-free floor, zhang_peer_floor.csv (--floor-only for that alone)
     -   path: outflow_composition/zhang_peer_suppression_plot.py
         note: >-
             Two validation figures for the Zhang & Pe'er bound (zhang_peer_epoch_b, zhang_peer_suppression_spectra);
@@ -147,6 +147,16 @@ scripts:
         note: >-
             Stage 2 LaTeX tables (outflow_stage2_table.tex, outflow_stage2_unknown_z_table.tex); reads zhang_peer_suppression.csv, so it must run after
             zhang_peer_suppression.py. Imports latex_common.py from its own folder. No randomness, hence no seed
+    -   path: lorentz_factor/gamma_min_untested.py
+        note: >-
+            Gamma_min for the four non-BB episodes without a tabulated limit (gamma_min_untested.csv), read by
+            eta_branch_check.py below; reads results.json, lat_photons.csv, the Norris fits and lorentz_results.csv
+            (self-check), so it must run after lorentz_factor.py. Not used by any paper table
+    -   path: outflow_composition/eta_branch_check.py
+        note: >-
+            eta < eta_* side check of the Zhang & Pe'er bound (eta_branch_check.csv, quoted in section 5); reads
+            zhang_peer_suppression.csv, both Lorentz Limit A CSVs and gamma_min_untested.csv, so it must run after those. Draws with the
+            stage 2 seed, hence no seed_registry entry. N_WORKERS = 8 processes, about 20 minutes
     -   path: lorentz_factor/gamma_comparison_plot.py
         note: >-
             GRB080916C Limit A / Limit B / thermal Gamma comparison figure (fig:gamma_comparison); reads

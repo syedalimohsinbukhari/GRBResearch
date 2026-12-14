@@ -151,7 +151,7 @@ Both figures are drawn for checking; they are not yet in the paper.
 
 ## 6. Stage 2 — Zhang & Pe'er (2009) suppression bound (`zhang_peer_suppression.py`, CSV `zhang_peer_suppression.csv`)
 
-### 6.0 Change of base radius — 2026-12-13 (code changed, **not yet rerun**)
+### 6.0 Change of base radius — 2026-12-13 (rerun the same day)
 
 **$R_0$ is now fixed at $10^8$, $10^9$ and $10^{10}$ cm** (`R0_VALUES_CM`), replacing $R_0=c\,t_v/(1+z)$. **Judgement call: user, 2026-12-13**, on Claude's
 recommendation. Reason: the timescales put $R_0$ at $2\times10^{9}$–$2\times10^{12}$ cm, against $10^6$–$10^8$ cm from the thermal method, at the top end beyond the
@@ -160,11 +160,37 @@ photosphere. Zhang & Pe'er's own $R_0=c\,\delta t$ uses the 0.5 s minimum variab
 the $t_v$ table, quote ranges without the band-limited entries and add a sensitivity sentence.
 
 Outputs: CSV column `r0_cm` replaces `t_v_s`, `t_v_source`, `t_v_is_duration_fallback`; `stage2_to_latex.py` now writes `outflow_stage2_table.tex`
-(three radii at $z=4.35$ or 2) and `outflow_stage2_unknown_z_table.tex` ($z$ grid at $10^9$ cm). 540 bisection solves.
+(three radii at $z=4.35$ or 2) and `outflow_stage2_unknown_z_table.tex` ($z$ grid at $10^9$ cm). 540 bisection solves, on `N_WORKERS` = 8 processes:
+samples are drawn serially and the solves are deterministic, so the output does not depend on the number of workers. **Check:** eight rows spread
+over the run, re-solved in a single process on 2026-12-13, matched the CSV to a relative 7e-15.
 
-**Everything numerical below in §6 and §8, and everything on $t_v$, describes the former run** (`zhang_peer_suppression.csv` of 2026-11-29 still holds it
-until the rerun). A preliminary scratchpad check (2000 draws, $z=4.35$ or 2) gave $1+\sigma_\mathrm{min}\approx2.4$–$40$ over the three radii with no
-band-limited entry; it is not a pipeline output and must not be quoted.
+**Results** ($1+\sigma_\mathrm{min}$, primary $L_\gamma$ band; all 540 rows have `needs_suppression_fraction` = 1 and none is edge-limited):
+
+| burst | $R_0=10^8$ cm | $10^9$ cm | $10^{10}$ cm |
+|---|---|---|---|
+| GRB080916C (5 episodes, $z=4.35$) | 4.5–6.0 | 5.4–13 | 16–40 |
+| GRB140206B (6, $z=1$–7) | 3.1–7.2 | 3.2–9.4 | 4.6–16 |
+| GRB231129C (2, $z=1$–7) | 4.2–5.3 | 2.2–2.5 | 3.7–6.4 |
+
+The smallest value over all rows, rest-frame band included, is 1.95 (GRB231129C EX1, $z=7$, $10^9$ cm). The bound is not monotonic in $R_0$: a larger
+$R_0$ lowers $kT_\mathrm{max}$, so it rises when the blackbody already peaks below the spectrum's $\nu F_\nu$ peak and falls when it peaks above.
+**§6.7 describes the former $t_v$-based run** (in git history before this rerun) and is kept as the record.
+
+**Radius-free floor** (`radius_free_floor()`, `zhang_peer_floor.csv`, 90 rows; added 2026-12-13, user). $R_0$ enters only through the blackbody
+temperature, so $L_\gamma/4\pi d_L^2$ divided by the largest bolometric blackbody flux that fits under the spectrum at any temperature (1000 values,
+$\nu F_\nu$ peak inside 10 keV – 10 MeV) is a lower limit on $1+\sigma_\mathrm{min}$ for every $R_0$ whose suppressed blackbody peaks in that band.
+Over $3\times10^6$–$10^{10}$ cm all of them do (suppressed or unsuppressed peaks lie within 21 keV – 6.6 MeV). The condition is needed: a much colder
+blackbody is tested only on its Wien tail and could be far brighter. Same draws as the bound (`draw_episodes()`); `--floor-only` writes it without the
+bisections (about 2 minutes on 8 processes) and checks that no row of `zhang_peer_suppression.csv` lies below it (smallest ratio 1.0007).
+
+| burst | floor, `zp09` (independent of $z$) |
+|---|---|
+| GRB080916C | 4.49–5.93 |
+| GRB140206B | 3.05–4.28 |
+| GRB231129C | 1.96–2.05 |
+
+On the rest-frame $L_\gamma$ band the floor spans 1.78–7.19 over episodes and $z$. Only GRB140206B TR5 (power law) has its best temperature at the
+lower edge of the scan: its floor is set by the band edge, not by the shape of the spectrum.
 
 ### 6.1 What it computes
 
@@ -209,7 +235,7 @@ $L_\gamma$ is partly constrained for the LAT-covered bursts, but between ~40 and
 0.54–0.83 for GRB080916C, 0.78–0.92 for GRB140206B (PL TR5 0.84, the high-energy index −2.16 extrapolated), 0.97–1.0 for GRB131014A and GRB231129C. Because σ_min is a *lower limit that grows with $L_\gamma$*,
 an over-estimated extrapolation errs toward a stronger claim; the 8 keV – 40 MeV band is the data-bounded alternative. On the rest-frame band the GRB080916C values are lower by the per-episode factors in `tables/zhang_peer_tables.generated.md`.
 
-**Exact scaling with $L_\gamma$.** At fixed $R_0$ (hence fixed $t_v$ and $z$) and spectrum, $F_\text{th}/T^4\propto R_0^2$ is independent of $L_\gamma$, so the whole σ-family of
+**Exact scaling with $L_\gamma$.** At fixed $R_0$ (and $z$) and spectrum, $F_\text{th}/T^4\propto R_0^2$ is independent of $L_\gamma$, so the whole σ-family of
 blackbodies lies on one curve $F=aT^4$ and the tangent (maximal allowed) blackbody is the *same* for any $L_\gamma$; only the starting point on that curve moves. Hence
 $1+\sigma_\text{min}\propto L_\gamma$ exactly; the check over every (episode, $z$, test band) pair, and the factor between the two bands per episode, are in `tables/zhang_peer_tables.generated.md`.
 The choice of $L_\gamma$ band is therefore a pure multiplicative factor on $1+\sigma_\text{min}$, and the sensitivity row can be replaced by one sentence giving that factor.
@@ -222,12 +248,9 @@ The upper edge is irrelevant (a blackbody is exponentially suppressed there); th
 
 ### 6.5 Results (zp09 band, fit band; $1+\sigma_\text{min}$, median)
 
-The results table (per burst and episode: $t_v$ and its source, the fraction of draws needing suppression and the fraction that are edge-limited, $1+\sigma_\text{min}$ in the fit and extrapolated test bands over the redshift grid, $kT_\text{max}$, $\eta_*$), the edge-limited rows and the $L_\gamma$ scaling check are in `tables/zhang_peer_tables.generated.md`, written by `tables/stage2_tables.py` (rerun it after `zhang_peer_suppression.py`; never edited or retyped by hand).
+The results table (per burst, episode and $R_0$: the fraction of draws needing suppression and the fraction that are edge-limited, $1+\sigma_\text{min}$ in the fit and extrapolated test bands over the redshift grid, $kT_\text{max}$, $\eta_*$), the edge-limited rows and the $L_\gamma$ scaling check are in `tables/zhang_peer_tables.generated.md`, written by `tables/stage2_tables.py` (rerun it after `zhang_peer_suppression.py`; never edited or retyped by hand).
 
-**Edge-limited rows:** the maximum blackbody/spectrum ratio sits exactly at the 10 keV lower edge because $kT_\text{max}$ is only 1–6 keV.
-For those rows the answer is set by the Wien tail at the band edge and the extrapolated band can differ by a large factor, so they should be reported as band-limited, not as measurements.
-The rows that are not edge-limited are bound by the spectrum inside the band and do not depend on the edge.
-`binding_energy_keV` and `binding_at_lower_edge_fraction` are in the CSV; the generated file lists the flagged rows and the largest fit-to-extrapolated ratio.
+**Edge-limited rows** (maximum blackbody/spectrum ratio at the 10 keV lower edge): none since $R_0$ was fixed (§6.0), because $kT_\text{max}$ is now about 8 keV or more. The flag stays in the CSV (`binding_at_lower_edge_fraction`, with `binding_energy_keV`) and the tables would mark it again.
 
 **Blackbody detection status in those episodes** (`results.json`; ΔC vs BEST; UNSAFE models excluded per §3a): no blackbody is detected in any of them. GRB080916C TR3 has SAFE SBPL_BB (ΔC 24.1) and BAND_BB (21.6) below the 28.74 threshold,
 GRB140206B T90 a SAFE BAND_BB (24.9); GRB080916C EX1, TR5 and GRB140206B TR5 have only UNSAFE candidates; GRB140206B TR6 has no BB-bearing partner in the stored fits. A note for the paper: the project's test is
@@ -237,10 +260,9 @@ statistical detection, while σ_min is a deterministic comparison with the best-
 
 - `zhang_peer_epoch_b.png/.pdf`: Abdo et al. epoch-b Band spectrum with the fireball blackbody at σ = 0 and σ_min for both $L_\gamma$ bands; the open circle is the binding energy (70 keV). The two suppressed curves (kT ≈ 24 keV) coincide (§6.3).
 - `zhang_peer_suppression_spectra.png/.pdf`: one panel per non-BB episode ($z=4.35$ for GRB080916C, 2 for the others), best-fit spectrum, σ = 0 and σ_min blackbodies (primary configuration), edge-limited rows marked.
-  In the edge-limited panels (GRB140206B T90, TR5, TR6; GRB080916C TR3) the "suppressed" blackbody peaks at or below the 10 keV edge and lies *above* the best-fit spectrum below it (GRB140206B T90: by roughly an order of magnitude at 4 keV), because the criterion is only tested from 10 keV.
   The best-fit curves use the stored best-fit parameters and the blackbodies the CSV medians, so they can differ from per-draw solutions by Monte Carlo spread.
 
-### 6.7 Sensitivity to $t_v$ (user request, 2026-10-25)
+### 6.7 Sensitivity to $t_v$ (user request, 2026-10-25) — former run, retired 2026-12-13
 
 Three episodes use their duration as $t_v$ (`t_v_is_duration_fallback`). For $\Gamma_\text{min}$ that is a valid upper-bound substitute ($\Gamma_\text{min}\propto t_v^{-1/(2\alpha+2)}$); for $1+\sigma_\text{min}$, where $t_v$ is a physical input through $R_0=c\,t_v/(1+z)$, nothing makes it a floor.
 `tv_sensitivity_stage2.py` (a sensitivity run, not a figure or table pipeline script; the shared `N_SAMPLES` = 10 000 and the production seed 1962439590 at every scale, so the same random stream throughout; first run at 1000 samples on 2026-10-25, rewritten and rerun at 10 000 on the bigger machine 2026-11-24, `[main-minor-120-1]`) rescales $R_0$ by 1, 0.3 and 0.1 and writes `tv_sensitivity_stage2.csv`. Primary $L_\gamma$ band, fit test band, $1+\sigma_\text{min}$ at scale 0.1 and 0.3 divided by scale 1; $kT_\text{max}$ rises by $\sqrt{10}$ at 0.1 by construction:
@@ -272,6 +294,40 @@ What the three tested scales do and do not cover (primary $L_\gamma$ band, fit t
 
 For GRB080916C the 0.1 scale roughly reaches the measured range (not EX1) and the values are still falling steadily. For GRB140206B it stops far short, but the logarithmic slope of $1+\sigma_\text{min}$ against scale shrinks between 0.3 and 0.1 (T90 from −0.8 to −0.3 across $z$, TR5 from −0.3 to −0.1), which hints at a plateau near 15–20 (T90) and 4–4.4 (TR5); two points cannot establish it, and $1+\sigma_\text{min}$ is not monotonic in $t_v$ in general (GRB231129C changes direction with $z$ above). This is why the two GRB140206B entries are described in the paper as indicating the scale only, and are also band-limited at every $z$.
 
+### 6.8 The $\eta<\eta_*$ branch — side check, 2026-12-13 (`eta_branch_check.py`, CSV `eta_branch_check.csv`)
+
+**Why.** The bound adopts $\eta\ge\eta_*$. For a pure baryonic fireball $\eta$ is at least the Lorentz factor, so the opacity limit guarantees that branch only where
+$\Gamma_\text{min}\ge\eta_*$. At the adopted redshifts this holds for none of the 9 episodes with a tabulated limit at $R_0=10^8$ or $10^9$ cm and for 2 (GRB080916C TR2, TR3) at $10^{10}$ cm.
+Proposed by Claude, run with the user's approval. Run first as an exploratory check; on 2026-12-13 the user approved quoting it in section 5 (V-049), and the script joined `runner_registry.yaml`. It has no `seed_registry.yaml` entry because it draws with the stage 2 seed.
+
+**What it computes** (Zhang & Pe'er 2009, eq. 3, $\sigma=0$): for $\eta<\eta_*$, $L_\text{th}=qL_w$ and $kT_\text{ob}=qkT_\text{max}$ with $q=(\eta/\eta_*)^{8/3}$. Per draw, $\eta_\text{hide}$ is the largest
+$\eta<\eta_*$ (grid: 400 points in $q$ over five decades, 1.1% in $\eta$) at which this blackbody lies at or below the best-fit spectrum across the test band. A pure fireball is excluded on both branches when
+the $q=1$ blackbody violates the spectrum and $\eta_\text{hide}<\Gamma_\text{min}$. Draws, spectra, $L_\gamma$ (zp09) and seed are those of `zhang_peer_suppression.py`; 10 000 samples.
+
+**Validation.** The $q=1$ exclusion fractions and $\eta_*$ match the production CSV on all 270 rows. $\eta=470$ and 200 give 10.3 and 1.06 keV for epoch b (they quote 10 and 1 keV). With Abdo's epoch-b
+spectrum, $\eta=470$ violates it (ratio 10); $\eta=200$ violates it only when the band reaches 1 keV (9.4, against 0.49 from 10 keV).
+
+**Result** (adopted $z$, median $\Gamma_\text{min}$, Limit A). Episodes of the 9 for which a pure fireball stays excluded, at $R_0=10^8/10^9/10^{10}$ cm:
+
+| $\Gamma$ floor | fit band (10 keV) | extrapolated band (1 keV) |
+|---|---|---|
+| $\Gamma_\text{min}$ | 2 / 4 / 8 | 2 / 4 / 8 |
+| $\Gamma_\text{min}/3$ | 0 / 1 / 2 | 1 / 3 / 7 |
+
+- GRB080916C TR2 and TR3 stay excluded at all three radii with $\Gamma_\text{min}$ as tabulated.
+- GRB140206B and GRB231129C at $R_0=10^8$ cm: none of their 7 episodes with a limit is excluded; a pure fireball with $\eta$ above $\Gamma_\text{min}$ and below $\eta_*$ hides the blackbody inside the test band.
+- GRB140206B TR5 is excluded at no radius.
+- 4 episodes have no tabulated $\Gamma_\text{min}$ (GRB080916C TR4, EX1, TR5; GRB140206B TR6). On 2026-12-14 they were computed separately
+  (`lorentz_factor/gamma_min_untested.py`) and added to the CSV; the other rows did not change. At $10^8$ cm the fraction of draws excluding a pure
+  fireball is 0.59 (EX1), 0.48 (TR4), 0.01 (TR5) and 0.00 (TR6), so none is securely excluded there; all four are excluded ($\ge0.99$) at $10^9$ and
+  $10^{10}$ cm with $\Gamma_\text{min}$, and none in the fit band with $\Gamma_\text{min}/3$ (EX1 0.02 at $10^{10}$). User decision: not quoted in the paper.
+  The counts in the table above remain those of the 9 tabulated episodes.
+
+**Consequence.** "All thirteen episodes require $\sigma>0$ at all three radii" and the radius-free floor hold on $\eta\ge\eta_*$, not in general. Since 2026-12-13 the abstract and sections 5–7 state the condition, and section 5 quotes this check: the episode counts at the fiducial $z=2$ (fit band), and the factor-3 case for GRB080916C. The counts depend on $z$: with $\Gamma_\text{min}$, of the 7 GRB140206B and GRB231129C episodes with a limit, none is excluded at $10^8$ cm at any $z$; 2 (at $z\le3$) to 5 (at $z=7$) are excluded at $10^9$ cm; and 6 (at $z\le5$) to 7 (at $z=7$) at $10^{10}$ cm.
+
+**Limits of this check.** It asks only whether $\sigma=0$ is excluded; it gives no $\sigma_\text{min}$ on the $\eta<\eta_*$ branch (with $\sigma>0$ the opacity limit no longer bounds $\eta$ directly).
+$\Gamma_\text{min}$ is a single-zone limit and may be high by 2–3 (Hascoët et al. 2012); the factor 3 used here is Claude's choice for the sensitivity row. Only the zp09 $L_\gamma$ band was run.
+
 ## 7. What the paper has to say (wording constraints from the above)
 
 - Composition results are **conditional on $r_0$** (stage 1; $1+\sigma_0\propto r_0^{2/3}/f_\gamma$) and, for three bursts, on the **assumed redshift**; the $\sigma_0=0$ pure-fireball $r_0$ is the reference.
@@ -285,7 +341,7 @@ For GRB080916C the 0.1 scale roughly reaches the measured range (not EX1) and th
 ## 8. Open items and decisions
 
 **Open (user's call; the defaults in use are stated):**
-1. *(Decided 2026-10-25: 10 keV, no change to the CSVs.)* *Lower edge of the stage 2 test band*: 10 keV in use; 8 keV is the GBM edge used for the fluence. It only changes the 17 edge-limited rows.
+1. *(Decided 2026-10-25: 10 keV, no change to the CSVs.)* *Lower edge of the stage 2 test band*: 10 keV in use; 8 keV is the GBM edge used for the fluence. It changed only the edge-limited rows of the former run; none exists now (§6.0).
 2. *(Primary band decided 2026-10-25: observer-frame 10 keV – 10 GeV, no change to the CSVs. Sensitivity row decided the same day: replace the rows by one sentence in the paper giving the proportionality and the factor; they stay in the CSV.)* *Stage 2 sensitivity row for $L_\gamma$*: the rest-frame 1 – 10⁴ keV row is in use; the alternative is observer-frame 8 keV – 40 MeV (data-bounded, conservative, also consistent with the reproduction). The rest-frame row needs extrapolation to 0.125 keV at $z=7$. Since $1+\sigma_\text{min}\propto L_\gamma$ exactly (§6.3), either row is a pure rescaling and a one-sentence factor can replace the extra CSV rows.
 3. *(Decided 2026-10-25: stage 1 uses 10 keV – 10 GeV, Phase 1/2 unchanged, anchor recomputed. Code changed and `gao_zhang_inversion.py` and `gao_zhang_inversion_plot.py` rerun at the full 10 000 samples on 2026-10-25: both CSVs and all four figures are the 10 keV – 10 GeV run. GRB080916C $1+\sigma_0$ at $r_0=10^8$ cm is now 14.2 (T90), 8.8 (EX0), 10.2 (TR1) against 9.6, 7.3, 8.2 before; no regime change among the 159 main-table `GZ2015` rows.)* *Stage 1 $F_\text{ob}$ band*: was observer-frame 1 keV – 10 MeV for consistency with Phase 1/2 (published in the paper).
 4. *(LaTeX tables generated 2026-10-25 by `tables/stage1_to_latex.py` and `tables/stage2_to_latex.py`: main, redshift-sweep and partner tables for stage 1 and one table for stage 2, written next to the scripts and registered as `unused` in `table_registry.yaml`. Their citation keys `GaoZhang2015` and `ZhangPeer2009` were added to `ref.bib` the same day (title, authors, journal and DOI checked against the arXiv pages). The earlier source line in this note and in `gao_zhang_inversion.py` read "Gao, He & Zhang (2015), ApJ 810, 160 (arXiv:1507.01604)"; arXiv:1507.01604 is an unrelated paper and the reference is Gao & Zhang (2015), ApJ 801, 103 (arXiv:1409.3584), now corrected. Of the section, table and equation numbers cited from it, Table 2, eqs. (38)–(40), the statement that the top-down formulae exist for δ = 1/3 only, and the case-study $r_0$ values were re-read from the PDF on 2026-11-24/25 and match; Table 1 and the Section 3 formulae were not. The tables follow the model-set rules of §3a. The three `GZ2015` $r_0$ values are not a free choice: they are Gao & Zhang's own case-study values (their Fig. 4, "three assumed $r_0$: $10^8$, $10^9$ and $10^{10}$ cm"), adopted when the user chose "both sets" on 2026-10-24; $r_0=10^9$ cm for the redshift-sweep table was kept by the user on 2026-11-25 (§3, "Sweep $r_0$"). The choice of columns was Claude's. Paper content decided 2026-10-25: main, sweep and stage 2 tables in the main text, the partner table in an appendix, the main figure only, no kT or $t_v$ columns (captions cite the photospheric and $\Gamma_\text{min}$ tables).)* LaTeX table(s) and figure (design: one marker per episode, $1+\sigma_0$ vs $r_0$ with the pure-fireball threshold marked, in the style of `pe_er_photosphere.py`; the partner results and stage 2 as separate, flagged tables), and the paper text.
@@ -307,7 +363,7 @@ For GRB080916C the 0.1 scale roughly reaches the measured range (not EX1) and th
 - Observer-frame 10 keV – 10 GeV band for $F_\text{BB}$ and $F_\text{ob}$ (from 2026-10-25), no longer the Phase 2 band, so stage 1's $F_\text{BB}$, $f_\text{th}$ and $kT$ are not the quantities in the published Pe'er+07 table; the paper does not specify a band. For the LAT-covered bursts the 10 MeV – 10 GeV part is an extrapolation of the joint-fit model where the data do not constrain it (§6.3).
 - Three bursts use assumed redshifts; none of their composition numbers are measurements.
 - MC draws are independent of `pe_er_photosphere.py`'s (own seed), so $kT$ and $F_\text{BB}$ differ from its medians by ordinary MC noise.
-- Stage 2: $\sigma_\text{min}$ compares the suppressed blackbody with the best-fit curve, not with the data's statistical sensitivity (§6.5, §8 item 5); the $\eta<\eta_*$ branch is not computed.
+- Stage 2: $\sigma_\text{min}$ compares the suppressed blackbody with the best-fit curve, not with the data's statistical sensitivity (§6.5, §8 item 5); the $\eta<\eta_*$ branch is not part of the bound (side check of $\sigma=0$ only, §6.8).
 - Stage 2: $L_\gamma$ over 10 keV – 10 GeV extrapolates the joint-fit model beyond the constrained energies for episodes with shallow high-energy indices (§6.3).
 - Stage 1 partner models: the blackbody amplitude is the best-fit value of a component that is not required; treat the results as conditional (§5a).
 

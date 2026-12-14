@@ -43,13 +43,24 @@ The ratio is strictly decreasing in sigma at every energy (``check_monotonic()``
 bisection is exact. A draw whose ratio is already <= 1 at sigma = 0 needs no suppression: sigma_min = 0, and the
 fraction of draws needing suppression is reported. A draw that cannot be bracketed raises -- it is never defaulted.
 
+Radius-free floor (user, 2026-12-13)
+------------------------------------
+R_0 enters the bound only through the blackbody's temperature (kT_max ~ R_0^(-1/2)). So 1 + sigma_min at any R_0 is at
+least L_gamma / (4 pi d_L^2 F_best), where F_best is the largest bolometric blackbody flux that lies at or below the
+best-fit spectrum at ANY temperature. ``radius_free_floor()`` computes it over temperatures whose nu F_nu peak lies in
+the primary test band: it holds for every R_0 whose suppressed blackbody peaks there. ``--floor-only`` writes it without
+repeating the bisection solves, from the same posterior draws.
+
 Outputs:
     zhang_peer_suppression.csv -- one row per non-blackbody episode per redshift, R_0, L_gamma band and test band
+    zhang_peer_floor.csv -- the radius-free floor, one row per episode per redshift and L_gamma band
 """
 
 from __future__ import annotations
 
+import argparse
 import itertools
+from multiprocessing import Pool
 
 import numpy as np
 import pandas as pd
@@ -104,6 +115,10 @@ SED_FUNCTIONS = {
 # Assumed base radii [cm]: Gao & Zhang (2015)'s case-study values, as in gao_zhang_inversion.py (user, 2026-12-13).
 R0_VALUES_CM = (1.0e8, 1.0e9, 1.0e10)
 
+# Processes that run the bisection solves (the logical CPUs of the analysis machine). The posterior samples are drawn
+# serially in the parent and the solves use no random numbers, so the results do not depend on this number.
+N_WORKERS = 8
+
 # Band over which L_gamma is integrated, as (frame, low, high) in keV. "zp09" is Zhang & Pe'er's (Abdo et al. 2009's
 # fluence band, observer frame); "rest_1_1e4" is the project's E_iso band in the Amati analysis (observer-frame limits
 # divided by 1 + z).
@@ -120,12 +135,18 @@ N_COMPARE = 200  # log-spaced energies per comparison band
 U_MAX = float(np.log(1.0e8))
 N_BISECT = 26
 
+# Radius-free floor: temperatures scanned (log-spaced, nu F_nu peak at BB_PEAK_X * kT inside the floor's test band),
+# and the relative margin by which a fixed-R_0 row may fall below the floor through the finite temperature grid.
+FLOOR_BAND = "fit"
+BB_PEAK_X = 3.920690  # x = E / kT at the peak of x^4 / (e^x - 1)
+N_FLOOR_KT = 1000
+FLOOR_TOLERANCE = 0.005
+
 # Wien limit beyond which x^4 / (e^x - 1) is zero in double precision.
 X_MAX = 700.0
 
 PERCENTILES = (16.0, 50.0, 84.0)
 SEED = seed_from_name(__file__)
-rng = get_rng(seed=SEED)
 
 # Reproduction target: Zhang & Pe'er's epoch b of GRB080916C (dt_ob = 0.5 s, kT_max = 50 keV, eta_* = 850, sigma ~ 20)
 # with Abdo et al. (2009) Table 1's Band parameters for 3.58 - 7.68 s (A in ph cm^-2 s^-1 keV^-1 at 100 keV, E_peak in
@@ -330,83 +351,193 @@ def summarise(values):
     return med, med - lo, hi - med
 
 
-def suppression_bound(model, samples, z, r0_cm, band, l_band):
+def suppression_bound(model_name, samples, z, r0_cm, band, l_band):
     """Draw-wise (1 + sigma_min, L_gamma, kT_max, eta_*, binding energy) of one episode at one z, R_0 and band."""
-    l_gamma = isotropic_luminosity(model.name, samples, z, l_band)
+    l_gamma = isotropic_luminosity(model_name, samples, z, l_band)
     kt0 = kt_max_kev(l_gamma, r0_cm, z)
     flux0 = bolometric_flux(l_gamma, z)
 
     energy = np.logspace(*np.log10(band), N_COMPARE)
-    obs = observed_nufnu(model.name, samples, energy)
+    obs = observed_nufnu(model_name, samples, energy)
 
     usable = np.isfinite(l_gamma) & (l_gamma > 0) & np.all(np.isfinite(obs) & (obs > 0), axis=1)
     one_plus, binding = solve_one_plus_sigma(kt0[usable], flux0[usable], obs[usable], energy)
     return one_plus, l_gamma[usable], kt0[usable], eta_star(l_gamma[usable], r0_cm), energy[binding]
 
 
-def collect_results():
-    """Suppression bound for every BEST model without a blackbody: every assumed z, R_0 and band choice."""
+def solve_task(task):
+    """One CSV row (without its summary columns expanded); module-level so that a worker process can run it."""
+    grb_name, episode, model_name, samples, z, z_source, r0_cm, l_band, band_name = task
+    band = COMPARISON_BANDS[band_name]
+    one_plus, l_gamma, kt0, eta_s, binding = suppression_bound(model_name, samples, z, r0_cm, band, l_band)
+    needs = one_plus > 1.0
+    return {
+        "grb_name": grb_name,
+        "episode": episode,
+        "model_name": model_name,
+        "z": float(z),
+        "z_source": z_source,
+        "H0": H0,
+        "Om0": OM0,
+        "branch": "eta>=eta_star",
+        "r0_convention": "fixed",
+        "r0_cm": r0_cm,
+        "l_w_over_l_gamma": 1.0,
+        "l_band": l_band,
+        "l_band_frame": L_BANDS[l_band][0],
+        "l_band_lo_keV": L_BANDS[l_band][1],
+        "l_band_hi_keV": L_BANDS[l_band][2],
+        "band": band_name,
+        "band_lo_keV": band[0],
+        "band_hi_keV": band[1],
+        "needs_suppression_fraction": float(np.mean(needs)),
+        "binding_energy_keV": float(np.median(binding[needs])) if needs.any() else np.nan,
+        "binding_at_lower_edge_fraction": (
+            float(np.mean(np.isclose(binding[needs], band[0]))) if needs.any() else np.nan
+        ),
+        "summary": {
+            "one_plus_sigma_min": summarise(one_plus),
+            "l_gamma_erg_s": summarise(l_gamma),
+            "kt_max_keV": summarise(kt0),
+            "eta_star": summarise(eta_s),
+        },
+    }
+
+
+def draw_episodes():
+    """(grb_name, episode, model_name, samples, z_grid, z_source) of every BEST model without a blackbody.
+
+    The samples are drawn here, in one process, in a fixed order and from a fresh generator, so every call returns the
+    same draws.
+    """
     root = find_project_root()
     _, _, grb_objects, _ = prepare_grbs(grb_list=GRB_LIST, result_file=root / "results.json", get_best=True)
+    rng = get_rng(seed=SEED)
 
-    rows = []
+    episodes = []
     for short_name, grb in zip(GRB_LIST, grb_objects):
-        grb_name = f"GRB{short_name}"
         measured_z = REDSHIFTS[short_name]
         z_grid, z_source = ((measured_z,), "photometric") if measured_z is not None else (Z_VALUES, "assumed")
 
         for model in grb.get_all_best_models():
             if "BB" in model.name:
                 continue
-            episode = episode_label(model.interval)
             samples = draw_model_samples(model, n_samples=N_SAMPLES, rng=rng)
+            episodes.append(
+                (f"GRB{short_name}", episode_label(model.interval), model.name, samples, z_grid, z_source)
+            )
+    return episodes
 
-            for z, r0_cm in itertools.product(z_grid, R0_VALUES_CM):
-                for l_band, band_name in itertools.product(L_BANDS, COMPARISON_BANDS):
-                    band = COMPARISON_BANDS[band_name]
-                    one_plus, l_gamma, kt0, eta_s, binding = suppression_bound(model, samples, z, r0_cm, band, l_band)
-                    needs = one_plus > 1.0
-                    rows.append(
-                        {
-                            "grb_name": grb_name,
-                            "episode": episode,
-                            "model_name": model.name,
-                            "z": float(z),
-                            "z_source": z_source,
-                            "H0": H0,
-                            "Om0": OM0,
-                            "branch": "eta>=eta_star",
-                            "r0_convention": "fixed",
-                            "r0_cm": r0_cm,
-                            "l_w_over_l_gamma": 1.0,
-                            "l_band": l_band,
-                            "l_band_frame": L_BANDS[l_band][0],
-                            "l_band_lo_keV": L_BANDS[l_band][1],
-                            "l_band_hi_keV": L_BANDS[l_band][2],
-                            "band": band_name,
-                            "band_lo_keV": band[0],
-                            "band_hi_keV": band[1],
-                            "needs_suppression_fraction": float(np.mean(needs)),
-                            "binding_energy_keV": float(np.median(binding[needs])) if needs.any() else np.nan,
-                            "binding_at_lower_edge_fraction": (
-                                float(np.mean(np.isclose(binding[needs], band[0]))) if needs.any() else np.nan
-                            ),
-                            "summary": {
-                                "one_plus_sigma_min": summarise(one_plus),
-                                "l_gamma_erg_s": summarise(l_gamma),
-                                "kt_max_keV": summarise(kt0),
-                                "eta_star": summarise(eta_s),
-                            },
-                        }
-                    )
+
+def collect_results(episodes):
+    """Suppression bound for every episode of ``draw_episodes()``: every assumed z, R_0 and band choice."""
+    batches = []
+    for grb_name, episode, model_name, samples, z_grid, z_source in episodes:
+        tasks = [
+            (grb_name, episode, model_name, samples, z, z_source, r0_cm, l_band, band_name)
+            for z, r0_cm, l_band, band_name in itertools.product(z_grid, R0_VALUES_CM, L_BANDS, COMPARISON_BANDS)
+        ]
+        batches.append((grb_name, episode, model_name, float(z_grid[-1]), tasks))
+
+    rows = []
+    with Pool(N_WORKERS) as pool:
+        # ``imap`` returns results in task order, so the CSV's row order is that of a serial run.
+        results = pool.imap(solve_task, [task for *_, tasks in batches for task in tasks])
+        for grb_name, episode, model_name, last_z, tasks in batches:
+            batch = list(itertools.islice(results, len(tasks)))
+            rows += batch
             shown = ", ".join(
                 f"R0={r['r0_cm']:.0e}: {r['summary']['one_plus_sigma_min'][0]:.2f}"
-                for r in rows
-                if (r["grb_name"], r["episode"], r["z"], r["l_band"], r["band"])
-                == (grb_name, episode, float(z_grid[-1]), "zp09", "fit")
+                for r in batch
+                if (r["z"], r["l_band"], r["band"]) == (last_z, "zp09", "fit")
             )
-            print(f"  {grb_name:<11}{episode:<5}{model.name:<10}1+sigma_min(zp09, fit band, last z): {shown}")
+            label = f"  {grb_name:<11}{episode:<5}{model_name:<10}"
+            print(f"{label}1+sigma_min(zp09, fit band, last z): {shown}", flush=True)
     return rows
+
+
+# ─── Radius-free floor ───────────────────────────────────────────────────────
+
+
+def largest_blackbody_flux(obs_nufnu, energy_kev, kt_kev):
+    """Largest bolometric blackbody flux under each draw's spectrum over temperatures ``kt_kev``, and its index."""
+    shape = blackbody_nufnu(energy_kev[None, :], kt_kev[:, None], 1.0)  # (n_kt, n_energy), per unit flux
+    flux, index = np.empty(obs_nufnu.shape[0]), np.empty(obs_nufnu.shape[0], dtype=int)
+    for i, spectrum in enumerate(obs_nufnu):
+        allowed = (spectrum / shape).min(axis=1)  # per temperature
+        index[i] = allowed.argmax()
+        flux[i] = allowed[index[i]]
+    return flux, index
+
+
+def radius_free_floor(task):
+    """Rows of the floor of one episode, every z and L_gamma band; module-level so that a worker process can run it."""
+    grb_name, episode, model_name, samples, z_grid, z_source = task
+    low, high = COMPARISON_BANDS[FLOOR_BAND]
+    energy = np.logspace(np.log10(low), np.log10(high), N_COMPARE)
+    kt = np.logspace(np.log10(low / BB_PEAK_X), np.log10(high / BB_PEAK_X), N_FLOOR_KT)
+
+    obs = observed_nufnu(model_name, samples, energy)
+    good = np.all(np.isfinite(obs) & (obs > 0), axis=1)
+    f_best, i_best = np.full(good.size, np.nan), np.zeros(good.size, dtype=int)
+    f_best[good], i_best[good] = largest_blackbody_flux(obs[good], energy, kt)
+
+    rows = []
+    for z, l_band in itertools.product(z_grid, L_BANDS):
+        l_gamma = isotropic_luminosity(model_name, samples, z, l_band)
+        usable = good & np.isfinite(l_gamma) & (l_gamma > 0)
+        ratio = bolometric_flux(l_gamma[usable], z) / f_best[usable]
+        median, minus, plus = summarise(np.maximum(ratio, 1.0))
+        rows.append(
+            {
+                "grb_name": grb_name,
+                "episode": episode,
+                "model_name": model_name,
+                "z": float(z),
+                "z_source": z_source,
+                "H0": H0,
+                "Om0": OM0,
+                "l_w_over_l_gamma": 1.0,
+                "l_band": l_band,
+                "band": FLOOR_BAND,
+                "band_lo_keV": low,
+                "band_hi_keV": high,
+                "needs_suppression_fraction": float(np.mean(ratio > 1.0)),
+                "one_plus_sigma_floor": median,
+                "one_plus_sigma_floor_err_lower": minus,
+                "one_plus_sigma_floor_err_upper": plus,
+                "best_kT_keV": float(np.median(kt[i_best[usable]])),
+                "best_kT_at_lower_edge_fraction": float(np.mean(i_best[usable] == 0)),
+                "best_kT_at_upper_edge_fraction": float(np.mean(i_best[usable] == N_FLOOR_KT - 1)),
+                "n_samples": N_SAMPLES,
+                "seed": SEED,
+            }
+        )
+    return rows
+
+
+def collect_floor(episodes, path="zhang_peer_floor.csv"):
+    """Write the radius-free floor and check that no fixed-R_0 row of ``zhang_peer_suppression.csv`` lies below it."""
+    with Pool(N_WORKERS) as pool:
+        frame = pd.DataFrame([row for rows in pool.map(radius_free_floor, episodes) for row in rows])
+    frame.to_csv(path, index=False)
+    print(f"Saved: {path}  ({len(frame)} rows)")
+
+    keys = ["grb_name", "episode", "z", "l_band"]
+    bound = pd.read_csv("zhang_peer_suppression.csv")
+    merged = bound.merge(frame[keys + ["one_plus_sigma_floor", "seed"]], on=keys, how="left", suffixes=("", "_floor"))
+    assert merged.one_plus_sigma_floor.notna().all() and (merged.seed == merged.seed_floor).all()
+    ratio = merged.one_plus_sigma_min / merged.one_plus_sigma_floor
+    assert ratio.min() > 1 - FLOOR_TOLERANCE, f"a fixed-R_0 row lies below the floor: ratio {ratio.min():.4f}"
+    print(f"All {len(merged)} fixed-R_0 rows are at or above the floor (smallest row / floor = {ratio.min():.4f})")
+
+    primary = frame[frame.l_band == "zp09"]
+    for grb_name, group in primary.groupby("grb_name", sort=False):
+        floor = group.one_plus_sigma_floor
+        edge = group.best_kT_at_lower_edge_fraction.max(), group.best_kT_at_upper_edge_fraction.max()
+        print(f"  {grb_name:<11} 1+sigma floor (zp09) {floor.min():.2f} - {floor.max():.2f}; "
+              f"largest fraction at the kT grid edges: low {edge[0]:.2f}, high {edge[1]:.2f}")
+    return frame
 
 
 def validate_epoch_b(verbose=True):
@@ -486,16 +617,24 @@ def write_csv(rows, path="zhang_peer_suppression.csv"):
 
 
 def main():
-    """Validate, then bound sigma for every non-blackbody episode."""
+    """Validate, bound sigma for every non-blackbody episode at the fixed radii, then compute the radius-free floor."""
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("--floor-only", action="store_true", help="only the floor; keep the bound's CSV as it is")
+    if parser.parse_args().floor_only:
+        collect_floor(draw_episodes())
+        return
+
     validate_blackbody_normalisation()
     check_monotonic()
     check_solver()
     validate_r0_convention()
     validate_epoch_b()
     print(f"\nZhang & Pe'er (2009) suppression bound ({N_SAMPLES} MC samples)\n")
-    rows = collect_results()
+    episodes = draw_episodes()
+    rows = collect_results(episodes)
     frame = write_csv(rows)
     print(f"\n{len(frame)} rows")
+    collect_floor(episodes)
 
 
 if __name__ == "__main__":

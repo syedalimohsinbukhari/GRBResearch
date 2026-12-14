@@ -815,3 +815,12 @@ established. An earlier reading on the same day that rejected the bin fluence fo
 The script's output is not registered for the paper as a table; the three quoted numbers (447, 20%, 3%) are typed into
 `s5` and `s6` by hand.
 
+## Limits for the four untabulated episodes (`gamma_min_untested.py`, 2026-12-14)
+
+Side computation requested by the user for the $\eta<\eta_*$ check (`outflow_composition.md` §6.8); **not used by any paper table**.
+Episodes: GRB080916C TR4, TR5, EX1 (dropped by the 1 GeV floor, §12) and GRB140206B TR6 (cutoff power law, no high-energy index).
+Same condition, solver, $t_\mathrm{v}$ precedence and cosmology as `lorentz_factor.py`; 10 000 draws, its own seed. Output: `gamma_min_untested.csv`.
+
+- **Cutoff power law (proposed by Claude):** the full-continuum solver integrates the fitted spectrum, whose tail above the grid is zero (asserted), so no index is needed. The fit does not describe the 526 MeV photon the limit is built on, so this is weaker evidence than the other limits.
+- **Validation:** the solve reproduces `lorentz_results.csv` to $10^{-9}$ for the five tabulated GRB080916C episodes.
+- **Result, Limit A:** TR4 360, TR5 260 (TS < 25), EX1 375; TR6 89, 135, 175, 245, 306 at $z=1,2,3,5,7$ (TS < 25). Limit B is smaller in every case.
