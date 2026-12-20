@@ -1,9 +1,11 @@
-# Historic archive — VERIFY.md entries V-001 to V-022
+# Historic archive — VERIFY.md entries V-001 to V-031
 
 Archived 2026-12-10 (UTC) from `VERIFY.md`: every entry from 2026-08-31 to 2026-10-25, all CONFIRMED, preserved **verbatim** below
 (only the `V-XXX` IDs added the same day, and the ordering: by ID, which is date order, not the old file order).
-Archival reference only; the live queue, the status key and the full index (including these 22 rows) are in `VERIFY.md`.
-New entries never go here.
+Archival reference only; the live queue, the status key and the full index (including these rows) are in `VERIFY.md`.
+V-023 to V-031 (2026-11-25 to 2026-12-07, all CONFIRMED) were appended verbatim on 2026-12-18 (UTC), at the user's request.
+V-029 to V-031 end with a closing note on the differences found against the source when they were closed (2026-12-15).
+New entries are never written here; closed ones are appended.
 
 ---
 
@@ -848,5 +850,271 @@ What still needs your eyes in the rendered PDF: table and figure fit (items 1 an
 **Addendum 2026-11-25 (item 8):** the t_v sensitivity numbers quoted above were first checked against a 1000-sample run ("approximate"). The script was then rerun at the shared `N_SAMPLES` = 10 000 (`tv_sensitivity_stage2.csv`, `[main-minor-120-1]`): the quoted factors (0.19-0.60 for GRB080916C, 1.6-8.9 for GRB140206B) are reproduced, so no paper text changed, and the scale-1 rows match `zhang_peer_suppression.csv` to 9e-11. Decision (user): the five duration-based entries stay in `tab:outflow_stage2` as single values, with no bracket column (`outflow_composition.md` section 6.7).
 
 Status: **CONFIRMED** (2026-11-24, user checked rendered PDF; source-checked the same day)
+
+---
+
+### V-023 — 2026-11-25 — f_gamma / Y wording and the pure-fireball r_0 threshold made explicit (section 5.7, 5.7 caveats, section 6)
+
+**What changed** (`GRBResearchPaper`, `tex_files/`; no number changed):
+
+1. `section-5-data-analysis.tex`, outflow-composition subsection, where $f_\gamma$ is introduced (~line 421): $f_\gamma=L_\gamma/L_\mathrm{w}$ is now glossed as "the fraction of the wind luminosity radiated in $\gamma$-rays", and a new sentence states $f_\gamma=1/Y$ for the $Y$ of `subsec:photospheric` (taking $L_\mathrm{w}$ and $L_\gamma$ as the rates of the total and radiated fireball energy), so $f_\gamma=0.5$ is $Y=2$.
+2. Same subsection, after the sentence defining the burst-specific threshold (~lines 424-427): new text explaining that (a) because $1+\sigma_0\propto r_0^{2/3}/f_\gamma$ in every regime the $\sigma_0=0$ radius scales as $f_\gamma^{3/2}$, the same as $r_0\propto Y^{-3/2}$ with $Y=1/f_\gamma$, so the $Y=1$ values of `subsec:photospheric` are multiplied by $f_\gamma^{3/2}\approx0.35$; (b) each burst has one threshold, the median over its blackbody-augmented episodes; (c) the change of band lowers it by a further factor of about 0.7 to 1, so the thresholds lie below the $r_0$ of `fig:photospheric` by both factors.
+3. Stage 2 method paragraph (~line 461): "$L_\mathrm{w}=L_\gamma$" is now followed by "(that is, $f_\gamma=1$ and $Y=1$)"; the caveat (~line 478) and `section-6-discussion.tex` (third limitation, ~line 91) now state the two conventions as $f_\gamma=0.5$ ($Y=2$) for the inversion against $L_\mathrm{w}=L_\gamma$ ($f_\gamma=1$, $Y=1$) for the bound.
+
+**What to check** (rendered PDF):
+
+1. Section 5.7, first paragraphs: the definition of $f_\gamma$ and the new sentence "...$f_\gamma=1/Y$ ... so $f_\gamma=0.5$ corresponds to $Y=2$" read correctly, and the cross-reference to the photospheric subsection resolves (no "??").
+2. Section 5.7, threshold paragraph: the new sentences ($f_\gamma^{3/2}\approx0.35$; median over episodes; "further factor of about 0.7 to 1") read in a sensible order before and after the band sentence, and `\cref{fig:photospheric}` resolves to the base-radius figure. Compare against that figure: its $r_0$ for GRB080916C is about $10^{7}$ cm, the threshold quoted in 5.7 about $3\times10^{6}$ cm (ratio about 0.26, from 0.35 times 0.73).
+3. Stage 2 paragraph and the Caveats paragraph of 5.7, and the third limitation in section 6: the $Y=2$ / $Y=1$ parentheses render and read naturally.
+
+**Why:** the threshold is a number a reader can compare with the $r_0$ printed a few paragraphs earlier, and without these sentences the 3-4 times difference between them is unexplained. A failed check means the explanation is missing or a reference is broken.
+
+**Source-checked 2026-11-25** (not visual): $1+\sigma_0\propto r_0^{2/3}f_\gamma^{-1}$ in all three of Gao & Zhang's eqs. (38)-(40) (re-read from the PDF), hence $r_0(\sigma_0=0)\propto f_\gamma^{3/2}$; the threshold against Pe'er's $r_0$ times $f_\gamma^{3/2}$ is 0.73 (GRB080916C), 0.97 (GRB131014A), 0.80 (GRB140206B) and 1.01 (GRB231129C), so "about 0.7 to 1" holds (`outflow_composition.md` section 3, "Anchor definition"). A bare `pdflatex` pass compiles with 0 errors (scratchpad build; not a content check).
+
+Status: **CONFIRMED** (items 1-2 and the stage 2 and caveat sentences of item 3, ticked in `PDF_CHECKLIST.md` (2026-11-26 pass), recorded here 2026-12-10; the section 6 third-limitation sentence of item 3 moved to V-034)
+
+---
+
+### V-024 — 2026-11-26 — Equations added to the outflow composition subsection (section 5.7)
+
+**What changed:** `GRBResearchPaper/tex_files/section-5-data-analysis.tex`, `subsec:outflow-composition` only; no number changed. New numbered equations: `eq:eta_sigma0`, `eq:fth`, `eq:fgamma`, `eq:gz_sigma0`, `eq:sigma0_scaling`, `eq:r0_threshold` (inversion) and `eq:zp_lgamma`, `eq:zp_r0`, `eq:zp_eta_star`, `eq:zp_ktmax`, `eq:zp_suppression`, `eq:zp_bb`, `eq:zp_criterion` (bound), with the surrounding sentences rewritten around them. "at which the inversion returns $\sigma_0=0$" now reads "$\sigma_0\approx0$".
+
+**What to check** (rendered PDF):
+
+1. The 13 equations render, `eq:gz_sigma0` breaks over two lines inside the column, and no equation or number collides with the column edge.
+
+2. The sentence after `eq:gz_sigma0` points to `tab:gz_exponents` for $C$, $kT_\mathrm{ref}$ and $F_\mathrm{ref}$; each of the table's three regime headers shows all three, and the caption's references to the two equations resolve.
+
+3. No "??" in section 5.7.
+
+4. Added later the same day: `eq:gz_general` (the shared form of $\eta$, $r_\mathrm{ph}$, $\Gamma_\mathrm{ph}$) and the hand-written table `tab:gz_exponents` (three regime blocks, nine rows; scaled to the column width). The table is legible at that size, floats near the equation, and later table numbers shift by one.
+
+5. Added later the same day: the $Y=1$ to $Y=2$ adjustment is now spelled out before `eq:r0_threshold` (new `eq:sigma0_anchor`; at $f_\gamma=1$ the inversion at the $Y=1$ radius returns $1+\sigma_0=0.97$-$0.98$ for the thirteen episodes, at $f_\gamma=0.5$ and the same radius $1.94$-$1.96$). The paragraph reads in order and its references to `tab:photospheric`, `eq:peer_r0` and `subsec:photospheric` resolve.
+
+6. Added later the same day: the method paragraph now introduces the six Gao & Zhang regimes ($\eta$ against $(1+\sigma_0)^{1/2}$; $r_\mathrm{ph}$ against $r_\mathrm{ra}$ and $r_\mathrm{c}$) before saying that I and IV cannot be inverted. The "--" footnote of `tab:outflow_stage1` now reads "below the radius at which rapid acceleration ends" (changed in `stage1_to_latex.py`, tables regenerated and synced; only that line differs). The old wording named the radius where all acceleration ends, which would also have excluded regimes II and V.
+
+**Why:** a failed check means a layout fault or a broken equation reference.
+
+**Regime source check 2026-11-26:** the six definitions and the degeneracy of I and IV were read from the extracted text of Gao & Zhang (2015) (Sections 3.1 and 4).
+
+**Adjustment source check 2026-11-26:** the two ranges were recomputed from `pe_er_photosphere.csv` with `regime_masks` and `invert` of `gao_zhang_inversion.py` (13 episodes, regime III in every case, $z=4.35$ for GRB080916C and $z=2$ otherwise, 1 keV-10 MeV inputs): $f_\gamma=1$ gives 0.971-0.980, $f_\gamma=0.5$ at the same radius 1.942-1.959, and at the radius times $0.5^{3/2}$ 0.971-0.980.
+
+**Table source check 2026-11-26:** the nine rows of `tab:gz_exponents` and its regime headers (including the $1+\sigma_0$ constant $C$) were parsed from the `.tex` and compared with `INVERSIONS` in `gao_zhang_inversion.py` (16 regime-quantity entries, 0 mismatches); that dictionary was compared line by line with the paper's eqs. (38)-(40) on 2026-11-24. The table is not generated, so a later change to the script's constants would not update it.
+
+**Source-checked 2026-11-26** (not visual): equations compared with `gao_zhang_inversion.py` and `zhang_peer_suppression.py`; eqs. (1)-(2) and the $1+\sigma_0$ prefactors checked against the extracted text of Gao & Zhang (2015) (regime II, III and V); $\sigma\equiv L_P/L_b$ and $L_w=(1+\sigma)L_b$ against Zhang & Pe'er (2009). Scratchpad build (`pdflatex`, `bibtex`, `pdflatex` x3): no errors, no overfull box in section 5.7, no unresolved `eq:` reference (the unresolved references left point to parts commented out in the current `main.tex`).
+
+Status: **CONFIRMED** (all items, ticked in `PDF_CHECKLIST.md` (2026-11-26 pass), recorded here 2026-12-10)
+
+---
+
+### V-025 — 2026-11-26 — Equations added to the photospheric radius subsection (section 5.6)
+
+**What changed:** `GRBResearchPaper/tex_files/section-5-data-analysis.tex`, `subsec:photospheric` only; no number changed. New numbered equations: `eq:peer_radii` ($r_\mathrm{ph}$ and $r_s$), `eq:y_ratio`, `eq:y_scaling`, `eq:z_scaling` (redshift dependence of $\Gamma$, $r_0$, $r_\mathrm{ph}$), `eq:gamma_ratios` and `eq:gamma_ratios_unknown_z` (the ratio ranges, moved from running text into displays). The sentences around them were reworded to fit.
+
+**What to check** (rendered PDF):
+
+1. The six equations render inside the column (`eq:y_scaling` in two rows of two, `eq:z_scaling` over two lines) and the text around each reads in order.
+
+2. No "??" in the subsection; later equation numbers (section 5.7) shift by seven and their references still resolve.
+
+3. Added later the same day: the sentence "we verify this holds for every Monte Carlo realization" is replaced by the assumption $r_\mathrm{ph}>r_s$ with `eq:rph_rs` ($\approx1.56\,(Y/f_\mathrm{BB})^{3/2}$) and a pure-fireball motivation citing Zhang & Pe'er (2009).
+
+4. Last paragraph: new generated table `tab:photospheric_radius_range` (ten rows, three burst-header blocks after GRB080916C's, scaled to the column width) is legible and floats near the paragraph; the paragraph no longer repeats the ranges, says the offset **grows** towards $z=7$ (the literature comparison in this paragraph is superseded by item 6). Later table numbers shift by one.
+
+5. The opacity comparison now gives GRB140206B's Limit A factor as $3.0$-$3.6$ (was $3.1$-$3.6$).
+
+6. Added later the same day: the literature comparison in the last paragraph of 5.6 and in section 6 (first GRB080916C paragraph) now quotes $(1.1\pm0.3)\times10^{12}$ cm for GRB090902B and $5.6\times10^{11}$-$1.4\times10^{12}$ cm for GRB100724B instead of a "$10^{11}$-$10^{12}$ cm range"; "squarely within" is gone; 5.6 gives GRB131014A and GRB231129C as higher than the other two bursts by $\approx2.4$-$14$. Both citations resolve.
+
+7. Section 1 (introduction), the Guiriec et al. (2011) sentence: reads "time-averaged $kT = 38\pm4$ keV" and "$4\pm2\%$ of the total flux" (was about 45 keV and 10%), and ends "found that the thermal and non-thermal components appear to vary independently". Needs section 1 included in `main.tex`.
+
+**Why:** a failed check means a layout fault, a broken reference or an out-of-date statement.
+
+**Second source check 2026-11-26:** every number in section 5.6 was recomputed from `pe_er_photosphere.csv` and the four Lorentz-factor result CSVs ($\Gamma$ and $r_0$ for GRB080916C; ratio ranges at $z=4.35$ and at $z=1,2,3,5,7$, overall, per burst and split by $t_\mathrm{v}$ source; the four duration-based episodes; the radius span and the $z=1$ factors); all agree after item 5. `eq:rph_rs` was derived from `eq:peer_r0` and `eq:peer_radii` and compared with the CSV (0.999-1.012). The table generator gives byte-identical output on two runs.
+
+**Literature check 2026-11-26:** Ryde et al. (2010) values read from the arXiv v3 PDF (`Literature Review/Ryde2009.pdf`), Guiriec et al. (2011) from `Literature Review/Guiriec2011.pdf`; the factors $\approx2.4$-$14$ recomputed from `pe_er_photosphere.csv` (2.45-13.7).
+
+**Source-checked 2026-11-26** (not visual): `eq:z_scaling` against `pe_er_photosphere.csv` for every swept episode and redshift (spread below $10^{-15}$); on the same cosmology $\Gamma$ rises monotonically, $r_0$ peaks at $z=1.62$ and $r_\mathrm{ph}(7)/r_\mathrm{ph}(1)=2.37$. The ratio ranges are the numbers already in the text and were not recomputed. Scratchpad build: no errors, no overfull box in the subsection, no unresolved `eq:` reference.
+
+Status: **CONFIRMED** (items 1-5 and 7, ticked in `PDF_CHECKLIST.md` (2026-11-26 pass), recorded here 2026-12-10; the section 6 literature-radius sentences of item 6 moved to V-034)
+
+---
+
+### V-026 — 2026-11-26 — Blackbody fraction subsection reworked (section 5.5)
+
+**What changed:** `section-5-data-analysis.tex`, `subsec:bb-fraction` (method text, two figure captions, results text); `tex_files/generated/seed_table.tex` (one new row, seed 873328032).
+
+**What to check** (rendered PDF):
+
+1. New equations `eq:phi_bb`, `eq:component_flux`, `eq:fbb`, `eq:fbb_rest`, `eq:bb_bolometric`, `eq:bb_captured`, `eq:fbb_draws`, `eq:fbb_percentiles`, `eq:fbb_range`, `eq:fbb_ratio` render inside the column; later equation numbers shift by nine and section 5.6 still refers to `eq:fbb`.
+2. Text reads: only the thermal flux is called bolometric; a 10 GeV upper limit lowers $f_\mathrm{BB}$ by 17-33%, 13-14% and about 3% or less; $3.0\leq\rho\leq4.9$ and $2.1\leq\rho_\mathrm{rest}\leq3.3$; the GRB231129C T90 alternative-model value is $0.142^{+0.015}_{-0.014}$.
+3. The two figure captions describe the T90 dashed line and band, and the GRB080916C points at $z=4.35$; compare each with its figure.
+4. Seed table (when the appendix is included) has the row "$f_\mathrm{BB}$ with the alternative continuum model".
+
+**Why:** a failed check means a layout fault, a broken reference or a caption that does not match its figure.
+
+**Source-checked 2026-11-26** (not visual): all ranges, ratios and rest-frame values recomputed from `bb_flux_fraction.csv`; captured blackbody fraction at least 0.9999975 (observer) and 0.9999991 (rest); band dependence and `BAND_BB` values from `bb_fraction_sensitivity.py`; $\Delta C$ and the base-model C-stats from `results.json`; both figure images viewed.
+
+Status: **CONFIRMED** (items 1-4 and 7-9 and the abstract part of item 5, ticked in `PDF_CHECKLIST.md` (2026-11-26 pass), recorded here 2026-12-10)
+
+**Added later the same day** (same entry's checks, one more pass):
+
+5. Abstract and section 7: "$3.0$-$4.9$ times" (observer frame) and "$2.1$-$3.3$ times" (rest frame); no "three to four" or "two to three" left.
+6. Section 6, first subsection: the three sentences after "The contrast among bright LAT-detected bursts..." now say GRB231129C stays strongest in the rest frame and that the other three overlap there.
+7. Section 5.5: new table `tab:bbfraction_range` (14 data rows, one line each; single column, scaled to its width, factor about 0.58) is legible and floats near the comparison text; later table numbers shift by one more.
+8. Section 5.6: new sentences and `eq:flux_scaling` after the $r_\mathrm{ph}>r_s$ paragraph ($5$-$11\%$, $25$-$45\%$, at most $4\%$ and $21\%$).
+9. Figure `fig:bbfraction`: the shaded T90 band is slightly taller above the line than below for GRB080916C (it was the other way round). (Figure regenerated and synced 2026-11-26.)
+
+Status: **CONFIRMED** (as above; item 6, section 6, and the section 7 part of item 5 moved to V-034)
+
+---
+
+### V-027 — 2026-11-26 — Opacity-limit subsection reworked (section 5.4)
+
+**What changed:** `section-5-data-analysis.tex`, `sec:lorentz` (text, equations, five subsubsections); caption of `tab:lorentz_combined` (from `generate_lorentz_table_combined.py`).
+
+**What to check** (rendered PDF):
+
+1. New equations (`eq:lorentz_inputs`, `eq:tau_gg`, `eq:e_annihilate`, `eq:opacity_validity`, `eq:tv`, `eq:pulse_active`, `eq:gamma_tv`, `eq:gamma_min_max`, `eq:gamma_redshift`, `eq:tau_full`) render inside the column; later equation numbers shift and section 5.6 references still resolve.
+2. Headings: Limit A, Variability timescale, Limit B, Limits for the sample, Validity of the assumptions; the last follows the two redshift-sweep tables in the source, so check where the floats land relative to it.
+3. `tab:lorentz_combined` caption names the 1 GeV selection plus EX0 and TR1.
+4. Validity text: lower by $19\%$ and $7\%$ (GRB080916C T90, TR3), $1$-$2\%$ (GRB140206B T90), higher by $19\%$ and $15\%$ (EX0, TR1), $4\%$ for GRB080916C EX0 and TR1, within $1\%$ elsewhere.
+
+**Why:** a failed check means a layout fault, a broken reference or an out-of-date statement.
+
+**Source-checked 2026-11-26** (not visual): `eq:gamma_min`, `eq:tau_hat` (constant $2.1\times10^{11}$ recomputed from CGS values) and `eq:gamma_min_limitB` against Lithwick & Sari (2001) page images/text and `lorentz_factor.py`; the sweep ranges and factors recomputed from the CSVs; validity numbers from `opacity_validity.csv`.
+
+Status: **SUPERSEDED** (items 1-4 are replaced by the update below)
+
+**Updated later on 2026-11-26 (full-spectrum limits; items 1-4 above are superseded where they differ):**
+
+5. Section 5.4: Limit A is introduced by $E_\mathrm{an}$, `eq:tau_gg`, `eq:flux_above`, `eq:gamma_condition`, with the closed form after it; Limit B by `eq:e_self`; the last subsubsection is "Comparison with the closed forms". Equations stay inside the column.
+6. `tab:lorentz_combined`: Limit A 412, 377, 390, 741, 546; both redshift-sweep tables show new values and a method sentence in the caption; GRB140206B T90 at $z=1$ reads 76.8 (A) and 27.4 (B).
+7. Figures `fig:gamma_comparison` and `fig:gamma_comparison_unknown_z` match those tables.
+8. Ratios: abstract, sections 5.6 and 7 give 1.8-2.3 and 3.9-6.6; section 5.6 gives 1.1-3.0 and 2.7-9.4 for the other bursts; section 7 gives 377-741.
+9. Section 6, GRB080916C paragraph: 377-412; $t_\mathrm{v}\approx1.2$ s and 8.9 s against Abdo et al.'s 2 s and 20 s; no "same photon" statement in sections 6 or 7.
+
+**Source-checked:** values from the regenerated CSVs; two independent solvers agree to $2.4\times10^{-6}$; both figures viewed; scratchpad builds (as configured, and with every text section on) have no errors, undefined citations or overfull boxes.
+
+Status: **CONFIRMED** (items 5-8 except the section 7 value, ticked in `PDF_CHECKLIST.md` (2026-11-26 pass), recorded here 2026-12-10; the section 7 value of item 8 and item 9, section 6, moved to V-034)
+
+### V-028 — 2026-11-26 — Section 5, second review pass: corrections, SBPL peak energy, Norris citation, axis labels
+
+**What changed:** `section-5-data-analysis.tex` (5.1-5.4, 5.6, 5.7), `ref.bib` (`Norris2005`), figures `low_index_best__all`, `high_index_best__all`, `amati_relationship`. Details in `BUGS.md` OBS-15.
+
+**What to check** (rendered PDF):
+
+1. Section 5.1: `eq:sbpl_epeak` fits the column and cites Kaneko et al. (2006); the two spectral-index figures are referenced and their y-axes read "Lower spectral index" and "Higher spectral index" (draft mode must be off).
+2. Section 5.2: the integral is described as numerical (Simpson, $10^3$ energies); no "computed analytically".
+3. Section 5.3: TR6 outside $2\sigma$ at every redshift, EX0 at $z=1$, TR1 at $z=1$ and marginally 2; Amati x-axis reads $E_{i,\mathrm{peak}}$ [MeV].
+4. Section 5.4: the Norris pulses cite Norris et al. (2005), and the entry appears in the bibliography.
+5. Section 5.6: caption of `fig:gamma_comparison` says five episodes and "two lower bounds".
+6. Section 5.7: no regime at $10^9$ cm for GRB080916C T90 and the GRB140206B leading excess; the band factor reads "multiply the values by factors of 0.35 to 1.8".
+7. Section 5 introduction: names all seven subsections' topics with working references.
+8. Section 5.2: new paragraph on the $E_\text{iso}$ values ($3.61\times10^{54}$ erg for GRB080916C T90) and the TR5 sentence.
+9. Section 5.3: `eq:amati_sigma` fits the column; half-width 0.60 dex stated; caption unchanged on the $\sigma$ lines.
+10. Section 5.7: $f_\gamma=0.5$ cites Gao & Zhang; $\delta t_\mathrm{ob}$ is introduced as the observed variability timescale.
+11. Section 5.4: `fig:norris_fits` appears near the variability-timescale text, readable at 0.85 of the text width (graphicx without draft); legends do not cover the pulses.
+12. Section 5.1: peak-energy and lower-index paragraphs read as rewritten; the Amati caption's "Each point is" sentence; the 5.7 caveat gives 0.97-1.00 for the other two bursts.
+13. Section 5.4: after `eq:pulse_active`, one sentence gives the reason for using the onset; after the `fig:norris_fits` reference, one says the pulse choice matters where pulses overlap.
+
+**Why:** a failed check means a layout fault, a broken reference or an out-of-date statement.
+
+**Source-checked 2026-11-26** (not visual): numbers recomputed from the CSVs; the three figures viewed; a scratch build with every text section on has no errors, undefined citations or overfull boxes (undefined references only to the commented-out appendices).
+
+Status: **CONFIRMED** (all items, ticked in `PDF_CHECKLIST.md` (2026-11-26 pass), recorded here 2026-12-10)
+
+### V-029 — 2026-11-29 — Review findings, section 1: factual and numerical corrections
+
+**What changed:** abstract, sections 2, 4, 5, 6, 7, `main.tex`, `ref.bib` (`PeerMR2006` replaced, `GRB231129C_GCNCircular_PROMPTCorbett` added), eight tables in `tex_files/generated/`. Details in `BUGS.md` OBS-16 and BUG-27.
+
+**What to check** (rendered PDF, full build):
+
+1. Introduction: `PeerMR2006` renders as Pe'er et al. (2006), ApJ 642, 995.
+2. Section 2: "A photometric redshift of $z = 4.35 \pm 0.15$ was determined ..."; the PROMPT sentence reads "about $T+31$ h" and cites Corbett et al. (GCN 35249).
+3. Section 4: the $\Delta k=4$ threshold is 34.56; the GRB080916C peak is "near 1 MeV".
+4. Section 5 opening: two sentences giving the photometric redshift with its citation and saying its uncertainty is not propagated.
+5. Section 5.5: "both below, and not overlapping, the corresponding SBPL+BB-based ranges".
+6. All captions and footnotes call the GRB080916C redshift "photometric" or "measured (photometric)"; no table calls it spectroscopic. The three other bursts keep the dagger in the blackbody-fraction and photospheric tables.
+7. Discussion: the Guiriec et al. (2015) paragraph reads correctly; the sentence on thermal detections in GRB131014A and GRB231129C; the $10^{8}$ cm sentence ends "required only for the first pair".
+8. Conclusions: ratios "1.1 to 3.0" and "2.7 to 9.4"; the rewritten thermal-component sentence.
+9. Appendix, "GRB parameters" introduction: GRB231129C is described as detected in $T_{90}$, TR1 and EX0, not in TR2 or EX1.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+
+- 1: `s1:22` p.2, `s1:62` p.3
+- 2: `s2:11` p.3, `s2:43` p.4
+- 3: `s4:30` p.8, `s4:84` p.9
+- 4: `s5:13` p.10
+- 5: `s5:524` p.21
+- 6: `photospheric_table.tex:7` p.23, `bb_fraction_table.tex:8` p.20, `abs:11` p.1, `s2:11` p.3, `s5:12` p.10, `s5:202` p.14, `s5:493` p.21, `s5:838` p.28, `s6:12` p.31, `bb_fraction_range_table.tex:7` p.21, `outflow_stage1_table.tex:6` p.29, `photospheric_radius_range_table.tex:6` p.26
+- 7: `s6:18` p.31, `s6:22` p.31, `s6:80` p.34, `s6:94` p.34
+- 8: `s7:25` p.36
+- 9: `main:73` p.42
+
+**Why:** a failed check means a statement still disagrees with the data or the cited source, or a layout fault from the longer text.
+
+**Source-checked 2026-11-29** (not visual): a build of an isolated copy has no errors and no undefined citations or references (one older duplicate-label warning); table differences are caption wording only.
+
+Closed at the user's request on 2026-12-15, after comparing the items with the paper source (uncommitted edits). Items 1-4, 6, 8 and 9 match. Differences: item 5, the sentence with the BAND+BB f_BB ranges is commented out (`s5:525`) and a shorter one replaces it (`s5:524`); item 7, "So, at this radius ... required only for the first pair" was commented out (`s6:97`). User's decisions: item 5 stays as written (fewer numbers in the text); item 7 uncommented on 2026-12-15, not yet seen in a build.
+
+Status: **CONFIRMED** (2026-12-15)
+
+---
+
+### V-030 — 2026-11-29 — Review findings, section 2: stage 2 timescales (BUG-28)
+
+**What changed:** abstract, sections 5-7, stage 2 table, `fig:norris_fits`.
+
+**What to check:**
+
+1. Abstract, section 6 and conclusions read $16-63$ for GRB080916C; no "19--63", "seventeen" or "five episodes that use" remains (the sentence on GRB080916C's five episodes without a blackbody stays).
+2. Stage 2 table: TR4 $16.3_{-5.2}^{+5.6}$ and EX1 $18.7_{-3.2}^{+3.6}$ with no dagger or double dagger; TR5 $24.8_{-5.2}^{+6.7}$ with dagger.
+3. Section 5 (outflow): TR4/EX1 timescales $1.19_{-0.47}^{+0.24}$ and $1.60_{-0.22}^{+0.21}$ s; sixteen of forty-five; $1$--$6$ keV; "three episodes"; factors $0.34$--$0.56$ and $1.6$--$8.9$.
+4. Section 5 (opacity): the "peaks within the episode" sentence, and the duration list including GRB080916C TR5.
+5. `fig:norris_fits`, GRB080916C panel: five coloured pulses (2-6), legend clear of the data.
+
+**Superseded in part (2026-12-13, V-048):** do not check items 1-3. The bound now uses fixed base radii, so the range $(16-63)$, the stage 2 table values and the timescale paragraph are gone from the sources; check them through V-048. Items 4 and 5 still apply.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+
+- 1-3: superseded
+- 4: `s5:297` p.15
+- 5: `s5:308` p.17
+
+**Why:** a miss means text, table and figure disagree.
+
+Closed at the user's request on 2026-12-15, after comparing the items with the paper source (uncommitted edits). Item 4 matches the source; item 5 is visual and closed on the user's word. Items 1-3 were already superseded by V-048.
+
+Status: **CONFIRMED** (2026-12-15)
+
+---
+
+### V-031 — 2026-12-07 — Review findings, section 5 items 1-3: fitted energy range, SED range, median pure-fireball threshold
+
+**What changed:** abstract, section 3 (opening), section 4 (`fig:butterfly` paragraph), section 5 (outflow composition), section 6, conclusions. No number from the pipeline changed.
+
+**What to check:**
+
+1. Abstract: "spectral fitting from 10 keV upward, using the LAT data of each interval up to its highest-energy photon (at most 27.4 GeV)"; no "10 keV--100 GeV" remains in the abstract.
+2. Section 3, second sentence: the fitted LAT range, from 100 MeV to an upper channel edge set by the highest-energy photon, "between 126 MeV and 31.6 GeV, so no fit extends to 100 GeV"; units render.
+3. Section 4: the SEDs of `fig:butterfly` are described over 10 keV to 10 GeV: the figure's x-axis also ends at $10^7\,\text{keV}$.
+4. Section 5 (outflow): " $\sigma_0\approx0$ for the median episode of the burst"; "pure-fireball radius of that episode"; the new sentence "individual episodes evaluated at it give $1+\sigma_0=0.33-1.37$ " after the list of thresholds.
+5. Section 6 and conclusions: the median episode needs no magnetisation at the pure-fireball $r_0$; section 6 gives $0.33-1.37$ and "an $r_0$ well above it".
+
+**Superseded in part (2026-12-13, V-047):** in item 4, " $\sigma_0\approx0$ for the median episode of the burst" is no longer in section 5; "pure-fireball radius of that episode" and $0.33-1.37$ still apply. In item 5, section 6 now reads "the median episode is consistent with $\sigma_0=0$", and the conclusions say the median episode has no physical solution below the burst's pure-fireball radius. Items 1-3 still apply.
+
+**Where** (source line, PDF page; build of 2026-12-14 00:11):
+
+- 1: `abs:3` p.1
+- 2: `s3:5` p.4
+- 3: `s4:72` p.9
+- 4: `s5:443` p.19, `s5:832` p.27
+- 5: `s6:92` p.34, `s7:28` p.36
+
+**Why:** a miss means the text still claims a 100 GeV fit or SED range, or a threshold that holds for every episode.
+
+Closed at the user's request on 2026-12-15, after comparing the items with the paper source (uncommitted edits). Items 3 and 5 match. Differences: item 1, the abstract's fitted-range line is commented out (`abs:4`); item 2, the section 3 fitted LAT range sentence is commented out (`s3:6-7`); item 4, the clause on the pure-fireball radius of that episode is commented out (`s5:832`), and 0.33-1.37 is now set with `\SIrangeMod`. User's decisions: all stay as written (the abstract is kept readable, the 100 GeV in section 3 is the downloaded range, and the sentences on 1+sigma_0 < 1 are kept short).
+
+Status: **CONFIRMED** (2026-12-15)
 
 ---

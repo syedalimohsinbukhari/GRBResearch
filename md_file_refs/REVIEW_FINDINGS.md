@@ -40,7 +40,7 @@ Strengths: full fit tables with C-stat/DOF, consistent Monte Carlo errors and se
 - [x] **[C]** The redshift of GRB080916C is **photometric**, $z = 4.35 \pm 0.15$ ([Greiner et al. 2009](https://arxiv.org/abs/0902.0761), abstract checked by web search).
   Called spectroscopic at `s2:11`, `abs:11`, `s5:12,196,478`, and in generated captions and CSV `z_source` values.
   **Done:** Wording fixed in the abstract, sections 2 and 5–7, the generated captions and the CSV labels (also at `s5:479,819` and `s6:12`, which this list missed). The uncertainty is the separate item below.
-- [x] Redshift uncertainty ($\pm0.15$) is not propagated; `s5` now says so, and (2026-12-10, user chose to quote the size) gives the size.
+- [x] Redshift uncertainty $(\pm0.15)$ is not propagated; `s5` now says so, and (2026-12-10, user chose to quote the size) gives the size.
   Estimate from scaling relations at best-fit values (not a pipeline output): $E_\mathrm{iso}$ about 5%, thermal $\Gamma$ and Limit A about 2.4%, $r_0$ 1.5%, $r_\mathrm{ph}$ and rest-frame $f_\mathrm{BB}$ about 1%.
   **Done 2026-12-10:** `codes-for-paper/redshift_uncertainty/redshift_uncertainty_080916c.py` evaluates each quantity at the best-fit parameters for $z=4.20$ and $4.50$ with the pipeline's own functions (no Monte Carlo). Shifts: $E_\mathrm{iso}$ 4.2-4.8%, thermal $\Gamma$ 2.4%, Limits A and B 2.2-2.4%, $r_0$ 1.5%, $r_\mathrm{ph}$ 0.9%, rest-frame $f_\mathrm{BB}$ 0.9-1.2%; thermal $\Gamma$ over a limit at most 0.23%. The estimate above holds, but the shifts are not below the statistical errors for $E_\mathrm{iso}$, the thermal $\Gamma$ and the opacity limits (errors as small as 0.4% for Limit A), so the paper states both (`s5`, opening paragraph; V-035).
 - [x] `tv_sensitivity_stage2.csv` regenerated; apart from the label it differs from the committed file by round-off only (at most $9\times10^{-11}$ relative).
@@ -53,7 +53,7 @@ Strengths: full fit tables with C-stat/DOF, consistent Monte Carlo errors and se
 - [x] **[C]** `s7:25` ratios "1.1 to 3.6" and "2.7 to 9.5" should be **1.1 to 3.0** and **2.7 to 9.4** (recomputed: 1.12–2.99, 2.71–9.39).
   The six measured-$t_\mathrm{v}$ figures (1.1–2.9, 2.7–6.1) are correct.
   **Done:** Now 1.1 to 3.0 and 2.7 to 9.4.
-- [x] **[C]** `s4:79` GRB080916C T90 peak "near 300 keV" should be about **1 MeV** ($E_\mathrm{p} = 1006^{+150}_{-162}$ keV, `CFP/model_parameters/peak_energy.csv`).
+- [x] **[C]** `s4:79` GRB080916C T90 peak "near 300 keV" should be about **1 MeV** $(E_\mathrm{p} = 1006^{+150}_{-162}\,\text{keV})$, `CFP/model_parameters/peak_energy.csv`).
   **Done:** Now "near 1 MeV".
 - [x] **[C]** `main.tex:73` says the thermal component persists in every GRB231129C episode; TR2 and EX1 are SBPL without a blackbody.
   Say this of GRB131014A only.
@@ -62,7 +62,7 @@ Strengths: full fit tables with C-stat/DOF, consistent Monte Carlo errors and se
 - [x] **[C]** `s5:510` calls the BAND+BB range (0.14–0.19) "narrower than but overlapping" the SBPL+BB range (0.21–0.25).
   It is lower, does not overlap, and is wider **[A]**.
   **Done:** Now "both below, and not overlapping" the SBPL+BB ranges, "and slightly wider".
-- [x] **[C]** `s4:28` the $\Delta k = 4$ threshold: the stated $5\sigma$ rule gives **34.56**, not 36.86 ($\Delta k = 2$ gives 28.74 as stated).
+- [x] **[C]** `s4:28` the $\Delta k = 4$ threshold: the stated $5\sigma$ rule gives **34.56**, not 36.86 $(\Delta k = 2$ gives 28.74 as stated).
   **[A]** BEST selection is unchanged (closest case: GRB080916C TR3, 32.99).
   `safe_good_best.py:151` hardcodes 36.86; the `grb_utils.py:620-621` docstring repeats it.
   **Done:** 34.56 in the text, `safe_good_best.py` and the docstring; rerunning the selection reproduces all 300 model statuses (`BUGS.md` BUG-27).
