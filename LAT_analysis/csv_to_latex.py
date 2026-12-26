@@ -67,7 +67,7 @@ CAPTION_SENTENCES = [
     r"while time-resolved episodes (TR, and EX) enable spectral evolution studies "
     r"within individual bursts.",
     rf"For episodes with $\mathrm{{TS}} < {TS_SECURE_DETECTION:.0f}$, the \ac{{LAT}} association is "
-    r"not statistically secure; footnotes give the corresponding 95\% photon flux upper limit from "
+    r"not statistically secure; footnotes give the corresponding \qty{95}{\percent} photon flux upper limit from "
     r"Fermitools' \texttt{gtlike} \texttt{UpperLimits} tool in place of a point measurement.",
 ]
 

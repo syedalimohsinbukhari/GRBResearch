@@ -117,7 +117,7 @@ def csv_to_latex_table(csv_path="bb_flux_fraction.csv", output_path="bb_fraction
             "episode whose BEST-fitting model includes a \\bb\\ component.\n"
             f"        $f_\\mathrm{{BB}}^\\mathrm{{obs}}$ integrates both fluxes over the fixed "
             f"observer-frame band {e_min:.0f}~keV to {e_max / 1e3:.0f}~MeV, which contains more than "
-            "$99.999\\%$ of the blackbody flux, and is independent of redshift and cosmology for a "
+            "\\qty{99.999}{\\percent} of the blackbody flux, and is independent of redshift and cosmology for a "
             "given episode.\n"
             f"        $f_\\mathrm{{BB}}^\\mathrm{{rest}}$ instead integrates over the fixed rest-frame "
             f"band {e_min_rest:.0f}~keV to {e_max_rest / 1e3:.0f}~MeV at the redshift given in the burst "
