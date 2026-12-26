@@ -33,6 +33,7 @@ from latex_common import (
     format_model_name,
     exponent,
     format_value,
+    with_mark,
     wrap_table,
 )
 
@@ -74,7 +75,7 @@ def cell_text(row, decimals):
         row.one_plus_sigma_min, row.one_plus_sigma_min_err_lower, row.one_plus_sigma_min_err_upper, decimals
     )
     if row.binding_at_lower_edge_fraction >= EDGE_LIMITED_THRESHOLD:
-        text += "$^{\\ddagger}$"
+        text = with_mark(text, r"\ddagger")
     return text
 
 

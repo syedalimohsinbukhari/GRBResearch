@@ -32,6 +32,7 @@ from latex_common import (
     format_model_name,
     format_value,
     red,
+    with_mark,
     wrap_table,
 )
 
@@ -50,7 +51,7 @@ CONSTANT_COLUMNS = ("f_gamma", "delta", "e_min_keV", "e_max_keV", "n_samples", "
 # sentence). Only the table is filtered: gao_zhang_inversion_partner.csv keeps every usable partner, with its kT.
 KT_MIN_KEV = 10.0
 # sigma_0 = L_c / L_h cannot be negative: a value below unity means no physical solution exists at that r_0.
-BELOW_UNITY_MARK = r"$^{\S}$"
+BELOW_UNITY_MARK = r"\S"
 BELOW_UNITY_NOTE = (
     r"$\S$",
     r"Below unity, which would need $\sigma_0<0$: there is no physical solution at this $r_0$ for the adopted "
@@ -89,7 +90,7 @@ def sigma_cell(row, decimals, flag=lambda text: text):
         return flag(MISSING)
     text = format_value(row.one_plus_sigma0, row.one_plus_sigma0_err_lower, row.one_plus_sigma0_err_upper, decimals)
     if row.one_plus_sigma0 < 1:
-        text += BELOW_UNITY_MARK
+        text = with_mark(text, BELOW_UNITY_MARK)
     return flag(text)
 
 
@@ -176,7 +177,7 @@ def main_table(frame):
                 "($r_\\mathrm{ph}$ below the radius at which rapid acceleration ends, or no regime criterion is met).",
             )
         )
-    if BELOW_UNITY_MARK in rows:
+    if f"^{{{BELOW_UNITY_MARK}}}" in rows:
         notes.append(BELOW_UNITY_NOTE)
     caption = (
         f"Hybrid-outflow inversion of the thermal component following \\citet{{{BIB_GAO}}}: the magnetisation "
@@ -218,7 +219,7 @@ def sweep_table(frame):
     notes = []
     if MISSING in rows.replace("\\\\", ""):
         notes.append((MISSING, f"No photospheric regime of \\citet{{{BIB_GAO}}} applies at this redshift."))
-    if BELOW_UNITY_MARK in rows:
+    if f"^{{{BELOW_UNITY_MARK}}}" in rows:
         notes.append(BELOW_UNITY_NOTE)
     caption = (
         f"Hybrid-outflow inversion following \\citet{{{BIB_GAO}}} for the three bursts without a measured redshift: "
@@ -278,7 +279,7 @@ def partner_table(frame):
         notes.append(("red", "Blackbody model classed MARGINAL; all other partner models are SAFE."))
     if MISSING in rows.replace("\\\\", ""):
         notes.append((MISSING, f"No photospheric regime of \\citet{{{BIB_GAO}}} applies at this $r_0$."))
-    if BELOW_UNITY_MARK in rows:
+    if f"^{{{BELOW_UNITY_MARK}}}" in rows:
         notes.append(BELOW_UNITY_NOTE)
     threshold = frame.bb_threshold_delta_cstat.iloc[0]
     caption = (

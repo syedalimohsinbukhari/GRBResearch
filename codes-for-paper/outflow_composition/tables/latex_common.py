@@ -50,6 +50,17 @@ def format_value(value, err_lower, err_upper, decimals):
     return f"${value:.{decimals}f}_{{-{err_lower:.{decimals}f}}}^{{+{err_upper:.{decimals}f}}}$"
 
 
+def with_mark(text, mark):
+    """Append a superscript note mark inside the math of a ``format_value`` string.
+
+    The empty group ``{}`` carries the mark: the value already has a superscript (its upper error), and a second ``^`` on
+    the same base is a "Double superscript" error. Appending a separate ``$^{...}$`` instead would print the same but leave
+    ``$$`` in the source.
+    """
+    assert text.endswith("$"), f"expected a math string, got {text!r}"
+    return f"{text[:-1]}{{}}^{{{mark}}}$"
+
+
 def red(text):
     """Red text, as the appendix tables flag a MARGINAL model."""
     return f"\\textcolor{{red}}{{{text}}}"

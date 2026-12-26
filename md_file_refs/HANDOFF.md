@@ -466,3 +466,13 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 **Commit state (2026-12-14).** V-048 to V-051 are committed, not pushed: `GRBResearchPaper` `ce9ede9`, and in `GRBResearchWork` the commit that adds this line. Left out on purpose: the paper's `main.tex` build toggle and build files, `PHASE6_PLAN.pdf` and `outflow_composition/literature/`. The hard-indices wording for `s6:41` and `s7:45` is drafted in the chat only and awaits the user's review; `VERIFY.md` V-029 to V-051 are pending.
 
 **2026-12-18 (documents only).** V-029, V-030 and V-031 were closed on 2026-12-15 at the user's request; the notes in those entries record where the paper differed from them (the user's decisions: the fitted LAT range stays out of the abstract and section 3, the BAND+BB $f_\mathrm{BB}$ ranges stay out of section 5, the clause on the pure-fireball radius stays out of `s5:832`; restored in section 6: the "first pair" sentence, and "over the three radii and $1\leq z\leq7$" with "for the adopted $L_\gamma$ band and $\eta\geq\eta_*$" for GRB140206B). All CONFIRMED entries, V-001 to V-031, are now in `HISTORIC_VERIFY_2026-12-10.md`; `VERIFY.md` holds the 20 PENDING entries V-032 to V-051. The two section 6 restorations are not yet in a build. Not committed.
+
+**2026-12-24 (documents only).** V-033 to V-044 confirmed by the user and closed; they and V-032 (closed 2026-12-18) moved to `HISTORIC_VERIFY_2026-12-10.md`, which now holds V-001 to V-044. `VERIFY.md` holds the 7 PENDING entries V-045 to V-051. Not committed.
+
+**2026-12-26 (documents only).** V-045 and V-046 confirmed by the user, closed and moved to `HISTORIC_VERIFY_2026-12-10.md`, which now holds V-001 to V-046. `VERIFY.md` holds the 5 PENDING entries V-047 to V-051. Not committed.
+
+**2026-12-26, later (documents only).** V-050 and V-051 confirmed by the user, closed and moved to `HISTORIC_VERIFY_2026-12-10.md`. `VERIFY.md` holds the 3 PENDING entries V-047 to V-049, all on the outflow composition section; whether that section stays in the paper is undecided. Not committed.
+
+**2026-12-26, last (documents only).** V-047 to V-049 confirmed by the user, closed and moved to `HISTORIC_VERIFY_2026-12-10.md`, which now holds V-001 to V-051. `VERIFY.md` has no open entries; the next new one is V-052. Whether the outflow composition section stays in the paper is still undecided. Not committed.
+
+**Commit state (2026-12-26).** Committed, not pushed: `GRBResearchPaper` `107767c`, and in `GRBResearchWork` the commit that adds this line; this replaces the "Not committed" remarks of 2026-12-18 to 2026-12-26 above. Left out on purpose: the paper's `main.tex` draft-graphics toggle and build files, `PHASE6_PLAN.pdf` and `outflow_composition/literature/`.

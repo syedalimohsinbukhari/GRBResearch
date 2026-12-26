@@ -1,7 +1,7 @@
 # Outflow section — the $\eta\geq\eta_*$ assumption: draft sentences
 
 Written 2026-12-13. Belongs to the **Stage 2 branch assumption** item of `REVIEW_FINDINGS.md` §4.
-**Status: approved by the user and applied to the paper on 2026-12-13 (V-049, not yet checked in the PDF).** One change from the draft: in D, "at the fiducial $z=2$" was added to the sentence with "two at $10^{9}$ cm and six at $10^{10}$ cm", because at $z=7$ the counts are five and seven. The paper sources are the current wording; the blocks below are the record of the drafts.
+**Status: approved by the user and applied to the paper on 2026-12-13 (V-049, confirmed in the PDF 2026-12-26).** One change from the draft: in D, "at the fiducial $z=2$" was added to the sentence with "two at $10^{9}$ cm and six at $10^{10}$ cm", because at $z=7$ the counts are five and seven. The paper sources are the current wording; the blocks below are the record of the drafts.
 Numbers: `codes-for-paper/outflow_composition/eta_branch_check.csv` (adopted redshifts, 10 keV test band, median $\Gamma_\mathrm{min}$); method note `outflow_composition.md` §6.8.
 
 ## To do
