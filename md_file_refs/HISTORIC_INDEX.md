@@ -17,7 +17,7 @@ consolidation and remain the primary docs.
 | `quick-fixes.md` | `HISTORIC_PAPER_REVIEW.md` | `## quick-fixes.md` |
 | `SEED_PLAN.md` | `HISTORIC_SEEDING.md` | `## SEED_PLAN.md` |
 | `SEED_PLAN-implementation.md` | `HISTORIC_SEEDING.md` | `## SEED_PLAN-implementation.md` |
-| `VERIFY.md` entries V-001 to V-051 (V-001 to V-022 archived 2026-12-10, V-023 to V-031 appended 2026-12-18, V-032 to V-044 appended 2026-12-24, V-045 to V-051 appended 2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md` | `### V-001` … `### V-051` |
+| `VERIFY.md` entries V-001 to V-052 (V-001 to V-022 archived 2026-12-10, V-023 to V-031 appended 2026-12-18, V-032 to V-044 appended 2026-12-24, V-045 to V-052 appended 2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md` | `### V-001` … `### V-052` |
 
 A citation elsewhere in the codebase reading e.g. "`review-resolution.md` #5" should now
 read "`HISTORIC_PAPER_REVIEW.md` (§review-resolution.md, #5)" — look up the original

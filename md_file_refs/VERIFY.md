@@ -12,7 +12,7 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 
 ## Index
 
-52 entries, 1 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-053`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`, and V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18, and V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24, and V-045 to V-051 (all CONFIRMED, 2026-12-13 to 2026-12-14) on 2026-12-26; their rows stay in this table, and new entries are added here, at the bottom. For a pending entry the Where column lists the source lines to check, as `file:line` (`s6:41` is line 41 of section 6; `abs` is the abstract; lines as of 2026-12-24); PDF pages are in the entry's own **Where** block. Otherwise it says where the entry is kept (`here`, or the archive file). Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
+52 entries, 0 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-053`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`, and V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18, and V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24, and V-045 to V-052 (all CONFIRMED, 2026-12-13 to 2026-12-26) on 2026-12-26; their rows stay in this table, and new entries are added here, at the bottom. For a pending entry the Where column lists the source lines to check, as `file:line` (`s6:41` is line 41 of section 6; `abs` is the abstract; lines as of 2026-12-24); PDF pages are in the entry's own **Where** block. Otherwise it says where the entry is kept (`here`, or the archive file). Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
 
 | ID    | Date       | Entry                                                                                                                                                                   | Status                 | Where                                                                                                                                                                                                                                        |
 | ----- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -67,30 +67,8 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 | V-049 | 2026-12-13 | Magnetisation bound: the eta >= eta_* condition stated, side check of the other branch added                                                                            | CONFIRMED (2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 | V-050 | 2026-12-13 | Four text fixes: detector sentence, diffuse-model name, GRB080916C zenith edge, Limit B flag sentence                                                                   | CONFIRMED (2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 | V-051 | 2026-12-14 | LAT zenith and off-axis angles from the pointing files: sections 3 and 6                                                                                                | CONFIRMED (2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
-| V-052 | 2026-12-26 | Ranges and percentages through siunitx: en dash as the default, spaced percent signs                                                                                    | PENDING                | `preamble:11`; `main:72`; `s1:19,30`; `s3:10,11`; `s5:149,385,911`; `s7:8,9,31`                                                                                                                                                              |
+| V-052 | 2026-12-26 | Ranges and percentages through siunitx: en dash as the default, spaced percent signs                                                                                    | CONFIRMED (2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 
 ---
 
-### V-052 — 2026-12-26 — Ranges and percentages through siunitx
-
-**What changed:** `preamble.tex` (one `\sisetup` line), `main.tex`, sections 1 and 3 to 7, and the captions of `bb_fraction_table.tex` and `lat_info_table.tex` with their generators. No values change; `0.050` and `0.10` are restored in section 7.
-
-**What to check** (rendered PDF):
-
-1. Ranges print with an en dash and one unit, e.g. "40–44 keV" and "0.07–0.13"; none prints as a subtraction.
-2. Section 5, unknown-redshift limits: "from ... 46–341 to 162–1226" and "from 25–143 to 84–497" read clearly.
-3. Powers of ten: "(0.95–1.4) × 10^53 erg" and the 1–10^4 keV band in section 5; the base radii 10^8–10^10 cm in section 7.
-4. Words kept: "from 10 to 900 keV" and "between 30 and 40 keV" in section 3; "ranging from 0.050 to 0.246" in section 7.
-5. Percentages have a small space before the sign; the Guiriec et al. sentence in section 1 reads "(4 ± 2) %".
-6. Section 7: "0.08–0.10", matching the abstract.
-
-**Where** (source line):
-
-- 1: `main:72`, `s1:19`, `s6:8-10,16`
-- 2: `s5:385`
-- 3: `s5:149`, `s5:911`, `s7:31`
-- 4: `s3:10-11`, `s7:8`
-- 5: `s1:30`, `s5:15-17`, `s5:401-404`
-- 6: `s7:9`
-
-Status: **PENDING**
+No open entries.

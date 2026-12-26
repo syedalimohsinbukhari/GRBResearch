@@ -476,3 +476,5 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 **2026-12-26, last (documents only).** V-047 to V-049 confirmed by the user, closed and moved to `HISTORIC_VERIFY_2026-12-10.md`, which now holds V-001 to V-051. `VERIFY.md` has no open entries; the next new one is V-052. Whether the outflow composition section stays in the paper is still undecided. Not committed.
 
 **Commit state (2026-12-26).** Committed, not pushed: `GRBResearchPaper` `107767c`, and in `GRBResearchWork` the commit that adds this line; this replaces the "Not committed" remarks of 2026-12-18 to 2026-12-26 above. Left out on purpose: the paper's `main.tex` draft-graphics toggle and build files, `PHASE6_PLAN.pdf` and `outflow_composition/literature/`.
+
+**2026-12-26, ranges and percentages.** All numeric ranges and percentages in the paper now go through `siunitx` (`\sisetup` in `preamble.tex` sets the range dash; write "from ... to" and "between ... and" with a local `range-phrase`). V-052 covers it, confirmed by the user and moved to `HISTORIC_VERIFY_2026-12-10.md`, which now holds V-001 to V-052; `VERIFY.md` has no open entries and the next new one is V-053.

@@ -1,4 +1,4 @@
-# Historic archive — VERIFY.md entries V-001 to V-051
+# Historic archive — VERIFY.md entries V-001 to V-052
 
 Archived 2026-12-10 (UTC) from `VERIFY.md`: every entry from 2026-08-31 to 2026-10-25, all CONFIRMED, preserved **verbatim** below
 (only the `V-XXX` IDs added the same day, and the ordering: by ID, which is date order, not the old file order).
@@ -8,6 +8,7 @@ V-029 to V-031 end with a closing note on the differences found against the sour
 V-032 to V-044 (2026-12-08 to 2026-12-13, all CONFIRMED) were appended on 2026-12-24 (UTC), at the user's request.
 V-045 and V-046 (2026-12-13, both CONFIRMED) were appended on 2026-12-26 (UTC), at the user's request.
 V-050 and V-051 (2026-12-13 and 2026-12-14, both CONFIRMED) were appended on 2026-12-26 (UTC), at the user's request; V-047 to V-049 (2026-12-13, all CONFIRMED) followed later the same day and were placed before them, in ID order.
+V-052 (2026-12-26, CONFIRMED) was appended on 2026-12-26 (UTC), at the user's request.
 New entries are never written here; closed ones are appended.
 
 ---
@@ -1687,6 +1688,34 @@ Computed from `gll_ft2_tr_bn131014215_v00.fit` (zenith 75.5 to 76.3, off-axis 72
 - 3: `s3:97` p.5 R, `s3:117` p.6 R, `s3:126` p.7 L
 
 Closed on 2026-12-26: confirmed by the user.
+
+Status: **CONFIRMED** (2026-12-26)
+
+---
+
+### V-052 — 2026-12-26 — Ranges and percentages through siunitx
+
+**What changed:** `preamble.tex` (one `\sisetup` line), `main.tex`, sections 1 and 3 to 7, and the captions of `bb_fraction_table.tex` and `lat_info_table.tex` with their generators. No values change; `0.050` and `0.10` are restored in section 7.
+
+**What to check** (rendered PDF):
+
+1. Ranges print with an en dash and one unit, e.g. "40–44 keV" and "0.07–0.13"; none prints as a subtraction.
+2. Section 5, unknown-redshift limits: "from ... 46–341 to 162–1226" and "from 25–143 to 84–497" read clearly.
+3. Powers of ten: "(0.95–1.4) × 10^53 erg" and the 1–10^4 keV band in section 5; the base radii 10^8–10^10 cm in section 7.
+4. Words kept: "from 10 to 900 keV" and "between 30 and 40 keV" in section 3; "ranging from 0.050 to 0.246" in section 7.
+5. Percentages have a small space before the sign; the Guiriec et al. sentence in section 1 reads "(4 ± 2) %".
+6. Section 7: "0.08–0.10", matching the abstract.
+
+**Where** (source line):
+
+- 1: `main:72`, `s1:19`, `s6:8-10,16`
+- 2: `s5:385`
+- 3: `s5:149`, `s5:911`, `s7:31`
+- 4: `s3:10-11`, `s7:8`
+- 5: `s1:30`, `s5:15-17`, `s5:401-404`
+- 6: `s7:9`
+
+Closed on 2026-12-26: confirmed by the user, who also changed `\sirangeDuration` in `preamble.tex` to the same unspaced en dash, so the episode intervals in the tables print as "1.280–64.256 s".
 
 Status: **CONFIRMED** (2026-12-26)
 
