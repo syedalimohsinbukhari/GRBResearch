@@ -4,7 +4,7 @@ Phase 6 of `md_file_refs/PLAN.md`. This is the per-folder method note required b
 work happens. `PHASE6_PLAN.md` (2026-09-27) is the plan this started from and `CI.md` its review; where this note and the
 plan disagree, **this note wins** (the disagreements are listed in §2).
 
-**Status in the paper (2026-12-27):** both stages are in the paper (sections 5.7 and 6.3, appendix C); their removal is proposed in `md_file_refs/REWRITE.md` section H and is not decided. The code and results stay here in either case.
+**Status in the paper (2026-12-27):** removed on the user's request (it was sections 5.7 and 6.3 and appendix C); one paragraph remains in section 6.2. Why: with a blackbody, $1+\sigma_0$ mostly restates the assumed $r_0$; without one, the bound rests on $\eta\ge\eta_*$ (§6.8). Details in `md_file_refs/REWRITE.md` section H. The figure, tables and seeds are `unused` in the registries. Section numbers and paper references below describe the former version.
 
 **Status as of 2026-10-24 (later changes are in the sections below): stage 1 and stage 2 built and validated.** Stage 1 (`gao_zhang_inversion.py`): the Gao & Zhang inversion for the 13
 BEST-BB episodes (main table, `gao_zhang_inversion.csv`) and, reported separately, for the SAFE/MARGINAL `X_BB` partner of 7 non-BB episodes
@@ -334,7 +334,7 @@ spectrum, $\eta=470$ violates it (ratio 10); $\eta=200$ violates it only when th
 | GRB080916C TR2 | 741 | 290 / 212 / 168 | 2.6 / 3.5 / 4.4 |
 | GRB080916C TR3 | 546 | 269 / 186 / 146 | 2.0 / 2.9 / 3.7 |
 
-**Tension with section 5.6 of the paper.** The Pe'er et al. inversion assumes $r_\text{ph}>r_s$, that is $\eta<\eta_*$ for a pure fireball, while this bound assumes $\eta\ge\eta_*$. They are applied to different episodes, but of the same bursts.
+**Tension with section 5.6 of the paper** (resolved by the removal)**.** The Pe'er et al. inversion assumes $r_\text{ph}>r_s$, that is $\eta<\eta_*$ for a pure fireball, while this bound assumes $\eta\ge\eta_*$. They are applied to different episodes, but of the same bursts.
 
 **Limits of this check.** It asks only whether $\sigma=0$ is excluded; it gives no $\sigma_\text{min}$ on the $\eta<\eta_*$ branch (with $\sigma>0$ the opacity limit no longer bounds $\eta$ directly).
 $\Gamma_\text{min}$ is a single-zone limit and may be high by 2–3 (Hascoët et al. 2012); the factor 3 used here is Claude's choice for the sensitivity row. Only the zp09 $L_\gamma$ band was run.

@@ -16,11 +16,11 @@ Status key:
 
 ## Index
 
-- 54 entries, 0 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-055`. 
+- 55 entries, 0 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-056`. 
 - V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
 - V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
 - V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.
-- V-045 to V-052 (all CONFIRMED, 2026-12-13 to 2026-12-26) on 2026-12-26, and V-053 and V-054 (CONFIRMED) on 2026-12-27; their rows stay in this table, and new entries are added here, at the bottom. 
+- V-045 to V-052 (all CONFIRMED, 2026-12-13 to 2026-12-26) on 2026-12-26, and V-053 to V-055 (CONFIRMED) on 2026-12-27; their rows stay in this table, and new entries are added here, at the bottom. 
 - For a pending entry the Where column lists the source lines to check, as `file:line` (`s6:41` is line 41 of section 6; `abs` is the abstract; lines as of 2026-12-24); PDF pages are in the entry's own 
 
 **Where** block. Otherwise, it says where the entry is kept (`here`, or the archive file). 
@@ -84,5 +84,6 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 | V-052 | 2026-12-26 | Ranges and percentages through siunitx: en dash as the default, spaced percent signs                                                                                    | CONFIRMED (2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 | V-053 | 2026-12-26 | 2SBPL subsection, equation and results table in section 4                                                                                                               | CONFIRMED (2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 | V-054 | 2026-12-27 | 2SBPL result carried through the paper: abstract, sections 1, 4.3, 5, 6, 7, appendix B; C-stat table and parameter table                                                | CONFIRMED (2026-12-27) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
+| V-055 | 2026-12-27 | Outflow composition section removed; one paragraph kept in section 6.2; short abstract | CONFIRMED (2026-12-27) | `HISTORIC_VERIFY_2026-12-10.md` |
 
 ---

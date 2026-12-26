@@ -69,11 +69,10 @@ active:
         source: light_curves/GRB231129779/GRB231129C_lightcurve.png
         dest: images/light_curves/GRB231129C_lightcurve.png
 
+unused:
     gao_zhang_inversion:
         source: codes-for-paper/outflow_composition/gao_zhang_inversion.png
-        dest: images/section5/gao_zhang_inversion.png
-
-unused:
+        note: "outflow composition section removed from the paper 2026-12-27 (REWRITE.md section H); former dest images/section5/gao_zhang_inversion.png"
     gao_zhang_inversion_partner:
         source: codes-for-paper/outflow_composition/gao_zhang_inversion_partner.png
         note: "Phase 6 stage 1 figure (2026-10-24): same for the SAFE/MARGINAL X_BB partners of non-BB episodes, reported separately; not referenced by any figure in the current draft"

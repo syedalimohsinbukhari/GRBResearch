@@ -1,4 +1,4 @@
-# Historic archive — VERIFY.md entries V-001 to V-054
+# Historic archive — VERIFY.md entries V-001 to V-055
 
 Archived 2026-12-10 (UTC) from `VERIFY.md`: every entry from 2026-08-31 to 2026-10-25, all CONFIRMED, preserved **verbatim** below
 (only the `V-XXX` IDs added the same day, and the ordering: by ID, which is date order, not the old file order).
@@ -10,6 +10,7 @@ V-045 and V-046 (2026-12-13, both CONFIRMED) were appended on 2026-12-26 (UTC), 
 V-050 and V-051 (2026-12-13 and 2026-12-14, both CONFIRMED) were appended on 2026-12-26 (UTC), at the user's request; V-047 to V-049 (2026-12-13, all CONFIRMED) followed later the same day and were placed before them, in ID order.
 V-052 (2026-12-26, CONFIRMED) was appended on 2026-12-26 (UTC), at the user's request.
 V-053 (2026-12-26) and V-054 (2026-12-27), both CONFIRMED, were appended on 2026-12-27, at the user's request.
+V-055 (2026-12-27, CONFIRMED) was appended the same day, at the user's request.
 New entries are never written here; closed ones are appended.
 
 ---
@@ -1766,5 +1767,31 @@ Status: **CONFIRMED** (2026-12-26)
 - 6: `s1:62-63` p.3 L to R; `s5:411` p.20 R, top; `s5:544` p.23 R; `s6:6-7` and `s6:12` p.33 L; `s6:21` p.33 R; `s6:43` p.34 R; `s6:92`, `s6:95` and `s6:98` p.36 L; `s7:8` p.37 L; `s7:22` and `s7:24` p.37 R; `s7:60` p.39 L; `main.tex:72` p.44, full width (appendix B)
 
 **Why:** a failed check on 2, 3 or 5 means that the text and the table disagree, or that the paper still says the 2SBPL was not tested.
+
+Status: **CONFIRMED** (2026-12-27)
+
+### V-055 — 2026-12-27 — Outflow composition section removed, short abstract
+
+**What changed:** sections 5.7 and 6.3 and appendix C ("Blackbody partner models") are removed with their tables and figure; sections 4, 5, 6.2 and 7 and the seed table are adjusted. The abstract is replaced by the short one (`abstract_short.tex`).
+
+**What to check** (rendered PDF):
+
+1. Section 5 ends with 5.6 (photospheric radius), section 6 with 6.2, and appendix C is "Monte Carlo seeds".
+2. End of section 6.2: one paragraph starting "The photospheric quantities of Sect. 5.6 assume a pure fireball" and ending "and measured redshifts". It reads correctly, and says that Zhang & Pe'er argued "for Lorentz factors down to 200".
+3. Abstract: the short version, starting "We present joint Fermi GBM and LAT spectral fits" and ending "much of the same low-energy curvature"; it has nine sentences, with "5–25 %", "Γ ≈ 750–860" and a radius of 6×10¹¹ to 1.4×10¹² cm, and none on magnetisation.
+4. Section 7: no paragraph on the outflow composition, and four items in the list of open issues.
+5. Moved facts: "improves the C-stat by 24.9, below the threshold of 28.74" (section 4, GRB140206B) and "between ≈40 and 100 MeV, where neither instrument does" (section 5.5).
+6. No "??" anywhere, and the seed table has 16 rows with no outflow entry.
+
+**Where** (source line, PDF page, L/R = column; Claude's test build of 2026-12-27 with draft graphics; positions from its SyncTeX file, and pages can shift with the real figures):
+
+- 1: section 6 starts on p.26, section 7 on p.31, appendix C on p.43
+- 2: `s6:100-108` p.30 R
+- 3: `abstract_short.tex:2-10` p.1 L
+- 4: `s7:33-49` p.32
+- 5: `s4:162` p.10 R; `s5:458` p.20 R
+- 6: table 19 p.43
+
+**Why:** a failed check means that the text still refers to results that are no longer in the paper.
 
 Status: **CONFIRMED** (2026-12-27)

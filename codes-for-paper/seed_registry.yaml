@@ -80,16 +80,14 @@ active:
         script: variability_analysis/fitter_GRB231129C.py
         item: "Norris-pulse $t_\\mathrm{v}$ fit, GRB231129C"
         cref: "\\cref{tab:lorentz_unknown_z,tab:lorentz_limit_b_unknown_z}"
-    outflow_composition_stage1:
-        script: outflow_composition/gao_zhang_inversion.py
-        item: "Outflow composition, Gao \\& Zhang inversion"
-        cref: "\\cref{fig:outflow_stage1,tab:outflow_stage1,tab:outflow_stage1_unknown_z,tab:outflow_partner}"
-    outflow_composition_stage2:
-        script: outflow_composition/zhang_peer_suppression.py
-        item: "Outflow composition, Zhang \\& Pe'er bound"
-        cref: "\\cref{tab:outflow_stage2,tab:outflow_stage2_unknown_z}"
 
 unused:
+    outflow_composition_stage1:
+        script: outflow_composition/gao_zhang_inversion.py
+        note: "Gao & Zhang inversion; outflow composition section removed from the paper 2026-12-27 (REWRITE.md section H)"
+    outflow_composition_stage2:
+        script: outflow_composition/zhang_peer_suppression.py
+        note: "Zhang & Pe'er bound; outflow composition section removed from the paper 2026-12-27 (REWRITE.md section H)"
     gamma_min_untested:
         script: lorentz_factor/gamma_min_untested.py
         note: "limits for four episodes without a tabulated Gamma_min; feeds the eta < eta_* side check only, no paper table"

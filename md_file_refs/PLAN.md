@@ -181,7 +181,7 @@ fitted to a single pulse of the 10–400 keV light curve (their eq. 9; they obta
 
 ## Phase 6 (optional) — Outflow composition ($\eta$, $\sigma_0$) via hybrid-outflow inversion
 
-*Status note (2026-12-27): both stages are built and in the paper (section 5.7, section 6.3, appendix C). Removing them from the paper, with one paragraph kept in section 6.2, is proposed in `REWRITE.md` section H and awaits the user and the co-author. The code and results stay in either case.*
+*Status note (2026-12-27): both stages were built and were in the paper (section 5.7, section 6.3, appendix C) until 2026-12-27, when they were removed on the user's request; one paragraph is kept in section 6.2 (`REWRITE.md` section H). The code and results stay in `codes-for-paper/outflow_composition/`.*
 
 *Discussed and scoped 2026-08-22; **re-planned 2026-09-27 after a literature-review pass — see the correction box immediately below, which supersedes the premise of the next two paragraphs.** Checked 2026-10-20: `codes-for-paper/outflow_composition/` is untracked and holds only `PHASE6_PLAN.md` (+ `.pdf`), `CI.md` (a review of the plan) and `literature/` (one PDF, Li, Gao, Lan & Zhang 2024, arXiv:2408.01161); **no code, CSV or `.tex` exists**. Motivated by the user's "what are we building towards" question about the paper's throughline (see `HANDOFF.md` §11 for the short version) — this is the candidate headline result that would make the Lorentz-factor apparatus (Limit A, Limit B) the paper's actual point rather than a validation footnote to the BB-fraction census, matching the shape of Bukhari et al. (2022).*
 
