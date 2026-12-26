@@ -1,6 +1,6 @@
 # 2SBPL in RMFIT: method note
 
-Written 2026-12-26 by Claude. Status: the model is built and passes its numerical checks; the fixed-shape test in RMFIT reproduces the stored SBPL fit; fits exist for TR1 of GRB080916C, GRB140206B and GRB131014A, TR2 of GRB131014A, and TR1 of GRB231129C (see Results). Nothing here is used by the paper yet.
+Written 2026-12-26 by Claude. Status: the model is built and passes its numerical checks; the fixed-shape test in RMFIT reproduces the stored SBPL fit; fits exist for TR1 of GRB080916C, GRB140206B and GRB131014A, TR2 of GRB131014A, and TR1 of GRB231129C (see Results). Used by the paper: the table `tab:two_sbpl` and the subsection "Synchrotron alternative to the blackbody" in section 4 (drafted 2026-12-26).
 
 ## Why
 
@@ -18,6 +18,8 @@ Slow or marginally fast-cooling synchrotron predicts $\alpha_1=-2/3$ and $\alpha
 
 - `two_sbpl.c`: the model. `rmfit_2sbpl.sh`: starts RMFIT with it (`--check` runs the checks only; `RMFIT_DIR` overrides the location). `check_two_sbpl.py`: the checks.
 - `mfit_func_term32.txt`: the block that replaces term 32 in RMFIT's `idl81/lib/rmfit/mfit/mfit_func.info` (CRLF line endings, fixed columns).
+- `two_sbpl_results.py`: collects all fits and the stored reference fits into `two_sbpl_results.csv`. It raises if a fit's data files, responses, intervals or channels differ from the stored fit, if the degrees of freedom do not add up, or if the file name disagrees with which slopes were fixed. No randomness.
+- `csv_to_latex.py`: makes `two_sbpl_table.tex` (`tab:two_sbpl`) from the CSV, with the lowest C-stat start of each variant.
 - `libtwosbpl.so` is built on first use and is git-ignored.
 
 **Outside the repo, on the `syedalimohsinbukhari` machine only:** term 32 of that `mfit_func.info` was edited on 2026-12-26 with the user's approval. The previous file is beside it as `mfit_func.info.bak_2026-12-26`. Another machine needs the same edit.
@@ -51,6 +53,8 @@ Six free parameters, as for BAND+BB and SBPL+BB.
 - **Amplitude at a 100 keV pivot** (Claude), not their $A E_b^{\alpha_1}$, to follow RMFIT's other terms and lower the correlation with $\alpha_1$. It changes no C-stat.
 - **Slopes left free** (Claude's proposal, user approved the block): whether they reach -2/3 and -3/2 is the test. A fit with a slope held at the synchrotron value can be added afterwards.
 - **Limits in the function** (Claude): $\beta$ is held at -2.01 above that value and $\alpha_2$ at -1.99 below it, because $E_\mathrm{p}$ is undefined otherwise. The likelihood is flat beyond a limit. **Reject any fit with $\beta>-2.01$ or $\alpha_2<-1.99$.** RMFIT's model file has no ranges, only change limits and a sign.
+- **The paper's SAFE cut is applied to these fits too** (Claude). All fits in the paper table are SAFE except 2SBPL+BB for GRB231129C TR1, whose alpha1 = 0.07 +/- 0.13 has a large relative error only because it is close to zero. By the letter of the criterion this fit cannot be selected, although its C-stat gain is 67.58. The table marks it and the text says so. Decided by the user on 2026-12-26: the criterion stays as it is, with no exception for one fit, so this fit is supporting evidence only and not a detection. Rejected: an exception for an index consistent with zero.
+- **Left out of the paper table** (Claude): BIC and AIC (in the CSV), the `SBPLsync_BB` and `SBPLsyncL03_BB` fits, and 2SBPL+BB with fixed slopes for GRB231129C.
 - Rejected: editing `mfit.so`, and fitting only with the sharp-break term 3.
 
 ## Checks run (2026-12-26, `rmfit_2sbpl.sh --check`)
@@ -98,7 +102,7 @@ C-stat, with the number of free parameters in brackets. "Sync" means alpha1 = -0
 | GRB231129C TR1 | 1960.87 | 728.13 | 660.55 | 679.30 | 688.35 | 802.02 | 798.53 |
 
 - Standard synchrotron slopes alone fail in GRB131014A and GRB231129C, are disfavoured in GRB140206B (p = 0.002) and are acceptable in GRB080916C.
-- Adding a blackbody to the free 2SBPL passes the 28.74 threshold in GRB131014A TR2 (73.26) and GRB231129C TR1 (67.58), not in GRB131014A TR1 (16.02).
+- Adding a blackbody to the free 2SBPL passes the 28.74 threshold in GRB131014A TR2 (73.26) and GRB231129C TR1 (67.58), not in GRB131014A TR1 (16.02). The GRB231129C fit is not SAFE, so only GRB131014A TR2 counts as a detection by the paper's criteria.
 - The temperature and flux of the blackbody depend strongly on the continuum model.
 
 ### Approximate fits

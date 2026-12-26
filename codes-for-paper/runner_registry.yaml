@@ -103,6 +103,13 @@ scripts:
             Smallest and largest photospheric radius per burst and redshift (photospheric_radius_range_table.tex,
             tab:photospheric_radius_range); reads pe_er_photosphere.csv, so it must run after pe_er_photosphere.py.
             Imports csv_to_latex.py from its own folder. No randomness, hence no seed
+    -   path: two_sbpl/two_sbpl_results.py
+        note: >-
+            Collects the RMFIT 2SBPL fits (two_sbpl/GRB*.fit) and the stored reference fits (results.json) into
+            two_sbpl_results.csv; raises if a fit's data selection differs from the stored fit. Refits nothing. No
+            randomness, hence no seed
+    -   path: two_sbpl/csv_to_latex.py
+        note: 2SBPL comparison table (tab:two_sbpl); reads two_sbpl_results.csv, so it must run after two_sbpl_results.py
     -   path: outflow_composition/gao_zhang_inversion.py
         note: >-
             Gao & Zhang (2015) hybrid-outflow inversion (eta, 1+sigma_0) for the BB episodes (Phase 6, in progress);

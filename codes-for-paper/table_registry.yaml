@@ -87,6 +87,9 @@ active:
     bb_fraction_range_table:
         source: codes-for-paper/bb_fraction/bb_fraction_range_table.tex
         dest: tex_files/generated/bb_fraction_range_table.tex
+    two_sbpl_table:
+        source: codes-for-paper/two_sbpl/two_sbpl_table.tex
+        dest: tex_files/generated/two_sbpl_table.tex
 
 no_known_source:
     per_grb_large_tables:

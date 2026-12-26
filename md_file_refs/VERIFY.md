@@ -5,14 +5,28 @@ verification" convention. Claude does not run `pdflatex`/`pdftotext` to check th
 `pdflatex`×2 from `GRBResearchPaper/`, per `HANDOFF.md` §1) and check manually, then mark resolved (or report back what
 you found).
 
-Status key: **PENDING** (needs a manual check), **CONFIRMED** (checked, matches), **FAILED** (checked, doesn't match —
-needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; kept as the record).
+Status key: 
+
+- **PENDING** (needs a manual check), 
+- **CONFIRMED** (checked, matches), 
+- **FAILED** (checked, doesn't match; needs a fix), 
+- **SUPERSEDED** (the expectations were replaced by a later entry; kept as the record).
 
 ---
 
 ## Index
 
-52 entries, 0 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-053`. V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`, and V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18, and V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24, and V-045 to V-052 (all CONFIRMED, 2026-12-13 to 2026-12-26) on 2026-12-26; their rows stay in this table, and new entries are added here, at the bottom. For a pending entry the Where column lists the source lines to check, as `file:line` (`s6:41` is line 41 of section 6; `abs` is the abstract; lines as of 2026-12-24); PDF pages are in the entry's own **Where** block. Otherwise it says where the entry is kept (`here`, or the archive file). Regenerate this table rather than hand-editing it; the Status column is the last `Status:` line of each entry (a date appears only if the status line gives one).
+- 53 entries, 0 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-054`. 
+- V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
+- V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
+- V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.
+- V-045 to V-052 (all CONFIRMED, 2026-12-13 to 2026-12-26) on 2026-12-26; their rows stay in this table, and new entries are added here, at the bottom. 
+- For a pending entry the Where column lists the source lines to check, as `file:line` (`s6:41` is line 41 of section 6; `abs` is the abstract; lines as of 2026-12-24); PDF pages are in the entry's own 
+
+**Where** block. Otherwise, it says where the entry is kept (`here`, or the archive file). 
+Regenerate this table rather than hand-editing it; the Status column is the last.
+
+`Status:` line of each entry (a date appears only if the status line gives one).
 
 | ID    | Date       | Entry                                                                                                                                                                   | Status                 | Where                                                                                                                                                                                                                                        |
 | ----- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -68,7 +82,27 @@ needs a fix), **SUPERSEDED** (the expectations were replaced by a later entry; k
 | V-050 | 2026-12-13 | Four text fixes: detector sentence, diffuse-model name, GRB080916C zenith edge, Limit B flag sentence                                                                   | CONFIRMED (2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 | V-051 | 2026-12-14 | LAT zenith and off-axis angles from the pointing files: sections 3 and 6                                                                                                | CONFIRMED (2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 | V-052 | 2026-12-26 | Ranges and percentages through siunitx: en dash as the default, spaced percent signs                                                                                    | CONFIRMED (2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
+| V-053 | 2026-12-26 | 2SBPL subsection, equation and results table in section 4                                                                                                               | CONFIRMED (2026-12-26) | `s4:76-107`, `tex_files/generated/two_sbpl_table.tex`                                                                                                                                                                                        |
 
 ---
 
-No open entries.
+### V-053 — 2026-12-26 — 2SBPL subsection, equation and results table
+
+**What changed:** new subsection "Synchrotron alternative to the blackbody" in section 4 (before "Spectral Energy Distributions"), the generated table `two_sbpl_table.tex`, and the macros `\twosbpl` and `\twosbplbb` in `preamble.tex`.
+
+**What to check** (rendered PDF):
+
+1. The 2SBPL equation fits the column and is readable; if it is too wide, it needs `figure*`-style full width or more line breaks.
+2. The table has 13 rows in five episode blocks, and each block header reads like "GRB080916C, TR1 (Band 435.56/345, SBPL 443.62/345, Band+BB 406.63/343, SBPL+BB 405.10/343)" with a space after each model name.
+3. Fixed slopes print as −2/3 and −3/2. Footnote a is on the 2SBPL+BB row of GRB231129C, footnote b on the fixed row of GRB231129C.
+4. The text reads correctly to someone who has not seen the fits, and ends with "so this fit is listed but not counted as a BB detection".
+
+**Where** (source line, PDF page, L/R = column; test build of 2026-12-26 22:09, 49 pages):
+
+- 1: `s4:79-87` p.9 L (equation 1)
+- 2, 3: `s4:107` p.11, full width (table 3; source `tex_files/generated/two_sbpl_table.tex`)
+- 4: `s4:76-105` p.8 R to p.10 L (section 4.3); the last sentence is `s4:105`, p.9 R to p.10 L
+
+**Why:** the table is new and wide, and the equation has not been seen rendered. Sections 6 and 7 still say the 2SBPL was not tested (`s6:42`, `s7:47-48`), so the paper contradicts itself until those are rewritten.
+
+Status: **CONFIRMED** (2026-12-26)
