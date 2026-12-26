@@ -10,7 +10,7 @@ Numbers: `codes-for-paper/outflow_composition/eta_branch_check.csv` (adopted red
 - [x] Applied; `eta_branch_check.py` added to the runner registry. No seed entry: it reuses the stage 2 script's seed.
 - [x] Add a `VERIFY.md` entry; mark V-048 item 8 (the old "does not depend on the choice of $R_0$" sentence) superseded.
 - [x] Done 2026-12-14, not quoted in the paper (user's decision). Optional: compute $\Gamma_\mathrm{min}$ for GRB080916C TR4, EX1, TR5 (left out of the opacity table by the 1 GeV floor) and test them too.
-- [ ] Then decide on shortening the section.
+- [ ] Then decide on shortening the section. *2026-12-27:* Claude proposes removing it (sections 5.7 and 6.3, appendix C) and keeping one paragraph in section 6.2; draft and full list of edits in `REWRITE.md` section H. Decision open: user and co-author. If it is accepted, the sentences below leave the paper.
 
 ## Draft sentences (LaTeX, one sentence per line)
 

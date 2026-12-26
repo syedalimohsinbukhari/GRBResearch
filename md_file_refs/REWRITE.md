@@ -1,6 +1,6 @@
 # Rewrite after the 2SBPL test: draft sentences
 
-Written 2026-12-26 by Claude. **Status: APPLIED to the paper on 2026-12-27, after the user reported that the co-author agrees with the 2SBPL version. Kept as a record; the `.tex` files are now the reference.**
+Written 2026-12-26 by Claude. **Status: APPLIED to the paper on 2026-12-27, after the user reported that the co-author agrees with the 2SBPL version. Kept as a record; the `.tex` files are now the reference.** **Sections G (short abstract) and H (removing the outflow section) are newer drafts and are NOT applied.**
 Updated the same day with the 2SBPL+BB fits of GRB080916C and GRB140206B, so this extension is now tested in all five episodes.
 
 Numbers: `codes-for-paper/two_sbpl/two_sbpl_results.csv` and `two_sbpl.md`.
@@ -199,6 +199,103 @@ The thermal fractions, Lorentz factors, radii and magnetisations given here are 
 ```latex
 Taken together, our results are consistent with photospheric emission as an episodic, subdominant component of GRB prompt spectra, but a blackbody that improves a one-break fit is not by itself proof of such emission.
 ```
+
+## G. Abstract of at most 250 words (draft of 2026-12-27, NOT applied)
+
+For the 250-word limit of the AAS journals. About 230 words as rendered. Left out, all still in sections 5 to 7: the C-stat threshold, the per-burst $f_\mathrm{BB}$ ranges and rest-frame comparison, the Amati result, the factors above the opacity limits, and the $1+\sigma_0$ and $1+\sigma_\mathrm{min}$ ranges.
+
+```latex
+We present joint \textit{Fermi} GBM and LAT spectral fits, time-integrated and time-resolved, of four bright gamma-ray bursts: \grbzeroeightzeroninesixteenC, \grbthirteentenfourteenA, \grbfourteenzerotwozerosixB\ and \grbtwentythreeeleventwentynineC.
+Relative to power-law, cutoff power-law, Band and smoothly broken power-law continua, a blackbody with $kT \sim \qtyrange{27}{59}{\kilo\electronvolt}$ significantly improves the fit in at least one episode of every burst.
+It is subdominant, carrying \qtyrange{5}{25}{\percent} of the energy flux, and is strongest in \grbtwentythreeeleventwentynineC.
+We test an alternative continuum with an additional low-energy break in the five time-resolved episodes with a blackbody.
+With the slopes of marginally fast-cooling synchrotron emission, it fails in \grbthirteentenfourteenA\ and \grbtwentythreeeleventwentynineC, is disfavoured in \grbfourteenzerotwozerosixB\ and is acceptable in \grbzeroeightzeroninesixteenC.
+With free slopes, it is comparable to the best blackbody model in three of the five episodes.
+Only the second time-resolved episode of \grbthirteentenfourteenA\ requires a blackbody in addition to two breaks by our criteria.
+If the blackbody is photospheric, \grbzeroeightzeroninesixteenC\ has a bulk Lorentz factor $\Gamma \approx \qtyrange{750}{860}{}$, above our $\gamma\gamma$-opacity lower limits, and a photospheric radius of \qtyrange{6e11}{1.4e12}{\centi\meter}.
+In two later episodes of this burst, which have no significant blackbody, the opacity limits require a magnetised outflow for assumed base radii of \qtyrange{e8}{e10}{\centi\meter}.
+Our results are consistent with intermittent, subdominant photospheric emission, but its identification depends on the continuum model: a second spectral break can account for much of the same low-energy curvature.
+```
+
+## H. Removing the outflow composition section (draft of 2026-12-27, NOT applied)
+
+**For review by the user and the co-author.** Line numbers are those of `GRBResearchPaper` `b4e32b6`; `main` is `main.tex`.
+
+**Why.**
+
+- *Episodes with a blackbody:* by \cref{eq:sigma0_anchor} of the paper, $1+\sigma_0$ is the fireball base radius of section 5.6 combined with an assumed $r_0$ and an assumed $f_\gamma$. It adds almost no new information.
+- *Episodes without one:* the bound assumes $\eta\geq\eta_*$, which the opacity limits guarantee for no episode at $10^8$ or $10^9$ cm. Section 5.6 assumes the opposite ($r_\mathrm{ph}>r_s$, that is $\eta<\eta_*$ for a pure fireball).
+- *Without that assumption* only TR2 and TR3 of GRB080916C remain, and $\Gamma_\mathrm{min}$ can be too high by a factor of only 2.6 and 2.0 at $10^8$ cm.
+- *After the 2SBPL test* the blackbody itself is required on top of two breaks in only one of the five episodes tested.
+
+### Decisions
+
+- [ ] **H-a.** Remove the section and keep one paragraph (H1). Alternatives: remove everything, or shorten to one or two pages.
+- [ ] **H-b.** Drop the TR2/TR3 magnetisation result from the paper, including the abstract. It cannot be defended in one paragraph; it stays in `outflow_composition.md`.
+
+### H1. The replacement paragraph
+
+Goes at the end of section 6.2, after `s6:98`; section 6.3 then disappears.
+
+```latex
+
+The photospheric quantities of \cref{subsec:photospheric} assume a pure fireball, an assumption that our data cannot test.
+If the outflow also carries a Poynting flux, the same blackbody corresponds to a larger base radius: in the hybrid model of \citet{GaoZhang2015}, the magnetisation at the central engine follows $1+\sigma_0\propto r_0^{2/3}$ for a given temperature, thermal flux and thermal fraction.
+The base radii derived here are therefore those for which no magnetisation is needed, and a larger true radius would imply a magnetised outflow.
+Because $r_0$ is not measured independently, the two cases cannot be separated.
+The episodes without a detected blackbody do not settle the question.
+\citet{ZhangPeer2009} argued from the lack of a bright thermal component that the outflow of \grbzeroeightzeroninesixteenC\ is magnetically dominated, but a pure fireball with a higher baryon load also has a weak photospheric component, because the photons cool adiabatically before they escape.
+Separating these cases requires statistical upper limits on the blackbody, independent constraints on the Lorentz factor, and measured redshifts.
+```
+
+### H2. Deletions
+
+| Where | What |
+|---|---|
+| `s5:696-947` | Section 5.7 with its caveats: all equations, `tab:gz_exponents`, `fig:outflow_stage1` and four generated tables |
+| `s6:100-129` | Section 6.3 |
+| `main:89-96` | Appendix C, "Blackbody partner models", with `tab:outflow_partner` |
+| `s5:9` | "Finally, we constrain the magnetisation of the outflow ..." |
+| `abs:18-21` | The four sentences on the outflow composition |
+| `s7:35-38` | "We also estimated the outflow composition ..." and the three sentences after it |
+| `s7:56-57` | The fifth item of the list of open issues |
+
+### H3. Small edits that follow from it
+
+- **`s5:10`.** "the energetics, dynamics and composition of the relativistic outflow" becomes "the energetics and dynamics of the relativistic outflow".
+- **`s5:459`.** This sentence points to the removed section for a caveat that is stated only there, so the caveat moves here. Replace the end, "where the data constrain it poorly (\cref{subsec:outflow-composition}).", with
+
+```latex
+where the data constrain it poorly, in particular between $\approx40$ and \qty{100}{\mega\electronvolt}, where neither instrument does.
+```
+
+- **`s7:20`.** "The thermal fractions, Lorentz factors, radii and magnetisations given here" becomes "The thermal fractions, Lorentz factors and radii given here".
+- **`s4:161`, new sentence after it.** That the $T_{90}$ spectrum of GRB140206B only just misses the threshold is stated only in section 6.3 (`s6:128`), so it moves here. The same fact for TR3 of GRB080916C is already at `s4:142`.
+
+```latex
+Adding a \bb\ to it improves the C-stat by $24.9$, below the threshold of $28.74$.
+```
+
+- **Section G (new abstract).** Delete the sentence "In two later episodes of this burst, which have no significant blackbody, the opacity limits require a magnetised outflow ...". The abstract is then about 205 words.
+
+### H4. What stays
+
+- `s5:586-595`, the assumption $r_\mathrm{ph}>r_s$ and its reason. It no longer conflicts with another section.
+- `s6:79`, magnetisation as one possible reason for the missing blackbody in GRB140206B. It is stated only as a possibility.
+- All results outside sections 5.7 and 6.3: no $f_\mathrm{BB}$, $\Gamma$, $r_\mathrm{ph}$, opacity, Amati or 2SBPL value depends on them.
+- The code, CSV files and method note in `codes-for-paper/outflow_composition/`.
+
+### H5. Files, after approval
+
+- [ ] Take the outflow figure and five tables out of the active entries of `figure_registry.yaml` and `table_registry.yaml`, so that `sync_paper_assets.py` does not copy them back, and delete the copies in the paper repo.
+- [ ] Remove the two outflow rows from the seed table (`seed_registry.yaml`), and regenerate and sync it.
+- [ ] Say in `outflow_composition.md` that the section was removed and why. Update `PLAN.md` (Phase 6) and `HANDOFF.md`, and add `VERIFY.md` V-055.
+- [ ] Compile, and check for undefined references.
+
+### To check before applying
+
+- [ ] The sentence on \citet{ZhangPeer2009} in H1 summarises their argument from our own notes; read it once against the paper.
+- [x] The $24.9$ of `s6:128` matches the stored fits (`results.json`: Band 1465.79, Band+BB 1440.92, difference 24.87). Checked 2026-12-27.
 
 ## Checks on the drafts
 

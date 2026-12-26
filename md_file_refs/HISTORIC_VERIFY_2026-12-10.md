@@ -1,4 +1,4 @@
-# Historic archive — VERIFY.md entries V-001 to V-052
+# Historic archive — VERIFY.md entries V-001 to V-054
 
 Archived 2026-12-10 (UTC) from `VERIFY.md`: every entry from 2026-08-31 to 2026-10-25, all CONFIRMED, preserved **verbatim** below
 (only the `V-XXX` IDs added the same day, and the ordering: by ID, which is date order, not the old file order).
@@ -9,6 +9,7 @@ V-032 to V-044 (2026-12-08 to 2026-12-13, all CONFIRMED) were appended on 2026-1
 V-045 and V-046 (2026-12-13, both CONFIRMED) were appended on 2026-12-26 (UTC), at the user's request.
 V-050 and V-051 (2026-12-13 and 2026-12-14, both CONFIRMED) were appended on 2026-12-26 (UTC), at the user's request; V-047 to V-049 (2026-12-13, all CONFIRMED) followed later the same day and were placed before them, in ID order.
 V-052 (2026-12-26, CONFIRMED) was appended on 2026-12-26 (UTC), at the user's request.
+V-053 (2026-12-26) and V-054 (2026-12-27), both CONFIRMED, were appended on 2026-12-27, at the user's request.
 New entries are never written here; closed ones are appended.
 
 ---
@@ -1720,3 +1721,50 @@ Closed on 2026-12-26: confirmed by the user, who also changed `\sirangeDuration`
 Status: **CONFIRMED** (2026-12-26)
 
 ---
+
+### V-053 — 2026-12-26 — 2SBPL subsection, equation and results table
+
+**What changed:** new subsection "Synchrotron alternative to the blackbody" in section 4 (before "Spectral Energy Distributions"), the generated table `two_sbpl_table.tex`, and the macros `\twosbpl` and `\twosbplbb` in `preamble.tex`.
+
+**What to check** (rendered PDF):
+
+1. The 2SBPL equation fits the column and is readable; if it is too wide, it needs `figure*`-style full width or more line breaks.
+2. The table has 13 rows in five episode blocks, and each block header reads like "GRB080916C, TR1 (Band 435.56/345, SBPL 443.62/345, Band+BB 406.63/343, SBPL+BB 405.10/343)" with a space after each model name.
+3. Fixed slopes print as −2/3 and −3/2. Footnote a is on the 2SBPL+BB row of GRB231129C, footnote b on the fixed row of GRB231129C.
+4. The text reads correctly to someone who has not seen the fits, and ends with "so this fit is listed but not counted as a BB detection".
+
+**Where** (source line, PDF page, L/R = column; test build of 2026-12-26 22:09, 49 pages):
+
+- 1: `s4:79-87` p.9 L (equation 1)
+- 2, 3: `s4:107` p.11, full width (table 3; source `tex_files/generated/two_sbpl_table.tex`)
+- 4: `s4:76-105` p.8 R to p.10 L (section 4.3); the last sentence is `s4:105`, p.9 R to p.10 L
+
+**Why:** the table is new and wide, and the equation has not been seen rendered. Sections 6 and 7 still say the 2SBPL was not tested (`s6:42`, `s7:47-48`), so the paper contradicts itself until those are rewritten.
+
+Status: **CONFIRMED** (2026-12-26)
+
+### V-054 — 2026-12-27 — 2SBPL result carried through the paper
+
+**What changed:** the drafts of `REWRITE.md` are applied to the abstract and sections 1, 4.3, 5.5, 5.6, 6.1, 6.2 and 7, the 2SBPL table is split into a C-stat table in section 4.3 (`two_sbpl_cstat_table.tex`, new) and a parameter table in appendix B.5 (`two_sbpl_table.tex`), and five sentences outside the drafts are reworded in the same sense (`main.tex:72`, `s6:12,95,98`, `s7:22,24`).
+
+**What to check** (rendered PDF):
+
+1. Abstract: "Γ ≈ 750–860" (not 880), and the sentence "A blackbody added to it meets all our detection criteria only in the second time-resolved episode of GRB 131014A".
+2. Section 4.3: "All three variants were fitted in all five episodes", then the results: gains of 73.3 and 16.0 (GRB131014A TR2, TR1), 7.4 (GRB080916C), 2.1 (GRB140206B) and 67.6 (GRB231129C, not SAFE). Also the 2SBPL against SBPL+BB (lower by 0.3 in GRB131014A TR2, worse by 39.8 in GRB231129C TR1), the free slopes of GRB140206B (−0.80 ± 0.03 and −1.66 ± 0.06) and kT = 175.7 ± 9.0 keV for GRB131014A TR1.
+3. Tables. Table 3 (C-stat) has 5 episodes, each with the burst name above the episode label in the first column and the numbers centred across both lines, under the headings k = 4, 6 and 8; the last column reads 7.44, 16.02, **73.26**, 2.14, 67.58, with only 73.26 in bold, and footnote a is on 403.85 and 660.55. Table 23 (parameters, appendix B.5) has 15 rows and no C-stat column; its 2SBPL+BB row of GRB080916C has footnotes a and b. The text of section 4.3 refers to both.
+4. End of section 6.1: new paragraph starting "The 2SBPL fits of Sect. 4.3 show how much of this picture depends on the assumed continuum".
+5. Section 7: new paragraph starting "We tested whether a continuum with an additional low-energy break"; the fourth item of the list no longer says that the 2SBPL has not been fitted.
+6. The other reworded sentences read correctly, and none says that a blackbody is required in every burst without "relative to a one-break continuum" or equivalent.
+
+**Where** (source line, PDF page, L/R = column; Claude's test build of 2026-12-27 with draft graphics, 51 pages; positions from its SyncTeX file):
+
+- 1: Γ range `abs:17` p.1 R; blackbody sentence `abs:12` p.1 L (the reworded part is `abs:8-13` p.1 L, and `abs:22` p.1 R)
+- 2: `s4:101-116` p.9 R (GRB140206B slopes `s4:110`); comparison with SBPL+BB `s4:116` p.9 R; gains `s4:118-122` p.9 R, bottom, to p.10 L; `s4:124-127` p.10 L (GRB131014A TR1 temperature `s4:126`)
+- 3: table 3 p.11, full width (`s4:129`, `tex_files/generated/two_sbpl_cstat_table.tex`); table 23 p.49 (`main.tex:83-85`, `tex_files/generated/two_sbpl_table.tex`); the reference to both is `s4:103` p.9 R
+- 4: `s6:81-89` p.35 R to p.36 L
+- 5: new paragraph `s7:16-20` p.37 R; list item `s7:53-54` p.38 R, bottom, to p.39 L
+- 6: `s1:62-63` p.3 L to R; `s5:411` p.20 R, top; `s5:544` p.23 R; `s6:6-7` and `s6:12` p.33 L; `s6:21` p.33 R; `s6:43` p.34 R; `s6:92`, `s6:95` and `s6:98` p.36 L; `s7:8` p.37 L; `s7:22` and `s7:24` p.37 R; `s7:60` p.39 L; `main.tex:72` p.44, full width (appendix B)
+
+**Why:** a failed check on 2, 3 or 5 means that the text and the table disagree, or that the paper still says the 2SBPL was not tested.
+
+Status: **CONFIRMED** (2026-12-27)

@@ -4,7 +4,9 @@ Phase 6 of `md_file_refs/PLAN.md`. This is the per-folder method note required b
 work happens. `PHASE6_PLAN.md` (2026-09-27) is the plan this started from and `CI.md` its review; where this note and the
 plan disagree, **this note wins** (the disagreements are listed in §2).
 
-**Status (2026-10-24): stage 1 and stage 2 built and validated.** Stage 1 (`gao_zhang_inversion.py`): the Gao & Zhang inversion for the 13
+**Status in the paper (2026-12-27):** both stages are in the paper (sections 5.7 and 6.3, appendix C); their removal is proposed in `md_file_refs/REWRITE.md` section H and is not decided. The code and results stay here in either case.
+
+**Status as of 2026-10-24 (later changes are in the sections below): stage 1 and stage 2 built and validated.** Stage 1 (`gao_zhang_inversion.py`): the Gao & Zhang inversion for the 13
 BEST-BB episodes (main table, `gao_zhang_inversion.csv`) and, reported separately, for the SAFE/MARGINAL `X_BB` partner of 7 non-BB episodes
 (`gao_zhang_inversion_partner.csv`). Stage 2 (`zhang_peer_suppression.py`, `zhang_peer_suppression.csv`): the Zhang & Pe'er suppression bound for the 13
 episodes whose BEST model has no blackbody. Not built: the LaTeX table, the figure, the paper text. Nothing in the paper references this folder yet.
@@ -324,6 +326,15 @@ spectrum, $\eta=470$ violates it (ratio 10); $\eta=200$ violates it only when th
   The counts in the table above remain those of the 9 tabulated episodes.
 
 **Consequence.** "All thirteen episodes require $\sigma>0$ at all three radii" and the radius-free floor hold on $\eta\ge\eta_*$, not in general. Since 2026-12-13 the abstract and sections 5–7 state the condition, and section 5 quotes this check: the episode counts at the fiducial $z=2$ (fit band), and the factor-3 case for GRB080916C. The counts depend on $z$: with $\Gamma_\text{min}$, of the 7 GRB140206B and GRB231129C episodes with a limit, none is excluded at $10^8$ cm at any $z$; 2 (at $z\le3$) to 5 (at $z=7$) are excluded at $10^9$ cm; and 6 (at $z\le5$) to 7 (at $z=7$) at $10^{10}$ cm.
+
+**Margins of TR2 and TR3** (added 2026-12-27; same CSV, fit band, adopted $z$). A pure fireball hides its blackbody only below $\eta_\text{hide}$, so $\Gamma_\text{min}/\eta_\text{hide}$ is the factor by which the opacity limit may be too high before the exclusion is lost:
+
+| Episode | $\Gamma_\text{min}$ | $\eta_\text{hide}$ at $10^8/10^9/10^{10}$ cm | $\Gamma_\text{min}/\eta_\text{hide}$ |
+|---|---|---|---|
+| GRB080916C TR2 | 741 | 290 / 212 / 168 | 2.6 / 3.5 / 4.4 |
+| GRB080916C TR3 | 546 | 269 / 186 / 146 | 2.0 / 2.9 / 3.7 |
+
+**Tension with section 5.6 of the paper.** The Pe'er et al. inversion assumes $r_\text{ph}>r_s$, that is $\eta<\eta_*$ for a pure fireball, while this bound assumes $\eta\ge\eta_*$. They are applied to different episodes, but of the same bursts.
 
 **Limits of this check.** It asks only whether $\sigma=0$ is excluded; it gives no $\sigma_\text{min}$ on the $\eta<\eta_*$ branch (with $\sigma>0$ the opacity limit no longer bounds $\eta$ directly).
 $\Gamma_\text{min}$ is a single-zone limit and may be high by 2–3 (Hascoët et al. 2012); the factor 3 used here is Claude's choice for the sensitivity row. Only the zp09 $L_\gamma$ band was run.
