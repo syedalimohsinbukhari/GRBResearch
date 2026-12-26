@@ -1,0 +1,12 @@
+2SBPL (needs launcher)                                 ! term 32
+10
+2SBPL Ampl    p/s-cm2-keV   V      1.00    0.50     0.0  P    0     0.0     0.0
+alpha1                      V   -0.6667    0.25     0.1       5     0.0     1.5
+E_break       keV           V     80.00    0.25     0.0  P    3     1.0     0.0
+alpha2                      V     -1.50    0.25     0.1       4     0.0     1.5
+E_peak        keV           V    800.00    0.25     0.0  P    1     1.0     0.0
+beta                        V     -2.50    0.25     0.1       2     0.0     1.5
+n1 =fix                     F      5.38    0.00     0.0  P    0     0.0     0.0
+n2 =fix                     F      2.69    0.00     0.0  P    0     0.0     0.0
+Pivot E =fix  keV           F    100.00    0.00     0.0  P    0     0.0     0.0
+unused                      F      0.00    0.00     0.0       0     0.0     0.0

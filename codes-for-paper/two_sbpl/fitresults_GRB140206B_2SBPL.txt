@@ -1,0 +1,209 @@
+
+ 
+----------------------------------------------------------------------------------------------------
+==> Dataset      : #0 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_n0_bn140206275_v00.fit
+==> Response file: glg_cspec_n0_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  9.989000: 921.8930 keV, channels  6: 124
+ 
+==> Dataset      : #1 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_n1_bn140206275_v00.fit
+==> Response file: glg_cspec_n1_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  9.448000: 916.2700 keV, channels  6: 124
+ 
+==> Dataset      : #2 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_b0_bn140206275_v00.fit
+==> Response file: glg_cspec_b0_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  251.5770: 40206.15 keV, channels  2: 124
+ 
+==> Dataset      : #3 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/GRB140206B_filtered_gti_7.488_11.072.pha
+==> Response file: /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/GRB140206B_filtered_gti_7.488_11.072.rsp
+==> Fit interval :  0.000: 3.291 s,  100000.0: 251188.6 keV, channels  0: 3
+ 
+==> Fitting data...
+==> MFIT F95 v1.7 2012 Sept. 7: Fit completed at Sat Dec 26 19:15:36 2026
+ 
+TERM: 2SBPL (needs launcher)      
+ 
+        2SBPL Ampl   VARY      0.03574 +/-     0.000867 p/s-cm2-keV 
+        alpha1       VARY      -0.7999 +/-       0.0336             
+        E_break      VARY        188.7 +/-         21.6 keV         
+        alpha2       VARY       -1.656 +/-       0.0585             
+        E_peak       VARY        3071. +/-         638. keV         
+        beta         VARY       -2.914 +/-        0.145             
+        n1 =fix       FIX        5.380 +/-         0.00             
+        n2 =fix       FIX        2.690 +/-         0.00             
+        Pivot E =fix  FIX        100.0 +/-         0.00 keV         
+        unused        FIX        0.000 +/-         0.00             
+ 
+==> Castor C-STAT = 407.09, DOF = 345
+==> Photon Flux = 13.011 +/- 0.20 ph/s-cm^2 in the interval: 10.00: 1000.0 keV
+==> Energy Flux = 3.7116E-06 +/- 6.1E-08 erg/s-cm^2 in the interval: 10.00: 1000.0 keV
+ 
+    The Normed Covariance Matrix = Correlation Coefficient Matrix:
+   1.000  0.636 -0.736  0.361 -0.115  0.069
+   0.636  1.000 -0.736  0.411 -0.150  0.086
+  -0.736 -0.736  1.000 -0.822  0.325 -0.180
+   0.361  0.411 -0.822  1.000 -0.557  0.300
+  -0.115 -0.150  0.325 -0.557  1.000 -0.630
+   0.069  0.086 -0.180  0.300 -0.630  1.000
+
+ 
+    The global correlation coefficients of the varying parameters are:
+   0.867  0.827  0.974  0.949  0.782  0.636
+ 
+----------------------------------------------------------------------------------------------------
+==> Dataset      : #0 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_n0_bn140206275_v00.fit
+==> Response file: glg_cspec_n0_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  9.989000: 921.8930 keV, channels  6: 124
+ 
+==> Dataset      : #1 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_n1_bn140206275_v00.fit
+==> Response file: glg_cspec_n1_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  9.448000: 916.2700 keV, channels  6: 124
+ 
+==> Dataset      : #2 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_b0_bn140206275_v00.fit
+==> Response file: glg_cspec_b0_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  251.5770: 40206.15 keV, channels  2: 124
+ 
+==> Dataset      : #3 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/GRB140206B_filtered_gti_7.488_11.072.pha
+==> Response file: /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/GRB140206B_filtered_gti_7.488_11.072.rsp
+==> Fit interval :  0.000: 3.291 s,  100000.0: 251188.6 keV, channels  0: 3
+ 
+==> Fitting data...
+==> MFIT F95 v1.7 2012 Sept. 7: Fit completed at Sat Dec 26 19:16:18 2026
+ 
+TERM: 2SBPL (needs launcher)      
+ 
+        2SBPL Ampl   VARY      0.03574 +/-     0.000867 p/s-cm2-keV 
+        alpha1       VARY      -0.7999 +/-       0.0336             
+        E_break      VARY        188.7 +/-         21.6 keV         
+        alpha2       VARY       -1.656 +/-       0.0585             
+        E_peak       VARY        3071. +/-         638. keV         
+        beta         VARY       -2.914 +/-        0.145             
+        n1 =fix       FIX        5.380 +/-         0.00             
+        n2 =fix       FIX        2.690 +/-         0.00             
+        Pivot E =fix  FIX        100.0 +/-         0.00 keV         
+        unused        FIX        0.000 +/-         0.00             
+ 
+==> Castor C-STAT = 407.09, DOF = 345
+==> Photon Flux = 13.011 +/- 0.20 ph/s-cm^2 in the interval: 10.00: 1000.0 keV
+==> Energy Flux = 3.7116E-06 +/- 6.1E-08 erg/s-cm^2 in the interval: 10.00: 1000.0 keV
+ 
+    The Normed Covariance Matrix = Correlation Coefficient Matrix:
+   1.000  0.636 -0.736  0.361 -0.115  0.069
+   0.636  1.000 -0.736  0.411 -0.150  0.086
+  -0.736 -0.736  1.000 -0.822  0.325 -0.180
+   0.361  0.411 -0.822  1.000 -0.557  0.300
+  -0.115 -0.150  0.325 -0.557  1.000 -0.630
+   0.069  0.086 -0.180  0.300 -0.630  1.000
+
+ 
+    The global correlation coefficients of the varying parameters are:
+   0.867  0.827  0.974  0.949  0.782  0.636
+ 
+----------------------------------------------------------------------------------------------------
+==> Dataset      : #0 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_n0_bn140206275_v00.fit
+==> Response file: glg_cspec_n0_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  9.989000: 921.8930 keV, channels  6: 124
+ 
+==> Dataset      : #1 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_n1_bn140206275_v00.fit
+==> Response file: glg_cspec_n1_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  9.448000: 916.2700 keV, channels  6: 124
+ 
+==> Dataset      : #2 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_b0_bn140206275_v00.fit
+==> Response file: glg_cspec_b0_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  251.5770: 40206.15 keV, channels  2: 124
+ 
+==> Dataset      : #3 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/GRB140206B_filtered_gti_7.488_11.072.pha
+==> Response file: /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/GRB140206B_filtered_gti_7.488_11.072.rsp
+==> Fit interval :  0.000: 3.291 s,  100000.0: 251188.6 keV, channels  0: 3
+ 
+==> Fitting data...
+==> MFIT F95 v1.7 2012 Sept. 7: Fit completed at Sat Dec 26 19:16:37 2026
+ 
+TERM: 2SBPL (needs launcher)      
+ 
+        2SBPL Ampl   VARY      0.03781 +/-     0.000637 p/s-cm2-keV 
+        alpha1        FIX      -0.6667 +/-         0.00             
+        E_break      VARY        126.0 +/-         5.52 keV         
+        alpha2        FIX       -1.500 +/-         0.00             
+        E_peak       VARY        2192. +/-         269. keV         
+        beta         VARY       -2.781 +/-        0.115             
+        n1 =fix       FIX        5.380 +/-         0.00             
+        n2 =fix       FIX        2.690 +/-         0.00             
+        Pivot E =fix  FIX        100.0 +/-         0.00 keV         
+        unused        FIX        0.000 +/-         0.00             
+ 
+==> Castor C-STAT = 419.23, DOF = 347
+==> Photon Flux = 12.693 +/- 0.17 ph/s-cm^2 in the interval: 10.00: 1000.0 keV
+==> Energy Flux = 3.7315E-06 +/- 5.8E-08 erg/s-cm^2 in the interval: 10.00: 1000.0 keV
+ 
+    The Normed Covariance Matrix = Correlation Coefficient Matrix:
+   1.000 -0.637 -0.037  0.022
+  -0.637  1.000 -0.347  0.163
+  -0.037 -0.347  1.000 -0.492
+   0.022  0.163 -0.492  1.000
+
+ 
+    The global correlation coefficients of the varying parameters are:
+   0.694  0.737  0.621  0.492
+ 
+----------------------------------------------------------------------------------------------------
+==> Dataset      : #0 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_n0_bn140206275_v00.fit
+==> Response file: glg_cspec_n0_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  9.989000: 921.8930 keV, channels  6: 124
+ 
+==> Dataset      : #1 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_n1_bn140206275_v00.fit
+==> Response file: glg_cspec_n1_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  9.448000: 916.2700 keV, channels  6: 124
+ 
+==> Dataset      : #2 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/glg_tte_b0_bn140206275_v00.fit
+==> Response file: glg_cspec_b0_bn140206275_v00.rsp2
+==> Fit interval :  7.488: 11.072 s,  251.5770: 40206.15 keV, channels  2: 124
+ 
+==> Dataset      : #3 INCLUDED
+==> Data file    : /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/GRB140206B_filtered_gti_7.488_11.072.pha
+==> Response file: /home/syedalimohsinbukhari/fermidata/007__GRB140206275/Ep1__7.488_11.072/GRB140206B_filtered_gti_7.488_11.072.rsp
+==> Fit interval :  0.000: 3.291 s,  100000.0: 251188.6 keV, channels  0: 3
+ 
+==> Fitting data...
+==> MFIT F95 v1.7 2012 Sept. 7: Fit completed at Sat Dec 26 19:16:55 2026
+ 
+TERM: 2SBPL (needs launcher)      
+ 
+        2SBPL Ampl   VARY      0.03781 +/-     0.000637 p/s-cm2-keV 
+        alpha1        FIX      -0.6667 +/-         0.00             
+        E_break      VARY        126.0 +/-         5.52 keV         
+        alpha2        FIX       -1.500 +/-         0.00             
+        E_peak       VARY        2192. +/-         269. keV         
+        beta         VARY       -2.781 +/-        0.115             
+        n1 =fix       FIX        5.380 +/-         0.00             
+        n2 =fix       FIX        2.690 +/-         0.00             
+        Pivot E =fix  FIX        100.0 +/-         0.00 keV         
+        unused        FIX        0.000 +/-         0.00             
+ 
+==> Castor C-STAT = 419.23, DOF = 347
+==> Photon Flux = 12.693 +/- 0.17 ph/s-cm^2 in the interval: 10.00: 1000.0 keV
+==> Energy Flux = 3.7314E-06 +/- 5.8E-08 erg/s-cm^2 in the interval: 10.00: 1000.0 keV
+ 
+    The Normed Covariance Matrix = Correlation Coefficient Matrix:
+   1.000 -0.637 -0.037  0.022
+  -0.637  1.000 -0.347  0.163
+  -0.037 -0.347  1.000 -0.492
+   0.022  0.163 -0.492  1.000
+
+ 
+    The global correlation coefficients of the varying parameters are:
+   0.694  0.737  0.621  0.492
