@@ -1,6 +1,6 @@
 # Rewrite after the 2SBPL test: draft sentences
 
-Written 2026-12-26 by Claude. **Status: DRAFT, for review by the user and the co-author. Nothing here is in the paper.**
+Written 2026-12-26 by Claude. **Status: APPLIED to the paper on 2026-12-27, after the user reported that the co-author agrees with the 2SBPL version. Kept as a record; the `.tex` files are now the reference.**
 Updated the same day with the 2SBPL+BB fits of GRB080916C and GRB140206B, so this extension is now tested in all five episodes.
 
 Numbers: `codes-for-paper/two_sbpl/two_sbpl_results.csv` and `two_sbpl.md`.
@@ -24,11 +24,13 @@ C-stat, with the number of free parameters in brackets.
 
 ## Decisions
 
-- [ ] **1. The message above.** Every draft below assumes it.
-- [ ] **2. GRB231129C.** The drafts say "favoured, but not counted as a detection", following the decision of 2026-12-26 to keep the SAFE criterion without exception.
-- [ ] **3. What "detected" means.** The drafts keep the 13 BEST blackbody episodes and call them detections *relative to a one-break continuum*. This leaves all tables, $f_\mathrm{BB}$, $\Gamma$, $r_\mathrm{ph}$ and $\sigma_0$ values unchanged and makes them conditional on the blackbody interpretation.
+The co-author agreed to the 2SBPL version as a whole (reported by the user, 2026-12-27). Items 1, 2, 3 and 5 were applied as drafted; they were not discussed one by one with Claude.
+
+- [x] **1. The message above.** Every draft below assumes it.
+- [x] **2. GRB231129C.** The drafts say "favoured, but not counted as a detection", following the decision of 2026-12-26 to keep the SAFE criterion without exception.
+- [x] **3. What "detected" means.** The drafts keep the 13 BEST blackbody episodes and call them detections *relative to a one-break continuum*. This leaves all tables, $f_\mathrm{BB}$, $\Gamma$, $r_\mathrm{ph}$ and $\sigma_0$ values unchanged and makes them conditional on the blackbody interpretation.
 - [x] **4. 2SBPL+BB for GRB080916C TR1 and GRB140206B TR1.** Fitted by the user on 2026-12-26. Neither passes the threshold.
-- [ ] **5. The $\Gamma$ range in the abstract** (draft A3). This is a correction and does not depend on the message.
+- [x] **5. The $\Gamma$ range in the abstract** (draft A3). This is a correction and does not depend on the message.
 
 ## A. Abstract
 
@@ -202,11 +204,11 @@ Taken together, our results are consistent with photospheric emission as an epis
 
 - C-stat values and temperatures were read from `two_sbpl_results.csv` on 2026-12-26; the differences are computed from them.
 - The $p$ values are $\chi^2$ with two degrees of freedom: 12.14 gives 0.0023, 2.75 gives 0.25.
-- "At least $14\sigma$": $\alpha_1$ is $-0.247\pm0.013$, $-0.486\pm0.013$ and $-0.212\pm0.018$, which is 31, 14 and 25$\sigma$ from $-2/3$.
-- The drafts have not been compiled.
+- "At least $14\sigma$": $\alpha_1$ is $-0.247\pm0.013$, $-0.486\pm0.013$ and $-0.212\pm0.018$, which is 31, 14 and 25$\sigma$ from $-2/3$. The smallest is 13.996, so the paper says "about $14\sigma$ or more".
+- Compiled on 2026-12-27 without errors or undefined references.
 
 ## After approval
 
-- [ ] Apply the drafts to the paper, and sync the regenerated table (`sync_paper_assets.py`) in the same step as C0.
-- [ ] Read `s6:7-16`, `s6:37`, `s6:84-87`, `s7:10-18` and `s4:119-152` once more: they use "required", "detected" and "present" for blackbody components, now in the sense of decision 3.
-- [ ] Add a `VERIFY.md` entry (next number: V-054) and update `HANDOFF.md`.
+- [x] Apply the drafts to the paper, and sync the regenerated table (`sync_paper_assets.py`) in the same step as C0.
+- [x] (Reworded where needed: `main.tex:72`, `s6:12,95,98`, `s7:22,24`, new line numbers.) Read `s6:7-16`, `s6:37`, `s6:84-87`, `s7:10-18` and `s4:119-152` once more: they use "required", "detected" and "present" for blackbody components, now in the sense of decision 3.
+- [x] Add a `VERIFY.md` entry (next number: V-054) and update `HANDOFF.md`.

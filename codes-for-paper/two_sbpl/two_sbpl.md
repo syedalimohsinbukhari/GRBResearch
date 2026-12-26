@@ -1,10 +1,13 @@
 # 2SBPL in RMFIT: method note
 
-Written 2026-12-26 by Claude. Status: the model is built and passes its numerical checks; the fixed-shape test in RMFIT reproduces the stored SBPL fit; fits exist for TR1 of GRB080916C, GRB140206B and GRB131014A, TR2 of GRB131014A, and TR1 of GRB231129C, each with and without a blackbody (see Results). Used by the paper: the table `tab:two_sbpl` and the subsection "Synchrotron alternative to the blackbody" in section 4 (drafted 2026-12-26).
+Written 2026-12-26 by Claude, last updated 2026-12-27.
+
+**Status: done.** The model is built and passes its numerical checks, and in RMFIT it reproduces the stored SBPL fit. The free 2SBPL, the 2SBPL with synchrotron slopes and the free 2SBPL plus a blackbody are fitted in all five time-resolved episodes whose BEST model has a blackbody: TR1 of GRB080916C, GRB131014A, GRB140206B and GRB231129C, and TR2 of GRB131014A.
+The results are in the paper since 2026-12-27: section 4.3 with the C-stat table `tab:two_sbpl_cstat`, appendix B with the parameter table `tab:two_sbpl`, and the abstract and sections 1, 5, 6 and 7. The check of the rendered PDF is `VERIFY.md` V-054. What was left out is under "Not needed" and "Not done".
 
 ## Why
 
-Section 6 and the conclusions say that the low-energy shoulder attributed to a blackbody is also expected from synchrotron emission with an additional low-energy break, and that this was not tested. The 2SBPL is that alternative. RMFIT 4.3.2 has no 2SBPL; its term 3 ("Power Law w. 2 Breaks") has the same three slopes but sharp breaks.
+The low-energy shoulder attributed to a blackbody is also expected from synchrotron emission with an additional low-energy break. Until 2026-12-27 section 6 and the conclusions of the paper said that this had not been tested. The 2SBPL is that alternative, and this folder is the test. RMFIT 4.3.2 has no 2SBPL; its term 3 ("Power Law w. 2 Breaks") has the same three slopes but sharp breaks.
 
 ## What it computes
 
@@ -19,7 +22,9 @@ Slow or marginally fast-cooling synchrotron predicts $\alpha_1=-2/3$ and $\alpha
 - `two_sbpl.c`: the model. `rmfit_2sbpl.sh`: starts RMFIT with it (`--check` runs the checks only; `RMFIT_DIR` overrides the location). `check_two_sbpl.py`: the checks.
 - `mfit_func_term32.txt`: the block that replaces term 32 in RMFIT's `idl81/lib/rmfit/mfit/mfit_func.info` (CRLF line endings, fixed columns).
 - `two_sbpl_results.py`: collects all fits and the stored reference fits into `two_sbpl_results.csv`. It raises if a fit's data files, responses, intervals or channels differ from the stored fit, if the degrees of freedom do not add up, or if the file name disagrees with which slopes were fixed. No randomness.
-- `csv_to_latex.py`: makes `two_sbpl_table.tex` (`tab:two_sbpl`) from the CSV, with the lowest C-stat start of each variant.
+- `csv_to_latex_cstat.py`: makes `two_sbpl_cstat_table.tex` (`tab:two_sbpl_cstat`, section 4.3): the lowest C-stat of every model, one row per episode, and the gain from adding a blackbody to the free 2SBPL.
+- `csv_to_latex.py`: makes `two_sbpl_table.tex` (`tab:two_sbpl`, appendix B): the fitted 2SBPL parameters of the same solutions.
+- `plot_spectra.py`, `plot_components.py` (episodes set by `EPISODES`) and `plot_blackbody_gain.py`, with shared code in `plot_utils_2sbpl.py`: example figures in `example_plots/` (Claude, 2026-12-26), for inspection only, not registered and not in the paper. Points are RMFIT's unfolded points, which depend on the model, combined in logarithmic bins over all detectors (GBM only, LAT not drawn). Each model curve is checked against the values stored in its `.fit` file.
 - `libtwosbpl.so` is built on first use and is git-ignored.
 
 **Outside the repo, on the `syedalimohsinbukhari` machine only:** term 32 of that `mfit_func.info` was edited on 2026-12-26 with the user's approval. The previous file is beside it as `mfit_func.info.bak_2026-12-26`. Another machine needs the same edit.
@@ -51,10 +56,11 @@ Six free parameters, as for BAND+BB and SBPL+BB.
 
 - **Smoothness fixed** at the values of Ravasio et al. (2018). They state that $n_2=2.69$ corresponds to the break scale $\Lambda=0.3$ that RMFIT's SBPL uses. That holds only for one slope difference: equating the two functions gives $n=2/(\Lambda\ln10\,\Delta)$ with $\Delta$ the difference of the two slopes, so 2.69 needs $\Delta=1.08$, the value of their GRB160625B fit. For $\alpha_2=-1.5$ and $\beta=-2.5$ the equivalent is 2.90, close to 2.69. If a comparison is close, repeat it with $n_2$ set from this formula.
 - **Amplitude at a 100 keV pivot** (Claude), not their $A E_b^{\alpha_1}$, to follow RMFIT's other terms and lower the correlation with $\alpha_1$. It changes no C-stat.
-- **Slopes left free** (Claude's proposal, user approved the block): whether they reach -2/3 and -3/2 is the test. A fit with a slope held at the synchrotron value can be added afterwards.
+- **Slopes left free** (Claude's proposal, user approved the block): whether they reach -2/3 and -3/2 is the test. Fits with both slopes held at the synchrotron values were added afterwards, for all five episodes.
 - **Limits in the function** (Claude): $\beta$ is held at -2.01 above that value and $\alpha_2$ at -1.99 below it, because $E_\mathrm{p}$ is undefined otherwise. The likelihood is flat beyond a limit. **Reject any fit with $\beta>-2.01$ or $\alpha_2<-1.99$.** RMFIT's model file has no ranges, only change limits and a sign.
-- **The paper's SAFE cut is applied to these fits too** (Claude). Two fits in the paper table are not SAFE. In 2SBPL+BB for GRB080916C TR1, E_peak is unconstrained; its C-stat gain is below the threshold anyway. The other is 2SBPL+BB for GRB231129C TR1, whose alpha1 = 0.07 +/- 0.13 has a large relative error only because it is close to zero. By the letter of the criterion this fit cannot be selected, although its C-stat gain is 67.58. The table marks it and the text says so. Decided by the user on 2026-12-26: the criterion stays as it is, with no exception for one fit, so this fit is supporting evidence only and not a detection. Rejected: an exception for an index consistent with zero.
-- **Left out of the paper table** (Claude): BIC and AIC (in the CSV), the `SBPLsync_BB` and `SBPLsyncL03_BB` fits, and 2SBPL+BB with fixed slopes for GRB231129C.
+- **The paper's SAFE cut is applied to these fits too** (Claude). Two fits in the paper tables are not SAFE. In 2SBPL+BB for GRB080916C TR1, E_peak is unconstrained; its C-stat gain is below the threshold anyway. The other is 2SBPL+BB for GRB231129C TR1, whose alpha1 = 0.07 +/- 0.13 has a large relative error only because it is close to zero. By the letter of the criterion this fit cannot be selected, although its C-stat gain is 67.58. The table marks it and the text says so. Decided by the user on 2026-12-26: the criterion stays as it is, with no exception for one fit, so this fit is supporting evidence only and not a detection. Rejected: an exception for an index consistent with zero.
+- **Left out of the paper tables** (Claude): BIC and AIC (in the CSV), the `SBPLsync_BB` and `SBPLsyncL03_BB` fits, and 2SBPL+BB with fixed slopes for GRB231129C.
+- **Two tables instead of one** (2026-12-27): the user asked whether the parameter table is needed next to a C-stat table; settled jointly as the C-stat table in section 4.3 and the parameters in appendix B. Rejected: dropping the parameters altogether, because the argument against synchrotron rests on the slopes. The first version was one table with the C-stat of the other models in the header row of each episode.
 - Rejected: editing `mfit.so`, and fitting only with the sharp-break term 3.
 
 ## Checks run (2026-12-26, `rmfit_2sbpl.sh --check`)
@@ -65,7 +71,9 @@ Six free parameters, as for BAND+BB and SBPL+BB.
 - With the dynamic linker's debug output, `mfit.so` binds `mfit_user_func_a_` to this library.
 - **In RMFIT (run by the user, 2026-12-26), GRB080916C TR1, test 1 below:** C-stat 443.62 for 348 degrees of freedom, amplitude 0.03717, photon flux 13.753 and energy flux 3.6840e-6, all equal to the stored SBPL fit (443.62, 0.03717, 13.753, 3.6843e-6). A first run without the LAT file gave 437.78 for 343: the stored fits include LAT channels (5 for GRB080916C TR1, 4 for GRB140206B TR1), so the LAT file must be loaded.
 
-## First steps in RMFIT
+## First steps in RMFIT (done 2026-12-26)
+
+Kept as the procedure for a new machine or a new episode. The test was passed for GRB080916C TR1 (see the checks above), and the fits of step 2 are under Results.
 
 1. **Test.** Same data selection as the stored fits. Enter the values below with alpha2 = alpha1 and E_break = 50 (it has no effect then), and fix everything except the amplitude. These values make the function identical to the stored RMFIT SBPL fit (to 0.2% or better from 8 keV to 40 MeV after rounding), so the C-stat must reproduce the stored one to within a few tenths. A larger difference means the model is not reaching RMFIT correctly.
 
@@ -107,7 +115,9 @@ C-stat, with the number of free parameters in brackets. "Sync" means alpha1 = -0
 
 ### Approximate fits
 
-The user could not get a usable RMFIT fit for GRB131014A TR1 (2026-12-26): either a negative blackbody amplitude or no convergence. Claude then fitted the unfolded points stored in the `.fit` files by least squares (script not kept in the repo). This is approximate: unfolded points depend on the model used, and the chi-square differences are not C-stat differences. It does reproduce the RMFIT parameters of the free 2SBPL and of BAND+BB.
+*Superseded for the free 2SBPL plus a blackbody, which has since been fitted in RMFIT in all five episodes. Still the only fits with synchrotron slopes plus a blackbody for TR1 of GRB080916C, GRB131014A and GRB140206B.*
+
+The first attempts at GRB131014A TR1 in RMFIT (user, 2026-12-26) gave either a negative blackbody amplitude or no convergence. Claude then fitted the unfolded points stored in the `.fit` files by least squares (script not kept in the repo). This is approximate: unfolded points depend on the model used, and the chi-square differences are not C-stat differences. It does reproduce the RMFIT parameters of the free 2SBPL and of BAND+BB.
 
 The same method supplied the starting values of the 2SBPL+BB fits of GRB080916C and GRB140206B (Claude, 2026-12-26; script not kept). Against the RMFIT fits of GRB131014A it found the low-temperature solutions (kT 10.8 and 12.8 keV against 12.3 and 13.3), but it overestimated the largest gains and ranked a false solution first for TR2, so it is good for starting values only.
 
@@ -208,7 +218,7 @@ BAND+BB is 25.8 below the free 2SBPL for the same number of parameters; the 2SBP
 
 **TR2** (`GRB131014A_TR2_SBPLsync_BB.fit`, same setup as TR1): BB amplitude (1.42 +/- 0.07)e-3, kT 24.5 +/- 0.3 keV, E_peak 244 +/- 3 keV, beta -2.690 +/- 0.031, C-stat 764.31 for 460 degrees of freedom.
 
-**Correction: both `SBPLsync_BB` fits differ from the stored SBPL+BB in two ways, the slope and the smoothness.** They use n2 = 2.69, while the break scale 0.3 of the stored fits corresponds to n2 of about 1.2 for these slopes. The C-stat differences to SBPL+BB (35.9 for TR1, 59.7 for TR2) therefore do not measure the slope alone. From the stored SBPL+BB covariance, fixing only the slope at -0.6667 should give about 705.5 for TR2 (slope -0.695 +/- 0.031, 0.9 sigma away) and very roughly 700 for TR1 (-0.461 +/- 0.020, 10.5 sigma away; the quadratic estimate is unreliable that far out). The clean test is RMFIT's own SBPL (term 4, break scale 0.3) with Index1 fixed at -0.6667, plus a blackbody.
+**Correction: both `SBPLsync_BB` fits differ from the stored SBPL+BB in two ways, the slope and the smoothness.** They use n2 = 2.69, while the break scale 0.3 of the stored fits corresponds to n2 of about 1.2 for these slopes. The C-stat differences to SBPL+BB (35.9 for TR1, 59.7 for TR2) therefore do not measure the slope alone. From the stored SBPL+BB covariance, fixing only the slope at -0.6667 should give about 705.5 for TR2 (slope -0.695 +/- 0.031, 0.9 sigma away) and very roughly 700 for TR1 (-0.461 +/- 0.020, 10.5 sigma away; the quadratic estimate is unreliable that far out). The clean test is RMFIT's own SBPL (term 4, break scale 0.3) with Index1 fixed at -0.6667, plus a blackbody; it was run afterwards and is the next subsection.
 
 #### TR1 and TR2, slope-only test
 
@@ -238,7 +248,7 @@ Files `GRB131014A_TR1_2SBPL_Eb125_BB.fit`, `GRB131014A_TR2_2SBPL_Eb106_BB.fit`; 
 
 #### TR1, sync-slope 2SBPL plus a blackbody (approximate fit only)
 
-GRB131014A TR1, sync slopes: positive blackbody, kT about 50 keV, but E_break runs away above E_peak, so only one break is left and E_break is unconstrained. Fits worse than the free 2SBPL and BAND+BB. Not a result for the paper until RMFIT confirms it.
+GRB131014A TR1, sync slopes: positive blackbody, kT about 50 keV, but E_break runs away above E_peak, so only one break is left and E_break is unconstrained. Fits worse than the free 2SBPL and BAND+BB. Not confirmed in RMFIT and not used in the paper.
 
 ### GRB140206B
 
@@ -300,9 +310,19 @@ With sync slopes there is only the approximate fit, where the best blackbody amp
 - Fixing only the slope of SBPL+BB costs 18.28 for one parameter (free value -0.502 +/- 0.043). Its Index2 is -5.3 +/- 0.4, close to an exponential cutoff.
 - The blackbody share of the 10-1000 keV energy flux is 8% (2SBPL+BB, free) to 32% (slopes fixed), so it depends strongly on the continuum.
 
-## Open
+## Not needed
 
-- The planned TR1 and TR2 runs are complete. The free 2SBPL plus a blackbody is fitted in all five episodes (2026-12-26). Not done: 2SBPL plus blackbody with sync slopes in RMFIT for GRB080916C, GRB140206B and GRB131014A (approximate fits only for the TR1 episodes), T90 and EX episodes, simulations.
-- The table regenerated on 2026-12-26 has two more rows (2SBPL+BB of GRB080916C and GRB140206B) and is not yet synced to the paper, because section 4.3 still says that this variant was fitted for two bursts only. Replacement text: `md_file_refs/REWRITE.md`, drafts C0 and C1.
-- The log parsers in `src/grb_research` do not know this term; its results must not go into `results.json` until they do.
-- Example figures in `example_plots/` (Claude, 2026-12-26), for inspection only: not registered and not in the paper. One script each: `plot_spectra.py`, `plot_components.py` (episodes set by `EPISODES`) and `plot_blackbody_gain.py`; shared code is in `plot_utils_2sbpl.py`. Points are RMFIT's unfolded points, which depend on the model, combined in logarithmic bins over all detectors (GBM only, LAT not drawn). Each model curve is checked against the values stored in its `.fit` file.
+**2SBPL with synchrotron slopes plus a blackbody** (alpha1 = -0.6667 and alpha2 = -1.5 fixed). Only GRB231129C TR1 has this fit in RMFIT; it is not used in the paper. Decided by the user on 2026-12-27, on Claude's proposal, not to run it for the other four episodes:
+
+- **GRB080916C TR1 and GRB140206B TR1:** the model is nested in the free 2SBPL plus a blackbody, so its C-stat cannot be below 403.85 and 404.95, provided those fits are at the global minimum. The blackbody could then improve the fixed-slope 2SBPL (414.04 and 419.23) by at most 10.2 and 14.3, below the threshold of 28.74.
+- **GRB131014A TR1 and TR2:** with free slopes and a blackbody, alpha1 is still -0.258 +/- 0.015 and -0.253 +/- 0.064, about 27 and 6 sigma from -2/3, so a poor fit is expected. This is an inference, not a test.
+- **GRB231129C TR1:** the fit is worse than the free 2SBPL plus a blackbody by 38.76 for two fewer parameters, and its two breaks are equal within the errors.
+
+## Not done
+
+None of these is needed for the statements now in the paper.
+
+- **$T_{90}$ and excess episodes.** Left out because they overlap the fitted episodes; sections 4.3 and 6.1 say so.
+- **Simulations** to calibrate the C-stat differences between the non-nested models. Section 7 lists this as future work.
+- **Effect of the fixed smoothness** $n_1$, $n_2$ on the slopes (see "Judgement calls"). It matters most for GRB140206B TR1, where the synchrotron slopes are disfavoured at p = 0.002 only.
+- **Log parsers.** Those in `src/grb_research` do not know this term, so its results must not go into `results.json`. The fits are read by `two_sbpl_results.py` instead.

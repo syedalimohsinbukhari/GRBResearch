@@ -489,3 +489,13 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 - **After approval:** apply the drafts, sync the table, add `VERIFY.md` V-054.
 
 **Commit state (2026-12-26, 2SBPL+BB).** Committed in `GRBResearchWork` on the user's request, in the commit that adds this line; not pushed. `GRBResearchPaper` is unchanged since `027a533`. Left out on purpose: `PHASE6_PLAN.pdf` and `outflow_composition/literature/`.
+
+**2026-12-27, 2SBPL result in the paper.** The user reported that the co-author agrees with the 2SBPL version, so the drafts of `REWRITE.md` were applied to the abstract and sections 1, 4.3, 5, 6 and 7, and the regenerated 2SBPL table was copied in. The paper now says that blackbody detections are relative to one-break continua, that a second break is a viable alternative in three of the five episodes, and that only GRB131014A TR2 requires a blackbody on top of two breaks. GRB231129C TR1 is called favoured but not counted. No $f_\mathrm{BB}$, $\Gamma$, $r_\mathrm{ph}$ or $\sigma_0$ value changed; the abstract's $\Gamma$ range is corrected from 750–880 to 750–860. This replaces the "Still to do" and "After approval" remarks of 2026-12-26 above.
+
+- The paper compiles without errors (test build without figures); the rendered text is V-054, PENDING.
+- **Open:** the abstract has about 550 words, above the 250-word limit of AAS journals (ApJ), and was already too long before this change.
+- `two_sbpl.md` is brought up to date; it now separates "Not needed" (synchrotron slopes plus a blackbody for the other four episodes, user's decision) from "Not done".
+
+**2026-12-27, later: two 2SBPL tables.** Section 4.3 now has a C-stat table (`tab:two_sbpl_cstat`, new script `csv_to_latex_cstat.py`), and the parameter table `tab:two_sbpl` moved to a new subsection of appendix B without its C-stat column. Three sentences were added to section 4.3: the free slopes of GRB140206B, the 2SBPL against SBPL+BB (the BEST model) in GRB131014A TR2 and GRB231129C TR1, and the 176 keV blackbody of GRB131014A TR1 in the 2SBPL+BB fit. Both tables are in the registries. V-054 covers this too.
+
+**Commit state (2026-12-27).** Both repos committed on the user's request, not pushed: `GRBResearchPaper` `b4e32b6`, and in `GRBResearchWork` the commit that adds this line. Left out on purpose: the paper's `main.tex` draft-graphics toggle and build files, `PHASE6_PLAN.pdf` and `outflow_composition/literature/`.

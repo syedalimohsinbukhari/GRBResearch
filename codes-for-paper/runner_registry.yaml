@@ -109,7 +109,9 @@ scripts:
             two_sbpl_results.csv; raises if a fit's data selection differs from the stored fit. Refits nothing. No
             randomness, hence no seed
     -   path: two_sbpl/csv_to_latex.py
-        note: 2SBPL comparison table (tab:two_sbpl); reads two_sbpl_results.csv, so it must run after two_sbpl_results.py
+        note: 2SBPL parameter table (tab:two_sbpl, appendix B); reads two_sbpl_results.csv, so it must run after two_sbpl_results.py
+    -   path: two_sbpl/csv_to_latex_cstat.py
+        note: 2SBPL C-stat table (tab:two_sbpl_cstat, section 4.3); same input, imports the burst macros from csv_to_latex.py
     -   path: outflow_composition/gao_zhang_inversion.py
         note: >-
             Gao & Zhang (2015) hybrid-outflow inversion (eta, 1+sigma_0) for the BB episodes (Phase 6, in progress);
