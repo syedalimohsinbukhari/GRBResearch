@@ -41,9 +41,33 @@ For GRB080916C and GRB140206B, yes, within about 0.8σ. For GRB131014A and GRB23
 
 **"Is the 5σ threshold valid? The blackbody normalisation sits at a boundary and kT is unidentified under the null."**
 The χ²(Δk) approximation is not guaranteed (Protassov et al. 2002) and we did not calibrate it by Monte Carlo (it needs RMFIT with the count spectra and responses; user decision 2026-08-31). We scanned the threshold instead: the detection set is stable from 25 to 28.9, GRB131014A, GRB140206B and GRB231129C keep detections up to 40, and GRB080916C is the burst most exposed (its EX0 and TR1 need thresholds of at most 30.5 and 28.9). If the referee presses, say plainly that the GRB080916C thermal episodes rest on the nominal threshold, and that a calibration by simulation from the fitted null model is the way to settle it.
+*Update, 2026-12-27:* an approximate simulation of GRB080916C TR1 now exists (20,000 spectra, none above 24.9), so "we did not calibrate it" no longer holds for that episode. See `LAT_analysis/fit_file_counts.md`.
 
 **"Does the kT cut matter?"**
 Section 4.2 says a blackbody fit returning kT ≲ 10 keV, the lower edge of the NaI range, is not accepted as a detection. It affects no selected model: the 13 accepted detections all have kT of 27 keV or more, and no fit in the sample has kT between 10 and 15 keV (so 10 and 15 give identical results). In the sensitivity table it rejects two non-selected SBPL tests only (GRB131014A EX1, 9.7 keV; GRB140206B TR4, 5.1 keV). The rule is not coded in `safe_good_best.py`, which is harmless here for that reason. The appendix partner table no longer lists the non-selected GRB140206B TR4 Band+BB partner (kT = 4.97 keV, below the 10 keV edge; it was a referee point, `REVIEW_REFEREE.md` Appendix C). It was dropped from the table only, on 2026-12-11; the CSV still holds it.
+
+**"How do Γ, r_ph and r_0 of GRB231129C change with Band+BB, which fits better than the selected SBPL+BB?"**
+*Held for the referee response only (user, 2026-12-27): the paper derives these quantities from the selected models, and Band+BB is not selected under our criteria.*
+The continuum is chosen before the blackbody is added, and SBPL is preferred to Band at that step in all three episodes. With Band+BB instead, Γ rises by 4 to 8%, r_ph falls by 10 to 16% and r_0 falls by factors of 1.5 to 2.6. The changes exceed the statistical errors, so r_0 should be read as an order of magnitude. Values at z = 2, Y = 1, SBPL+BB → Band+BB:
+
+| Episode | C-stat | Γ | r_ph [10^12 cm] | r_0 [10^8 cm] |
+|---|---|---|---|---|
+| T90 | 837.2 → 818.2 | 385 → 415 | 3.5 → 2.9 | 6.4 → 2.4 |
+| EX0 | 666.1 → 658.5 | 426 → 442 | 4.4 → 4.0 | 6.2 → 4.2 |
+| TR1 | 688.3 → 679.3 | 415 → 432 | 4.8 → 4.2 | 9.0 → 5.3 |
+
+Provenance: scratch run with the functions of `photospheric_radius/pe_er_photosphere.py` (`interval_samples`, `evaluate_at_redshift`) on the `SBPL_BB` and `BAND_BB` entries of `results.json`, 10,000 samples, seed 1. The SBPL+BB medians agree with `pe_er_photosphere.csv` to within 1%. No script or CSV was saved; repeat it with one before quoting the numbers to a referee.
+
+**"Is the higher thermal fraction in GRB131014A TR2 real, or does it come from the different continuum?"**
+*Held for the referee response only (user, 2026-12-27).*
+It is higher with either continuum, but the size depends on the choice. TR1 and TR2 are the only two intervals of this burst with a blackbody that do not overlap. Statistical errors only, from `reference_continuum_fbb.csv`:
+
+| Continuum in both | TR1 | TR2 | Increase |
+|---|---|---|---|
+| Band+BB | 0.072 ± 0.007 | 0.116 ± 0.011 | 63% (3.7σ) |
+| SBPL+BB | 0.092 ± 0.007 | 0.127 ± 0.013 | 39% (2.5σ) |
+
+In TR2, Band+BB has a lower C-stat than the selected SBPL+BB (678.5 against 704.6), because the continuum is fixed before the blackbody is added. EX1 contains TR2 and gives 0.072 ± 0.012 with Band+BB, so the higher fraction is not seen over the longer interval.
 
 ## 4. What does and does not go in the paper
 
@@ -61,4 +85,4 @@ Section 4.2 says a blackbody fit returning kT ≲ 10 keV, the lower edge of the 
 | Threshold scan | `threshold_scan.csv`, `threshold_scan_episodes.csv` |
 | Method and limitations | `reference_continuum.md` |
 
-Not tested: a pipeline rerun under another base (the Γ, r_ph and r_0 shifts are a fixed-blackbody-flux scaling estimate only), opacity limits under other bases, and a Monte Carlo calibration of the threshold.
+Not tested: a pipeline rerun under another base (the Γ, r_ph and r_0 shifts were computed for GRB231129C in a scratch run only, section 3), opacity limits under other bases, and a Monte Carlo calibration of the threshold beyond GRB080916C TR1.

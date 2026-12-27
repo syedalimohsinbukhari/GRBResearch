@@ -316,6 +316,384 @@ We do not model the high-energy component further, and we did not make this comp
 - **Pivot.** With the stored covariance, moving the pivot of the power law in GRB231129C T90 to about 230 MeV lowers its amplitude error from 411% to 30%, which would make that model SAFE. The fit itself does not change. Ackermann et al. (2010, GRB 090510; 2011, GRB 090926A) use 1 GeV for the extra component.
 - **Power law without a blackbody: confirmed in RMFIT, 2026-12-27.** The user fitted SBPL+PL to GRB231129C T90 (`LAT_analysis/rmfit_checks/GRB231129C_T90_SBPL_PL.fit`; same data files, responses and channels as SBPL+PL+BB): C-stat 876.12 against 755.77 with the blackbody, a gain of 120.34 for two parameters. This replaces the earlier last sentence ("we did not test whether a power law without a blackbody would fit these bursts equally well"). The SBPL+PL fit is itself not SAFE (amplitude error 522%, index error 46%), and improves on SBPL alone by 19.2. The approximate fit from the `.fit` files had given a gain of 118.9.
 
+## J. Section 4.2: the threshold (DRAFT 2026-12-27, not applied)
+
+Replaces the sentence at `s4:28`; the sentences after it stay. Applying it reverses the decision of 2026-12-11 to keep the Protassov caveat out of the paper, so it needs the user's and the co-author's agreement.
+
+```latex
+For models incorporating an additional \bb\ component, we require a minimum C-stat improvement corresponding to a nominal $5\sigma$ threshold, taking \dcstat\ $\approx\chi^2(\Delta k)$ under the null hypothesis.
+This approximation is not guaranteed for an added component~\citep{Protassov2002}.
+We checked it for TR1 of \grbzeroeightzeroninesixteenC, the detection closest to the threshold, with 20,000 spectra simulated from its best \band\ fit, using an approximate detector response reconstructed from the fit results.
+Chance improvements are \qtyrange{1.3}{1.6}{} times as frequent as $\chi^2(2)$ predicts for \dcstat\ up to about $14$, and none of the simulated spectra reaches the threshold (the largest improvement is $24.9$).
+```
+
+- **Numbers:** `LAT_analysis/threshold_simulation.csv`; method and limits in `LAT_analysis/fit_file_counts.md`.
+- **Do not write "confirmed $5\sigma$".** Zero of 20,000 alone shows better than about $3.8\sigma$ (95%); the rest is extrapolation.
+
+## K. $\Gamma$ and $r_\mathrm{ph}$ in the abstract (DRAFT 2026-12-27, not applied)
+
+User, 2026-12-27: keep $\Gamma$ with a qualification and take $r_\mathrm{ph}$ out of the abstract. For the co-author to read. $r_\mathrm{ph}$ stays in sections 5, 6 and 7.
+
+**K1. Abstract.** Replaces `abstract_short.tex:9`:
+
+```latex
+If the blackbody in \grbzeroeightzeroninesixteenC\ is photospheric, it implies a bulk Lorentz factor $\Gamma \approx \qtyrange{750}{860}{}$, above our $\gamma\gamma$-opacity lower limits, but in this burst synchrotron emission with a second break is an acceptable alternative.
+```
+
+**K2. Section 6.** Insert after `s6:18`:
+
+```latex
+These values are conditional on the blackbody interpretation, and in TR1 of this burst a synchrotron spectrum with a second break is an acceptable alternative (\cref{subsec:two-sbpl}).
+```
+
+- **Why.** All of $\Gamma$ rests on GRB080916C, and in effect on TR1, which T90 and EX0 contain. In TR1 the data do not choose between a blackbody and a second break (C-stat from `tab:two_sbpl_cstat`; AIC $=C+2k$, BIC $=C+k\ln349$):
+
+| Model | $k$ | C-stat | AIC | BIC |
+|---|---|---|---|---|
+| Band | 4 | 435.56 | 443.6 | 459.0 |
+| 2SBPL, synchrotron slopes | 4 | 414.04 | 422.0 | 437.5 |
+| Band+BB (selected) | 6 | 406.63 | 418.6 | 441.8 |
+
+- **$r_\mathrm{ph}$** has no independent check, while $\Gamma$ can be compared with the opacity limits.
+- **Section 7** already says that the derived values are conditional on the blackbody interpretation; no change.
+- The range 750 to 860 comes from three overlapping intervals, so it should not be described as a variation within the burst.
+
+## L. Section 5.5: the thermal fraction of GRB131014A TR2 (DRAFT 2026-12-27, not applied)
+
+`s5:534` calls TR2 "the only pronounced intra-burst variation", about 70% above the other episodes. That compares SBPL+BB (TR2) with Band+BB (the others). GRB131014A is also the only burst with a blackbody in two intervals that do not overlap, so no other burst could show a variation.
+
+**L1.** Replaces `s5:534` (selected models only; user, 2026-12-27):
+
+```latex
+\grbthirteentenfourteenA\ is the only burst with a blackbody detected in two intervals that do not overlap, TR1 and TR2.
+The selected models give $f_\mathrm{BB} = 0.127 \pm 0.013$ in TR2, against $0.072 \pm 0.007$ in TR1.
+The two intervals have different continua, \sbplbb\ in TR2 and \bandbb\ in TR1, so part of this difference may come from the choice of continuum.
+```
+
+**L2.** Replaces `s5:526`, which compares GRB231129C under Band+BB with TR2 under SBPL+BB:
+
+```latex
+\grbtwentythreeeleventwentynineC\ remains the most thermally dominated burst of the sample under either model choice, but the separation is smaller under \bandbb: its lowest value (T90, $f_\mathrm{BB} = 0.142^{+0.015}_{-0.014}$) is then only $1.5\sigma$ above that of TR2 in \grbthirteentenfourteenA\ with the same model ($0.116 \pm 0.011$).
+```
+
+- **Numbers:** `codes-for-paper/bb_fraction/reference_continuum/reference_continuum_fbb.csv`, observer band 1 keV to 10 MeV, statistical errors only.
+- **Rule (user):** results come from the selected models. L2 is the one exception, because `s5:523-526` already uses Band+BB as a stated sensitivity check. The TR1 and TR2 comparison with the same continuum is held for the referee: `codes-for-paper/bb_fraction/reference_continuum/LESSONS_AND_REVIEWER_PREP.md` section 3.
+- **EX1** contains TR2 and gives $0.072\pm0.012$ with Band+BB, so the higher fraction is not seen when the later emission is included. Its SBPL+BB fit has $kT=9.7$ keV, below the 10 keV limit. T90 and EX0 overlap TR1.
+- **Section 6** (`s6:10`, "intermediate and persistent ... across all five of its episodes"): only two of the five are independent. Suggested: "in all five of its episodes, two of which, TR1 and TR2, do not overlap".
+
+## M. Sections 6 and 7: interpretation of the thermal component (DRAFT 2026-12-27, not applied)
+
+**M1. Fading photosphere.** No upper limits on $f_\mathrm{BB}$ exist for the episodes without a detection, so the paper cannot say that the component faded. Replaces `s6:17`:
+
+```latex
+In \grbzeroeightzeroninesixteenC, the blackbody is detected in the early, highest-flux episodes and not above threshold in the later ones.
+Without upper limits on $f_\mathrm{BB}$ in the later episodes, we cannot tell whether the thermal component weakened or was only too faint to detect.
+The detected temperatures ($kT\approx\qtyrange{40}{44}{\kilo\electronvolt}$ in \tnty, EX0 and TR1) come from nested intervals and do not allow a cooling trend to be tested.
+```
+
+Replaces `s7:10`:
+
+```latex
+In \grbzeroeightzeroninesixteenC, BB detections are concentrated in the early, high-flux episodes and are not made above threshold in the later decay phases, but without upper limits on $f_\mathrm{BB}$ this does not show that the thermal component weakened.
+```
+
+In `s7:14` (GRB140206B), delete "a photosphere that becomes optically thin early," for the same reason, so that the end of the sentence reads:
+
+```latex
+possibly reflecting a photosphere heavily broadened by sub-photospheric dissipation~\citep{Rees2005}, or a thermal fraction below our detection threshold in the later episodes, including TR2 and TR3, which are at least as bright as TR1\@.
+```
+
+In `s6:78` (GRB140206B), the same clause: "this may reflect a photosphere that becomes optically thin early, sub-photospheric dissipation that broadens ..." becomes "this may reflect sub-photospheric dissipation that broadens ...". The rest of the sentence stays.
+
+**M2. Dissipation against the method of Pe'er et al. (2007).** Insert after `s6:92`:
+
+```latex
+The photospheric quantities of \cref{subsec:photospheric} do not include this effect.
+In the method of \citet{Peer2007}, $r_0$ follows from the adiabatic cooling of the thermal photons between the saturation radius and the photosphere, and $\Gamma$ and $r_\mathrm{ph}$ from the flux and temperature of an unmodified blackbody.
+Energy released below the photosphere would affect both, by an amount that we do not estimate.
+```
+
+**M3. Dissipation efficiency.** The paper does not measure it. Replaces `s7:53`:
+
+```latex
+Its detection also depends on the temporal resolution of the spectral analysis: in \grbfourteenzerotwozerosixB\ a blackbody is detected in TR1 and EX0 but not in \tnty.
+```
+
+- **Unchanged:** `s6:93` and `s7:54` say that varying dissipation "may" explain the intermittent detections and name lower signal-to-noise as the alternative.
+- **Citations:** Rees2005 and PeerMR2006 are no longer cited at `s6:17` and `s7:10`; both are still cited in sections 1 and 6.
+- **M2 checked against the Pe'er et al. (2007) PDF, 2026-12-27:** the cooling law $T\propto(r_\mathrm{ph}/r_s)^{-2/3}$ is their eq. (3) and enters $r_0$ (eq. 5); $\Gamma$ (eq. 4) depends on $\mathcal{R}$ and the total flux only. They also argue that a smooth $\mathcal{R}(t)$ implies no significant dissipation below the photosphere, a test that our few episodes do not allow.
+
+## N. Wording fixes (DRAFT 2026-12-27, not applied)
+
+**N1. Abstract, the comparison with a second break.** Replaces `abstract_short.tex:7`. Compared with the selected model, as everywhere else (user's rule, section L), the count is four and not three:
+
+```latex
+With free slopes, its fit is comparable to that of the selected blackbody model in four of the five episodes.
+```
+
+C-stat of the free 2SBPL minus the selected model: GRB080916C TR1 $+4.7$, GRB131014A TR1 $-7.5$ and TR2 $-0.3$, GRB140206B TR1 $-7.7$, GRB231129C TR1 $+39.8$. "Three" holds only if TR2 is compared with Band+BB, which is not selected there ($+25.8$).
+
+**N2. Section 4, wrong comparison model.** Replaces `s4:113`. The selected model of GRB080916C TR1 is Band+BB, not SBPL+BB:
+
+```latex
+Relative to \bandbb, the BEST model in all three cases, the \twosbpl\ has the lower C-stat in TR1 of \grbthirteentenfourteenA\ and TR1 of \grbfourteenzerotwozerosixB, by $7.5$ and $7.7$, and the higher one in TR1 of \grbzeroeightzeroninesixteenC, by $4.7$.
+```
+
+**N3. Section 5, shoulder in GRB131014A.** Replaces `s5:81`, which contradicts `s4:157` and `s7:11`:
+
+```latex
+This can partially be attributed to the fact that the \bb\ component of \grbthirteentenfourteenA\ appears only as a shallow shoulder, less distinct than in \grbzeroeightzeroninesixteenC\ and \grbfourteenzerotwozerosixB.
+```
+
+**N4. Section 6, "persistent" (`s6:10`).** Replaces the sentence:
+
+```latex
+\grbthirteentenfourteenA\ is intermediate and persistent, at $f_\mathrm{BB} \approx \qtyrange{0.07}{0.13}{}$ in all five of its episodes, two of which, TR1 and TR2, do not overlap.
+```
+
+**N5. Section 6, magnetisation (`s6:79`).** Replaces the sentence:
+
+```latex
+A weak photospheric component is also expected if the outflow is strongly magnetised, because less of its energy is then carried by the thermal fireball~\citep{ZhangPeer2009, GaoZhang2015}.
+```
+
+- **The present citation does not support the claim.** Rees & Mészáros (2005) mention Poynting flux only in passing (as a possible constituent of the outflow, and as an effect that could change the reference temperature). Their subject is dissipation that *increases* the photospheric luminosity, not magnetisation that suppresses a peak.
+- **The two papers that do** (PDFs in `Literature Review/`, searched for the relevant passages, not read in full): Zhang & Pe'er (2009) say that the thermal component "can be much dimmer if the outflow is Poynting flux dominated", and Gao & Zhang (2015) that for smaller $\eta$ and larger $\sigma_0$ "the thermal emission is suppressed". Both keys are in `ref.bib` and cited in section 6.4.
+- "The latter" in the old sentence had no clear antecedent; the new one does not need it.
+
+**N6. Introduction, sample selection (DRAFT, needs the co-author).** Insert after `\end{enumerate}` (`s1:50`). Source: the user, with the selection files of 2019 (outside the repos, thesis folder `task_012__data_categorization_TS`):
+
+```latex
+The sample was chosen to study bursts with a blackbody component.
+Of the 186 bursts in the second \ac{LAT} \ac{GRB} catalog~\citep{Ajello2019+10yearLATcatalog}, 81 are significantly detected by both the \ac{GBM} and the \ac{LAT} during the \ac{GBM} $T_{90}$ interval~\citep{Bukhari2022}.
+Unpublished fits of these 81 bursts by our group consistently favour an additional blackbody in 15 of them, including \grbzeroeightzeroninesixteenC, \grbthirteentenfourteenA\ and \grbfourteenzerotwozerosixB.
+\grbtwentythreeeleventwentynineC, which was detected after the period covered by the catalog, was added because it is bright and detected by the \ac{LAT}.
+Because the first three bursts were known to favour a blackbody, its detection in every burst of the sample says nothing about how common such components are.
+```
+
+- **Checked:** `code__exclusion.py` drops `LIKE_GBM_TS_GRB < 20`, which reproduces the 82 bursts of `FLUENCE_sort.csv` from `gll_2flgc.fits`. `BB_all_methods56.ods` lists 81 of them (GRB120911B, with no GBM fluence, is absent); 15 have TRUE in all five "Additional BB presence" columns.
+- **Problem: "only these four showed a blackbody" does not hold.** Two of the four bursts fitted and left out pass our own criteria (`results.json` at commit `62c8173`):
+
+| Burst | Intervals with a blackbody as BEST | Example |
+|---|---|---|
+| GRB110721A | T90, BR1, TR2 | T90 Band+BB, $\Delta C=106.7$, $kT=34.2$ keV, SAFE; also TRUE in all five columns of the group's table |
+| GRB190114C | T90, EX0, TR2, TR4, TR5 | TR2 SBPL+BB, $\Delta C=71.6$, $kT=215$ keV; T90 and TR4 need an extra power law as well |
+| GRB110731A | none | TRUE in all five columns of the group's table, but not BEST in our fits |
+| GRB150210A | none | FALSE in the group's table |
+
+- **The user's recollection of the reasons (2026-12-27), and what was found:**
+  - *GRB110721A, contamination.* The old text (`GRBResearchPaper` commit `75af246`, section 2) calls it AGN contamination. In the circulars this concerns the *afterglow candidate*: the XRT source lies 9 arcsec from the AGN PKS 2211-388 and is probably that AGN (GCN 12245), and the galaxy at $z=0.382$ is unlikely to be related to the burst. This makes the redshift unreliable. No evidence was found that it affects the GBM and LAT prompt spectra.
+  - *GRB110721A, no blackbody in our fits.* True for its first pulse only: in TR1 and EX0 the Band+BB fit is not SAFE and Band is BEST. T90, BR1 and TR2 have a blackbody.
+  - *GRB190114C, too bright.* No discussion of it was found in the two repos or their history. Three published analyses (arXiv:1909.10605, 1902.01861, 2302.06116) were searched for saturation, pile-up and dead time: none gives such a limit for its GBM data, and the first and third report a blackbody. Two documented differences: it needs an additional power law (GCN 23707 and our T90 and TR4), and it was 68 degrees from the LAT boresight at the trigger.
+- **Suggested sentence, only if the user and the co-author agree that it is the reason:**
+
+```latex
+We also fitted \ac{GRB}~110721A and \ac{GRB}~190114C, which show a blackbody by our criteria in some intervals.
+We do not include them here, because the thermal emission of both has already been studied in detail~\citep{Axelsson2012, Iyyani2013, Ajello2020}, and \ac{GRB}~190114C also requires an additional power-law component, which we do not model.
+```
+
+- **Why GRB080916C stays (user, 2026-12-27):** it is the best-studied burst of the sample and serves as a benchmark for our fits. Suggested sentence, after the one above:
+
+```latex
+We keep \grbzeroeightzeroninesixteenC, which is equally well studied, as a benchmark for our analysis (\cref{subsec:thermal-vs.-non-thermal-emission-across-the-sample}).
+```
+
+  Band fit of TR3 (15.0 to 55.3 s) against bin d of Abdo et al. 2009 (15.9 to 54.8 s), the closest pair of intervals:
+
+  | | Abdo et al. | Ours |
+  |---|---|---|
+  | $\alpha$ | $-0.92\pm0.03$ | $-1.03\pm0.02$ |
+  | $\beta$ | $-2.22\pm0.02$ | $-2.22\pm0.02$ |
+  | $E_\mathrm{peak}$ [keV] | $400\pm26$ | $466\pm34$ |
+  | $A$ [$10^{-3}$] | $19.4\pm0.7$ | $15.6\pm0.5$ |
+
+  $\beta$ agrees, $E_\mathrm{peak}$ is 16% higher (1.5σ) and $\alpha$ softer by 0.11 (about 3σ). Our photon flux is about 15% lower near 100 to 300 keV. Not explained; possible causes are the newer responses and LAT data and the slightly different interval. Same data, so the σ values are only indicative. The paper has no such table; it compares the opacity limits (within 3%, `s6:34`) and the blackbody results of Guiriec et al. 2015.
+- **GRB231129C (user, 2026-12-27):** picked because it was bright and LAT-detected.
+- **References for the earlier work (checked 2026-12-27):**
+  - `Bukhari2022` (GRB 120709A, already in `ref.bib`), section 2, supports the first step: of the 186 bursts, "81 had significant detection in both the GBM and LAT in the T90 interval". It does not contain the blackbody survey.
+  - `Siddique2022` (GRB 130518A) does *not* describe the selection or the survey: the journal PDF was searched for the sample, the catalog and the three bursts. Do not cite it for this. It does support the fitting method.
+  - The survey itself (`BB_all_methods56.ods`) was done by a colleague of the user and is not in the user's MS thesis, which has only the split by fluence (user, 2026-12-27). It is therefore given as unpublished, with no thesis citation. "Consistently" means TRUE in all five columns of the table; how the five methods differ is known only from its headers. The colleague should agree to the use of the result and be credited (acknowledgements or authorship).
+  - 81 and not 82: the TS cut alone leaves 82, and the paper and the table leave out GRB120911B, which has no GBM fluence.
+- **Entries for `ref.bib`** (not added yet; none of the three papers is in it). Details from Crossref and INSPIRE, 2026-12-27. Long author lists are shortened with "and others". The abstracts of Axelsson et al. and Iyyani et al. support "thermal emission studied in detail"; Ajello et al. fit Band+BB to the first pulse of GRB190114C.
+
+```bibtex
+@ARTICLE{Axelsson2012,
+    author = {{Axelsson}, M. and {Baldini}, L. and {Barbiellini}, G. and {Baring}, M.~G. and others},
+    title = "{GRB110721A: An Extreme Peak Energy and Signatures of the Photosphere}",
+    journal = {\apjl},
+    year = 2012,
+    month = sep,
+    volume = {757},
+    number = {2},
+    eid = {L31},
+    pages = {L31},
+    doi = {10.1088/2041-8205/757/2/L31},
+    archivePrefix = {arXiv},
+    eprint = {1207.6109},
+    primaryClass = {astro-ph.HE}
+}
+
+@ARTICLE{Iyyani2013,
+    author = {{Iyyani}, S. and {Ryde}, F. and {Axelsson}, M. and {Burgess}, J.~M. and {Guiriec}, S. and {Larsson}, J. and {Lundman}, C. and {Moretti}, E. and {McGlynn}, S. and {Nymark}, T. and {Rosquist}, K.},
+    title = "{Variable jet properties in GRB 110721A: time resolved observations of the jet photosphere}",
+    journal = {\mnras},
+    year = 2013,
+    volume = {433},
+    number = {4},
+    pages = {2739-2748},
+    doi = {10.1093/mnras/stt863},
+    archivePrefix = {arXiv},
+    eprint = {1305.3611},
+    primaryClass = {astro-ph.HE}
+}
+
+@ARTICLE{Ajello2020,
+    author = {{Ajello}, M. and {Arimoto}, M. and {Axelsson}, M. and {Baldini}, L. and others},
+    title = "{Fermi and Swift Observations of GRB 190114C: Tracing the Evolution of High-energy Emission from Prompt to Afterglow}",
+    journal = {\apj},
+    year = 2020,
+    month = feb,
+    volume = {890},
+    number = {1},
+    eid = {9},
+    pages = {9},
+    doi = {10.3847/1538-4357/ab5b05},
+    archivePrefix = {arXiv},
+    eprint = {1909.10605},
+    primaryClass = {astro-ph.HE}
+}
+```
+
+- **GBM fluence rank** (10 to 1000 keV) among the 82: GRB131014A 7th, GRB140206B 14th, GRB080916C 23rd; 6.0e-5 is not a cut. GRB231129C is about 7.6e-5 erg cm$^{-2}$ in the same band (own estimate, scratch run, good to about 25%).
+- **Column names:** `FLUENCE` is the GBM catalog fluence; `gbmFluence` in the CSV is the *LAT* fluence in the GBM time window.
+- **If applied:** check the sentences that count bursts, `abstract_short.tex:3` ("in at least one episode of every burst") and `s7:8` ("in all four bursts").
+
+## O. Missing papers (to-do B5) (O1, O2, O3, O5, O6 APPLIED 2026-12-27; O4 held for the A4 refit)
+
+**Line numbers after this edit.** The numbers in this file are those from before it. In `s1`, add 1 after line 35. In `s6`, add 2 after line 28, 7 after line 43, 8 after line 86 and 10 after line 105. The unapplied drafts L to N are affected; O4 now goes after `s6:50`. `Chen2024` is not in `ref.bib` yet.
+
+PDFs and extracted text: `GRBResearchPaper/Literature Review/B5_2026-12-27/` (git-ignored). Read for the passages that bear on this paper, not cover to cover. All are arXiv versions except Chen et al. (published version), so check quoted numbers of Vereshchagin et al. (arXiv v1) against the journal version.
+
+**O1. Introduction, the low-energy break.** Two errors in the present text:
+
+- `s1:35` cites Ravasio et al. (2018) for "many" spectra; that paper covers one burst, GRB160625B. The sample paper is Ravasio et al. (2019).
+- `s1:37` says Burgess et al. (2020) found synchrotron "statistically competitive with phenomenological fits augmented by a blackbody" in "a large Fermi sample". They fitted 19 single-pulse bursts (162 spectra), no blackbody, and state "we do not attempt model comparison".
+
+Replaces `s1:35`; `s1:36` stays:
+
+```latex
+\citet{Oganesyan2018} showed that many \ac{GRB} spectra require an additional low-energy break below the spectral peak, and \citet{Ravasio2018} found such a break in the bright Fermi burst GRB160625B.
+Among the brightest Fermi bursts, \citet{Ravasio2019} found it in the time-integrated spectra of eight of ten long bursts and in none of ten short ones.
+```
+
+Replaces `s1:37`:
+
+```latex
+\citet{Burgess2020} fitted a synchrotron model with time-dependent electron cooling to the time-resolved spectra of 19 single-pulse Fermi bursts, and found that it describes about \qty{95}{\percent} of them without a photospheric component, including spectra whose \band\ index exceeds $-2/3$.
+```
+
+In `s6:43`, replace `Burgess2020` by `Ravasio2019`: Burgess et al. do not discuss a low-energy shoulder. The citation at `s7:49` is correct.
+
+**O2. GRB080916C, blackbody and $\Gamma$.** Insert after `s6:28` ("The two analyses differ in their time binning ..."):
+
+```latex
+\citet{Vereshchagin2022}, also with \ac{GBM} data alone, detect a \bb\ only in the first of their three intervals, from $0$ to \qty{6.98}{\second}, with $kT=41^{+4}_{-3}$~keV and about \qty{5}{\percent} of the flux, in agreement with our EX0 and TR1.
+With the method of \citet{Peer2007} they obtain $\Gamma=1080\pm28$ and $r_\mathrm{ph}=(1.34\pm0.27)\times10^{12}$~cm, against our $\Gamma\approx\qtyrange{850}{860}{}$ and $r_\mathrm{ph}=\qtyrange{1.2e12}{1.4e12}{\centi\meter}$ in these episodes at $Y=1$.
+```
+
+- Their C-stat gain is about 38 for two parameters (from $-\ln L$ = 2163 and 2144), against 28.93 in our TR1.
+- **Why their $\Gamma$ is higher (inference, not stated by them):** their fluxes with $Y=2$ in the equations of Pe'er et al. give $\Gamma=1044$ and $r_0=2.8\times10^6$ cm, close to their 1080 and $2.63\times10^6$ cm; $Y=1$ gives 878 and $8.0\times10^6$ cm. Our EX0 and TR1 at $Y=2$ give 1013 and 1024. Their printed eq. (3) also lacks the factor 2 of Pe'er et al. eq. (4), but that alone does not explain their $r_0$. Kept out of the paper text.
+
+**O3. GRB080916C, magnetisation.** Insert after `s6:105`, so that both sides are cited:
+
+```latex
+\citet{Vereshchagin2022} reach the opposite conclusion: they attribute the predicted bright photosphere to the assumption that $r_0$ is set by the variability time, and show that a baryonic fireball with $r_0\approx\qty{2.6e6}{\centi\meter}$ accounts for the weak blackbody.
+That radius is itself derived from the blackbody under the fireball assumption, so it shows that a magnetised outflow is not required, not that it is excluded.
+```
+
+- They go further and call the blackbody "evidence against the magnetic dominance", because reconnection models predict temperatures above 8 MeV (B\'egu\'e & Pe'er 2015, not read).
+
+**O4. GRB231129C.** Insert after `s6:43`:
+
+```latex
+\citet{Chen2024}, with \ac{GBM} data alone, also find a significant \bb\ in \grbtwentythreeeleventwentynineC, but with the two components in the opposite order.
+Their \bandbb\ fit from $0.1$ to \qty{8}{\second} has $kT\approx\kev{90}$ and a \band\ peak at \kev{137}, so that the \bb\ forms the upper of the two peaks, whereas in our \tnty\ fit with the same model, $kT\approx\kev{30}$ and the \band\ peak lies at \kev{260}.
+```
+
+- The two solutions have nearly the same pair of $\nu F_\nu$ peaks with the roles exchanged:
+
+| T90, Band+BB | Lower peak | Upper peak |
+|---|---|---|
+| This work (0.384 to 7.296 s) | BB, 119 keV ($3.92\,kT$, $kT=30.5$) | Band, 260 keV |
+| Chen et al. (0.1 to 8.0 s) | Band, 137 keV | BB, 352 keV ($kT=89.7$) |
+
+- The Band-only fits agree ($E_\mathrm{p}=195.7$ and 194.7 keV), so the data are not the cause. A second minimum is the likely explanation, but this is **not tested**.
+- **The refit (A4) comes before applying O4.** Start Band+BB at $kT=90$, $E_\mathrm{p}=137$, $\alpha=+0.16$, $\beta=-2.65$. If that solution has the lower C-stat, $kT$, $f_\mathrm{BB}$, $\Gamma$ and $r_\mathrm{ph}$ of this burst are in question. If it is worse, add one sentence with the difference.
+- Their blackbody carries 31% of the 10 to 1000 keV flux; ours 23% (SBPL+BB) or 14% (Band+BB) in 1 keV to 10 MeV.
+- Their $z\approx0.5$ comes from the Amati relation, so it is not a measurement and must not be used here. It lies below our grid ($z\geq1$).
+- arXiv:2610.01061 (October 2026) repeats the result ($kT=87.9\pm2.5$ keV, 31%). It shares authors with Chen et al., so it is not an independent confirmation. Optional.
+
+**O5. GRB131014A.** Insert after O4:
+
+```latex
+Two earlier studies of \grbthirteentenfourteenA\ also find a thermal component, with properties that depend on the continuum.
+\citet{Guiriec2015b} describe it with a cutoff power law of index $+0.6$, broader than a \bb, next to a non-thermal component whose index is fixed at $-0.7$.
+In their finely binned \ac{GBM} spectra it carries about half of the total energy, against the $f_\mathrm{BB}\approx\qtyrange{0.07}{0.13}{}$ of our \bb.
+\citet{Bordoloi2025} fit \ac{GBM} and \ac{LAT} data with two \band\ functions and a \bb, and interpret the spectrum as inverse Compton scattering of photospheric photons above the photosphere.
+Between $1.49$ and \qty{4.65}{\second} their \bb\ has $kT\approx\qtyrange{11}{15}{\kilo\electronvolt}$, close to the \kev{12} that we find in TR2 when the continuum has two breaks.
+```
+
+- This supports the paper's main point and the TR2 result: 2SBPL+BB gives $kT=12.3\pm0.6$ keV there.
+- Guiriec et al. estimate $z=1.55$ from their own luminosity-hardness relation, assumed universal. Not a measurement; it lies inside our grid.
+- Bordoloi & Iyyani assume $z=2.12$ and get $\Gamma\approx400$, $r_\mathrm{ph}\approx1.8\times10^{13}$ cm; ours at $z=2$ are 460 to 710 and $(3.4$ to $7.6)\times10^{12}$ cm.
+
+**O6. Synchrotron fits of two sample bursts.** Macera et al. (2025, arXiv:2501.10507) fit GBM+LAT spectra of GRB080916C (time-resolved) and GRB140206B (0 to 24.8 s) with a synchrotron model and count both among the bursts that need no extra power law. They do not report a test with a blackbody. Insert after `s6:86` ("The thermal interpretation of these two bursts is therefore possible but not required."):
+
+```latex
+Consistently, \citet{Macera2025} describe the joint \ac{GBM} and \ac{LAT} spectra of both bursts with a physical synchrotron model, without a thermal component.
+```
+
+**Entries for `ref.bib`** (from the DOI records; journal reference of Macera et al. not found, so check ADS):
+
+```bibtex
+@article{Guiriec2015b,
+    author = {{Guiriec}, S. and {Mochkovitch}, R. and {Piran}, T. and {Daigne}, F. and {Kouveliotou}, C. and {Racusin}, J. and {Gehrels}, N. and {McEnery}, J.},
+    title = "{GRB 131014A: A Laboratory for Studying the Thermal-like and Non-thermal Emissions in Gamma-Ray Bursts, and the New $L_i^\mathrm{nTh}$--$E_{\mathrm{peak},i}^\mathrm{nTh,rest}$ Relation}",
+    journal = {\apj}, year = 2015, volume = {814}, number = {1}, pages = {10},
+    doi = {10.1088/0004-637X/814/1/10}, archivePrefix = {arXiv}, eprint = {1507.06976}
+}
+@article{Chen2024,
+    author = {{Chen}, Jia-Ming and {Zhu}, Ke-Rui and {Peng}, Zhao-Yang and {Zhang}, Li},
+    title = "{GRB 231129C: Another Thermal Emission Dominated Gamma-Ray Burst}",
+    journal = {\apj}, year = 2024, volume = {972}, number = {2}, pages = {132},
+    doi = {10.3847/1538-4357/ad5f93}
+}
+@article{Vereshchagin2022,
+    author = {{Vereshchagin}, Gregory and {Li}, Liang and {B{\'e}gu{\'e}}, Damien},
+    title = "{Is magnetically dominated outflow required to explain GRBs?}",
+    journal = {\mnras}, year = 2022, volume = {512}, number = {4}, pages = {4846-4851},
+    doi = {10.1093/mnras/stac757}, archivePrefix = {arXiv}, eprint = {2201.05062}
+}
+@article{Ravasio2019,
+    author = {{Ravasio}, M.~E. and {Ghirlanda}, G. and {Nava}, L. and {Ghisellini}, G.},
+    title = "{Evidence of two spectral breaks in the prompt emission of gamma-ray bursts}",
+    journal = {\aap}, year = 2019, volume = {625}, pages = {A60},
+    doi = {10.1051/0004-6361/201834987}, archivePrefix = {arXiv}, eprint = {1903.02555}
+}
+@article{Bordoloi2025,
+    author = {{Bordoloi}, Pragyan Pratim and {Iyyani}, Shabnam},
+    title = "{Identification and Modeling of Optically Thin Inverse Compton Scattering in the Prompt Emission of GRB 131014A}",
+    journal = {\apj}, year = 2025, volume = {994}, number = {1}, pages = {10},
+    doi = {10.3847/1538-4357/ae073a}, archivePrefix = {arXiv}, eprint = {2410.11753}
+}
+@article{Macera2025,
+    author = {{Macera}, Samanta and {Banerjee}, Biswajit and {Mei}, Alessio and {Tiwari}, Pawan and {Oganesyan}, Gor and {Branchesi}, Marica},
+    title = "{Gamma-ray burst prompt emission spectra at high energies}",
+    journal = {arXiv e-prints}, year = 2025, pages = {arXiv:2501.10507},
+    archivePrefix = {arXiv}, eprint = {2501.10507}
+}
+```
+
 ## Checks on the drafts
 
 - C-stat values and temperatures were read from `two_sbpl_results.csv` on 2026-12-26; the differences are computed from them.

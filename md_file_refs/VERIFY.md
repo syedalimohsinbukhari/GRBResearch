@@ -16,7 +16,7 @@ Status key:
 
 ## Index
 
-- 55 entries, 0 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-056`. 
+- 56 entries, 1 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-057`. 
 - V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
 - V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
 - V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.
@@ -85,5 +85,23 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 | V-053 | 2026-12-26 | 2SBPL subsection, equation and results table in section 4                                                                                                               | CONFIRMED (2026-12-26) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 | V-054 | 2026-12-27 | 2SBPL result carried through the paper: abstract, sections 1, 4.3, 5, 6, 7, appendix B; C-stat table and parameter table                                                | CONFIRMED (2026-12-27) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 | V-055 | 2026-12-27 | Outflow composition section removed; one paragraph kept in section 6.2; short abstract | CONFIRMED (2026-12-27) | `HISTORIC_VERIFY_2026-12-10.md` |
+| V-056 | 2026-12-27 | Missing papers cited in sections 1 and 6; five new bibliography entries | PENDING | `s1:35-38`, `s6:29-30,45-50,94,114-115` |
 
 ---
+
+### V-056 — 2026-12-27 — Missing papers cited in sections 1 and 6
+
+**What changed:** `section-1-introduction.tex`, `section-6-discussion.tex`, `ref.bib` (`REWRITE.md` section O without O4).
+
+**What to check:**
+- Section 1, paragraph "An alternative explanation ...": "eight of ten long bursts and in none of ten short ones", and Burgess et al. (2020) with "19 single-pulse Fermi bursts" and "95 %". The words "statistically competitive" must be gone.
+- Section 6.1, GRB080916C: Vereshchagin et al. (2022) with "$kT=41^{+4}_{-3}$ keV" and "$\Gamma=1080\pm28$".
+- Section 6.1, GRB131014A: Guiriec et al. (2015) with "about half of the total energy", and Bordoloi & Iyyani (2025) with "11-15 keV".
+- Section 6.1, after "possible but not required": Macera et al. (2025).
+- Section 6.2: Vereshchagin et al. (2022) directly after the Zhang & Pe'er (2009) sentence, with "$2.6\times10^{6}$ cm".
+- The two Guiriec et al. (2015) papers must be told apart, as 2015a and 2015b, in the text and in the reference list.
+- No "?" in place of a citation. Chen et al. (2024) must not appear yet.
+
+**Why:** a failure means a wrong or missing citation, or the old, incorrect Burgess et al. claim still in the paper.
+
+**Status:** PENDING

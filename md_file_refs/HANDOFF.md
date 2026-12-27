@@ -526,3 +526,14 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 - Draft sentences for section 4.2: `REWRITE.md` section I, not applied. The paper is unchanged.
 - **Next:** the user runs `LAT_analysis/threshold_simulation.py` (20,000 spectra) on another computer and brings back `threshold_simulation.csv`; then decide on the threshold caveat (`SUBMISSION_TO_DO.md` B2).
 - **Commit state:** committed in `GRBResearchWork` on the user's request, in the commit that adds this line, with the other entries of 2026-12-27 above that say "not committed"; not pushed. `GRBResearchPaper` is unchanged.
+
+**2026-12-27, threshold simulation done.** The user ran 20,000 spectra for GRB080916C TR1 (`84ab608`). None reaches 28.74 without a blackbody (largest 24.9), and chance gains are 1.3 to 1.6 times as frequent as $\chi^2(2)$ up to $\Delta C\approx14$. Details: `LAT_analysis/fit_file_counts.md`. This replaces the "Next" remark of the entry above.
+
+- **Next:** the user and the co-author decide on `REWRITE.md` sections I (LAT counts), J (threshold, which reverses the decision of 2026-12-11) and K ($\Gamma$ qualified and $r_\mathrm{ph}$ removed in the abstract; agreed by the user), L (thermal fraction of GRB131014A TR2), M (interpretation of the thermal component) and N (wording fixes, a wrong citation at `s6:79`, and the sample selection, N6). None is applied.
+- **Held for the referee (user):** the effect of the continuum choice on $\Gamma$, $r_\mathrm{ph}$ and $r_0$ of GRB231129C. Not in the paper; answer in `codes-for-paper/bb_fraction/reference_continuum/LESSONS_AND_REVIEWER_PREP.md` section 3.
+- **Commit state:** committed in `GRBResearchWork` on the user's request, in the commit that adds this line; not pushed.
+
+**2026-12-27, missing papers (B5).** Seven papers read for the relevant passages; `REWRITE.md` section O applied to sections 1 and 6 and `ref.bib`, except O4 (GRB231129C, Chen et al. 2024), on the user's request. A test build had no errors or undefined references. V-056 is PENDING.
+
+- **Next:** the A4 refit of GRB231129C T90, Band+BB started at $kT=90$ keV and $E_\mathrm{p}=137$ keV; then O4.
+- **Commit state:** the notes are committed in `GRBResearchWork` with the entry above; the edits in `GRBResearchPaper` are not committed.

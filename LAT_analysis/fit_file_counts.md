@@ -35,9 +35,20 @@ Written 2026-12-27 by Claude, at the user's request. Diagnostic work for `md_fil
 
 - **A1.** The selected models of GRB131014A and GRB231129C underpredict the LAT counts (GRB231129C T90: 0.10 against 11). Models with an extra power law match them.
 - **A2.** In GRB231129C T90 a power law does not replace the blackbody (gain 120.34, RMFIT).
-- **A3.** GRB080916C TR1, trial of 3,000 spectra simulated without a blackbody (2026-12-27): chance gains are about 1.5 times as frequent as $\chi^2(2)$ up to $\Delta C\approx14$ and less frequent than $\chi^2(3)$ up to there; the largest is 20.3. The run of 20,000 is **pending**: the user runs it on another computer.
+- **A3.** GRB080916C TR1, 20,000 spectra simulated from the best Band fit, without a blackbody (run by the user on another computer, 2026-12-27; `threshold_simulation.csv`). None reaches 28.74; the largest gain is 24.9.
 
-## Running the simulation elsewhere
+| $\Delta C$ at least | Found | Expected, $\chi^2(2)$ | Ratio (95% range) |
+|---|---|---|---|
+| 6 | 1531 | 996 | 1.5 (1.5–1.6) |
+| 9.21 | 324 | 200 | 1.6 (1.4–1.8) |
+| 11.83 | 72 | 54 | 1.3 (1.0–1.7) |
+| 13.82 | 26 | 20 | 1.3 (0.8–1.9) |
+| 20 | 4 | 0.9 | 4.4 (1.2–11) |
+| 28.74 | 0 | 0.01 | – |
+
+  $\chi^2(2)$ is slightly optimistic. If the factor of about 1.6 holds out to $\Delta C=28.93$, TR1 is at $4.9\sigma$; with a factor of 5, $4.7\sigma$. Both are extrapolations: zero of 20,000 alone gives better than about $3.8\sigma$ (95%). The four spectra above 20 may be chance or a heavier tail. One interval only; it says nothing about a blackbody against a second break.
+
+## Repeating the simulation
 
 Needs `LAT_analysis/fit_file_counts.py`, `LAT_analysis/threshold_simulation.py`, `results.json`, `src/` and `GRB080916009/`. From the repo root:
 
@@ -46,7 +57,7 @@ PYTHONPATH=src .venv/bin/python LAT_analysis/threshold_simulation.py 500   # tri
 PYTHONPATH=src .venv/bin/python LAT_analysis/threshold_simulation.py       # 20,000 spectra, writes threshold_simulation.csv
 ```
 
-It uses all but two of the CPUs. Bring back `LAT_analysis/threshold_simulation.csv`. The first line printed should be a gain of 27.46 at 39.8 keV for the real data.
+It uses all but two of the CPUs. The first line printed should be a gain of 27.46 at 39.8 keV for the real data.
 
 ## Decisions
 
