@@ -535,5 +535,12 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 
 **2026-12-27, missing papers (B5).** Seven papers read for the relevant passages; `REWRITE.md` section O applied to sections 1 and 6 and `ref.bib`, except O4 (GRB231129C, Chen et al. 2024), on the user's request. A test build had no errors or undefined references. V-056 is PENDING.
 
-- **Next:** the A4 refit of GRB231129C T90, Band+BB started at $kT=90$ keV and $E_\mathrm{p}=137$ keV; then O4.
+- **Next:** A4, see the entry below; then O4.
 - **Commit state:** the notes are committed in `GRBResearchWork` with the entry above; the edits in `GRBResearchPaper` are not committed.
+
+**2026-12-27, hotter blackbody solutions (A4).** The BASE+BB fits of GRB231129C and GRB131014A have a second minimum with the blackbody above the continuum peak. RMFIT fits by the user give it a lower C-stat in five episodes: GRB231129C T90 (29.9 → 79.8 keV), EX0 (31.2 → 106.9) and TR1 (31.0 → 92.1), GRB131014A TR2 (27.2 → 104.5) and EX1 (28.0 → 91.7). No selected model changes. Numbers, rules and files: `codes-for-paper/hot_blackbody/hot_blackbody.md`.
+
+- **Not adopted yet.** `results.json`, the stored fits, the paper and every quantity derived from $kT$ still use the cool fits.
+- **New rule (user):** a BASE+BB fit with $\alpha\geq0$ is reported as ambiguous and is never BEST. Not coded.
+- **Next:** decide on adoption (`SUBMISSION_TO_DO.md` A4), then replace the five fits, rerun the pipeline and list the affected passages. `REWRITE.md` I, L and O4 are on hold.
+- **Commit state:** committed in `GRBResearchWork` on the user's request, in the commit that adds this line; not pushed. `GRBResearchPaper` is unchanged by this work.

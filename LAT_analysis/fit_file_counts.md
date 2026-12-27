@@ -8,6 +8,7 @@ Written 2026-12-27 by Claude, at the user's request. Diagnostic work for `md_fil
 | `lat_counts_check.py` | Observed against predicted LAT counts, all 26 episodes |
 | `approx_refit.py` | Blind test, then SBPL+PL and Band+PL for GRB231129C T90 |
 | `threshold_simulation.py` | Null distribution of the blackbody gain, GRB080916C TR1 |
+| `hot_blackbody_search.py` | Second, hotter blackbody minimum: search in all episodes with a selected blackbody (to-do A4). Results: `codes-for-paper/hot_blackbody/hot_blackbody.md` |
 | `rmfit_checks/` | RMFIT fits made by the user to confirm these results; not part of `results.json` |
 
 ## Method

@@ -1,5 +1,7 @@
 # Reference-continuum exercise: what we learned, and reviewer preparation
 
+**Caution (2026-12-27).** All numbers for GRB231129C and GRB131014A below use the cool blackbody fits. Five of them have a hotter solution with a lower C-stat (`codes-for-paper/hot_blackbody/hot_blackbody.md`), so recompute these answers before using them.
+
 Written 2026-12-11. Companion to `reference_continuum.md` (the method note). Nothing here is in the paper. It is a record of what the exercise showed and a prepared answer in case a referee raises the point.
 
 ## 1. What the exercise was

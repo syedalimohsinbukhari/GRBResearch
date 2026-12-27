@@ -301,6 +301,8 @@ Adding a \bb\ to it improves the C-stat by $24.9$, below the threshold of $28.74
 
 ## I. Section 4.2: the +PL+BB models and the LAT counts (DRAFT 2026-12-27, not applied)
 
+**ON HOLD (2026-12-27).** Written for the cool blackbody fits of GRB231129C and GRB131014A. A4 found lower C-stats with a hotter blackbody, so the numbers below will change if those fits are adopted (`codes-for-paper/hot_blackbody/hot_blackbody.md`).
+
 Replaces `s4:34-35`. For the user and the co-author. No refit is planned: a separate high-energy component is outside the aim of the paper (user, 2026-12-27).
 
 ```latex
@@ -359,6 +361,8 @@ These values are conditional on the blackbody interpretation, and in TR1 of this
 - The range 750 to 860 comes from three overlapping intervals, so it should not be described as a variation within the burst.
 
 ## L. Section 5.5: the thermal fraction of GRB131014A TR2 (DRAFT 2026-12-27, not applied)
+
+**ON HOLD (2026-12-27).** Written for the cool blackbody fits of GRB231129C and GRB131014A. A4 found lower C-stats with a hotter blackbody, so the numbers below will change if those fits are adopted (`codes-for-paper/hot_blackbody/hot_blackbody.md`).
 
 `s5:534` calls TR2 "the only pronounced intra-burst variation", about 70% above the other episodes. That compares SBPL+BB (TR2) with Band+BB (the others). GRB131014A is also the only burst with a blackbody in two intervals that do not overlap, so no other burst could show a variation.
 
@@ -568,7 +572,7 @@ We keep \grbzeroeightzeroninesixteenC, which is equally well studied, as a bench
 - **Column names:** `FLUENCE` is the GBM catalog fluence; `gbmFluence` in the CSV is the *LAT* fluence in the GBM time window.
 - **If applied:** check the sentences that count bursts, `abstract_short.tex:3` ("in at least one episode of every burst") and `s7:8` ("in all four bursts").
 
-## O. Missing papers (to-do B5) (O1, O2, O3, O5, O6 APPLIED 2026-12-27; O4 held for the A4 refit)
+## O. Missing papers (to-do B5) (O1, O2, O3, O5, O6 APPLIED 2026-12-27; O4 to be rewritten after A4)
 
 **Line numbers after this edit.** The numbers in this file are those from before it. In `s1`, add 1 after line 35. In `s6`, add 2 after line 28, 7 after line 43, 8 after line 86 and 10 after line 105. The unapplied drafts L to N are affected; O4 now goes after `s6:50`. `Chen2024` is not in `ref.bib` yet.
 
@@ -627,8 +631,8 @@ Their \bandbb\ fit from $0.1$ to \qty{8}{\second} has $kT\approx\kev{90}$ and a 
 | This work (0.384 to 7.296 s) | BB, 119 keV ($3.92\,kT$, $kT=30.5$) | Band, 260 keV |
 | Chen et al. (0.1 to 8.0 s) | Band, 137 keV | BB, 352 keV ($kT=89.7$) |
 
-- The Band-only fits agree ($E_\mathrm{p}=195.7$ and 194.7 keV), so the data are not the cause. A second minimum is the likely explanation, but this is **not tested**.
-- **The refit (A4) comes before applying O4.** Start Band+BB at $kT=90$, $E_\mathrm{p}=137$, $\alpha=+0.16$, $\beta=-2.65$. If that solution has the lower C-stat, $kT$, $f_\mathrm{BB}$, $\Gamma$ and $r_\mathrm{ph}$ of this burst are in question. If it is worse, add one sentence with the difference.
+- The Band-only fits agree ($E_\mathrm{p}=195.7$ and 194.7 keV), so the data are not the cause. The cause is a second minimum, confirmed in RMFIT on 2026-12-27 (next point).
+- **The refit (A4) is done, and O4 must be rewritten.** SBPL+BB for T90 has a second solution with $kT=79.8\pm2.8$ keV and a C-stat lower by 59.70, so $kT$, $f_\mathrm{BB}$, $\Gamma$ and $r_\mathrm{ph}$ of this burst are in question. The O4 text above describes the old fit. Numbers: `codes-for-paper/hot_blackbody/hot_blackbody.md`.
 - Their blackbody carries 31% of the 10 to 1000 keV flux; ours 23% (SBPL+BB) or 14% (Band+BB) in 1 keV to 10 MeV.
 - Their $z\approx0.5$ comes from the Amati relation, so it is not a measurement and must not be used here. It lies below our grid ($z\geq1$).
 - arXiv:2610.01061 (October 2026) repeats the result ($kT=87.9\pm2.5$ keV, 31%). It shares authors with Chen et al., so it is not an independent confirmation. Optional.

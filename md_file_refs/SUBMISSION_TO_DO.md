@@ -14,7 +14,7 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | A1 | LAT counts against the selected models | Apply `REWRITE.md` I | Answered, text drafted |
 | A2 | Continuum + power law, with and without a blackbody | Nothing further | Closed (user), one check made |
 | A3 | Calibrate the detection threshold by simulation | Nothing further | Done for TR1 |
-| A4 | Refit GRB231129C T90 with $kT$ started near 90 keV | RMFIT | Strongly advised |
+| A4 | Second, hotter blackbody solution in GRB231129C and GRB131014A | RMFIT done; decide on adoption | **First priority** |
 | A5 | Upper limits on $f_\mathrm{BB}$ for the non-detections | Method to be chosen | Advised |
 | A6 | Fit quality and other systematics | RMFIT | Advised |
 | B1 | $\Gamma$ and $r_\mathrm{ph}$ in the abstract | Apply `REWRITE.md` K | Text drafted, for the co-author |
@@ -27,7 +27,7 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | C1 | ApJ format and required sections | Formatting | Before submission |
 | C2 | Data and code release | Repo work | Before submission |
 
-**Suggested order:** agree on `REWRITE.md` I to N, then the A4 refit and `REWRITE.md` O4. C1 comes last.
+**Suggested order:** decide on A4 and rerun the pipeline, revise `REWRITE.md` I, L and O4 to match, then agree on I to N. C1 comes last.
 
 ## A. Analysis
 
@@ -63,12 +63,20 @@ Not tested in the other intervals; the draft in `REWRITE.md` section I says so.
 
 Chance gains are 1.3 to 1.6 times as frequent as $\chi^2(2)$ up to $\Delta C\approx14$. If that holds further out, TR1 is at about $4.9\sigma$. Zero of 20,000 alone gives better than about $3.8\sigma$, so the paper should say "nominal $5\sigma$". GRB080916C EX0 and GRB131014A EX1 were not simulated; both have larger margins (1.8 and 1.6, against 0.19 for TR1).
 
-### A4. GRB231129C temperature
-*Recorded and open (RF §4). The 90 keV value is from web summaries.*
+### A4. A second blackbody solution in GRB231129C and GRB131014A (RMFIT done; adoption open, first priority)
+*All fits and numbers: `codes-for-paper/hot_blackbody/hot_blackbody.md`.*
 
-- [ ] Read Chen et al. 2024 first, then refit T90 Band+BB with $kT$ started near 90 keV.
+RMFIT fits by the user, 2026-12-27, from starting values found with `LAT_analysis/hot_blackbody_search.py`.
 
-They report about 90 keV, against 30 keV here. It may be a second minimum or a real difference in model or interval.
+- [x] **The selected temperature changes in five episodes, the selected model in none.** GRB231129C: T90 29.9 → 79.8 keV, EX0 31.2 → 106.9, TR1 31.0 → 92.1. GRB131014A: TR2 27.2 → 104.5, EX1 28.0 → 91.7.
+- [x] GRB131014A T90, EX0 and TR1 keep the stored fit (hot fit worse by 12.8, 3.4 and 4.5; $\alpha\geq0$ in EX0 and TR1).
+- [x] GRB231129C TR2 and EX1 stay without a blackbody (gains 27.14 and 21.16 over SBPL, threshold 28.74).
+- GRB080916C and GRB140206B: no better hot solution in the approximation; not checked in RMFIT.
+- **Index rule (user):** BASE fits with $\alpha>0$ are kept; BASE+BB fits with $\alpha\geq0$ are reported as ambiguous and are never BEST.
+- **Open point:** the selected $kT$ of GRB131014A rises from 44 keV (TR1) to 105 keV (TR2) because the solution changes. It must not be described as heating.
+- [ ] User and co-author: adopt the five fits?
+- [ ] If yes: replace the five stored fits, regenerate `results.json`, code the index rule in `safe_good_best.py` and `CRITERIA.md` and state it in section 4, then list the affected passages before editing the paper.
+- [ ] Until then, hold `REWRITE.md` sections I, L and O4, and every $kT$, $f_\mathrm{BB}$, $\Gamma$, $r_0$ and $r_\mathrm{ph}$ of these two bursts.
 
 ### A5. Upper limits on $f_\mathrm{BB}$
 *Recorded and open (RF §4).*
@@ -127,8 +135,8 @@ The sentence compares TR2 under SBPL+BB with the others under Band+BB:
 - [x] **Burgess et al. 2020:** `s1:37` is wrong. They fitted 19 single-pulse bursts, no blackbody, and made no model comparison. Reworded (O1).
 - [x] **Ravasio et al. 2019, A&A 625, A60:** break in 8 of the 10 brightest long bursts and none of 10 short ones; none of our four is in that sample. It should also replace Ravasio et al. 2018 at `s1:35`, which covers a single burst (O1).
 - [x] **Vereshchagin, Li & Bégué 2022, MNRAS 512, 4846** (GRB080916C): blackbody of 41 keV in 0 to 7 s only, as in our EX0 and TR1. $\Gamma=1080$ against our 850 to 860, probably because they used $Y\approx2$ (inferred). They argue against magnetic dominance (O2, O3).
-- [x] **Chen et al. 2024, ApJ 972, 132** (GRB231129C): $kT\approx90$ keV with the Band peak at 137 keV. Our fit has nearly the same two peaks with the roles exchanged, so a second minimum is likely but untested (O4).
-- [ ] **Do A4 before applying O4.** Start Band+BB at $kT=90$, $E_\mathrm{p}=137$, $\alpha=+0.16$, $\beta=-2.65$.
+- [x] **Chen et al. 2024, ApJ 972, 132** (GRB231129C): $kT\approx90$ keV with the Band peak at 137 keV. Our fit has nearly the same two peaks with the roles exchanged, which is a second minimum of the fit (confirmed in A4; O4).
+- [ ] **Rewrite O4 before applying it.** A4 confirms the second minimum, and the lower C-stat agrees broadly with Chen et al. ($kT=79.8\pm2.8$ keV in T90 with SBPL+BB).
 - [x] **Guiriec et al. 2015, ApJ 814, 10** (GRB131014A): thermal component with about half of the energy, but with a broader shape than a blackbody and a fixed non-thermal index. New key `Guiriec2015b` (O5).
 - [x] **Bordoloi & Iyyani 2025, ApJ 994, 10** (GRB131014A, doi 10.3847/1538-4357/ae073a): two Band functions and a blackbody of 11 to 15 keV, close to our 12 keV in TR2 with two breaks (O5).
 - [x] **Macera et al. 2025, arXiv:2501.10507:** synchrotron fits of GRB080916C and also GRB140206B, with no blackbody test reported (O6). Look up the journal reference.
@@ -179,7 +187,7 @@ The sentence compares TR2 under SBPL+BB with the others under Band+BB:
 4. **$\Gamma$ in the abstract (B1).** *Settled by the user:* qualify it, and drop $r_\mathrm{ph}$ from the abstract. The co-author still has to read it.
 5. **Two-stage selection.** Keep it? Recommended: yes, and disclose its effect (B3). The effect on $\Gamma$, $r_0$ and $r_\mathrm{ph}$ is held for the referee (B4, user).
 6. **Amati section.** Keep, shorten or cut?
-7. **Remaining RMFIT work (A4, A6).** Which of it is worth doing before submission?
+7. **Hot blackbody solutions (A4).** Adopt the five fits? **Remaining RMFIT work (A6).** Is it worth doing before submission?
 
 ## E. Sound, keep as is
 
