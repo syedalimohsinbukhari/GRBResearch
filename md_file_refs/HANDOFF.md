@@ -509,3 +509,20 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 - **Short abstract applied** (user's request): new file `tex_files/abstract_short.tex`, about 210 words, input by `main.tex`. The long one stays in `tex_files/abstract.tex` as an unused backup, without its outflow sentences; the version with them is in paper commit `b4e32b6`. This closes the open item on the 250-word limit above.
 - **Next:** the co-author reads the new abstract and the paragraph at the end of section 6.2.
 - **Commit state:** committed in both repos on the user's request, not pushed: paper `6bd5e16`, and in `GRBResearchWork` the commit that adds this line. The paper's draft-graphics switch in `main.tex` is left out on purpose.
+
+**2026-12-27, outflow folder tidied (files and documents only).** Follows the removal of the outflow section; no code, result or paper text changed.
+
+- `codes-for-paper/outflow_composition/PHASE6_PLAN.pdf` was deleted by the user. It was an untracked export of 2026-09-27; the tracked `PHASE6_PLAN.md` is the newer version and stays.
+- The Li, Gao, Lan & Zhang (2024) PDF moved from `outflow_composition/literature/` to the paper repo's `Literature Review/` (git-ignored), renamed to that folder's pattern: `Li2024 - Magnetization Factors of Gamma-Ray Burst Jets Revealed by a Systematic Analysis of the Fermi Sample.pdf`. The empty `literature/` folder was removed and the path in `PHASE6_PLAN.md` corrected.
+- The "left out on purpose" remarks about these two in the commit-state notes above no longer apply.
+- **Commit state:** `PHASE6_PLAN.md` and this file are changed and not committed.
+
+**2026-12-27, work list before submission.** `SUBMISSION_TO_DO.md` (new, in this folder) lists the open work found by two read-only reviews of the paper and the code: analysis (A), text (B), submission (C) and decisions for the user and the co-author (D). Nothing in it is decided or applied. The review found no calculation errors; the main open points are the LAT channels of GRB131014A and GRB231129C (A1, A2) and the uncalibrated threshold (A3, B2). Not committed.
+
+**2026-12-27, LAT counts, power-law check and threshold simulation.** New scripts in `LAT_analysis/` recover counts and an approximate response from the RMFIT `.fit` files (method, checks and limits: `fit_file_counts.md`). They feed no paper number and are not in the runner registry.
+
+- The selected models of GRB131014A and GRB231129C underpredict the LAT counts (GRB231129C T90: 0.10 against 11). No Base+PL comparison across the sample (user).
+- The user fitted SBPL+PL to GRB231129C T90 in RMFIT (`LAT_analysis/rmfit_checks/`): C-stat 876.12 against 755.77 with a blackbody, so the power law does not replace it.
+- Draft sentences for section 4.2: `REWRITE.md` section I, not applied. The paper is unchanged.
+- **Next:** the user runs `LAT_analysis/threshold_simulation.py` (20,000 spectra) on another computer and brings back `threshold_simulation.csv`; then decide on the threshold caveat (`SUBMISSION_TO_DO.md` B2).
+- **Commit state:** committed in `GRBResearchWork` on the user's request, in the commit that adds this line, with the other entries of 2026-12-27 above that say "not committed"; not pushed. `GRBResearchPaper` is unchanged.

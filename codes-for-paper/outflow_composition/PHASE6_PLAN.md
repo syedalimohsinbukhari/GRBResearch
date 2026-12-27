@@ -157,7 +157,7 @@ abstract-only.
       adds forced-BB upper-limit fits for these episodes.
     - Leads flagged but not verified: GRB100724B (Guiriec et al. 2011) and GRB130323A (Guiriec et al.
         2013) as further independent applications of one or both methods.
-- PDF saved: `literature/li_gao_lan_zhang_2024_arxiv2408.01161.pdf` (this folder). Zhang & Pe'er (2009) and Gao & Zhang
+- PDF saved: `GRBResearchPaper/Literature Review/Li2024 - Magnetization Factors of Gamma-Ray Burst Jets Revealed by a Systematic Analysis of the Fermi Sample.pdf` (moved from this folder 2026-12-27). Zhang & Pe'er (2009) and Gao & Zhang
   (2015) are already present in
   `../../../GRBResearchPaper/Literature Review/` (`Zhang2009 - ...pdf`, `GaoHeZhang2015.pdf`) — no
   need to re-save those.

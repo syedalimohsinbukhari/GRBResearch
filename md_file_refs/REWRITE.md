@@ -299,6 +299,23 @@ Adding a \bb\ to it improves the C-stat by $24.9$, below the threshold of $28.74
 - [x] The sentence on \citet{ZhangPeer2009} in H1 was checked against their section 3 and Fig. 2, and reworded: they also rule out $\eta=470$ and $200$ (10 and 1 keV).
 - [x] The $24.9$ of `s6:128` matches the stored fits (`results.json`: Band 1465.79, Band+BB 1440.92, difference 24.87). Checked 2026-12-27.
 
+## I. Section 4.2: the +PL+BB models and the LAT counts (DRAFT 2026-12-27, not applied)
+
+Replaces `s4:34-35`. For the user and the co-author. No refit is planned: a separate high-energy component is outside the aim of the paper (user, 2026-12-27).
+
+```latex
+Five \pl-augmented models, \band+\pl+\bb\ in \grbthirteentenfourteenA\ (\tnty\ and EX1) and \sbpl+\pl+\bb\ in \grbtwentythreeeleventwentynineC\ (\tnty, EX1 and TR2), exceed the threshold (\qtyrange{28.8}{81.4}{}) but are not SAFE.
+We keep the pivot of every component at \kev{100} for consistency, and at this energy the amplitude of the additional power law, which is constrained mainly by the \ac{LAT} data, has a large uncertainty.
+The selected models of these two bursts underpredict the \ac{LAT} counts, for example $0.1$ predicted against $11$ observed in \tnty\ of \grbtwentythreeeleventwentynineC, which suggests an additional high-energy component.
+In that interval, including a power law accounts for the \ac{LAT} counts and leaves the blackbody temperature unchanged within its error.
+The power law does not replace the blackbody there: adding a blackbody to \sbpl+\pl\ still improves the C-stat by $120.3$.
+We do not model the high-energy component further, and we did not make this comparison in the other intervals of these two bursts.
+```
+
+- **Numbers.** LAT counts recovered from the `.fit` files (`PHTCNTS`, `PHTMODL`, `PHTERRS`): GRB231129C T90 has 11 events; SBPL+BB predicts 0.098 including background, SBPL+PL+BB 10.99. $kT$ is $29.89\pm0.65$ keV without and $29.93\pm0.65$ keV with the power law. Script: `LAT_analysis/lat_counts_check.py`; method: `LAT_analysis/fit_file_counts.md`.
+- **Pivot.** With the stored covariance, moving the pivot of the power law in GRB231129C T90 to about 230 MeV lowers its amplitude error from 411% to 30%, which would make that model SAFE. The fit itself does not change. Ackermann et al. (2010, GRB 090510; 2011, GRB 090926A) use 1 GeV for the extra component.
+- **Power law without a blackbody: confirmed in RMFIT, 2026-12-27.** The user fitted SBPL+PL to GRB231129C T90 (`LAT_analysis/rmfit_checks/GRB231129C_T90_SBPL_PL.fit`; same data files, responses and channels as SBPL+PL+BB): C-stat 876.12 against 755.77 with the blackbody, a gain of 120.34 for two parameters. This replaces the earlier last sentence ("we did not test whether a power law without a blackbody would fit these bursts equally well"). The SBPL+PL fit is itself not SAFE (amplitude error 522%, index error 46%), and improves on SBPL alone by 19.2. The approximate fit from the `.fit` files had given a gain of 118.9.
+
 ## Checks on the drafts
 
 - C-stat values and temperatures were read from `two_sbpl_results.csv` on 2026-12-26; the differences are computed from them.

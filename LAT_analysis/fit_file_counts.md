@@ -1,0 +1,55 @@
+# Counts recovered from the RMFIT `.fit` files
+
+Written 2026-12-27 by Claude, at the user's request. Diagnostic work for `md_file_refs/SUBMISSION_TO_DO.md` A1 to A3. It is not in the runner registry and feeds no paper number.
+
+| File | What it does |
+|---|---|
+| `fit_file_counts.py` | Recovers counts, builds the approximate response, fits models |
+| `lat_counts_check.py` | Observed against predicted LAT counts, all 26 episodes |
+| `approx_refit.py` | Blind test, then SBPL+PL and Band+PL for GRB231129C T90 |
+| `threshold_simulation.py` | Null distribution of the blackbody gain, GRB080916C TR1 |
+| `rmfit_checks/` | RMFIT fits made by the user to confirm these results; not part of `results.json` |
+
+## Method
+
+**Counts.** With $n$ observed, $b$ background and $s$ predicted source counts in a channel, the stored columns satisfy `PHTCNTS/PHTMODL` $=(n-b)/s$ and `PHTERRS/PHTMODL` $=\sqrt{s+b}/s$. This was inferred from the files, not read from RMFIT documentation. $n$ and $b$ are common to all models of an interval, so three or more models determine them.
+
+**Response.** The files hold no response matrix. Folding is approximated as diagonal (scaled to a reference model) plus the smallest smooth correction that reproduces the predicted counts of every fitted model. It is reliable only for spectra close to those models.
+
+**Fits.** Castor C-stat with a known background, minimised by damped Fisher scoring.
+
+## Validation
+
+- The recovered LAT counts equal the LAT event numbers to within 0.1 in 23 of 26 episodes. The others: GRB080916C T90 258.7 against 254 and TR3 121.1 against 118, GRB140206B TR5 5.4 against 5. In GRB140206B TR5 a solution with whole counts gives 3, so that episode is poorly determined. Not explained.
+- $n-b$ agrees between models to about 1 part in $10^{7}$ (GRB231129C T90, GRB080916C TR1).
+- The number of channels matches RMFIT: 469 (463 + 6 parameters) and 349.
+- Blind test, each model left out of the response and refitted: within 2.5 units of the C-stat from the recovered counts for GRB231129C T90 and 1.5 for GRB080916C TR1.
+- **RMFIT confirmation:** SBPL+PL for GRB231129C T90. Predicted C-stat 875 to 877, RMFIT 876.12. Predicted blackbody gain 118.9, RMFIT 120.34.
+
+## Limits
+
+- Absolute C-stats are below RMFIT by 10 to 12 (GRB231129C T90) and 29 to 31 (GRB080916C TR1), CPL+BB and SBPL+PL+BB included. Likely cause, not proven: the stored GBM errors include the background variance, so $b$ and $n$ come out slightly high. Differences between models are affected by 1 to 2 units.
+- Only two intervals have been tested for refitting. Repeat the blind test before using another.
+
+## Results
+
+- **A1.** The selected models of GRB131014A and GRB231129C underpredict the LAT counts (GRB231129C T90: 0.10 against 11). Models with an extra power law match them.
+- **A2.** In GRB231129C T90 a power law does not replace the blackbody (gain 120.34, RMFIT).
+- **A3.** GRB080916C TR1, trial of 3,000 spectra simulated without a blackbody (2026-12-27): chance gains are about 1.5 times as frequent as $\chi^2(2)$ up to $\Delta C\approx14$ and less frequent than $\chi^2(3)$ up to there; the largest is 20.3. The run of 20,000 is **pending**: the user runs it on another computer.
+
+## Running the simulation elsewhere
+
+Needs `LAT_analysis/fit_file_counts.py`, `LAT_analysis/threshold_simulation.py`, `results.json`, `src/` and `GRB080916009/`. From the repo root:
+
+```bash
+PYTHONPATH=src .venv/bin/python LAT_analysis/threshold_simulation.py 500   # trial, writes nothing
+PYTHONPATH=src .venv/bin/python LAT_analysis/threshold_simulation.py       # 20,000 spectra, writes threshold_simulation.csv
+```
+
+It uses all but two of the CPUs. Bring back `LAT_analysis/threshold_simulation.csv`. The first line printed should be a gain of 27.46 at 39.8 keV for the real data.
+
+## Decisions
+
+- *User, 2026-12-27:* no BASE+PL comparison across the sample, and no refit with another pivot; the paper is not about the high-energy component.
+- *User, 2026-12-27:* one SBPL+PL fit of GRB231129C T90, for confirmation.
+- *Claude, simulation settings:* null model Band (the selected base), blackbody amplitude at least zero, $kT$ from 10 keV (the paper's rule) to 300 keV, SAFE not required.
