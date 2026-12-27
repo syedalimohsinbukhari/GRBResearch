@@ -75,10 +75,11 @@ RMFIT fits by the user, 2026-12-27, from starting values found with `LAT_analysi
 - **Index rule (user):** BASE fits with $\alpha>0$ are kept; BASE+BB fits with $\alpha\geq0$ are reported as ambiguous and are never BEST.
 - **Open point:** the selected $kT$ of GRB131014A rises from 44 keV (TR1) to 105 keV (TR2) because the solution changes. It must not be described as heating.
 - [ ] **Joint T90 of GRB131014A: refitted in RMFIT (2026-12-28), all 14 fits checked, the 11 stored files replaced. Still to do: regenerate `results.json`, rerun the pipeline and correct the T90 numbers in the paper.** NaI 11 started at 0.896 s in all 11 stored fits and in the 3 hot ones; the other detectors started at 0.960 s. NaI 11 therefore had one 64 ms bin (295 counts, 0.5%) too many. All other episodes of the four bursts, and the GBM-only T90, are consistent. It affects every T90 number of this burst in the paper. Details: `codes-for-paper/hot_blackbody/REPLACEMENT_PLAN.md`.
-- [ ] RMFIT, GBM only: GRB131014A TR2 (SBPL+BB) and EX1 (Band+BB), because section 6 compares them with the joint fits (`APPROX_GBMONLY.md`).
-- [ ] User and co-author: adopt the hot fits (13 files, 5 of them selected models)? Justification and draft text: `REWRITE.md` section P.
-- [ ] User and co-author: keep the two-stage selection for GRB131014A T90, EX0 and TR1? Hot SBPL+BB is 3.8, 8.4 and 7.0 lower there than the selected Band+BB (`codes-for-paper/hot_blackbody/SUMMARY.md`).
-- [ ] If adopted, follow `codes-for-paper/hot_blackbody/REPLACEMENT_PLAN.md`: replace the 13 stored fits, regenerate `results.json`, code the index rule in `safe_good_best.py` and `CRITERIA.md` and state it in section 4, then list the affected passages before editing the paper.
+- [x] Hot +PL+BB checked approximately for both bursts: none can change a selected model (`codes-for-paper/hot_blackbody/APPROX_PLBB.md`).
+- [x] RMFIT, GBM only: all 15 hot BASE+BB fits of GRB131014A (2026-12-28). The same solution is preferred as in the joint fits in all five episodes (`codes-for-paper/hot_blackbody/SUMMARY.md`). Section 6 needs new numbers if the hot fits are adopted: `REWRITE.md` P4.
+- [x] **Decided yes (user, 2026-12-28).** User and co-author: adopt the hot fits (13 files, 5 of them selected models)? Justification and draft text: `REWRITE.md` section P.
+- [x] **Decided yes (user, 2026-12-28); state the dependence in the paper.** User and co-author: keep the two-stage selection for GRB131014A T90, EX0 and TR1? Hot SBPL+BB is 3.8, 8.4 and 7.0 lower there than the selected Band+BB (`codes-for-paper/hot_blackbody/SUMMARY.md`).
+- [ ] Adopted, not carried out yet: follow `codes-for-paper/hot_blackbody/REPLACEMENT_PLAN.md`: replace the 13 stored fits and the 5 GBM-only ones, regenerate `results.json`, code the index rule in `safe_good_best.py` and `CRITERIA.md` and state it in section 4, then list the affected passages before editing the paper.
 - [ ] Until then, hold `REWRITE.md` sections I, L and O4, and every $kT$, $f_\mathrm{BB}$, $\Gamma$, $r_0$ and $r_\mathrm{ph}$ of these two bursts.
 
 ### A5. Upper limits on $f_\mathrm{BB}$

@@ -2,7 +2,7 @@
 
 Written 2026-12-27 by Claude at the user's request. The RMFIT fits were made by the user on the same day. **Nothing here is in `results.json` or in the paper yet.**
 
-All 30 combinations (two bursts, five episodes, SBPL+BB, Band+BB and CPL+BB) are fitted. This note holds the method, the full numbers and the decisions; `SUMMARY.md` the outcome per fit and the file origins; `APPROX.md` the values for starting RMFIT; `repeats/` 11 fits that repeat others here.
+All 30 combinations (two bursts, five episodes, SBPL+BB, Band+BB and CPL+BB) are fitted. This note holds the method, the full numbers and the decisions; `SUMMARY.md` the outcome per fit and the file origins; `APPROX.md` the values for starting RMFIT; `APPROX_PLBB.md` the check of hot +PL+BB models; `repeats/` 11 fits that repeat others here.
 
 ## What was done
 
@@ -106,7 +106,7 @@ File names of the first 11 fits can carry the starting temperature; the others c
 - **Low-energy index rule (user):** BASE fits with $\alpha>0$ are kept; BASE+BB fits with $\alpha\geq0$ are reported as ambiguous, because the continuum may itself be thermal. Proposed by Claude and agreed by the user: such fits are never BEST, and the cut is exactly 0 on the best-fit value. The hot fits of GRB131014A EX0 and TR1 fall under it. Not coded yet.
 - **Threshold kept at 28.74 for GRB231129C TR2**, which misses it by 1.60 (Claude's recommendation).
 - **Within one model the lower C-stat is taken** when the fit passes SAFE and the index rule. Keeping the cool solution on physical grounds was considered and not recommended, because the difference reaches 60 units.
-- **The two-stage selection is kept (Claude's recommendation, not yet confirmed by the user and the co-author)**, although hot SBPL+BB is lower in GRB131014A T90, EX0 and TR1. The dependence should be stated in the paper.
+- **The hot fits are adopted and the two-stage selection is kept (Claude's recommendation, decided by the user on 2026-12-28)**, although hot SBPL+BB is lower in GRB131014A T90, EX0 and TR1. The dependence should be stated in the paper.
 
 ## Approximate search
 
@@ -131,9 +131,12 @@ Started from a blackbody above the continuum peak, as in Chen et al. (2024), the
 - **Wrong time selection in the joint T90 fits of GRB131014A (found 2026-12-27).** NaI 11 started at 0.896 s in all 11 stored fits and in the first 3 hot ones; the other detectors started at 0.960 s. NaI 11 therefore had one 64 ms bin (295 counts, 0.5%) too many. All other episodes of the four bursts, and the GBM-only T90, are consistent. The T90 numbers of GRB131014A in the tables and in "Result" come from the refits of 2026-12-28 with the correct start; the approximate search above used the wrong selection. The 11 stored files were replaced on 2026-12-28 (old ones in `t90_wrong_start_backup/`). The first 3 hot T90 fits were deleted at the user's request.
 - In the five changed episodes the approximate gain was 0.5 to 11 units smaller than the RMFIT gain; in GRB131014A T90, EX0 and TR1 the two agree within 2.5 units (T90 compared with the first fits, wrong selection in both).
 - In GRB231129C T90 the hot solution loses with CPL+BB (18.1 worse), which has no high-energy power law. The preference for it depends on the high-energy slope.
+- **Hot +PL+BB (approximate, 2026-12-28; `APPROX_PLBB.md`).** A power law added to the hot fits changes no selected model: on the selected continuum the power-law amplitude is unconstrained in all ten episodes (relative error 49% to more than 1000%), so all are UNSAFE. The gain exceeds 28.74 in GRB231129C T90 (42), and the hot +PL+BB is about 76 and 67 below SBPL in TR2 and EX1, so there only the error limit rejects it, as for the cool +PL+BB fits already stored. With the power law, $kT$ changes by at most 16% in the five episodes whose selected temperature becomes hot (GRB231129C T90, 80 to 92 keV; the others by 2 to 5%).
+- **The LAT and the preference for the hot solution.** With a power law in both, which can take up the LAT counts, hot SBPL+PL+BB is still lower than the cool one in GRB231129C T90 by about 21, but hot Band+PL+BB and CPL+PL+BB are higher, by about 6 and 14. In GRB131014A TR2 and EX1 the hot one is lower by about 27 and 26 on the selected continuum. Approximate values.
+- **GBM-only fits of GRB131014A (RMFIT, 2026-12-28; table in `SUMMARY.md`, files in `gbm_only/`).** In the models that decide, the hot solution is preferred without the LAT in TR2 (by 28.4) and EX1 (by 26.9), and the cool one in T90, EX0 and TR1 (by 38.6, 20.7 and 22.2). Hot SBPL+BB is then 11 to 24 higher than the selected Band+BB in these three, so its small advantage in the joint fits comes from the LAT. This supports keeping the selected cool fits there.
 - GRB080916C and GRB140206B: the approximate search found no better hot solution (worse by 4 to 27 units). Not checked in RMFIT.
 - $\Gamma$, $r_0$ and $r_\mathrm{ph}$ have not been recomputed with the pipeline.
 
 ## Open
 
-Replacing the stored fits (5 selected models, 13 in all; steps in `REPLACEMENT_PLAN.md`), regenerating `results.json`, coding the index rule and listing the affected passages of the paper: `md_file_refs/SUBMISSION_TO_DO.md`, A4.
+Replacing the stored fits (5 selected models, 13 in all, and 5 GBM-only ones; steps in `REPLACEMENT_PLAN.md`), regenerating `results.json`, coding the index rule and listing the affected passages of the paper: `md_file_refs/SUBMISSION_TO_DO.md`, A4.

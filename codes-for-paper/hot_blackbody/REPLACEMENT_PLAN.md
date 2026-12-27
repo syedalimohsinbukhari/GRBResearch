@@ -1,6 +1,6 @@
 # Plan: replacing the cool fits with the hot ones
 
-Written 2026-12-27 by Claude at the user's request. **Plan only; no step has been carried out.** It waits for the decision of the user and the co-author to adopt the hot fits, and for the RMFIT fits under "Required before any replacement". Numbers and rules: `hot_blackbody.md`.
+Written 2026-12-27 by Claude at the user's request. **State on 2026-12-28:** all RMFIT fits are done and the wrong T90 fits of GRB131014A are replaced. The user decided on 2026-12-28 to adopt the hot fits and to keep the two-stage selection. No cool fit has been replaced by a hot one yet. Numbers and rules: `hot_blackbody.md`.
 
 ## Principle
 
@@ -98,8 +98,18 @@ Runs 1 to 5 decide the selection. The others are needed so that all T90 entries 
 
 The paper (section 6, two figures) says that $kT$ of the joint and the GBM-only fits agrees within $1\sigma$ in all five episodes. Replacing only the joint fits breaks this in TR2 and EX1.
 
-- [ ] RMFIT, GBM only: TR2 SBPL+BB and EX1 Band+BB, from `APPROX_GBMONLY.md`. T90 Band+BB as well if the hot solution wins in A.
-- [ ] Back up and replace the matching files in `GRB131014215GBM/` in the same way as the joint ones.
+- [x] RMFIT, GBM only: all 15 combinations fitted by the user and checked, 2026-12-28 (`SUMMARY.md`, files in `gbm_only/`).
+- [ ] Back up and replace these five files together with the 13 joint ones (same rule: lower C-stat, SAFE, $\alpha<0$):
+
+| # | Episode | File to replace | Hot fit (this folder) | Backup name | C-stat | $kT$ (keV) | Selected model | Checksum, cool | Checksum, hot |
+|---|---|---|---|---|---|---|---|---|---|
+| G1 | TR2 | `GRB131014215GBM/Ep2__2.432_4.160/SBPL_BB.fit` | `gbm_only/GRB131014A_SBPL_BB108_TR2.fit` | `GRB131014A_GBMONLY_TR2_SBPL_BB_cool.fit` | 674.16 → 645.76 | 28.1 → 108.0 | yes | `e0f46eef60a9` | `0af8eab23913` |
+| G2 | EX1 | `GRB131014215GBM/Ep2A__2.432_6.976/BAND_BB.fit` | `gbm_only/GRB131014A_BAND_BB97_EX1.fit` | `GRB131014A_GBMONLY_EX1_BAND_BB_cool.fit` | 701.58 → 674.73 | 28.3 → 96.8 | yes | `54a6fb20f910` | `7a3705f2839d` |
+| G3 | TR2 | `GRB131014215GBM/Ep2__2.432_4.160/CPL_BB.fit` | `gbm_only/GRB131014A_CPL_BB143_TR2.fit` | `GRB131014A_GBMONLY_TR2_CPL_BB_cool.fit` | 678.86 → 674.15 | 30.8 → 143.5 | no | `3fb5de9e09d1` | `2c2f2e6025ab` |
+| G4 | EX1 | `GRB131014215GBM/Ep2A__2.432_6.976/SBPL_BB.fit` | `gbm_only/GRB131014A_SBPL_BB104_EX1.fit` | `GRB131014A_GBMONLY_EX1_SBPL_BB_cool.fit` | 694.91 → 691.92 | 9.9 → 103.5 | no | `a1d1c2bb2129` | `e4a827605d87` |
+| G5 | EX1 | `GRB131014215GBM/Ep2A__2.432_6.976/CPL_BB.fit` | `gbm_only/GRB131014A_CPL_BB150_EX1.fit` | `GRB131014A_GBMONLY_EX1_CPL_BB_cool.fit` | 725.62 → 700.66 | 29.1 → 150.0 | no | `5f16c8993e55` | `6cfd7b2d5690` |
+
+In the steps below, "13" then means these 18 files; in step 5 the five GBM-only entries change as well. `GRB131014215GBM40keV/` was not checked for hot solutions; it feeds only the internal three-way comparison (`gbm_only_refit_3way.py`).
 
 ## Steps
 
@@ -125,9 +135,10 @@ The paper (section 6, two figures) says that $kT$ of the joint and the GBM-only 
 - **Do not rerun the approximate scripts after step 4 without a change.** `LAT_analysis/hot_blackbody_search.py` and `hot_starting_points.py` take "stored" from the burst folders and `results.json`, so they would then compare hot with hot, and `hot_starting_points.py` would overwrite `APPROX.md`. The numbers in `LAT_analysis/fit_file_counts.md` also belong to the cool fits.
 - **Mixed tables.** Five Band+BB and CPL+BB fits of GRB231129C and two of GRB131014A keep the cool solution because the hot one is not accepted, so a table of all models mixes both. It needs a note.
 - **Scripts that read a non-selected blackbody model** also change, among them `two_sbpl/` (stored Band+BB and SBPL+BB fits) and the Band+BB comparison for GRB231129C in the runner registry.
-- **+PL+BB fits** were not checked for a hot solution either. All that beat the selected models are UNSAFE.
+- **+PL+BB fits:** checked for a hot solution on 2026-12-28, approximately (`APPROX_PLBB.md`). None can change a selected model; all are UNSAFE on the selected continuum.
+- **`hot_starting_points.py` before `results.json` is regenerated:** it reads parameters from `results.json` and counts from the `.fit` files, so for GRB131014A T90 it would mix old and new fits. Regenerate first. (`hot_pl_bb_check.py` reads both from the `.fit` files.)
 
-## Decisions needed first
+## Decisions (user, 2026-12-28: yes to both)
 
-- [ ] Adopt the 13 hot fits (user and co-author).
-- [ ] Keep the two-stage selection for GRB131014A T90, EX0 and TR1, where hot SBPL+BB is lower than the selected Band+BB, and state this in the paper.
+- [x] Adopt the 13 hot fits (user and co-author).
+- [x] Keep the two-stage selection for GRB131014A T90, EX0 and TR1, where hot SBPL+BB is lower than the selected Band+BB, and state this in the paper.

@@ -10,6 +10,7 @@ Written 2026-12-27 by Claude, at the user's request. Diagnostic work for `md_fil
 | `threshold_simulation.py` | Null distribution of the blackbody gain, GRB080916C TR1 |
 | `hot_blackbody_search.py` | Second, hotter blackbody minimum: search in all episodes with a selected blackbody (to-do A4). Results: `codes-for-paper/hot_blackbody/hot_blackbody.md` |
 | `hot_starting_points.py` | RMFIT starting values for the hot fits of GRB231129C and GRB131014A (SBPL+BB, BAND+BB, CPL+BB). Writes `codes-for-paper/hot_blackbody/APPROX.md`, or `APPROX_GBMONLY.md` for GRB131014A with the argument `gbm` |
+| `hot_pl_bb_check.py` | Whether a hot +PL+BB fit could change a selected model of GRB231129C or GRB131014A. Writes `codes-for-paper/hot_blackbody/APPROX_PLBB.md` |
 | `rmfit_checks/` | RMFIT fits made by the user to confirm these results; not part of `results.json` |
 
 ## Method

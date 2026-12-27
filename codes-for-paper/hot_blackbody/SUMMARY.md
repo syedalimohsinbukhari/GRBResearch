@@ -46,6 +46,33 @@ Written 2026-12-27 by Claude from the RMFIT files (fits by the user). Method, de
 | EX1 | BAND+BB **(decides)** | 738.43 | 696.34 | -42.10 | $28.0\pm1.2$ | $91.7\pm4.7$ | $-0.329\pm0.021$ | $-2.52\pm0.04$ | SAFE (26%) | **hot replaces stored** |
 | EX1 | CPL+BB | 777.15 | 752.19 | -24.96 | $29.1\pm0.8$ | $150.0\pm7.2$ | $-0.360\pm0.019$ | – | SAFE (23%) | **hot replaces stored** |
 
+## GRB131014A, GBM data only
+
+Fits of 2026-12-28 without the LAT, with the same files, intervals and channels as the stored fits in `GRB131014215GBM/` (checked). They show whether the hot solution depends on the LAT, and are needed for the comparison in section 6 of the paper.
+
+| Episode | Model | Stored C-stat | Hot C-stat | Hot − stored | Stored $kT$ (keV) | Hot $kT$ (keV) | Hot $\alpha$ | Hot status | Outcome |
+|---|---|---|---|---|---|---|---|---|---|
+| T90 | SBPL+BB | 690.20 | 695.86 | +5.67 | $33.9\pm0.7$ | $143.9\pm3.0$ | $-0.358\pm0.010$ | SAFE (9%) | stored stays (hot is worse) |
+| T90 | BAND+BB **(decides)** | 672.02 | 710.65 | +38.63 | $35.4\pm0.8$ | $150.5\pm3.7$ | $-0.076\pm0.013$ | SAFE (17%) | stored stays (hot is worse) |
+| T90 | CPL+BB | 805.22 | 807.52 | +2.30 | $37.4\pm0.6$ | $214.1\pm4.9$ | $-0.117\pm0.012$ | SAFE (11%) | stored stays (hot is worse) |
+| EX0 | SBPL+BB | 583.32 | 594.83 | +11.51 | $40.8\pm1.1$ | $161.1\pm4.0$ | $-0.238\pm0.014$ | SAFE (12%) | stored stays (hot is worse) |
+| EX0 | BAND+BB **(decides)** | 583.59 | 604.33 | +20.73 | $43.0\pm1.4$ | $178.0\pm6.4$ | $+0.026\pm0.017$ | UNSAFE (66%) | stored stays (hot is worse) |
+| EX0 | CPL+BB | 660.80 | 662.03 | +1.23 | $45.8\pm1.1$ | $240.9\pm7.8$ | $+0.008\pm0.016$ | UNSAFE (201%) | stored stays (hot is worse) |
+| TR1 | SBPL+BB | 554.23 | 568.42 | +14.19 | $41.9\pm1.2$ | $164.2\pm4.1$ | $-0.234\pm0.014$ | SAFE (12%) | stored stays (hot is worse) |
+| TR1 | BAND+BB **(decides)** | 555.45 | 577.64 | +22.19 | $44.5\pm1.5$ | $181.8\pm6.6$ | $+0.026\pm0.017$ | UNSAFE (64%) | stored stays (hot is worse) |
+| TR1 | CPL+BB | 669.92 | 662.84 | -7.08 | $48.4\pm1.2$ | $264.7\pm8.7$ | $-0.004\pm0.015$ | UNSAFE (364%) | not accepted (UNSAFE) |
+| TR2 | SBPL+BB **(decides)** | 674.16 | 645.76 | -28.40 | $28.1\pm0.8$ | $108.0\pm5.0$ | $-0.407\pm0.015$ | SAFE (19%) | **hot replaces stored** |
+| TR2 | BAND+BB | 649.58 | 637.30 | -12.28 | $29.9\pm0.8$ | $104.0\pm4.7$ | $-0.040\pm0.022$ | UNSAFE (55%) | not accepted (UNSAFE) |
+| TR2 | CPL+BB | 678.86 | 674.15 | -4.71 | $30.8\pm0.6$ | $143.5\pm4.6$ | $-0.067\pm0.021$ | SAFE (31%) | **hot replaces stored** |
+| EX1 | SBPL+BB | 694.91 | 691.92 | -2.99 | $9.9\pm0.5$ | $103.5\pm6.6$ | $-0.646\pm0.013$ | SAFE (26%) | **hot replaces stored** |
+| EX1 | BAND+BB **(decides)** | 701.58 | 674.73 | -26.85 | $28.3\pm1.0$ | $96.8\pm6.3$ | $-0.332\pm0.020$ | SAFE (29%) | **hot replaces stored** |
+| EX1 | CPL+BB | 725.62 | 700.66 | -24.96 | $29.1\pm0.8$ | $150.0\pm7.2$ | $-0.360\pm0.019$ | SAFE (23%) | **hot replaces stored** |
+
+- **In the models that decide, the same solution is preferred with and without the LAT:** hot in TR2 and EX1, cool in T90, EX0 and TR1.
+- **Hot SBPL+BB is not better than the selected Band+BB without the LAT** in T90, EX0 and TR1: it is 23.8, 11.2 and 13.0 higher (3.8, 8.4 and 7.0 lower in the joint fits). That advantage therefore comes from the LAT.
+- **$kT$ of the selected solutions, joint against GBM only:** TR2 $104.5\pm4.6$ and $108.0\pm5.0$ keV, EX1 $91.7\pm4.7$ and $96.8\pm6.3$ keV. They agree within the combined $1\sigma$ (0.5 and 0.7); in EX1 the difference is 1.1 times the joint error alone. T90, EX0 and TR1 agree within 0.3 combined $\sigma$.
+- **Gain over the continuum, joint / GBM only:** T90 353.1 / 381.7, EX0 179.6 / 197.6, TR1 164.2 / 180.7, TR2 114.1 / 119.4, EX1 72.5 / 73.2 (TR2 and EX1 with the hot fits).
+
 ## Findings
 
 1. **13 of the 30 stored fits would be replaced** (none has been yet) if the lowest accepted C-stat within a model is taken. Five of them are selected models: GRB231129C T90, EX0, TR1 and GRB131014A TR2, EX1. The selected models are expected not to change; this has to be confirmed with `safe_good_best.py`.
@@ -108,3 +135,23 @@ T90 refits of GRB131014A (2026-12-28), moved here from the user's data folder. T
 | `GRB131014A_BAND_BB147_T90.fit` | `glg_scat_all_bn131014215_v00.fit` |
 | `GRB131014A_CPL_BB214_T90.fit` | `glg_scat_all_bn131014215_v01.fit` |
 | `GRB131014A_SBPL_BB142_T90.fit` | `glg_scat_all_bn131014215_v02.fit` |
+
+GBM-only fits (2026-12-28). `gbm_only/repeats/glg_scat_all_bn131014215_v08.fit` repeats the TR1 SBPL+BB fit (v07):
+
+| File | Original RMFIT name |
+|---|---|
+| `gbm_only/GRB131014A_SBPL_BB144_T90.fit` | `glg_scat_all_bn131014215_v01.fit` |
+| `gbm_only/GRB131014A_BAND_BB150_T90.fit` | `glg_scat_all_bn131014215_v02.fit` |
+| `gbm_only/GRB131014A_CPL_BB214_T90.fit` | `glg_scat_all_bn131014215_v03.fit` |
+| `gbm_only/GRB131014A_SBPL_BB161_EX0.fit` | `glg_scat_all_bn131014215_v06.fit` |
+| `gbm_only/GRB131014A_BAND_BB178_EX0.fit` | `glg_scat_all_bn131014215_v05.fit` |
+| `gbm_only/GRB131014A_CPL_BB241_EX0.fit` | `glg_scat_all_bn131014215_v04.fit` |
+| `gbm_only/GRB131014A_SBPL_BB164_TR1.fit` | `glg_scat_all_bn131014215_v07.fit` |
+| `gbm_only/GRB131014A_BAND_BB182_TR1.fit` | `glg_scat_all_bn131014215_v09.fit` |
+| `gbm_only/GRB131014A_CPL_BB265_TR1.fit` | `glg_scat_all_bn131014215_v10.fit` |
+| `gbm_only/GRB131014A_SBPL_BB108_TR2.fit` | `glg_scat_all_bn131014215_v13.fit` |
+| `gbm_only/GRB131014A_BAND_BB104_TR2.fit` | `glg_scat_all_bn131014215_v12.fit` |
+| `gbm_only/GRB131014A_CPL_BB143_TR2.fit` | `glg_scat_all_bn131014215_v11.fit` |
+| `gbm_only/GRB131014A_SBPL_BB104_EX1.fit` | `glg_scat_all_bn131014215_v14.fit` |
+| `gbm_only/GRB131014A_BAND_BB97_EX1.fit` | `glg_scat_all_bn131014215_v15.fit` |
+| `gbm_only/GRB131014A_CPL_BB150_EX1.fit` | `glg_scat_all_bn131014215_v16.fit` |
