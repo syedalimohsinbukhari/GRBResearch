@@ -13,7 +13,7 @@ The BASE+BB fits have two separate C-stat minima in these two bursts: a cool one
 
 ## C-stat and temperature
 
-"Stored" is the fit of the same model in the burst folder; for GRB131014A T90, "BASE" and "Stored" are the refits of 2026-12-28, which are not in the burst folder yet. "BASE" is the same continuum without the blackbody, and "Gain over BASE" is its C-stat minus the hot one; the threshold is 28.74. "(decides)" marks the blackbody model built on the selected continuum; only that one can be selected. "Accepted" is the solution to use within that model.
+"Stored" is the fit of the same model in the burst folder; for GRB131014A T90, "BASE" and "Stored" are the refits of 2026-12-28, which are not in `results.json` yet. "BASE" is the same continuum without the blackbody, and "Gain over BASE" is its C-stat minus the hot one; the threshold is 28.74. "(decides)" marks the blackbody model built on the selected continuum; only that one can be selected. "Accepted" is the solution to use within that model.
 
 | Episode | Model | BASE | Stored | Hot | Hot − stored | Gain over BASE | Stored $kT$ (keV) | Hot $kT$ (keV) | Stored $f_\mathrm{BB}$ | Hot $f_\mathrm{BB}$ | Accepted |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -128,7 +128,7 @@ Started from a blackbody above the continuum peak, as in Chen et al. (2024), the
 
 ## Validation and limits
 
-- **Wrong time selection in the joint T90 fits of GRB131014A (found 2026-12-27).** NaI 11 starts at 0.896 s in all 11 stored fits and started there in the first 3 hot ones; the other detectors start at 0.960 s. NaI 11 therefore has one 64 ms bin (295 counts, 0.5%) too many. All other episodes of the four bursts, and the GBM-only T90, are consistent. The T90 numbers of GRB131014A in the tables and in "Result" come from the refits of 2026-12-28 with the correct start; the approximate search above used the wrong selection. The first 3 hot T90 fits were deleted at the user's request.
+- **Wrong time selection in the joint T90 fits of GRB131014A (found 2026-12-27).** NaI 11 started at 0.896 s in all 11 stored fits and in the first 3 hot ones; the other detectors started at 0.960 s. NaI 11 therefore had one 64 ms bin (295 counts, 0.5%) too many. All other episodes of the four bursts, and the GBM-only T90, are consistent. The T90 numbers of GRB131014A in the tables and in "Result" come from the refits of 2026-12-28 with the correct start; the approximate search above used the wrong selection. The 11 stored files were replaced on 2026-12-28 (old ones in `t90_wrong_start_backup/`). The first 3 hot T90 fits were deleted at the user's request.
 - In the five changed episodes the approximate gain was 0.5 to 11 units smaller than the RMFIT gain; in GRB131014A T90, EX0 and TR1 the two agree within 2.5 units (T90 compared with the first fits, wrong selection in both).
 - In GRB231129C T90 the hot solution loses with CPL+BB (18.1 worse), which has no high-energy power law. The preference for it depends on the high-energy slope.
 - GRB080916C and GRB140206B: the approximate search found no better hot solution (worse by 4 to 27 units). Not checked in RMFIT.

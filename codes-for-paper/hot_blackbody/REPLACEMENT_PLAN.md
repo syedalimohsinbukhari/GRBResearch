@@ -22,7 +22,7 @@ A stored fit is replaced when the hot fit of the same model has a lower C-stat, 
 | 6 | GRB231129C TR2 | `GRB231129779/Ep2__3.136_7.296/SBPL_BB.fit` | `GRB231129C_SBPL_BB61_TR2.fit` | `GRB231129C_TR2_SBPL_BB_cool.fit` | 647.29 → 625.34 | 8.6 → 63.6 | no | `d0e7e9c1ec03` | `2171757148e2` |
 | 7 | GRB231129C TR2 | `GRB231129779/Ep2__3.136_7.296/BAND_BB.fit` | `GRB231129C_BAND_BB62_TR2.fit` | `GRB231129C_TR2_BAND_BB_cool.fit` | 645.32 → 615.52 | 29.3 → 61.6 | no | `fa2b611e3893` | `0cb5a3fd5812` |
 | 8 | GRB231129C EX1 | `GRB231129779/Ep2A__3.136_10.048/BAND_BB.fit` | `GRB231129C_BAND_BB55_EX1.fit` | `GRB231129C_EX1_BAND_BB_cool.fit` | 659.33 → 632.59 | 30.6 → 55.4 | no | `db96786f214d` | `cb2188a343ab` |
-| 9 | GRB131014A T90 | `GRB131014215/Ep0__0.960_4.160/SBPL_BB.fit` | `GRB131014A_SBPL_BB142_T90.fit` | `GRB131014A_T90_SBPL_BB_cool.fit` | 790.39 (wrong start) → 715.27 | 33.2 → 142.3 | no | `7b99467da4da` | `5d2685061976` |
+| 9 | GRB131014A T90 | `GRB131014215/Ep0__0.960_4.160/SBPL_BB.fit` | `GRB131014A_SBPL_BB142_T90.fit` | `GRB131014A_T90_SBPL_BB_cool.fit` | 745.04 → 715.27 | 33.2 → 142.3 | no | `90a4031f7b3d` | `5d2685061976` |
 | 10 | GRB131014A EX0 | `GRB131014215/Ep1A__m0.192_2.432/SBPL_BB.fit` | `GRB131014A_SBPL_BB160_EX0.fit` | `GRB131014A_EX0_SBPL_BB_cool.fit` | 619.88 → 606.51 | 39.9 → 159.7 | no | `5f42159059d7` | `14be31f084eb` |
 | 11 | GRB131014A TR1 | `GRB131014215/Ep1__0.960_2.432/SBPL_BB.fit` | `GRB131014A_SBPL_BB163_TR1.fit` | `GRB131014A_TR1_SBPL_BB_cool.fit` | 592.02 → 580.37 | 41.0 → 162.6 | no | `8ab99fe001ab` | `b65b61dcecbf` |
 | 12 | GRB131014A TR2 | `GRB131014215/Ep2__2.432_4.160/CPL_BB.fit` | `GRB131014A_CPL_BB144_TR2.fit` | `GRB131014A_TR2_CPL_BB_cool.fit` | 714.01 → 709.31 | 30.8 → 143.5 | no | `8d676998b67a` | `d8c94ddf6494` |
@@ -73,7 +73,7 @@ Starting values (the stored fits; hot values from the hot fits). Pivot 100 keV, 
 
 Runs 1 to 5 decide the selection. The others are needed so that all T90 entries of `results.json` use the same data.
 
-- [x] **Refitted by the user, 2026-12-27/28 (14 files, checked: all GBM detectors 0.960 to 4.160 s, same files and channels).** The 11 cool ones are in the user's data folder (`014__GRB131014215/Ep0__0.960_4.160`), not in this repository yet; the 3 hot ones are only in this folder.
+- [x] **Refitted by the user, 2026-12-27/28 (14 files, checked: all GBM detectors 0.960 to 4.160 s, same files and channels).** The 11 models of the burst folder are in `GRB131014215/Ep0__0.960_4.160/` since 2026-12-28; the 3 hot ones are only in this folder.
 
   | Model | Old C-stat | New C-stat | New $kT$ (keV) | New hot C-stat | Hot $kT$ (keV) |
   |---|---|---|---|---|---|
@@ -91,7 +91,8 @@ Runs 1 to 5 decide the selection. The others are needed so that all T90 entries 
   The continuum stays Band, and **cool Band+BB stays selected, by 11.3** (the approximation above gave a tie). Hot SBPL+BB is 3.8 lower than the selected fit.
 - [x] Band+PL+BB and SBPL+PL+BB refitted from the values in rows 10 and 11: positive amplitudes, C-stat 24.4 and 14.3 lower than the first attempts, which had a negative one. Both stay UNSAFE.
 - [x] Hot T90 fits moved into this folder (removed from the data folder); the 3 old ones, with the wrong start, were deleted on 2026-12-28 at the user's request.
-- [ ] Replace the 11 T90 files of `GRB131014215/Ep0__0.960_4.160/` with the refits (backup first). For SBPL+BB (row 9 of the table above) the hot refit goes in directly.
+- [x] The 11 T90 files of `GRB131014215/Ep0__0.960_4.160/` replaced with the refits, 2026-12-28; the old ones are in `t90_wrong_start_backup/`. SBPL+BB is the cool refit for now, so row 9 of the table above still applies.
+- [ ] **Regenerate `results.json` (not done: it still holds the old T90 values).** First run `working.py` on the commit before the replacement, where `git diff results.json` must be empty (step 2 below); then on the present files, where only GRB131014A T90 may change. Then rerun the pipeline and list the affected T90 numbers of the paper.
 
 ### B. GBM-only fits of GRB131014A
 
