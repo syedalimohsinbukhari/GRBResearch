@@ -186,6 +186,7 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 - Section 1, before the list: "All four bursts meet two requirements of our analysis", and not "were selected to satisfy two criteria". After the new paragraphs: "substantiating requirement (ii)".
 - After the list: "186 bursts", "81 are significantly detected", "in 15 of them", "illustrative and not complete", "not chosen by a quantitative criterion".
 - Second new paragraph: GRB110721A and GRB190114C, citing Axelsson et al. (2012), Iyyani et al. (2013) and Ajello et al. (2020), and a working reference to section 6.1 for GRB080916C.
+- Last sentence of that paragraph: "We also fitted GRB110731A, which is one of the 15, and GRB150210A; neither shows a blackbody by our criteria".
 - The three papers are in the reference list with complete details.
 
 **Why:** a failure means that the paper still claims a selection by criteria that other bursts also meet, or that a citation is broken.

@@ -474,6 +474,7 @@ A weak photospheric component is also expected if the outflow is strongly magnet
 **N6 is APPLIED (2026-12-28, on the user's request)** to `s1`, after the list of requirements, with the three new entries in `ref.bib`. Differences from the drafts below:
 - Of the addition, only its first two sentences are used ("illustrative and not complete", no quantitative criterion). The sentences on GRB130427A, GRB160625B and GRB160509A are left out and kept here for a referee reply.
 - "These four bursts were selected to satisfy two criteria simultaneously" contradicted this and now reads "All four bursts meet two requirements of our analysis"; "criterion~(ii)" became "requirement~(ii)".
+- Added on the user's request (2026-12-28), at the end of the second paragraph: GRB110731A and GRB150210A were also fitted and show no blackbody by our criteria. Checked in `results.json` at commit `62c8173`: BEST is SBPL, Band or CPL in every interval of both. **GRB110731A T90 is a near miss:** Band+BB (SAFE) improves on SBPL (BEST) by 28.4, against the threshold of 28.74, and on Band by 38.3. These fits had neither the search for a second blackbody solution nor the two-break test.
 - **Not recorded yet:** the co-author's agreement (including the reason for leaving out GRB110721A and GRB190114C) and the colleague's agreement and credit.
 
 **N6. Introduction, sample selection (drafts).** Insert after `\end{enumerate}` (`s1:50`). Source: the user, with the selection files of 2019 (outside the repos, thesis folder `task_012__data_categorization_TS`):
