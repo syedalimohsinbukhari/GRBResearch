@@ -9,8 +9,9 @@ This document outlines the criteria used for selecting the best GRB spectral mod
 1. [Model Complexity Hierarchy](#model-complexity-hierarchy)
 2. [C-Stat Comparison Logic](#c-stat-comparison-logic)
 3. [Error Criteria](#error-criteria)
-4. [Model Classification Flow](#model-classification-flow)
-5. [Model Hierarchy Analysis](#model-hierarchy-analysis)
+4. [Low-Energy Index Criterion](#low-energy-index-criterion-blackbody-models)
+5. [Model Classification Flow](#model-classification-flow)
+6. [Model Hierarchy Analysis](#model-hierarchy-analysis)
 
 ---
 
@@ -112,6 +113,18 @@ A model **FAILS** if any parameter satisfies:
 
 - **`par_constraint`**: Default = `0.4` (40% relative error allowed)
 - **`loose_criteria`**: Default = `False` (stricter error limits on `index2` parameters)
+
+---
+
+## Low-Energy Index Criterion (blackbody models)
+
+Added 2026-12-28. A `+BB` or `+PL+BB` fit on a CPL, BAND or SBPL continuum with a low-energy index $\alpha\geq0$ is **ambiguous**: the continuum may itself be thermal, so the fit does not separate a thermal from a non-thermal component.
+
+- It is never **BEST**. It keeps its SAFE, MARGINAL or UNSAFE status, and `working.py` reports it in the log.
+- The cut is exactly 0, on the best-fit value; the error is not used. $\alpha=-0.1$ is allowed.
+- BASE fits without a blackbody are not affected, also with $\alpha>0$.
+
+**Functions**: `has_ambiguous_blackbody(path)` and `drop_ambiguous(c_stats, folder_path)` (`safe_good_best.py`), called in `working.py` before the +BB and the +PL+BB comparison.
 
 ---
 

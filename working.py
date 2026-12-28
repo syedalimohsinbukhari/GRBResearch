@@ -87,6 +87,7 @@ with open(log_filename, "w", buffering=1) as log_file:
                     bb_candidate_filtered = sgb.filter_models_by_error(
                         c_stats=mapping, folder_path=cwd, candidates=[bb_candidate]
                     )
+                    bb_candidate_filtered = sgb.drop_ambiguous(c_stats=bb_candidate_filtered, folder_path=cwd)
 
                     new_candidates = list(bb_candidate_filtered.keys()) + [best_current]
 
@@ -106,7 +107,7 @@ with open(log_filename, "w", buffering=1) as log_file:
                             print(f"Best +BB model unavailable ({e})")
                     else:
                         best_bb = None
-                        print(f"Best +BB model: {bb_candidate} rejected by error criterion")
+                        print(f"Best +BB model: {bb_candidate} rejected by error or index criterion")
                 else:
                     best_bb = None
                     print(f"No +BB candidate defined for {best_simple}")
@@ -120,6 +121,7 @@ with open(log_filename, "w", buffering=1) as log_file:
                     pl_bb_candidate_filtered = sgb.filter_models_by_error(
                         c_stats=mapping, folder_path=cwd, candidates=[pl_bb_candidate]
                     )
+                    pl_bb_candidate_filtered = sgb.drop_ambiguous(c_stats=pl_bb_candidate_filtered, folder_path=cwd)
 
                     new_candidates = list(pl_bb_candidate_filtered.keys()) + [best_current]
 
@@ -139,7 +141,7 @@ with open(log_filename, "w", buffering=1) as log_file:
                             best_pl_bb = None
                     else:
                         best_pl_bb = None
-                        print(f"Best +PL+BB model: {pl_bb_candidate} rejected by error criterion")
+                        print(f"Best +PL+BB model: {pl_bb_candidate} rejected by error or index criterion")
                 else:
                     best_pl_bb = None
                     print(f"No +PL+BB candidate defined for {best_simple}")

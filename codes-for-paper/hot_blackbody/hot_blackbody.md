@@ -1,6 +1,6 @@
 # Hot blackbody solutions of GRB231129C and GRB131014A
 
-Written 2026-12-27 by Claude at the user's request. The RMFIT fits were made by the user on the same day. **No hot fit is in `results.json` or in the paper yet.**
+Written 2026-12-27 by Claude at the user's request. The RMFIT fits were made by the user on the same day. **The accepted hot fits are in the burst folders and in `results.json` since 2026-12-28; the paper still uses the cool ones.**
 
 All 30 combinations (two bursts, five episodes, SBPL+BB, Band+BB and CPL+BB) are fitted. This note holds the method, the full numbers and the decisions; `SUMMARY.md` the outcome per fit and the file origins; `APPROX.md` the values for starting RMFIT; `APPROX_PLBB.md` the check of hot +PL+BB models; `repeats/` 11 fits that repeat others here.
 
@@ -13,7 +13,7 @@ The BASE+BB fits have two separate C-stat minima in these two bursts: a cool one
 
 ## C-stat and temperature
 
-"Stored" is the fit of the same model in the burst folder; for GRB131014A T90, "BASE" and "Stored" are the refits of 2026-12-28. "BASE" is the same continuum without the blackbody, and "Gain over BASE" is its C-stat minus the hot one; the threshold is 28.74. "(decides)" marks the blackbody model built on the selected continuum; only that one can be selected. "Accepted" is the solution to use within that model.
+"Stored" is the cool fit of the same model that was in the burst folder before the replacement; for GRB131014A T90, "BASE" and "Stored" are the refits of 2026-12-28. "BASE" is the same continuum without the blackbody, and "Gain over BASE" is its C-stat minus the hot one; the threshold is 28.74. "(decides)" marks the blackbody model built on the selected continuum; only that one can be selected. "Accepted" is the solution to use within that model.
 
 | Episode | Model | BASE | Stored | Hot | Hot − stored | Gain over BASE | Stored $kT$ (keV) | Hot $kT$ (keV) | Stored $f_\mathrm{BB}$ | Hot $f_\mathrm{BB}$ | Accepted |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -103,7 +103,7 @@ File names of the first 11 fits can carry the starting temperature; the others c
 
 ## Judgement calls
 
-- **Low-energy index rule (user):** BASE fits with $\alpha>0$ are kept; BASE+BB fits with $\alpha\geq0$ are reported as ambiguous, because the continuum may itself be thermal. Proposed by Claude and agreed by the user: such fits are never BEST, and the cut is exactly 0 on the best-fit value. The hot fits of GRB131014A EX0 and TR1 fall under it. Not coded yet.
+- **Low-energy index rule (user):** BASE fits with $\alpha>0$ are kept; BASE+BB fits with $\alpha\geq0$ are reported as ambiguous, because the continuum may itself be thermal. Proposed by Claude and agreed by the user: such fits are never BEST, and the cut is exactly 0 on the best-fit value. The hot fits of GRB131014A EX0 and TR1 fall under it. Coded on 2026-12-28 (`CRITERIA.md`), also for +PL+BB (Claude's extension; no fit is affected).
 - **Threshold kept at 28.74 for GRB231129C TR2**, which misses it by 1.60 (Claude's recommendation).
 - **Within one model the lower C-stat is taken** when the fit passes SAFE and the index rule. Keeping the cool solution on physical grounds was considered and not recommended, because the difference reaches 60 units.
 - **The hot fits are adopted and the two-stage selection is kept (Claude's recommendation, decided by the user on 2026-12-28)**, although hot SBPL+BB is lower in GRB131014A T90, EX0 and TR1. The dependence should be stated in the paper.
@@ -139,4 +139,4 @@ Started from a blackbody above the continuum peak, as in Chen et al. (2024), the
 
 ## Open
 
-Replacing the stored fits (5 selected models, 13 in all, and 5 GBM-only ones; steps in `REPLACEMENT_PLAN.md`), regenerating `results.json`, coding the index rule and listing the affected passages of the paper: `md_file_refs/SUBMISSION_TO_DO.md`, A4.
+Running the pipeline and listing the affected passages of the paper: `md_file_refs/SUBMISSION_TO_DO.md`, A4.

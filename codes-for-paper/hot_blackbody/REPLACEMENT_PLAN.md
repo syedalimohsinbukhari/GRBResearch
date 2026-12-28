@@ -1,6 +1,6 @@
 # Plan: replacing the cool fits with the hot ones
 
-Written 2026-12-27 by Claude at the user's request. **State on 2026-12-28:** all RMFIT fits are done and the wrong T90 fits of GRB131014A are replaced. The user decided on 2026-12-28 to adopt the hot fits and to keep the two-stage selection. No cool fit has been replaced by a hot one yet. Numbers and rules: `hot_blackbody.md`.
+Written 2026-12-27 by Claude at the user's request. **State on 2026-12-28:** all RMFIT fits are done and the wrong T90 fits of GRB131014A are replaced. The user decided on 2026-12-28 to adopt the hot fits and to keep the two-stage selection. **The 18 cool fits were replaced on 2026-12-28** (steps 1 to 5; backups in `cool_fits_backup/`). In `results.json` exactly these 18 entries changed, no selected model did, and GRB231129C TR2 SBPL+BB went from UNSAFE to SAFE, as expected. The index rule (step 6) is coded. The pipeline (step 8) is still to do. Numbers and rules: `hot_blackbody.md`.
 
 ## Principle
 
@@ -92,7 +92,7 @@ Runs 1 to 5 decide the selection. The others are needed so that all T90 entries 
 - [x] Band+PL+BB and SBPL+PL+BB refitted from the values in rows 10 and 11: positive amplitudes, C-stat 24.4 and 14.3 lower than the first attempts, which had a negative one. Both stay UNSAFE.
 - [x] Hot T90 fits moved into this folder (removed from the data folder); the 3 old ones, with the wrong start, were deleted on 2026-12-28 at the user's request.
 - [x] The 11 T90 files of `GRB131014215/Ep0__0.960_4.160/` replaced with the refits, 2026-12-28; the old ones are in `t90_wrong_start_backup/`. SBPL+BB is the cool refit for now, so row 9 of the table above still applies.
-- [x] **`results.json` regenerated, 2026-12-28.** Baseline: `working.py` on a temporary copy of `aa1dfd7` gave the same values and selections as the stored file, all 31 episodes. On the present files only the 11 models of GRB131014A T90 change; no status and no selected model does. The previous random order of the models was restored for this step, to keep the git difference readable. `working.py` now writes the models in a fixed order (user, 2026-12-28): BEST, SAFE, MARGINAL, UNSAFE, and within each PL, PL+BB, SBPL, SBPL+BB, SBPL+PL+BB, then the same for Band and CPL. This also completes step 2 below.
+- [x] **`results.json` regenerated, 2026-12-28.** Baseline: `working.py` on a temporary copy of `aa1dfd7` gave the same values and selections as the stored file, all 31 episodes. On the present files only the 11 models of GRB131014A T90 change; no status and no selected model does. The previous random order of the models was restored for this step, to keep the git difference readable. `working.py` now writes the models in a fixed order, whatever their status (user, 2026-12-28): PL, PL+BB, SBPL, SBPL+BB, SBPL+PL+BB, Band, Band+BB, Band+PL+BB, CPL, CPL+BB, CPL+PL+BB. This also completes step 2 below.
 - [ ] Rerun the pipeline (once, after the hot fits are in) and list the affected T90 numbers of the paper.
 
 ### B. GBM-only fits of GRB131014A
@@ -100,7 +100,7 @@ Runs 1 to 5 decide the selection. The others are needed so that all T90 entries 
 The paper (section 6, two figures) says that $kT$ of the joint and the GBM-only fits agrees within $1\sigma$ in all five episodes. Replacing only the joint fits breaks this in TR2 and EX1.
 
 - [x] RMFIT, GBM only: all 15 combinations fitted by the user and checked, 2026-12-28 (`SUMMARY.md`, files in `gbm_only/`).
-- [ ] Back up and replace these five files together with the 13 joint ones (same rule: lower C-stat, SAFE, $\alpha<0$):
+- [x] Backed up and replaced these five files together with the 13 joint ones, 2026-12-28 (same rule: lower C-stat, SAFE, $\alpha<0$):
 
 | # | Episode | File to replace | Hot fit (this folder) | Backup name | C-stat | $kT$ (keV) | Selected model | Checksum, cool | Checksum, hot |
 |---|---|---|---|---|---|---|---|---|---|
@@ -124,7 +124,7 @@ In the steps below, "13" then means these 18 files; in step 5 the five GBM-only 
    - GRB231129C TR2 SBPL+BB goes from UNSAFE to SAFE and is still not selected (gain 27.14, threshold 28.74).
 
    Any other change stops the work.
-6. **Index rule, separately.** Add "$\alpha\geq0$ is never BEST for BASE+BB" to the selection and to `CRITERIA.md`, and regenerate. Nothing should change.
+6. **Index rule (done 2026-12-28).** A +BB or +PL+BB fit with $\alpha\geq0$ is never BEST (`has_ambiguous_blackbody` in `safe_good_best.py`, described in `CRITERIA.md`). `results.json` did not change; a test copy with $\alpha$ set to 0.33 fell back to the continuum, as intended.
 7. **Stop for the user's check.** Then commit steps 3 to 6 if the user asks.
 8. **Rerun the pipeline** with `codes-for-paper/runner_all.py`, compare the CSVs, and update the generated tables and figures with `sync_paper_assets.py`.
 9. **List the affected passages** of the paper before editing any.
@@ -133,7 +133,7 @@ In the steps below, "13" then means these 18 files; in step 5 the five GBM-only 
 
 ## Points to watch
 
-- **Do not rerun the approximate scripts after step 4 without a change.** `LAT_analysis/hot_blackbody_search.py` and `hot_starting_points.py` take "stored" from the burst folders and `results.json`, so they would then compare hot with hot, and `hot_starting_points.py` would overwrite `APPROX.md`. The numbers in `LAT_analysis/fit_file_counts.md` also belong to the cool fits.
+- **Do not rerun the approximate scripts without a change (step 4 is done).** `LAT_analysis/hot_blackbody_search.py` and `hot_starting_points.py` take "stored" from the burst folders and `results.json`, so they would then compare hot with hot, and `hot_starting_points.py` would overwrite `APPROX.md`. The numbers in `LAT_analysis/fit_file_counts.md` also belong to the cool fits.
 - **Mixed tables.** Five Band+BB and CPL+BB fits of GRB231129C and two of GRB131014A keep the cool solution because the hot one is not accepted, so a table of all models mixes both. It needs a note.
 - **Scripts that read a non-selected blackbody model** also change, among them `two_sbpl/` (stored Band+BB and SBPL+BB fits) and the Band+BB comparison for GRB231129C in the runner registry.
 - **+PL+BB fits:** checked for a hot solution on 2026-12-28, approximately (`APPROX_PLBB.md`). None can change a selected model; all are UNSAFE on the selected continuum.

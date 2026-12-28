@@ -79,7 +79,7 @@ RMFIT fits by the user, 2026-12-27, from starting values found with `LAT_analysi
 - [x] RMFIT, GBM only: all 15 hot BASE+BB fits of GRB131014A (2026-12-28). The same solution is preferred as in the joint fits in all five episodes (`codes-for-paper/hot_blackbody/SUMMARY.md`). Section 6 needs new numbers if the hot fits are adopted: `REWRITE.md` P4.
 - [x] **Decided yes (user, 2026-12-28).** User and co-author: adopt the hot fits (13 files, 5 of them selected models)? Justification and draft text: `REWRITE.md` section P.
 - [x] **Decided yes (user, 2026-12-28); state the dependence in the paper.** User and co-author: keep the two-stage selection for GRB131014A T90, EX0 and TR1? Hot SBPL+BB is 3.8, 8.4 and 7.0 lower there than the selected Band+BB (`codes-for-paper/hot_blackbody/SUMMARY.md`).
-- [ ] Adopted, not carried out yet: follow `codes-for-paper/hot_blackbody/REPLACEMENT_PLAN.md`: replace the 13 stored fits and the 5 GBM-only ones, regenerate `results.json`, code the index rule in `safe_good_best.py` and `CRITERIA.md` and state it in section 4, then list the affected passages before editing the paper.
+- [ ] Hot fits swapped in and `results.json` regenerated, index rule coded (2026-12-28); the pipeline, the rule in section 4 and the list of passages remain. Follow `codes-for-paper/hot_blackbody/REPLACEMENT_PLAN.md`: replace the 13 stored fits and the 5 GBM-only ones, regenerate `results.json`, code the index rule in `safe_good_best.py` and `CRITERIA.md` and state it in section 4, then list the affected passages before editing the paper.
 - [ ] Until then, hold `REWRITE.md` sections I, L and O4, and every $kT$, $f_\mathrm{BB}$, $\Gamma$, $r_0$ and $r_\mathrm{ph}$ of these two bursts.
 
 ### A5. Upper limits on $f_\mathrm{BB}$

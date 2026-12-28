@@ -26,9 +26,11 @@ __all__ = [
     "compare_models",
     "compare_single_models",
     "complexity_key",
+    "drop_ambiguous",
     "filter_models_by_error",
     "get_extra_values",
     "get_model_name_from_path",
+    "has_ambiguous_blackbody",
     "list_par_err",
     "model_passes_error_criteria",
     "pick_best_in_group",
@@ -260,6 +262,32 @@ def model_passes_error_criteria(path, par_constraint=0.4):
 
 
 # ----------------- Filtering & Picking -----------------
+
+
+def has_ambiguous_blackbody(path):
+    """Whether a CPL, BAND or SBPL fit with a blackbody has a continuum with a low-energy index alpha >= 0.
+
+    Such a continuum may itself be thermal, so the fit does not separate a thermal from a non-thermal component. It
+    keeps its SAFE, MARGINAL or UNSAFE status, but it is never BEST. The cut is on the best-fit value, not its error.
+    """
+    model = get_model_name_from_path(path)
+    base, *components = model.upper().split("_")
+    if "BB" not in components or base == "PL":
+        return False
+    names = MODEL_PARAMETERS[gmC(model.lower())]
+    vals, _ = read_param_values_errors(path=path, n_parameters=len(names))
+    return bool(vals[names.index(f"index1_{base.lower()}")] >= 0)
+
+
+def drop_ambiguous(c_stats, folder_path):
+    """Remove the fits with an ambiguous blackbody from ``c_stats`` and report them."""
+    kept = {}
+    for model, c_stat in c_stats.items():
+        if has_ambiguous_blackbody(os.path.join(folder_path, f"{model}.fit")):
+            print(f"Ambiguous blackbody (alpha >= 0), not eligible as BEST: {model} (cstat={c_stat})")
+        else:
+            kept[model] = c_stat
+    return kept
 
 
 def filter_models_by_error(c_stats, folder_path, candidates, **kwargs):

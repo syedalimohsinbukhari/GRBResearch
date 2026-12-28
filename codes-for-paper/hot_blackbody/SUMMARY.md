@@ -1,8 +1,8 @@
 # Summary of the hot blackbody fits
 
-Written 2026-12-27 by Claude from the RMFIT files (fits by the user). Method, decisions and limits: `hot_blackbody.md`. No hot fit is in `results.json` or in the paper.
+Written 2026-12-27 by Claude from the RMFIT files (fits by the user). Method, decisions and limits: `hot_blackbody.md`. The hot fits marked "hot replaces stored" are in the burst folders and in `results.json` since 2026-12-28; the paper still uses the cool ones.
 
-"Stored" is the fit in the burst folder. "(decides)" marks the blackbody model built on the selected continuum; only that one can be selected. All new fits use the same data files, responses, intervals and channels as the stored fits. The status is the SAFE/MARGINAL/UNSAFE rule of the paper applied here (40% and 50%), with the largest relative error in brackets; it is not the output of `safe_good_best.py`.
+"Stored" is the cool fit that was in the burst folder before the replacement (now in `cool_fits_backup/` where it was replaced). "(decides)" marks the blackbody model built on the selected continuum; only that one can be selected. All new fits use the same data files, responses, intervals and channels as the stored fits. The status is the SAFE/MARGINAL/UNSAFE rule of the paper applied here (40% and 50%), with the largest relative error in brackets; it is not the output of `safe_good_best.py`.
 
 ## GRB231129C
 
@@ -75,7 +75,7 @@ Fits of 2026-12-28 without the LAT, with the same files, intervals and channels 
 
 ## Findings
 
-1. **13 of the 30 stored fits would be replaced** (none has been yet) if the lowest accepted C-stat within a model is taken. Five of them are selected models: GRB231129C T90, EX0, TR1 and GRB131014A TR2, EX1. The selected models are expected not to change; this has to be confirmed with `safe_good_best.py`.
+1. **13 of the 30 stored fits are replaced** (2026-12-28), because the lowest accepted C-stat within a model is taken. Five of them are selected models: GRB231129C T90, EX0, TR1 and GRB131014A TR2, EX1. No selected model changed (confirmed with `working.py`).
 2. **SBPL+BB gives one consistent picture in both bursts.** All ten hot SBPL+BB fits are SAFE and have $\alpha<0$, and the temperature falls with time:
 
    | Burst | EX0 | TR1 | TR2 | EX1 | T90 |
