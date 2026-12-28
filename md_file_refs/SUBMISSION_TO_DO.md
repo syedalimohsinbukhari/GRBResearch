@@ -21,7 +21,7 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | B2 | Threshold caveat | Nothing further | Applied (V-058) |
 | B3 | GRB131014A TR2 "outlier" | Nothing further | Applied (V-057) |
 | B4 | Effect of the continuum choice on $r_0$, $r_\mathrm{ph}$, $\Gamma$ | Nothing, unless a referee asks | Held (user), answer prepared |
-| B5 | Missing papers | Journal reference of Macera et al. | Applied (V-056, V-057) |
+| B5 | Missing papers | - | Applied (V-056, V-057) |
 | B6 | Interpretation of the thermal component | Nothing further | Applied (V-060) |
 | B7 | Smaller wording points | `REWRITE.md` N6: agreement of the colleague (and credit) and of the co-author | Applied (V-060, V-061) |
 | C1 | ApJ format and required sections | Formatting | Before submission |
@@ -154,7 +154,7 @@ The sentence compares TR2 under SBPL+BB with the others under Band+BB:
 - [x] **O4 rewritten and applied (2026-12-28).** A4 confirms the second minimum, and the lower C-stat agrees broadly with Chen et al. ($kT=79.8\pm2.8$ keV in T90 with SBPL+BB).
 - [x] **Guiriec et al. 2015, ApJ 814, 10** (GRB131014A): thermal component with about half of the energy, but with a broader shape than a blackbody and a fixed non-thermal index. New key `Guiriec2015b` (O5).
 - [x] **Bordoloi & Iyyani 2025, ApJ 994, 10** (GRB131014A, doi 10.3847/1538-4357/ae073a): two Band functions and a blackbody of 11 to 15 keV, close to our 12 keV in TR2 with two breaks (O5).
-- [x] **Macera et al. 2025, arXiv:2501.10507:** synchrotron fits of GRB080916C and also GRB140206B, with no blackbody test reported (O6). Look up the journal reference.
+- [x] **Macera et al. 2025, arXiv:2501.10507:** synchrotron fits of GRB080916C and also GRB140206B, with no blackbody test reported (O6). Published as A&A 700, A88 (2025), doi 10.1051/0004-6361/202553801; `ref.bib` updated 2026-12-28.
 - [x] Applied O1, O2, O3, O5 and O6 (user, 2026-12-27).
 - [x] Applied O4 and the `Chen2024` entry (2026-12-28).
 
@@ -180,12 +180,27 @@ The sentence compares TR2 under SBPL+BB with the others under Band+BB:
 ### C1. ApJ format
 *Checked in `main.tex`.*
 
-- [ ] Move from `article` and the `aa` bibliography style to AASTeX.
-- [ ] Restore the affiliations (commented out, `main.tex:20-27`).
-- [ ] Add keywords, facilities, software, data availability and acknowledgements.
+Checked on 2026-12-28 against the AAS author pages, and with a trial build of a temporary copy in AASTeX v7.0.1.
+
+**Required by the journal**
+- [ ] **AI-use disclosure.** A statement is required at submission: which tool, and what it was used for (`journals.aas.org/author-llm-guidelines`, posted 2026-09-09). Claude drafted text, wrote code and looked up references here, so it applies. The authors must have read all text and checked the references. The wording is the authors' decision.
+- [ ] One `\author`, `\affiliation` and `\email` per author; v7 does not compile without the e-mail. ORCID optional. The old block is commented out in `main.tex:20-27`, in A&A syntax.
+- [ ] Line numbers (class option `linenumbers`). Abstract below 250 words: it has about 200.
+- [ ] All files in one folder: the upload system cannot read subfolders, so `tex_files/`, `images/` and `appendices/` must be flattened in an export copy.
+- [ ] Cite the archive data used, following the archive's own wording.
+
+**Expected, not strictly required**
+- [ ] AASTeX v7 with `aasjournalv7.bst` ("strongly encouraged").
+- [ ] Acknowledgements, `\facilities{Fermi(GBM), Fermi(LAT)}` and `\software{...}` with citations. Keywords are not written in the paper: 1 to 12 UAT concepts are chosen at submission. A data availability section was not found as a requirement.
+
+**What the trial build showed**
+- [ ] `cleveref` loses the type of section labels in AASTeX, so every `\cref` to a section fails (18 errors, from three captions that cite two sections). Write `Section~\ref{...}` instead. Equations, figures and tables work.
+- [ ] Remove from the preamble: `txfonts`, `aastex_hack`, `lineno`, and the `natbib` and `hyperref` options; `\onecolumn` becomes `\onecolumngrid`. The layout was not checked.
+
+**Other**
 - [ ] Turn off `draft` in `graphicx`, then check every figure.
-- [ ] Shorten: the reviewer counted 43 pages and suggested the GCN detail in section 2, the Amati section and the seed table.
-- [ ] Clean up: `\newcommand` in the text (`s4:145`), label `subsec:grb131024a` for GRB131014A (`s2:14`), label `acro:GRB` defined twice.
+- [ ] Shorten: the reviewer counted 43 pages and suggested the GCN detail in section 2, the Amati section and the seed table. The charge depends on length (350 words, one figure or one table = 1 quantum). The paper has about 17,100 words, 16 figures and 20 tables, so about 85. Rates: 31 to 50 quanta $3,162, 51 to 100 $5,581 (2026). Support can be requested from the AAS Publication Support Fund at submission.
+- [ ] Clean up: `\newcommand` in the text (`s4:149`; AAS wants it in the preamble), label `subsec:grb131024a` for GRB131014A (`s2:14`), label `acro:GRB` defined twice.
 
 ### C2. Data and code release
 *Reviewer, except where noted.*
