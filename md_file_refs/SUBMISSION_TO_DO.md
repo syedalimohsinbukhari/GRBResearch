@@ -106,7 +106,7 @@ A scratch estimate gives 0.02–0.17, which overlaps the detections; GRB080916C 
 - [ ] C-stat/dof reaches 4.16 (GRB140206B T90) and 2.46 (GRB080916C T90): explain it or show residuals.
 - [ ] Test one bright and one long episode with a different background order and window.
 - [ ] Test free detector normalisations in the same two episodes.
-- [ ] State that all quoted errors are statistical only.
+- [x] State that all quoted errors are statistical only (section 4, first paragraph, 2026-12-28).
 
 ## B. Text
 
