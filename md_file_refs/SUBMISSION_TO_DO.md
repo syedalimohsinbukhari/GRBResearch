@@ -184,7 +184,7 @@ Checked on 2026-12-28 against the AAS author pages, and with a trial build of a 
 
 **Required by the journal**
 - [ ] **AI-use disclosure.** *Draft in `tex_files/end_matter.tex`, for the authors to edit.* A statement is required at submission: which tool, and what it was used for (`journals.aas.org/author-llm-guidelines`, posted 2026-09-09). Claude drafted text, wrote code and looked up references here, so it applies. The authors must have read all text and checked the references. The wording is the authors' decision.
-- [ ] One `\author`, `\affiliation` and `\email` per author. *Applied for three authors;* still needed: e-mails of the first and third author (placeholders now), who is corresponding author, ORCIDs (optional).
+- [ ] One `\author`, `\affiliation` and `\email` per author. *Applied for three authors;* still needed: e-mail of the first author (placeholder now), who is corresponding author (S. A. M. Bukhari for now). ORCIDs added for all three.
 - [x] Line numbers (class option `linenumbers`). Abstract below 250 words: it has about 200.
 - [ ] All files in one folder: the upload system cannot read subfolders, so `tex_files/`, `images/` and `appendices/` must be flattened in an export copy.
 - [ ] Cite the archive data used, following the archive's own wording.
