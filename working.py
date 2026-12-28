@@ -14,7 +14,7 @@ log_filename = f"cstat_run_{timestamp}.log"
 req_dir = ["GRB080916009", "GRB131014215", "GRB140206275", "GRB231129779"]
 req_dir.append("GRB131014215GBM")
 
-# order of the models within BEST, SAFE, MARGINAL and UNSAFE, in the log and in results.json
+# order of the models in every episode of results.json, whatever their status, and within each status in the log
 MODEL_ORDER = ["PL", "PL_BB", "SBPL", "SBPL_BB", "SBPL_PL_BB"]
 MODEL_ORDER += ["BAND", "BAND_BB", "BAND_PL_BB", "CPL", "CPL_BB", "CPL_PL_BB"]
 if set(MODEL_ORDER) != sgb.ALLOWED_MODELS:
@@ -197,8 +197,12 @@ with open(log_filename, "w", buffering=1) as log_file:
                 for i in [res_best, res_safe, res_marginal, res_unsafe]:
                     res_total = utils.deep_merge(d=res_total, u=i)
                 pp = utils.flatten_results(res_total)
+                ordered = {
+                    burst: {ep: {m: models[m] for m in MODEL_ORDER if m in models} for ep, models in episodes.items()}
+                    for burst, episodes in res_total.items()
+                }
                 with open("results.json", "w") as f:
-                    json.dump(obj=utils.make_json_safe(res_total), fp=f, indent=4)
+                    json.dump(obj=utils.make_json_safe(ordered), fp=f, indent=4)
                 if "0" in cw_test:
                     pass
                 elif "A" in cw_test or "B" in cw_test:
