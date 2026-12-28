@@ -1,8 +1,8 @@
 """Created on Sep 16 04:14:56 2026."""
 
 import numpy as np
-from pymultifit import OneDArray, Params_
 from pymultifit.fitters.backend import BaseFitter
+from pymultifit.typing import NDArray, Params_
 
 from grb_research.grb_calculations import get_rng
 from grb_research.grb_constants import N_SAMPLES
@@ -56,8 +56,8 @@ class NorrisFitter(BaseFitter):
 
     def __init__(
         self,
-        x_values: OneDArray,
-        y_values: OneDArray,
+        x_values: NDArray,
+        y_values: NDArray,
         max_iterations: int = 1000,
         ts_bounds: dict[int, tuple[float, float]] | None = None,
     ):

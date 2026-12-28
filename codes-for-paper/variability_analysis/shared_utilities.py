@@ -532,7 +532,7 @@ def norris_plotter(
         x_label="Time since trigger [s]",
         y_label="Count rate [counts/s]",
         data_label=data_label,
-        title=" ",
+        plot_title=" ",
         axis=ax,
     )
 

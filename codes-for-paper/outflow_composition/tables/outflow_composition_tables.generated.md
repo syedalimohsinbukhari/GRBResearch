@@ -5,27 +5,27 @@
 Sources and the assumptions that produced them:
 
 - `gao_zhang_inversion.csv`: 318 rows; observer-frame 10 keV – 10 GeV; f_gamma = 0.5, delta = 0.333; H0 = 69.6, Om0 = 0.286; n_samples = 10000, seed = 1346606387
-- `gao_zhang_inversion_partner.csv`: 162 rows; observer-frame 10 keV – 10 GeV; f_gamma = 0.5, delta = 0.333; H0 = 69.6, Om0 = 0.286; n_samples = 10000, seed = 1346606387
+- `gao_zhang_inversion_partner.csv`: 192 rows; observer-frame 10 keV – 10 GeV; f_gamma = 0.5, delta = 0.333; H0 = 69.6, Om0 = 0.286; n_samples = 10000, seed = 1346606387
 
 A cell reads `range of 1 + sigma_0 (regime)`; `none` means no Gao & Zhang regime applies at that r_0, and a list after `none:` names the episodes without one.
 
 ## Main table (BEST-BB episodes)
 
-268 of 318 trials have a regime (77 II, 191 III); 50 have none.
-22 of the solved trials have `regime_fraction` < 0.9 (lowest 0.553).
+246 of 318 trials have a regime (87 II, 159 III); 72 have none.
+29 of the solved trials have `regime_fraction` < 0.9 (lowest 0.454).
 
 ### 1 + sigma_0, `GZ2015` set, at the measured redshift (bursts with one) or z = 2
 
 | burst (episodes) | z | r_0 = $10^{8}$ cm | r_0 = $10^{9}$ cm | r_0 = $10^{10}$ cm |
 |---|---|---|---|---|
 | GRB080916C (3) | 4.35 | 8.84–14.2 (II) | 41–47.4 (II); none: T90 | none |
-| GRB131014A (5) | 2 | 0.701–2.49 (III) | 3.25–11.5 (II/III) | 15.1–34.8 (II); none: EX0, TR1, EX1 |
+| GRB131014A (5) | 2 | 1.61–3.82 (II/III) | 7.47–14.6 (II) | 34.5 (II); none: EX0, TR1, EX1, TR2 |
 | GRB140206B (2) | 2 | 9.05–11.9 (II) | 41.8 (II); none: EX0 | none |
-| GRB231129C (3) | 2 | 0.454–0.584 (III) | 2.11–2.71 (III) | 9.77–12.6 (II); none: T90 |
+| GRB231129C (3) | 2 | 1.99–3.36 (II/III) | 9.26–11.7 (II); none: EX0 | none |
 
 ### Project anchor x 1 (the pure-fireball r_0 of each burst)
 
-Per-episode 1 + sigma_0 over all 53 solved rows: 0.326 (GRB131014A TR2, z = 2) to 1.37 (GRB080916C T90, z = 4.35).
+Per-episode 1 + sigma_0 over all 53 solved rows: 0.632 (GRB131014A T90, z = 2) to 1.37 (GRB080916C T90, z = 4.35).
 
 ### Redshift dependence, `GZ2015` set, r_0 = $10^{9}$ cm (bursts with an assumed z)
 
@@ -33,21 +33,21 @@ Per-episode 1 + sigma_0 over all 53 solved rows: 0.326 (GRB131014A TR2, z = 2) t
 
 | burst | z = 1 | z = 2 | z = 3 | z = 5 | z = 7 |
 |---|---|---|---|---|---|
-| GRB131014A | 3.34–11.9 | 3.25–11.5 | 3.4–12.2 | 4.01–13.9 | 4.44–15.7 |
+| GRB131014A | 7.71–14.8 | 7.47–14.6 | 7.88–15 | 9.02–14 | 10.2–15.7 |
 | GRB140206B | 43 | 41.8 | 43.8 | none | none |
-| GRB231129C | 2.17–2.79 | 2.11–2.71 | 2.22–2.84 | 2.54–3.28 | 2.93–3.7 |
+| GRB231129C | 9.55–12.1 | 9.26–11.7 | 9.74–12.3 | 10.6 | none |
 
 eta, range over the burst's solved episodes:
 
 | burst | z = 1 | z = 2 | z = 3 | z = 5 | z = 7 |
 |---|---|---|---|---|---|
-| GRB131014A | 94.8–149 | 143–224 | 189–297 | 281–442 | 373–585 |
+| GRB131014A | 120–329 | 180–494 | 240–656 | 357–960 | 472–585 |
 | GRB140206B | 175 | 263 | 348 | none | none |
-| GRB231129C | 110–148 | 172–233 | 216–288 | 303–359 | 401–421 |
+| GRB231129C | 250–289 | 376–435 | 498–578 | 842 | none |
 
 ## Partner models (X_BB of episodes whose BEST model has no blackbody)
 
-131 of 162 trials have a regime (50 II, 81 III); 31 have none; 84 are `physical`.
+160 of 192 trials have a regime (61 II, 99 III); 32 have none; 108 are `physical`.
 
 ### 1 + sigma_0, `GZ2015` set, at the measured redshift (bursts with one) or z = 2
 
@@ -60,4 +60,5 @@ eta, range over the burst's solved episodes:
 | GRB140206B TR3 (BAND_BB, MARGINAL) | 16.9 | 6.73 | 4.15 (III) | 19.9 (II) | none |
 | GRB140206B TR4 (BAND_BB) | 4.97 | 23.6 | 1.1 (III) | 4.67 (III) | 23.7 (II) |
 | GRB231129C EX1 (SBPL_BB) | 53.1 | 21.2 | 2.45 (III) | 11.7 (II) | none |
+| GRB231129C TR2 (SBPL_BB) | 63.6 | 27.1 | 2.58 (III) | 12.8 (II) | none |
 
