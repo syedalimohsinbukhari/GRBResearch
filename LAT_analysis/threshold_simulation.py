@@ -1,10 +1,12 @@
 """Null distribution of the blackbody C-stat gain for GRB080916C TR1 (approximate, from the ``.fit`` files).
 
 Spectra are simulated from the best BAND fit (no blackbody) and fitted with BAND and BAND+BB, through the same
-approximate response. Writes ``threshold_simulation.csv``. See ``LAT_analysis/fit_file_counts.md``.
+approximate response. Writes ``threshold_simulation.csv`` (summary) and ``threshold_simulation_gains.csv`` (the gain
+and kT of every spectrum, in simulation order; provenance is in the summary). See ``LAT_analysis/fit_file_counts.md``.
 Run from the repo root: ``PYTHONPATH=src .venv/bin/python LAT_analysis/threshold_simulation.py``.
-About 0.6 CPU s per spectrum: 50 min for 20,000 on 6 processes. An optional argument sets a smaller number of
-spectra (a multiple of 250) for a trial, which prints the table but writes no CSV.
+20,000 spectra took about 50 min on 6 processes. An optional argument sets a different number of spectra (a multiple
+of 250) for a trial, which prints the table but writes no CSV. The seeds are assigned in order, so a longer run repeats
+the spectra of a shorter one: the first 20,000 of 100,000 are those of the run of 2026-12-27.
 Written 2026-12-27 (Claude, at the user's request).
 """
 
@@ -23,7 +25,7 @@ from scipy.stats import chi2
 
 from grb_research.grb_calculations import seed_from_name
 
-N_SAMPLES = 20_000
+N_SAMPLES = 100_000
 CHUNK = 250
 N_WORKERS = max(1, (os.cpu_count() or 2) - 2)  # does not affect the result: every chunk has its own seed
 KT_BOUNDS_KEV = (10.0, 300.0)  # lower edge: the paper's kT rule (section 4)
@@ -32,6 +34,8 @@ THRESHOLDS = (2, 4, 6, 9.21, 11.83, 13.82, 16, 18.42, 20, 23.03, 25, 28.74, 28.9
 BAND_LOW = [-40, np.log(20), -1.95, -8.0]  # ln amplitude, ln E_peak, alpha, beta
 BAND_HIGH = [10, np.log(2e4), 2.0, -1.6]
 SEED = seed_from_name(__file__)
+SUMMARY_CSV = Path(__file__).with_suffix(".csv")
+GAINS_CSV = Path(__file__).with_name("threshold_simulation_gains.csv")
 
 
 def setup():
@@ -74,6 +78,9 @@ def main(n_samples=N_SAMPLES):
             out += res
             if i % 8 == 0:
                 print(f"{len(out)} done, max gain {max(r[0] for r in out):.1f}", flush=True)
+    if n_samples == N_SAMPLES:  # a trial run never overwrites the real result
+        gains = pd.DataFrame(out, columns=["delta_cstat", "kt_bb_keV"])
+        gains.to_csv(GAINS_CSV, index_label="spectrum", float_format="%.6g")
     g = np.array([r[0] for r in out])
     rows = [{"grb_name": "GRB080916C", "episode": "TR1", "null_model": "BAND", "test_model": "BAND_BB",
              "delta_cstat_threshold": t, "n_above": int((g >= t).sum()), "fraction_above": (g >= t).mean(),
@@ -82,8 +89,8 @@ def main(n_samples=N_SAMPLES):
             for t in THRESHOLDS]
     table = pd.DataFrame(rows)
     print(table.iloc[:, 4:11].to_string(index=False))
-    if n_samples == N_SAMPLES:  # a shorter trial run never overwrites the real result
-        table.to_csv(Path(__file__).with_suffix(".csv"), index=False)
+    if n_samples == N_SAMPLES:
+        table.to_csv(SUMMARY_CSV, index=False)
 
 
 if __name__ == "__main__":

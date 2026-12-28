@@ -57,10 +57,14 @@ Needs `LAT_analysis/fit_file_counts.py`, `LAT_analysis/threshold_simulation.py`,
 
 ```bash
 PYTHONPATH=src .venv/bin/python LAT_analysis/threshold_simulation.py 500   # trial, writes nothing
-PYTHONPATH=src .venv/bin/python LAT_analysis/threshold_simulation.py       # 20,000 spectra, writes threshold_simulation.csv
+PYTHONPATH=src .venv/bin/python LAT_analysis/threshold_simulation.py       # 100,000 spectra, writes both CSVs
 ```
 
 It uses all but two of the CPUs. The first line printed should be a gain of 27.46 at 39.8 keV for the real data.
+
+- `threshold_simulation.csv` is the summary; `threshold_simulation_gains.csv` holds the gain and $kT$ of every spectrum, so that the tail can be studied without a new run.
+- **Set to 100,000 on 2026-12-28 (user); not run yet.** The results above are still those of 20,000. The seeds are assigned in order, so the first 20,000 spectra are the same: the longer run replaces the old one and must not be added to it. The summary of 20,000 can be checked against the first 20,000 rows.
+- If none of 100,000 reaches the threshold, that alone gives better than about $4.2\sigma$ (95%). A direct test of $5\sigma$ needs about 5 million spectra.
 
 ## Decisions
 
