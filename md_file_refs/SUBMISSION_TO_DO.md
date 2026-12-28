@@ -15,8 +15,8 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | A2 | Continuum + power law, with and without a blackbody | Nothing further | Closed (user), one check made |
 | A3 | Calibrate the detection threshold by simulation | Nothing further | Done for TR1 |
 | A4 | Second, hotter blackbody solution in GRB231129C and GRB131014A | Check the PDF (V-057) | Applied to the paper, 2026-12-28 |
-| A5 | Upper limits on $f_\mathrm{BB}$ for the non-detections | Method to be chosen | Advised |
-| A6 | Fit quality and other systematics | RMFIT | Advised |
+| A5 | Upper limits on $f_\mathrm{BB}$ for the non-detections | Nothing, unless a referee asks | Not for this paper (user), method prepared |
+| A6 | Fit quality and other systematics | Nothing, unless a referee asks | Not for this paper (user), fit quality explained for GRB080916C |
 | B1 | $\Gamma$ and $r_\mathrm{ph}$ in the abstract | Nothing further | Applied (V-059) |
 | B2 | Threshold caveat | Nothing further | Applied (V-058) |
 | B3 | GRB131014A TR2 "outlier" | Nothing further | Applied (V-057) |
@@ -90,13 +90,19 @@ RMFIT fits by the user, 2026-12-27, from starting values found with `LAT_analysi
 ### A5. Upper limits on $f_\mathrm{BB}$
 *Recorded and open (RF §4).*
 
-- [ ] Choose a method and compute limits for the episodes without a detection.
+**Not for this paper (user, 2026-12-28); kept for a referee reply.** The paper no longer explains the non-detections by a fading photosphere (`REWRITE.md` M) and says that this cannot be decided without upper limits (`s6:17-18`, `s6:127`, `s7:10`). No result depends on them.
+
+- [x] Method proposed by Claude, not run: for each of the 13 episodes without a detection, selected continuum plus a blackbody of amplitude at least 0, with $kT$ fixed at the TR1 value of the burst (and down to half of it as a check). Raise the amplitude, refitting the continuum, until the C-stat is 2.71 above its minimum (95%, one-sided). Give the limit as $f_\mathrm{BB}$ and as blackbody flux: only the flux shows whether the thermal emission weakened.
+- Before use: the approximate responses are uncertain by 1 to 2 units in C-stat differences, so repeat the blind test in every episode and confirm at least one limit per burst in RMFIT. GRB140206B TR5 (counts poorly determined) and TR6 (no fit with a blackbody) may not work.
 
 A scratch estimate gives 0.02–0.17, which overlaps the detections; GRB080916C TR3 (0.098) is above every detected value of that burst. Without limits, B6 cannot say that the thermal component faded. The paper itself says such limits are needed (`s6:108`).
 
 ### A6. Fit quality and systematics
 *Fit quality: recorded and deferred (RF §4). Background: no test found by the reviewer.*
 
+**Not for this paper (user, 2026-12-28); kept for a referee reply.** Checked for GRB080916C T90 (`codes-for-paper/background_check/background_check.md`): the high C-stat/dof comes from the background, which has only 18 s before the burst. With longer CSPEC intervals it falls from 2.55 to 1.21 (GBM only), and the blackbody stays at 44 to 46 keV.
+
+- Open: whether T90 (gain 38.3) and TR1 (28.93) stay above 28.74 with the longer background and LAT. This needs RMFIT; the note says what to run.
 - [ ] C-stat/dof reaches 4.16 (GRB140206B T90) and 2.46 (GRB080916C T90): explain it or show residuals.
 - [ ] Test one bright and one long episode with a different background order and window.
 - [ ] Test free detector normalisations in the same two episodes.

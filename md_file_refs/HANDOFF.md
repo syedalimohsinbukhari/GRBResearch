@@ -581,5 +581,5 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 
 - **Still needed:** the colleague's agreement to the use of the unpublished survey, and the credit; the co-author's agreement to the text. Neither is recorded.
 - **Evidence for a referee reply** (fluence groups, LAT photon counts of the 12 "High" bursts): `REWRITE.md`, end of N6.
-- **Next:** the user checks V-056 to V-062; then to-do A5.
+- **Next:** the user checks V-056 to V-062; then the agreements for N6 and to-do C1. A5 (upper limits on $f_\mathrm{BB}$) and A6 (fit quality, `codes-for-paper/background_check/`) are not for this paper (user, 2026-12-28).
 - **Commit state:** committed in both repos on the user's request, not pushed; the `draft` switch in `main.tex` is left out on purpose.
