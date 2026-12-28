@@ -92,7 +92,8 @@ Runs 1 to 5 decide the selection. The others are needed so that all T90 entries 
 - [x] Band+PL+BB and SBPL+PL+BB refitted from the values in rows 10 and 11: positive amplitudes, C-stat 24.4 and 14.3 lower than the first attempts, which had a negative one. Both stay UNSAFE.
 - [x] Hot T90 fits moved into this folder (removed from the data folder); the 3 old ones, with the wrong start, were deleted on 2026-12-28 at the user's request.
 - [x] The 11 T90 files of `GRB131014215/Ep0__0.960_4.160/` replaced with the refits, 2026-12-28; the old ones are in `t90_wrong_start_backup/`. SBPL+BB is the cool refit for now, so row 9 of the table above still applies.
-- [ ] **Regenerate `results.json` (not done: it still holds the old T90 values).** First run `working.py` on the commit before the replacement, where `git diff results.json` must be empty (step 2 below); then on the present files, where only GRB131014A T90 may change. Then rerun the pipeline and list the affected T90 numbers of the paper.
+- [x] **`results.json` regenerated, 2026-12-28.** Baseline: `working.py` on a temporary copy of `aa1dfd7` gave the same values and selections as the stored file, all 31 episodes. On the present files only the 11 models of GRB131014A T90 change; no status and no selected model does. The previous random order of the models was restored for this step, to keep the git difference readable. `working.py` now writes the models in a fixed order (user, 2026-12-28): BEST, SAFE, MARGINAL, UNSAFE, and within each PL, PL+BB, SBPL, SBPL+BB, SBPL+PL+BB, then the same for Band and CPL. This also completes step 2 below.
+- [ ] Rerun the pipeline (once, after the hot fits are in) and list the affected T90 numbers of the paper.
 
 ### B. GBM-only fits of GRB131014A
 
@@ -114,7 +115,7 @@ In the steps below, "13" then means these 18 files; in step 5 the five GBM-only 
 ## Steps
 
 1. **Safe point.** Commit the present state, with the user's agreement.
-2. **Test the generator.** Run `working.py` from the repo root with nothing changed. `git diff results.json` must be empty; if not, find out why before going on. The script overwrites `results.json` and writes a `cstat_run_*.log` in the root.
+2. **Test the generator (done 2026-12-28).** `working.py` reproduces the stored values. The script overwrites `results.json` and writes a `cstat_run_*.log` in the root.
 3. **Back up.** Copy the 13 cool fits to `cool_fits_backup/` under the names above, with a `README.md` (original path, C-stat, $kT$, checksum). Compare the checksums with the table.
 4. **Replace.** Copy the 13 hot fits over the files in the burst folders. Compare the checksums again.
 5. **Regenerate** `results.json` and compare it with the old one. Expected:

@@ -1,6 +1,6 @@
 # Summary of the hot blackbody fits
 
-Written 2026-12-27 by Claude from the RMFIT files (fits by the user). Method, decisions and limits: `hot_blackbody.md`. Nothing here is in `results.json` or in the paper.
+Written 2026-12-27 by Claude from the RMFIT files (fits by the user). Method, decisions and limits: `hot_blackbody.md`. No hot fit is in `results.json` or in the paper.
 
 "Stored" is the fit in the burst folder. "(decides)" marks the blackbody model built on the selected continuum; only that one can be selected. All new fits use the same data files, responses, intervals and channels as the stored fits. The status is the SAFE/MARGINAL/UNSAFE rule of the paper applied here (40% and 50%), with the largest relative error in brackets; it is not the output of `safe_good_best.py`.
 
@@ -26,7 +26,7 @@ Written 2026-12-27 by Claude from the RMFIT files (fits by the user). Method, de
 
 ## GRB131014A
 
-**T90:** the cool and hot fits in the three T90 rows are the refits of 2026-12-28 with NaI 11 at 0.960 to 4.160 s. The cool ones are in the burst folder since then; `results.json` still holds the old fits, which started at 0.896 s (`REPLACEMENT_PLAN.md`).
+**T90:** the cool and hot fits in the three T90 rows are the refits of 2026-12-28 with NaI 11 at 0.960 to 4.160 s. The cool ones are in the burst folder and in `results.json` since then; the old fits started at 0.896 s (`REPLACEMENT_PLAN.md`).
 
 | Episode | Model | Stored C-stat | Hot C-stat | Hot − stored | Stored $kT$ (keV) | Hot $kT$ (keV) | Hot $\alpha$ | Hot $\beta$ | Hot status | Outcome |
 |---|---|---|---|---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # Hot blackbody solutions of GRB231129C and GRB131014A
 
-Written 2026-12-27 by Claude at the user's request. The RMFIT fits were made by the user on the same day. **Nothing here is in `results.json` or in the paper yet.**
+Written 2026-12-27 by Claude at the user's request. The RMFIT fits were made by the user on the same day. **No hot fit is in `results.json` or in the paper yet.**
 
 All 30 combinations (two bursts, five episodes, SBPL+BB, Band+BB and CPL+BB) are fitted. This note holds the method, the full numbers and the decisions; `SUMMARY.md` the outcome per fit and the file origins; `APPROX.md` the values for starting RMFIT; `APPROX_PLBB.md` the check of hot +PL+BB models; `repeats/` 11 fits that repeat others here.
 
@@ -13,7 +13,7 @@ The BASE+BB fits have two separate C-stat minima in these two bursts: a cool one
 
 ## C-stat and temperature
 
-"Stored" is the fit of the same model in the burst folder; for GRB131014A T90, "BASE" and "Stored" are the refits of 2026-12-28, which are not in `results.json` yet. "BASE" is the same continuum without the blackbody, and "Gain over BASE" is its C-stat minus the hot one; the threshold is 28.74. "(decides)" marks the blackbody model built on the selected continuum; only that one can be selected. "Accepted" is the solution to use within that model.
+"Stored" is the fit of the same model in the burst folder; for GRB131014A T90, "BASE" and "Stored" are the refits of 2026-12-28. "BASE" is the same continuum without the blackbody, and "Gain over BASE" is its C-stat minus the hot one; the threshold is 28.74. "(decides)" marks the blackbody model built on the selected continuum; only that one can be selected. "Accepted" is the solution to use within that model.
 
 | Episode | Model | BASE | Stored | Hot | Hot − stored | Gain over BASE | Stored $kT$ (keV) | Hot $kT$ (keV) | Stored $f_\mathrm{BB}$ | Hot $f_\mathrm{BB}$ | Accepted |
 |---|---|---|---|---|---|---|---|---|---|---|---|
