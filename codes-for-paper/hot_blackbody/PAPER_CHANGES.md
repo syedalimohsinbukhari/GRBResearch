@@ -1,6 +1,6 @@
 # Passages of the paper affected by the hot blackbody fits
 
-Written 2026-12-28, after the pipeline run `2888f27` (step 9 of `REPLACEMENT_PLAN.md`). **Nothing in the paper has been changed.** `s4:34` means line 34 of `tex_files/section-4-*.tex` in `GRBResearchPaper` at `5c72d5b`. New values come from the CSVs of that run and from `results.json`. Draft text for some passages is in `md_file_refs/REWRITE.md`, section P.
+Written 2026-12-28, after the pipeline run `2888f27` (step 9 of `REPLACEMENT_PLAN.md`). **All passages were applied to the paper on 2026-12-28 (`REWRITE.md` I, L, N2, N4, O4, P and Q); this file is kept as a record.** `s4:34` means line 34 of `tex_files/section-4-*.tex` in `GRBResearchPaper` at `5c72d5b`. New values come from the CSVs of that run and from `results.json`. Draft text for some passages is in `md_file_refs/REWRITE.md`, section P.
 
 ## A. Statements that are no longer true
 

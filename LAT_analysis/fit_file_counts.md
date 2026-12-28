@@ -36,7 +36,7 @@ Written 2026-12-27 by Claude, at the user's request. Diagnostic work for `md_fil
 
 ## Results
 
-- **A1.** The selected models of GRB131014A and GRB231129C underpredict the LAT counts (GRB231129C T90: 0.10 against 11). Models with an extra power law match them.
+- **A1.** The selected models of GRB131014A and GRB231129C underpredict the LAT counts (GRB231129C T90: 0.10 against 11 with the cool fit, 1.5 with the hot fit selected since 2026-12-28). Models with an extra power law match them.
 - **A2.** In GRB231129C T90 a power law does not replace the blackbody (gain 120.34, RMFIT).
 - **A3.** GRB080916C TR1, 20,000 spectra simulated from the best Band fit, without a blackbody (run by the user on another computer, 2026-12-27; `threshold_simulation.csv`). None reaches 28.74; the largest gain is 24.9.
 
@@ -63,7 +63,10 @@ PYTHONPATH=src .venv/bin/python LAT_analysis/threshold_simulation.py       # 100
 It uses all but two of the CPUs. The first line printed should be a gain of 27.46 at 39.8 keV for the real data.
 
 - `threshold_simulation.csv` is the summary; `threshold_simulation_gains.csv` holds the gain and $kT$ of every spectrum, so that the tail can be studied without a new run.
-- **Set to 100,000 on 2026-12-28 (user); not run yet.** The results above are still those of 20,000. The seeds are assigned in order, so the first 20,000 spectra are the same: the longer run replaces the old one and must not be added to it. The summary of 20,000 can be checked against the first 20,000 rows.
+- **100,000 spectra, run by the user on 2026-12-28 (`bee4cf5`); this replaces the numbers of A3 above, which are those of 20,000.** None reaches 28.74; the largest gain is still 24.9. Frequency relative to $\chi^2(2)$, with 95% intervals: 1.57 (1.50 to 1.65) at 9.21, 1.46 (1.24 to 1.72) at 13.82, 1.31 (0.95 to 1.76) at 16, 2.1 (1.3 to 3.2; 21 spectra) at 18.42, 2.2 (1.1 to 4.1; 10 spectra) at 20.
+- Exponential fits to the tail above 8, 10, 12, 14 and 16 give 4.9, 5.0, 5.0, 4.9 and $4.6\sigma$ at 28.93 (extrapolated). The real data have a gain of 27.46 with this response; at that value a factor of 1.6 to 2.2 gives about 4.7 to $4.8\sigma$.
+- The first 20,000 rows reproduce the old summary at all 13 thresholds. One spectrum has no $kT$, because the blackbody gives no gain there.
+- The seeds are assigned in order, so the first 20,000 spectra are the same: the longer run replaces the old one and must not be added to it. The summary of 20,000 can be checked against the first 20,000 rows.
 - If none of 100,000 reaches the threshold, that alone gives better than about $4.2\sigma$ (95%). A direct test of $5\sigma$ needs about 5 million spectra.
 
 ## Decisions

@@ -565,3 +565,14 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 - **Decided (user):** the solution that is not selected appears in the paper only as a secondary minimum, in a few sentences and an appendix table. Script: `hot_blackbody/two_solutions.py`; text: `REWRITE.md` P2 and P3; checks: V-057. $f_\mathrm{BB}$ hardly depends on the solution in GRB231129C, but by a factor 1.4 to 3.8 in GRB131014A.
 - **Next:** agree on `REWRITE.md` P with the co-author, revise I, L and O4, add `Chen2024` to `ref.bib`, then edit the paper and run `sync_paper_assets.py`.
 - **Commit state:** committed in `GRBResearchWork` on the user's request, in the commit that adds this line; not pushed.
+
+**2026-12-28, hot fits applied to the paper (A4; read this first).** This replaces the "Next" remark of the entry above. The paper now uses the hot fits throughout.
+
+- **Applied (agreed by the user and the co-author):** `REWRITE.md` I, L, N2, N4, O4, P and Q. N1 and N3 are withdrawn. Also changed: the $kT$ range in the appendix introduction (`main.tex:72`), which was on no list.
+- **Synced:** 38 tables and figures. `two_solutions_table.tex` is now in the `active` registries and scaled to the page width; the seed table has a row for it.
+- **Test build** of a clean copy: no errors, no undefined references. The PDF content is not checked: V-056 to V-060 are PENDING.
+- **Threshold (J) applied:** nominal $5\sigma$, with 100,000 simulated spectra (`bee4cf5`; none reaches 28.74, largest 24.9, TR1 at about 4.6 to $5.0\sigma$ by extrapolation).
+- **Abstract (K) applied:** $\Gamma$ qualified, $r_\mathrm{ph}$ removed.
+- **Interpretation (M) and citation (N5) applied.**
+- **Next:** the user checks V-056 to V-060; then `REWRITE.md` N6 (sample selection), which needs the colleague's agreement and a reason for leaving out two bursts.
+- **Commit state:** the simulation script and its result are committed (`2529b68`, `bee4cf5`); the paper edits and these notes are committed in both repos on the user's request, in the commit that adds this line and the matching one in `GRBResearchPaper`; not pushed. The `draft` switch in `main.tex` is left out on purpose.

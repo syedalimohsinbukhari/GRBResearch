@@ -147,6 +147,7 @@ def table(df):
         "the observer-frame band of \\cref{tab:bbfraction}.}",
         "    \\label{tab:two_solutions}",
         "    \\renewcommand{\\arraystretch}{1.25}",
+        "    \\resizebox{\\textwidth}{!}{",
         "    \\begin{tabular}{llccccccc}",
         "        \\toprule",
         "        Episode & Model & \\bb & $kT$ & $\\alpha$ & $\\beta$ & C-stat/DOF & $\\Delta C$ & "
@@ -179,7 +180,7 @@ def table(df):
     lines.append("        \\bottomrule")
     for k, v in sorted(notes.items()):
         lines.append(f"        \\multicolumn{{9}}{{l}}{{\\footnotesize $^{{{k}}}$ {v}}} \\\\")
-    return "\n".join([*lines, "    \\end{tabular}", "\\end{table*}"]) + "\n"
+    return "\n".join([*lines, "    \\end{tabular}", "    }", "\\end{table*}"]) + "\n"
 
 
 def main():

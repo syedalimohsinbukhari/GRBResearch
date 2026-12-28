@@ -299,40 +299,43 @@ Adding a \bb\ to it improves the C-stat by $24.9$, below the threshold of $28.74
 - [x] The sentence on \citet{ZhangPeer2009} in H1 was checked against their section 3 and Fig. 2, and reworded: they also rule out $\eta=470$ and $200$ (10 and 1 keV).
 - [x] The $24.9$ of `s6:128` matches the stored fits (`results.json`: Band 1465.79, Band+BB 1440.92, difference 24.87). Checked 2026-12-27.
 
-## I. Section 4.2: the +PL+BB models and the LAT counts (DRAFT 2026-12-27, not applied)
-
-**ON HOLD (2026-12-27).** Written for the cool blackbody fits of GRB231129C and GRB131014A. A4 found lower C-stats with a hotter blackbody, so the numbers below will change if those fits are adopted (`codes-for-paper/hot_blackbody/hot_blackbody.md`).
+## I. Section 4.2: the +PL+BB models and the LAT counts (revised for the hot fits, APPLIED 2026-12-28)
 
 Replaces `s4:34-35`. For the user and the co-author. No refit is planned: a separate high-energy component is outside the aim of the paper (user, 2026-12-27).
 
 ```latex
-Five \pl-augmented models, \band+\pl+\bb\ in \grbthirteentenfourteenA\ (\tnty\ and EX1) and \sbpl+\pl+\bb\ in \grbtwentythreeeleventwentynineC\ (\tnty, EX1 and TR2), exceed the threshold (\qtyrange{28.8}{81.4}{}) but are not SAFE.
+Three \pl-augmented models, \band+\pl+\bb\ in \tnty\ of \grbthirteentenfourteenA\ and \sbpl+\pl+\bb\ in TR2 and EX1 of \grbtwentythreeeleventwentynineC, exceed the threshold that applies to them (by improvements of \qtyrange{36.5}{62.9}{}) but are not SAFE.
 We keep the pivot of every component at \kev{100} for consistency, and at this energy the amplitude of the additional power law, which is constrained mainly by the \ac{LAT} data, has a large uncertainty.
-The selected models of these two bursts underpredict the \ac{LAT} counts, for example $0.1$ predicted against $11$ observed in \tnty\ of \grbtwentythreeeleventwentynineC, which suggests an additional high-energy component.
-In that interval, including a power law accounts for the \ac{LAT} counts and leaves the blackbody temperature unchanged within its error.
-The power law does not replace the blackbody there: adding a blackbody to \sbpl+\pl\ still improves the C-stat by $120.3$.
+The selected models of these two bursts underpredict the \ac{LAT} counts, for example $1.5$ predicted against $11$ observed in \tnty\ of \grbtwentythreeeleventwentynineC, which suggests an additional high-energy component.
+A power law does not replace the blackbody in that interval: \sbpl+\pl\ has the same number of free parameters as \sbplbb, and its C-stat is higher by $98.6$.
 We do not model the high-energy component further, and we did not make this comparison in the other intervals of these two bursts.
 ```
+
+- **Changed from the version of 2026-12-27:** five models became three (GRB131014A EX1 and GRB231129C T90 drop out, because the hot +BB fit is better); 0.1 predicted counts became 1.5. The sentence that the power law leaves $kT$ unchanged is removed: it held for the cool fit, and for the hot one only an approximate value exists (80 to 92 keV, `APPROX_PLBB.md`).
+- **The comparison with SBPL+PL is now direct:** 876.12 (RMFIT, user, `LAT_analysis/rmfit_checks/`) against 777.49 for SBPL+BB, both with six free parameters. It replaces the gain of 120.3, which used the cool SBPL+PL+BB fit.
+
+Notes of 2026-12-27, written for the cool fits:
 
 - **Numbers.** LAT counts recovered from the `.fit` files (`PHTCNTS`, `PHTMODL`, `PHTERRS`): GRB231129C T90 has 11 events; SBPL+BB predicts 0.098 including background, SBPL+PL+BB 10.99. $kT$ is $29.89\pm0.65$ keV without and $29.93\pm0.65$ keV with the power law. Script: `LAT_analysis/lat_counts_check.py`; method: `LAT_analysis/fit_file_counts.md`.
 - **Pivot.** With the stored covariance, moving the pivot of the power law in GRB231129C T90 to about 230 MeV lowers its amplitude error from 411% to 30%, which would make that model SAFE. The fit itself does not change. Ackermann et al. (2010, GRB 090510; 2011, GRB 090926A) use 1 GeV for the extra component.
 - **Power law without a blackbody: confirmed in RMFIT, 2026-12-27.** The user fitted SBPL+PL to GRB231129C T90 (`LAT_analysis/rmfit_checks/GRB231129C_T90_SBPL_PL.fit`; same data files, responses and channels as SBPL+PL+BB): C-stat 876.12 against 755.77 with the blackbody, a gain of 120.34 for two parameters. This replaces the earlier last sentence ("we did not test whether a power law without a blackbody would fit these bursts equally well"). The SBPL+PL fit is itself not SAFE (amplitude error 522%, index error 46%), and improves on SBPL alone by 19.2. The approximate fit from the `.fit` files had given a gain of 118.9.
 
-## J. Section 4.2: the threshold (DRAFT 2026-12-27, not applied)
+## J. Section 4.2: the threshold (agreed by the user and the co-author, APPLIED 2026-12-28)
 
 Replaces the sentence at `s4:28`; the sentences after it stay. Applying it reverses the decision of 2026-12-11 to keep the Protassov caveat out of the paper, so it needs the user's and the co-author's agreement.
 
 ```latex
 For models incorporating an additional \bb\ component, we require a minimum C-stat improvement corresponding to a nominal $5\sigma$ threshold, taking \dcstat\ $\approx\chi^2(\Delta k)$ under the null hypothesis.
 This approximation is not guaranteed for an added component~\citep{Protassov2002}.
-We checked it for TR1 of \grbzeroeightzeroninesixteenC, the detection closest to the threshold, with 20,000 spectra simulated from its best \band\ fit, using an approximate detector response reconstructed from the fit results.
-Chance improvements are \qtyrange{1.3}{1.6}{} times as frequent as $\chi^2(2)$ predicts for \dcstat\ up to about $14$, and none of the simulated spectra reaches the threshold (the largest improvement is $24.9$).
+We checked it for TR1 of \grbzeroeightzeroninesixteenC, the detection closest to the threshold, with 100,000 spectra simulated from its best \band\ fit, using an approximate detector response reconstructed from the fit results.
+Chance improvements are \qtyrange{1.3}{1.6}{} times as frequent as $\chi^2(2)$ predicts for \dcstat\ up to about $16$ and about twice as frequent at $20$, where only ten spectra remain, and none of the simulated spectra reaches the threshold (the largest improvement is $24.9$).
 ```
 
 - **Numbers:** `LAT_analysis/threshold_simulation.csv`; method and limits in `LAT_analysis/fit_file_counts.md`.
-- **Do not write "confirmed $5\sigma$".** Zero of 20,000 alone shows better than about $3.8\sigma$ (95%); the rest is extrapolation.
+- **Updated 2026-12-28 to 100,000 spectra** (run by the user, `bee4cf5`); the first 20,000 reproduce the earlier run exactly.
+- **Do not write "confirmed $5\sigma$".** Zero of 100,000 alone shows better than about $4.2\sigma$ (95%); the rest is extrapolation, which gives about 4.6 to $5.0\sigma$ for TR1.
 
-## K. $\Gamma$ and $r_\mathrm{ph}$ in the abstract (DRAFT 2026-12-27, not applied)
+## K. $\Gamma$ and $r_\mathrm{ph}$ in the abstract (agreed by the user and the co-author, APPLIED 2026-12-28)
 
 User, 2026-12-27: keep $\Gamma$ with a qualification and take $r_\mathrm{ph}$ out of the abstract. For the co-author to read. $r_\mathrm{ph}$ stays in sections 5, 6 and 7.
 
@@ -360,32 +363,31 @@ These values are conditional on the blackbody interpretation, and in TR1 of this
 - **Section 7** already says that the derived values are conditional on the blackbody interpretation; no change.
 - The range 750 to 860 comes from three overlapping intervals, so it should not be described as a variation within the burst.
 
-## L. Section 5.5: the thermal fraction of GRB131014A TR2 (DRAFT 2026-12-27, not applied)
-
-**ON HOLD (2026-12-27).** Written for the cool blackbody fits of GRB231129C and GRB131014A. A4 found lower C-stats with a hotter blackbody, so the numbers below will change if those fits are adopted (`codes-for-paper/hot_blackbody/hot_blackbody.md`).
-
-`s5:534` calls TR2 "the only pronounced intra-burst variation", about 70% above the other episodes. That compares SBPL+BB (TR2) with Band+BB (the others). GRB131014A is also the only burst with a blackbody in two intervals that do not overlap, so no other burst could show a variation.
+## L. Section 5.5: the thermal fraction of GRB131014A and the check with Band+BB (revised for the hot fits, APPLIED 2026-12-28)
 
 **L1.** Replaces `s5:534` (selected models only; user, 2026-12-27):
 
 ```latex
 \grbthirteentenfourteenA\ is the only burst with a blackbody detected in two intervals that do not overlap, TR1 and TR2.
-The selected models give $f_\mathrm{BB} = 0.127 \pm 0.013$ in TR2, against $0.072 \pm 0.007$ in TR1.
-The two intervals have different continua, \sbplbb\ in TR2 and \bandbb\ in TR1, so part of this difference may come from the choice of continuum.
+The selected models give $f_\mathrm{BB} = 0.181 \pm 0.018$ in TR2 and $0.172^{+0.019}_{-0.021}$ in EX1, which contains it, against \qtyrange{0.072}{0.079}{} in the other three episodes.
+TR2 and EX1 are the two episodes of this burst in which the hotter solution is selected, and in this burst that solution gives the larger fraction in every episode (\cref{tab:two_solutions}), so the difference is not evidence of a change within the burst.
 ```
 
-**L2.** Replaces `s5:526`, which compares GRB231129C under Band+BB with TR2 under SBPL+BB:
+**L2.** Replaces `s5:523-526`:
 
 ```latex
-\grbtwentythreeeleventwentynineC\ remains the most thermally dominated burst of the sample under either model choice, but the separation is smaller under \bandbb: its lowest value (T90, $f_\mathrm{BB} = 0.142^{+0.015}_{-0.014}$) is then only $1.5\sigma$ above that of TR2 in \grbthirteentenfourteenA\ with the same model ($0.116 \pm 0.011$).
+As a sensitivity check on the model-selection convention of \cref{subsec:best-models}, we recompute $f_\mathrm{BB}$ for \grbtwentythreeeleventwentynineC's three thermally detected episodes using \bandbb\ in place of the selected \sbplbb.
+The C-stat of \bandbb\ is higher by $40.8$ in \tnty\ and by $5.3$ in EX0, and equal in TR1.
+It gives smaller fractions, from $0.142^{+0.015}_{-0.014}$ in \tnty\ to $0.195\pm0.014$ in TR1.
+The first of these is below the $0.181\pm0.018$ of TR2 in \grbthirteentenfourteenA, so the position of \grbtwentythreeeleventwentynineC\ as the most thermally dominated burst depends on the continuum model.
 ```
 
-- **Numbers:** `codes-for-paper/bb_fraction/reference_continuum/reference_continuum_fbb.csv`, observer band 1 keV to 10 MeV, statistical errors only.
-- **Rule (user):** results come from the selected models. L2 is the one exception, because `s5:523-526` already uses Band+BB as a stated sensitivity check. The TR1 and TR2 comparison with the same continuum is held for the referee: `codes-for-paper/bb_fraction/reference_continuum/LESSONS_AND_REVIEWER_PREP.md` section 3.
-- **EX1** contains TR2 and gives $0.072\pm0.012$ with Band+BB, so the higher fraction is not seen when the later emission is included. Its SBPL+BB fit has $kT=9.7$ keV, below the 10 keV limit. T90 and EX0 overlap TR1.
-- **Section 6** (`s6:10`, "intermediate and persistent ... across all five of its episodes"): only two of the five are independent. Suggested: "in all five of its episodes, two of which, TR1 and TR2, do not overlap".
+- **Consequence:** `s5:517` ("The ranking is therefore robust to the choice of comparison band") and `s6:13` stay true, because they concern the band only. `s7:9` ends with "a ranking robust to this choice of comparison band"; add "but not to the choice of continuum".
+- **Numbers:** `bb_fraction_table.tex` and `bb_model_sensitivity.csv` of the run `2888f27`. The Band+BB fits of GRB231129C are cool solutions, because the hot ones have $\alpha\geq0$; L2 therefore changes the continuum and the solution together.
+- **For the referee, not in the draft:** with the same solution in both intervals, $f_\mathrm{BB}$ from TR1 to TR2 rises with the cooler one (0.072 to 0.127) and falls with the hotter one (0.264 to 0.181). Even the direction of a change is therefore not determined.
+- **Section 6** (`s6:10`): use N4.
 
-## M. Sections 6 and 7: interpretation of the thermal component (DRAFT 2026-12-27, not applied)
+## M. Sections 6 and 7: interpretation of the thermal component (APPLIED 2026-12-28, user)
 
 **M1. Fading photosphere.** No upper limits on $f_\mathrm{BB}$ exist for the episodes without a detection, so the paper cannot say that the component faded. Replaces `s6:17`:
 
@@ -427,7 +429,9 @@ Its detection also depends on the temporal resolution of the spectral analysis: 
 - **Citations:** Rees2005 and PeerMR2006 are no longer cited at `s6:17` and `s7:10`; both are still cited in sections 1 and 6.
 - **M2 checked against the Pe'er et al. (2007) PDF, 2026-12-27:** the cooling law $T\propto(r_\mathrm{ph}/r_s)^{-2/3}$ is their eq. (3) and enters $r_0$ (eq. 5); $\Gamma$ (eq. 4) depends on $\mathcal{R}$ and the total flux only. They also argue that a smooth $\mathcal{R}(t)$ implies no significant dissipation below the photosphere, a test that our few episodes do not allow.
 
-## N. Wording fixes (DRAFT 2026-12-27, not applied)
+## N. Wording fixes (N2, N4 and N5 APPLIED 2026-12-28; N1 and N3 withdrawn; N6 DRAFT, not applied)
+
+**N1 is WITHDRAWN (2026-12-28).** With the hot fits, TR2 of GRB131014A is worse with two breaks by 39.4, so "three of the five episodes" is correct against the selected model as well. Keep `abstract_short.tex:7`. Former draft:
 
 **N1. Abstract, the comparison with a second break.** Replaces `abstract_short.tex:7`. Compared with the selected model, as everywhere else (user's rule, section L), the count is four and not three:
 
@@ -443,6 +447,8 @@ C-stat of the free 2SBPL minus the selected model: GRB080916C TR1 $+4.7$, GRB131
 Relative to \bandbb, the BEST model in all three cases, the \twosbpl\ has the lower C-stat in TR1 of \grbthirteentenfourteenA\ and TR1 of \grbfourteenzerotwozerosixB, by $7.5$ and $7.7$, and the higher one in TR1 of \grbzeroeightzeroninesixteenC, by $4.7$.
 ```
 
+**N3 is WITHDRAWN (2026-12-28).** `s5:80-81` is deleted, see Q4. Former draft:
+
 **N3. Section 5, shoulder in GRB131014A.** Replaces `s5:81`, which contradicts `s4:157` and `s7:11`:
 
 ```latex
@@ -452,7 +458,7 @@ This can partially be attributed to the fact that the \bb\ component of \grbthir
 **N4. Section 6, "persistent" (`s6:10`).** Replaces the sentence:
 
 ```latex
-\grbthirteentenfourteenA\ is intermediate and persistent, at $f_\mathrm{BB} \approx \qtyrange{0.07}{0.13}{}$ in all five of its episodes, two of which, TR1 and TR2, do not overlap.
+\grbthirteentenfourteenA\ is intermediate and persistent, at $f_\mathrm{BB} \approx \qtyrange{0.07}{0.18}{}$ in all five of its episodes, two of which, TR1 and TR2, do not overlap.
 ```
 
 **N5. Section 6, magnetisation (`s6:79`).** Replaces the sentence:
@@ -572,7 +578,7 @@ We keep \grbzeroeightzeroninesixteenC, which is equally well studied, as a bench
 - **Column names:** `FLUENCE` is the GBM catalog fluence; `gbmFluence` in the CSV is the *LAT* fluence in the GBM time window.
 - **If applied:** check the sentences that count bursts, `abstract_short.tex:3` ("in at least one episode of every burst") and `s7:8` ("in all four bursts").
 
-## O. Missing papers (to-do B5) (O1, O2, O3, O5, O6 APPLIED 2026-12-27; O4 to be rewritten after A4)
+## O. Missing papers (to-do B5) (O1, O2, O3, O5, O6 APPLIED 2026-12-27; O4 APPLIED 2026-12-28)
 
 **Line numbers after this edit.** The numbers in this file are those from before it. In `s1`, add 1 after line 35. In `s6`, add 2 after line 28, 7 after line 43, 8 after line 86 and 10 after line 105. The unapplied drafts L to N are affected; O4 now goes after `s6:50`. `Chen2024` is not in `ref.bib` yet.
 
@@ -617,12 +623,15 @@ That radius is itself derived from the blackbody under the fireball assumption, 
 
 - They go further and call the blackbody "evidence against the magnetic dominance", because reconnection models predict temperatures above 8 MeV (B\'egu\'e & Pe'er 2015, not read).
 
-**O4. GRB231129C.** Insert after `s6:43`:
+**O4. GRB231129C (revised, APPLIED 2026-12-28).** Insert after `s6:50`:
 
 ```latex
-\citet{Chen2024}, with \ac{GBM} data alone, also find a significant \bb\ in \grbtwentythreeeleventwentynineC, but with the two components in the opposite order.
-Their \bandbb\ fit from $0.1$ to \qty{8}{\second} has $kT\approx\kev{90}$ and a \band\ peak at \kev{137}, so that the \bb\ forms the upper of the two peaks, whereas in our \tnty\ fit with the same model, $kT\approx\kev{30}$ and the \band\ peak lies at \kev{260}.
+For \grbtwentythreeeleventwentynineC, \citet{Chen2024}, with \ac{GBM} data alone, also find a significant \bb\ above the peak of the continuum.
+Their \bandbb\ fit from $0.1$ to \qty{8}{\second} has $kT\approx\kev{90}$ and a \band\ peak at \kev{137}, close to the $79.8\pm2.8$~keV and the continuum peak at \kev{148} of our \sbplbb\ fit to \tnty.
 ```
+
+The notes below explain how the second minimum was found; "this work" in the table is the cooler solution, which is no longer selected.
+
 
 - The two solutions have nearly the same pair of $\nu F_\nu$ peaks with the roles exchanged:
 
@@ -632,7 +641,7 @@ Their \bandbb\ fit from $0.1$ to \qty{8}{\second} has $kT\approx\kev{90}$ and a 
 | Chen et al. (0.1 to 8.0 s) | Band, 137 keV | BB, 352 keV ($kT=89.7$) |
 
 - The Band-only fits agree ($E_\mathrm{p}=195.7$ and 194.7 keV), so the data are not the cause. The cause is a second minimum, confirmed in RMFIT on 2026-12-27 (next point).
-- **The refit (A4) is done, and O4 must be rewritten.** SBPL+BB for T90 has a second solution with $kT=79.8\pm2.8$ keV and a C-stat lower by 59.70, so $kT$, $f_\mathrm{BB}$, $\Gamma$ and $r_\mathrm{ph}$ of this burst are in question. The O4 text above describes the old fit. Numbers: `codes-for-paper/hot_blackbody/hot_blackbody.md`.
+- **The refit (A4) is done, and O4 was rewritten on 2026-12-28.** SBPL+BB for T90 has a second solution with $kT=79.8\pm2.8$ keV and a C-stat lower by 59.70, so $kT$, $f_\mathrm{BB}$, $\Gamma$ and $r_\mathrm{ph}$ of this burst are in question. The O4 text above describes the old fit. Numbers: `codes-for-paper/hot_blackbody/hot_blackbody.md`.
 - Their blackbody carries 31% of the 10 to 1000 keV flux; ours 23% (SBPL+BB) or 14% (Band+BB) in 1 keV to 10 MeV.
 - Their $z\approx0.5$ comes from the Amati relation, so it is not a measurement and must not be used here. It lies below our grid ($z\geq1$).
 - arXiv:2610.01061 (October 2026) repeats the result ($kT=87.9\pm2.5$ keV, 31%). It shares authors with Chen et al., so it is not an independent confirmation. Optional.
@@ -698,7 +707,7 @@ Consistently, \citet{Macera2025} describe the joint \ac{GBM} and \ac{LAT} spectr
 }
 ```
 
-## P. Two blackbody solutions: why the hot one is selected (to-do A4) (DRAFT 2026-12-27, not applied)
+## P. Two blackbody solutions: why the hot one is selected (to-do A4) (P1 to P4 agreed by the user and the co-author, APPLIED 2026-12-28)
 
 **The user adopted the hot fits on 2026-12-28.** Apply only after `results.json` and everything derived from it have been regenerated. The T90 numbers of GRB131014A here come from the refits of 2026-12-28 (corrected start of NaI 11). Numbers and files: `codes-for-paper/hot_blackbody/hot_blackbody.md`.
 
@@ -771,7 +780,194 @@ In EX0 and TR1 of \grbthirteentenfourteenA\ the hotter solution is not SAFE and 
 
 **Wording to keep:** the blackbody is required and its best-fit temperature is the hot one. Do not write that the cool one is ruled out. The rise of the selected $kT$ in GRB131014A from TR1 (44 keV) to TR2 (105 keV) comes from the change of solution and must not be described as heating.
 
-`Chen2024` is not in `ref.bib` yet (see section O). O4 must be rewritten to agree with P2.
+`Chen2024` is not in `ref.bib` yet (see section O). O4 was rewritten on 2026-12-28 to agree with P2.
+
+## Q. All other passages changed by the hot blackbody fits (to-do A4) (agreed by the user and the co-author, APPLIED 2026-12-28)
+
+**Still open:** N6 only (section 1, not affected by these edits).
+
+P1 to P4 are agreed (2026-12-28); this section covers the passages of `PAPER_CHANGES.md` for which P has no text. Line numbers are those of `GRBResearchPaper` at `5c72d5b`. "Numbers only" lists at the end need no agreement. I, L, O4, N1, N3 and N4 are revised in their own sections and must be applied together with P and Q.
+
+**The four statements that change in substance:** no episode requires a blackbody on top of two breaks (Q1, Q3, Q8, Q9); the blackbody is not always a low-energy shoulder (Q2, Q7, Q9); two of the bursts no longer have larger photospheres (Q6); TR2 of GRB131014A is no longer the strongest case (Q8).
+
+**Q1. Abstract.** Replaces `abstract_short.tex:8`:
+
+```latex
+No episode passes all our criteria for a blackbody in addition to two breaks.
+```
+
+`abstract_short.tex:7` ("three of the five episodes") stays, see N1. In `abstract_short.tex:10`, delete "low-energy" in "the same low-energy curvature", because the blackbody now lies above the continuum peak in five episodes. `abstract.tex` is an unused backup and is not updated.
+
+**Q2. Section 4.4, position of the blackbody.** Replaces `s4:155-157`; the two citations stay:
+
+```latex
+Although the \bb\ component is statistically significant in every interval, none of the best-fit \nufnu\ spectra has a second maximum.
+The thermal component peaks at $E_\text{peak,BB}\approx3.92\,kT_\text{BB}$~\citep{Tang201+kT392reference1, Zhang2020+kT392reference2}.
+In \tnty, EX0 and TR1 this is a factor of 3.1 to 3.2 below the peak energy of the \band\ continuum, and the \bb\ appears as a shallow shoulder on the low-energy side of the main peak.
+In TR2 and EX1, where the hotter solution is selected, it is a factor of 2.5 and 2.3 above the peak energy of the continuum, and the two components merge into one broad peak that lies between them.
+```
+
+Replaces `s4:175-177`:
+
+```latex
+As in TR2 and EX1 of \grbthirteentenfourteenA, the thermal component lies above the peak energy of the continuum, here by a factor of 2.1 to 2.5, and the two merge into one broad peak.
+The low-energy indices of \tnty, EX0 and TR1, $-0.31\pm0.02$, $-0.08\pm0.02$ and $-0.09\pm0.02$, are all harder than the synchrotron line of death ($\alpha=-2/3$).
+```
+
+Replaces `s4:179-180`:
+
+```latex
+In TR2 and in the post-\tnty\ excess (EX1), the blackbody extension of the best-fit continuum (\sbplbb) is SAFE but improves the C-stat by only $27.1$ and $21.2$, below the threshold of $28.74$, so neither counts as a detection.
+```
+
+Replaces `s4:182`; P2 follows it:
+
+```latex
+Taken together, \grbthirteentenfourteenA\ and \grbtwentythreeeleventwentynineC\ have statistically significant \bb\ components that are not resolved as separate peaks, and in all eight intervals with a \bb\ the low-energy index of the continuum is harder than the synchrotron line of death, by at least $16\sigma$.
+```
+
+- Checked with the best-fit parameters from `results.json`: all 13 spectra with a blackbody have exactly one maximum in $\nu F_\nu$ between 1 keV and 10 MeV. In TR2 of GRB131014A it is at 266 keV, between the continuum (162 keV) and the blackbody (410 keV). The $f_\mathrm{BB}$ of the same calculation agrees with the pipeline within 0.004.
+
+**Q3. Section 4.3, two breaks.** Replaces `s4:104-105`:
+
+```latex
+Two \twosbplbb\ fits are not SAFE: that of \grbzeroeightzeroninesixteenC, whose $E_\mathrm{p}$ is unconstrained, and that of TR2 of \grbthirteentenfourteenA, whose $\alpha_1=0.03\pm0.10$ is consistent with zero.
+That of TR1 of \grbtwentythreeeleventwentynineC\ is SAFE but has a positive index, $\alpha_1=0.33\pm0.12$.
+We apply the SAFE criterion and the condition on the low-energy index of \cref{subsec:best-models}, here $\alpha_1<0$, without exception, so these fits are listed but not counted as \bb\ detections.
+```
+
+`s4:113`: use N2. Replaces `s4:115-116`:
+
+```latex
+In TR2 of \grbthirteentenfourteenA\ and TR1 of \grbtwentythreeeleventwentynineC\ the \twosbpl\ is worse than \sbplbb, the BEST model there, by $39.4$ and $48.7$, and worse than \bandbb\ by $25.8$ and $48.8$.
+```
+
+Replaces `s4:118` and `s4:121-122` (`s4:119-120` stay between them):
+
+```latex
+Adding a \bb\ to the \twosbpl\ improves the C-stat by $82.6$ in TR2 of \grbthirteentenfourteenA, above the threshold of $28.74$, but only by $16.0$ in TR1.
+```
+```latex
+For TR1 of \grbtwentythreeeleventwentynineC\ the improvement is $74.1$.
+The two improvements above the threshold belong to fits that do not meet our criteria for the low-energy index, so in none of the five episodes is a \bb\ required by all our criteria when the continuum has two breaks.
+```
+
+Replaces `s4:124-126`:
+
+```latex
+Where the hotter solution is selected, the temperature does not depend on the number of breaks: it is $103.0\pm3.6$~keV with the \twosbpl\ against $104.5\pm4.6$~keV with the \sbpl\ in TR2 of \grbthirteentenfourteenA, and $87.4\pm2.8$ against $92.1\pm3.9$~keV in TR1 of \grbtwentythreeeleventwentynineC.
+In TR1 of \grbthirteentenfourteenA\ the \bb\ added to the \twosbpl, which is below the threshold, has $kT=175.7\pm9.0$~keV, against $44.0\pm1.6$~keV in the selected \bandbb\ fit, so it does not describe the same component.
+```
+
+- `s4:153`: 74 becomes 114. `s4:34-35`: use the revised section I.
+
+**Q4. Section 5.2, spectral indices.** Replaces `s5:57`:
+
+```latex
+Adding the \bb\ changes the index of the same continuum model in a direction that depends on the solution: it becomes softer by \qtyrange{0.13}{0.25}{} in the eight episodes where the \bb\ lies below the continuum peak, as the \bb\ takes up part of the low-energy emission, and harder by \qtyrange{0.05}{0.11}{} in the five where it lies above.
+```
+
+Replaces `s5:65`:
+
+```latex
+Those of EX1 and the last time-resolved episode agree in \grbzeroeightzeroninesixteenC, but differ by about three combined errors in \grbthirteentenfourteenA\ ($-0.33\pm0.02$ with \bandbb\ against $-0.40\pm0.02$ with \sbplbb) and by about four in \grbtwentythreeeleventwentynineC\ ($-0.70\pm0.02$ against $-0.58\pm0.02$).
+```
+
+Delete `s5:80-81`, and add to the end of `s5:78`:
+
+```latex
+In \grbthirteentenfourteenA\ part of this change may come from the different \bb\ solutions of TR1 and TR2.
+```
+
+- **New, not in `PAPER_CHANGES.md` as a finding:** GRB131014A was the exception to the trend because its cool TR2 had $\beta=-3.11$. The selected fit has $-2.71\pm0.05$ against $-2.95\pm0.04$ in TR1, so it now follows the trend. N3 is dropped with `s5:81`.
+
+**Q5. Section 5.5, thermal fraction.** Replaces `s5:506`:
+
+```latex
+This is consistent with the spectral morphology described in \cref{sec:joint-analysis}, where the blackbody is not resolved as a second peak.
+```
+
+`s5:523-526` and `s5:534`: use the revised section L.
+
+**Q6. Section 5.6, $\Gamma$ and radii.** Replaces `s5:670`:
+
+```latex
+The agreement is closest for \grbthirteentenfourteenA\ (factor \qtyrange{1.4}{2.0}{} over Limit A), followed by \grbfourteenzerotwozerosixB\ (\qtyrange{2.6}{3.0}{}) and \grbtwentythreeeleventwentynineC\ (\qtyrange{3.1}{4.0}{}).
+```
+
+The clause on the duration of the GRB140206B episodes is dropped; `s5:671` already names all four episodes concerned. Its opening "Four of the ten episodes do so" becomes "Four of the ten episodes use a duration-based upper bound on $t_\mathrm{v}$". Replaces `s5:686-688`:
+
+```latex
+At $z=2$ the radii of \grbtwentythreeeleventwentynineC\ and those of TR2 and EX1 of \grbthirteentenfourteenA\ lie in the same range, \qtyrange{7.0e11}{1.2e12}{\centi\meter}.
+Only \tnty, EX0 and TR1 of \grbthirteentenfourteenA\ have larger radii, \qtyrange{3.9e12}{5.9e12}{\centi\meter}.
+These are the episodes of that burst in which the cooler solution is selected, and a lower temperature at a similar thermal flux implies a larger radius, so the difference within this burst follows from the choice of solution.
+```
+
+Replaces `s5:693`:
+
+```latex
+Since neither burst has a measured redshift, these radii also depend on the assumed one, and we do not interpret the larger values as evidence of an intrinsically larger photosphere.
+```
+
+**Q7. Section 6.1, the two bursts.** Replaces `s6:40-44`:
+
+```latex
+The BB component is statistically significant in every episode of \grbthirteentenfourteenA\ and in the \tnty, TR1 and EX0 episodes of \grbtwentythreeeleventwentynineC, but in neither burst is it resolved as a second peak, because the thermal and non-thermal peak energies differ by only a factor of \qtyrange{2.1}{3.2}{}.
+It lies below the continuum peak in \tnty, EX0 and TR1 of \grbthirteentenfourteenA\ and above it in the other five intervals (\cref{subsec:spectral-energy-distributions}).
+In all eight intervals the low-energy index of the continuum is harder than the synchrotron line of death ($\alpha=-2/3$), so the non-thermal component is itself difficult to explain by standard synchrotron emission.
+The absence of a detected blackbody in TR2 and EX1 of \grbtwentythreeeleventwentynineC\ depends on our criteria (\cref{subsec:best-models}): with \sbplbb\ the improvement in TR2 is $27.1$, just below the threshold, and an \sbpl+\pl+\bb\ model improves the C-stat by $62.9$ and $51.5$, more than the threshold of $34.56$, but is not selected because the amplitude of its additional power law is unconstrained.
+The improvement may come from the blackbody, the power law or both, so the thermal conclusion for these two episodes is conditional on those criteria.
+```
+
+In `s6:45`, "A low-energy shoulder is also" becomes "Curvature below the main peak is also". `s6:50` becomes:
+
+```latex
+Between $1.49$ and \qty{4.65}{\second} their \bb\ has $kT\approx\qtyrange{11}{15}{\kilo\electronvolt}$, well below the $104.5\pm4.6$~keV of our selected fit in TR2, which overlaps this interval.
+```
+
+- Our 12 keV fit (2SBPL+BB) is a second minimum, 9.4 higher than the 103 keV one, and is no longer in the paper.
+
+**Q8. Section 6.1, two breaks.** Replaces `s6:95-96`:
+
+```latex
+In TR2 of \grbthirteentenfourteenA\ and TR1 of \grbtwentythreeeleventwentynineC\ the blackbody models are clearly better than two breaks alone, by $39.4$ and $48.7$ for the same number of parameters.
+A blackbody added to the two breaks also improves these fits, by $82.6$ and $74.1$, and has the same temperature as with one break, but the low-energy index of the continuum is then unconstrained or positive, so we treat this as supporting evidence and not as a detection.
+```
+
+**Q9. Section 7.** Replaces `s7:11`:
+
+```latex
+The thermal component is detected in every episode of \grbthirteentenfourteenA\ and in the \tnty, TR1 and EX0 episodes of \grbtwentythreeeleventwentynineC, but in neither burst is it resolved as a second spectral peak, because its peak energy is within a factor of about three of that of the continuum.
+In both bursts the fit has two solutions, with the blackbody below or above the continuum peak, so its temperature depends on which of them is selected; in \grbthirteentenfourteenA\ the thermal fraction does too.
+```
+
+Replaces `s7:19`:
+
+```latex
+When a blackbody is added to the two breaks, no episode passes all our criteria; in TR2 of \grbthirteentenfourteenA\ and TR1 of \grbtwentythreeeleventwentynineC\ it is favoured, but the low-energy index of the continuum is unconstrained or positive.
+```
+
+**Q10. Numbers only.**
+
+| Where | Old | New |
+|---|---|---|
+| `abstract_short.tex:3`, `s7:8` | 27 to 59 keV | 35 to 107 keV |
+| `abstract_short.tex:4` | 5 to 25% | 5 to 24% |
+| `s5:150` | $7.9\times10^{53}$ erg | $8.2\times10^{53}$ erg |
+| `s5:153` | within 5% for the other two bursts | within about 1% for all three |
+| `s5:503`, `s7:8` | 0.050 to 0.246 | 0.050 to 0.240 |
+| `s5:509`, `s6:9`, `s7:9` | 0.21 to 0.25 | 0.20 to 0.24 |
+| `s5:512`, `s7:9` | 3.0 to 4.9 | 2.9 to 4.8 |
+| `s5:514`, `s7:9` | 2.1 to 3.3 | 2.0 to 3.2 |
+| `s5:663`, `s7:31` | 1.1 to 3.0 | 1.4 to 4.0 |
+| `s5:665`, `s7:31` | 2.7 to 9.4 | 3.3 to 8.5 |
+| `s5:671` | 1.6 to 3.0 and 4.2 to 9.4 | 1.6 to 3.1 and 4.2 to 8.5 |
+| `s5:671`, `s7:33` | 1.1 to 2.9 and 2.7 to 6.1 | 1.4 to 4.0 and 3.3 to 6.6 |
+| `s6:14` | 0.075 to 0.130 (GRB131014A) | 0.076 to 0.188 |
+| `s6:48` | 0.07 to 0.13 | 0.07 to 0.18 |
+| `s6:54` | 27 to 44 keV, factor 2300 to 3700 | 35 to 105 keV, factor 950 to 2850 |
+
+Any $t_\mathrm{v}$ of GRB140206B quoted in the text must be taken from the new table (`PAPER_CHANGES.md` E).
 
 ## Checks on the drafts
 

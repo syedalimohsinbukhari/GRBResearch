@@ -16,7 +16,7 @@ Status key:
 
 ## Index
 
-- 57 entries, 2 PENDING (V-057 cannot be checked before its text is in the paper). IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-058`. 
+- 60 entries, 5 PENDING (V-056 to V-060). IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-061`. 
 - V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
 - V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
 - V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.
@@ -86,7 +86,10 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 | V-054 | 2026-12-27 | 2SBPL result carried through the paper: abstract, sections 1, 4.3, 5, 6, 7, appendix B; C-stat table and parameter table                                                | CONFIRMED (2026-12-27) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 | V-055 | 2026-12-27 | Outflow composition section removed; one paragraph kept in section 6.2; short abstract | CONFIRMED (2026-12-27) | `HISTORIC_VERIFY_2026-12-10.md` |
 | V-056 | 2026-12-27 | Missing papers cited in sections 1 and 6; five new bibliography entries | PENDING | `s1:35-38`, `s6:29-30,45-50,94,114-115` |
-| V-057 | 2026-12-28 | Two blackbody solutions: section 4 text and appendix table | PENDING (not in the paper yet) | not applied; see the entry |
+| V-057 | 2026-12-28 | Hot blackbody fits: text, tables and figures of the whole paper | PENDING | here |
+| V-058 | 2026-12-28 | Nominal $5\sigma$ threshold and its simulation (section 4.2) | PENDING | `s4:28-31`, `s4:153-157` |
+| V-059 | 2026-12-28 | $\Gamma$ qualified and $r_\mathrm{ph}$ removed in the abstract | PENDING | `abs:9`, `s6:18-19` |
+| V-060 | 2026-12-28 | Interpretation of the thermal component, and a corrected citation | PENDING | `s6:17-19,91-92,107-109`, `s7:10,15,54` |
 
 ---
 
@@ -109,21 +112,65 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 
 ---
 
-### V-057 — 2026-12-28 — Two blackbody solutions: section 4 text and appendix table
+### V-057 — 2026-12-28 — Hot blackbody fits: text, tables and figures of the whole paper
 
-**Not in the paper yet.** Check only after `REWRITE.md` P1, P2 and P3 have been applied and the tables synced. The table has not been compiled in LaTeX.
-
-**What will change:** section 4 (P1, P2), a new appendix subsection "Two blackbody solutions" before "2SBPL fits" (P3), `tex_files/generated/two_solutions_table.tex`, `ref.bib` (Chen et al. 2024) and the seed table.
+**What changed:** abstract, sections 4 to 7, the appendix (`main.tex`), `ref.bib` (Chen et al. 2024), and all synced tables and figures (`REWRITE.md` I, L, N2, N4, O4, P, Q). A test build of a clean copy had no errors and no undefined references.
 
 **What to check:**
-- The table has 16 rows, two per episode: GRB131014A T90, EX0, TR1, TR2, EX1 and GRB231129C T90, EX0, TR1. It fits the page width.
-- The gray strip is on the row with "--" under $\Delta C$: the cooler solution in GRB131014A T90, EX0 and TR1, the hotter one in the other five.
-- $\Delta C$ of the other rows, in the order above: 11.3, 3.3, 4.5, 39.8, 42.1, 59.7, 12.9, 8.9. Section 4 quotes the same numbers.
-- Footnotes a and b are on the hotter solution of GRB131014A EX0 and TR1 only, and both are printed below the table.
-- $kT$ and $f_\mathrm{BB}$ of the gray rows agree with the blackbody-fraction table (there $f_\mathrm{BB}$ is in units of $10^{-3}$).
-- Section 4 calls the other solution "disfavoured but not excluded", and nowhere is the step from 44 to 105 keV in GRB131014A called heating.
-- The references to the table, to the SAFE criterion and to Chen et al. (2024) resolve; no "?".
+- **Abstract:** "35-107 keV", "5-24 %", "three of the five episodes", and "No episode passes all our criteria for a blackbody in addition to two breaks".
+- **Section 4.2:** the paragraph "A blackbody can lie below or above the peak"; "Three PL-augmented models" with "36.5-62.9"; "1.5 predicted against 11 observed"; "98.6".
+- **Section 4.3:** gains 82.6, 16.0, 7.4, 2.1 and 74.1, the same as in the last column of the C-stat table; no bold value there for GRB131014A TR2 or GRB231129C TR1.
+- **Section 4.4:** no statement that all blackbodies are low-energy shoulders; the paragraph on the two solutions with 59.7, 12.9, 8.9, 39.8, 42.1, 11.3, 3.3 and 4.5; nowhere is the step from 44 to 105 keV called heating.
+- **Section 5:** $f_\mathrm{BB}$ from 0.050 to 0.240; GRB231129C 0.20-0.24; ratios 2.9-4.8 and 2.0-3.2; $\Gamma$ ratios 1.4-4.0 and 3.3-8.5; "Four of the ten episodes use a duration-based upper bound". The numbers must agree with the tables next to them.
+- **Section 6:** "35-105 keV", "950-2850"; GBM-only 73-382; Chen et al. (2024) after Bordoloi & Iyyani (2025).
+- **Appendix, "Two blackbody solutions":** 16 rows, two per episode, inside the page width; the gray strip is on the rows with "--" under $\Delta C$ (cooler in GRB131014A T90, EX0 and TR1, hotter in the other five); footnotes a and b on the hotter solution of GRB131014A EX0 and TR1 only.
+- **Figures, with `draft` switched off in `main.tex`:** the high-energy index of GRB131014A rises from TR1 to TR2 (-2.95 to -2.71); the GBM-only figures show TR2 and EX1 near 100 keV; the spectra of the two bursts have a single maximum.
+- No "?" in place of a reference or citation.
 
-**Why:** a failure means that the paper shows the wrong solution as selected, or that the text and the table disagree.
+**Why:** a failure means that text, tables and figures come from different fits, or that the paper shows the wrong solution as selected.
 
-**Status:** PENDING (not in the paper yet)
+**Status:** PENDING
+
+---
+
+### V-058 — 2026-12-28 — Nominal $5\sigma$ threshold and its simulation (section 4.2)
+
+**What changed:** `section-4-joint-analysis-results.tex`: `REWRITE.md` J applied, the old commented-out caveat deleted, and "nominal" added to the $5\sigma$ statement on GRB131014A TR2 in section 4.4.
+
+**What to check:**
+- Section 4.2: "a nominal $5\sigma$ threshold", Protassov et al. (2002) cited, "100,000 spectra", "1.3-1.6 times", "about twice as frequent at 20", "the largest improvement is 24.9". The sentence with the threshold 28.74 follows directly.
+- Section 4.4, GRB131014A TR2: "required for a nominal $5\sigma$ detection".
+
+**Why:** a failure means that the paper still claims an exact $5\sigma$, or quotes numbers of the older 20,000 run.
+
+**Status:** PENDING
+
+---
+
+### V-059 — 2026-12-28 — $\Gamma$ qualified and $r_\mathrm{ph}$ removed in the abstract
+
+**What changed:** `abstract_short.tex` line 9 and one new sentence in section 6.1 (`REWRITE.md` K).
+
+**What to check:**
+- Abstract: "If the blackbody in GRB080916C is photospheric, it implies a bulk Lorentz factor", 750-860, ending with "synchrotron emission with a second break is an acceptable alternative". No photospheric radius in cm anywhere in the abstract.
+- Section 6.1, directly after the sentence with the radii and $\Gamma$ of GRB080916C: "These values are conditional on the blackbody interpretation", with a working reference to the two-break section.
+
+**Why:** a failure means that the abstract still presents $\Gamma$ and $r_\mathrm{ph}$ as unconditional results.
+
+**Status:** PENDING
+
+---
+
+### V-060 — 2026-12-28 — Interpretation of the thermal component, and a corrected citation
+
+**What changed:** sections 6 and 7 (`REWRITE.md` M and N5).
+
+**What to check:**
+- Sections 6.1 and 7: "optically thin" no longer appears as an explanation of the non-detections in GRB080916C or GRB140206B. Section 6.1 says "we cannot tell whether the thermal component weakened or was only too faint to detect".
+- Section 6.1, end of the GRB140206B paragraph: "less of its energy is then carried by the thermal fireball", citing Zhang & Pe'er (2009) and Gao & Zhang (2015), not Rees & Meszaros (2005).
+- Section 6.2, after the first sentence: "The photospheric quantities ... do not include this effect", with Pe'er et al. (2007) cited.
+- Section 7, last paragraph: "dissipation efficiency" is gone from the sentence on the detection; it now names GRB140206B TR1 and EX0.
+
+**Why:** a failure means that the paper still claims a fading photosphere without upper limits, or cites a paper that does not support the statement.
+
+**Status:** PENDING

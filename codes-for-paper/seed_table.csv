@@ -15,6 +15,7 @@ norris_pulse_fit_tv_080916C,active,variability_analysis/fitter_GRB080916C.py,380
 norris_pulse_fit_tv_131014A,active,variability_analysis/fitter_GRB131014A.py,1210250649,"Norris-pulse $t_\mathrm{v}$ fit, GRB131014A","\cref{tab:lorentz_unknown_z,tab:lorentz_limit_b_unknown_z}",
 norris_pulse_fit_tv_140206B,active,variability_analysis/fitter_GRB140206B.py,23314306,"Norris-pulse $t_\mathrm{v}$ fit, GRB140206B","\cref{tab:lorentz_unknown_z,tab:lorentz_limit_b_unknown_z}",
 norris_pulse_fit_tv_231129C,active,variability_analysis/fitter_GRB231129C.py,3915483327,"Norris-pulse $t_\mathrm{v}$ fit, GRB231129C","\cref{tab:lorentz_unknown_z,tab:lorentz_limit_b_unknown_z}",
+two_solutions,active,hot_blackbody/two_solutions.py,2993809918,$f_\mathrm{BB}$ of the blackbody solution that is not selected,\cref{tab:two_solutions},
 outflow_composition_stage1,unused,outflow_composition/gao_zhang_inversion.py,1346606387,,,Gao & Zhang inversion; outflow composition section removed from the paper 2026-12-27 (REWRITE.md section H)
 outflow_composition_stage2,unused,outflow_composition/zhang_peer_suppression.py,1962439590,,,Zhang & Pe'er bound; outflow composition section removed from the paper 2026-12-27 (REWRITE.md section H)
 gamma_min_untested,unused,lorentz_factor/gamma_min_untested.py,2704501267,,,"limits for four episodes without a tabulated Gamma_min; feeds the eta < eta_* side check only, no paper table"

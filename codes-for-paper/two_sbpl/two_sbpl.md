@@ -3,7 +3,7 @@
 Written 2026-12-26 by Claude, last updated 2026-12-28.
 
 **Status: done.** The model is built and passes its numerical checks, and in RMFIT it reproduces the stored SBPL fit. The free 2SBPL, the 2SBPL with synchrotron slopes and the free 2SBPL plus a blackbody are fitted in all five time-resolved episodes whose BEST model has a blackbody: TR1 of GRB080916C, GRB131014A, GRB140206B and GRB231129C, and TR2 of GRB131014A.
-The results are in the paper since 2026-12-27: section 4.3 with the C-stat table `tab:two_sbpl_cstat`, appendix B with the parameter table `tab:two_sbpl`, and the abstract and sections 1, 5, 6 and 7. The check of the rendered PDF is `VERIFY.md` V-054. What was left out is under "Not needed" and "Not done".
+The results are in the paper since 2026-12-27 (updated on 2026-12-28 for the hot 2SBPL+BB fits: no episode requires a blackbody on top of two breaks by our criteria): section 4.3 with the C-stat table `tab:two_sbpl_cstat`, appendix B with the parameter table `tab:two_sbpl`, and the abstract and sections 1, 5, 6 and 7. The check of the rendered PDF is `VERIFY.md` V-054. What was left out is under "Not needed" and "Not done".
 
 ## Why
 

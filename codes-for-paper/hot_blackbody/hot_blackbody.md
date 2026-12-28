@@ -1,6 +1,6 @@
 # Hot blackbody solutions of GRB231129C and GRB131014A
 
-Written 2026-12-27 by Claude at the user's request. The RMFIT fits were made by the user on the same day. **The accepted hot fits are in the burst folders and in `results.json` since 2026-12-28; the paper still uses the cool ones.**
+Written 2026-12-27 by Claude at the user's request. The RMFIT fits were made by the user on the same day. **The accepted hot fits are in the burst folders, in `results.json` and in the paper since 2026-12-28.**
 
 All 30 combinations (two bursts, five episodes, SBPL+BB, Band+BB and CPL+BB) are fitted. This note holds the method, the full numbers and the decisions; `SUMMARY.md` the outcome per fit and the file origins; `APPROX.md` the values for starting RMFIT; `APPROX_PLBB.md` the check of hot +PL+BB models; `repeats/` 11 fits that repeat others here.
 
@@ -143,7 +143,7 @@ Running the pipeline and listing the affected passages of the paper: `md_file_re
 
 ## Table with both solutions (2026-12-28)
 
-`two_solutions.py` writes `two_solutions.csv` and `two_solutions_table.tex`: both minima of the selected model in the eight episodes with a selected blackbody. It is a draft for the appendix (`md_file_refs/REWRITE.md` P2, P3) and is not in the paper yet.
+`two_solutions.py` writes `two_solutions.csv` and `two_solutions_table.tex`: both minima of the selected model in the eight episodes with a selected blackbody. It is in the appendix of the paper (`tab:two_solutions`).
 
 - The selected solution comes from `results.json` and `bb_flux_fraction.csv`; the other one from the `.fit` files here and in `cool_fits_backup/`. The script stops if the two fits differ in detectors, channels or intervals.
 - $f_\mathrm{BB}$ of the other solution is a seeded Monte Carlo (observer frame, 1 keV to 10 MeV). Unlike in `bb_flux_fraction.py`, draws with $\alpha>0$ are kept, because hot EX0 and TR1 of GRB131014A have $\alpha=+0.03$. Applied to the eight selected fits, the same function reproduces the stored medians within 0.0006.

@@ -1,7 +1,7 @@
 # Work to do before submission
 
 Written 2026-12-27 by Claude, from two read-only reviews made that day (one of the manuscript, one of the code), for discussion between the user and the co-author.
-**Updated later the same day** with the results for A1 to A3. Nothing is applied to the paper yet: drafts are in `REWRITE.md`, sections I to N. Items that reopen an earlier decision say so. File shorthand: `s4:28` is `tex_files/section-4-*.tex` line 28; `abs` is `abstract_short.tex`. Line numbers are of 2026-12-27.
+**Updated later the same day** with the results for A1 to A3. **State on 2026-12-28:** `REWRITE.md` sections I to Q are applied to the paper, except N6 (N1 and N3 are withdrawn); the PDF checks V-056 to V-060 are open. Items that reopen an earlier decision say so. File shorthand: `s4:28` is `tex_files/section-4-*.tex` line 28; `abs` is `abstract_short.tex`. Line numbers are of 2026-12-27.
 
 **Tags.** *Checked*: Claude confirmed it against the files after the review. *Reviewer*: reported by a review agent, not re-checked. *Recorded*: already in `REVIEW_FINDINGS.md` (RF) or another note. *New*: not found in the notes.
 
@@ -11,23 +11,23 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 
 | ID | Task | Needs | Priority |
 |---|---|---|---|
-| A1 | LAT counts against the selected models | Apply `REWRITE.md` I | Answered, text drafted |
+| A1 | LAT counts against the selected models | Nothing further | Applied (V-057) |
 | A2 | Continuum + power law, with and without a blackbody | Nothing further | Closed (user), one check made |
 | A3 | Calibrate the detection threshold by simulation | Nothing further | Done for TR1 |
-| A4 | Second, hotter blackbody solution in GRB231129C and GRB131014A | Update the paper (`REWRITE.md` P, `PAPER_CHANGES.md`) | **First priority**; adopted, pipeline rerun |
+| A4 | Second, hotter blackbody solution in GRB231129C and GRB131014A | Check the PDF (V-057) | Applied to the paper, 2026-12-28 |
 | A5 | Upper limits on $f_\mathrm{BB}$ for the non-detections | Method to be chosen | Advised |
 | A6 | Fit quality and other systematics | RMFIT | Advised |
-| B1 | $\Gamma$ and $r_\mathrm{ph}$ in the abstract | Apply `REWRITE.md` K | Text drafted, for the co-author |
-| B2 | Threshold caveat | Apply `REWRITE.md` J | Text drafted, needs agreement |
-| B3 | GRB131014A TR2 "outlier" | Apply `REWRITE.md` L | Text drafted, needs agreement |
+| B1 | $\Gamma$ and $r_\mathrm{ph}$ in the abstract | Nothing further | Applied (V-059) |
+| B2 | Threshold caveat | Nothing further | Applied (V-058) |
+| B3 | GRB131014A TR2 "outlier" | Nothing further | Applied (V-057) |
 | B4 | Effect of the continuum choice on $r_0$, $r_\mathrm{ph}$, $\Gamma$ | Nothing, unless a referee asks | Held (user), answer prepared |
-| B5 | Missing papers | Apply `REWRITE.md` O4 after A4 | Applied except GRB231129C (V-056) |
-| B6 | Interpretation of the thermal component | Apply `REWRITE.md` M | Text drafted, needs agreement |
-| B7 | Smaller wording points | Apply `REWRITE.md` N; reason for leaving out two bursts (user) | Text drafted, needs agreement |
+| B5 | Missing papers | Journal reference of Macera et al. | Applied (V-056, V-057) |
+| B6 | Interpretation of the thermal component | Nothing further | Applied (V-060) |
+| B7 | Smaller wording points | `REWRITE.md` N6: colleague's agreement, and the reason for leaving out two bursts | Applied except N6 (V-060) |
 | C1 | ApJ format and required sections | Formatting | Before submission |
 | C2 | Data and code release | Repo work | Before submission |
 
-**Suggested order:** agree on the text for A4, revise `REWRITE.md` I, L and O4 to match, then agree on I to N. C1 comes last.
+**Suggested order:** check the PDF (V-056 to V-060), then settle `REWRITE.md` N6. C1 comes last.
 
 ## A. Analysis
 
@@ -35,19 +35,19 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 *Checked, without RMFIT: the counts can be recovered from the `.fit` files (`LAT_analysis/fit_file_counts.md`).*
 
 - [x] Compare observed and predicted LAT counts, and the LAT share of the C-stat.
-- [ ] State the outcome in the paper: `REWRITE.md` section I, for `s4:34-35`.
+- [x] State the outcome in the paper: `REWRITE.md` section I (applied 2026-12-28).
 - [ ] Optional: show count spectra with residuals for the two worst episodes.
 
 | Episode | LAT events | Selected model predicts | With an extra power law |
 |---|---|---|---|
 | GRB131014A T90 | 10 | 1.5 | 9.9 |
 | GRB131014A TR1 | 7 | 1.0 | 7.3 |
-| GRB131014A TR2 | 3 | 0.13 | 3.0 |
-| GRB231129C T90 | 11 | 0.10 | 11.0 |
+| GRB131014A TR2 | 3 | 0.7 | 3.0 |
+| GRB231129C T90 | 11 | 1.5 | 11.0 |
 | GRB231129C TR2 | 8 | 0.8 | 8.1 |
-| GRB231129C TR1 | 3 | 0.2 | not fitted |
+| GRB231129C TR1 | 3 | 0.4 | not fitted |
 
-Predictions include background. The mismatch is real in these two bursts; GRB080916C and GRB140206B show no comparable shortfall. In GRB231129C T90 the blackbody improves the GBM part by 122 and costs 64 in the LAT part; adding a power law repairs the LAT part and leaves GBM and $kT$ unchanged.
+Predictions include background. The selected-model column was updated on 2026-12-28 for the hot fits (`LAT_analysis/lat_counts_check.py`); the power-law column still uses the stored cool +PL+BB fits. The mismatch is real in these two bursts; GRB080916C and GRB140206B show no comparable shortfall. With the earlier cool fit of GRB231129C T90, the blackbody improves the GBM part by 122 and costs 64 in the LAT part; adding a power law repairs the LAT part and leaves GBM and $kT$ unchanged.
 
 ### A2. Continuum + power law, with and without a blackbody (closed)
 *User, 2026-12-27: not done across the sample. A separate high-energy component is outside the aim of the paper, and the 100 keV pivot is kept for every component.*
@@ -59,11 +59,11 @@ Not tested in the other intervals; the draft in `REWRITE.md` section I says so.
 ### A3. Calibrate the threshold (done for GRB080916C TR1)
 *Approximate: simulated and fitted with a response reconstructed from the `.fit` files. Run by the user.*
 
-- [x] 20,000 spectra from the best Band fit, without a blackbody. None reaches 28.74; the largest gain is 24.9.
+- [x] 100,000 spectra from the best Band fit, without a blackbody (2026-12-28; first 20,000 on 2026-12-27). None reaches 28.74; the largest gain is 24.9.
 
-Chance gains are 1.3 to 1.6 times as frequent as $\chi^2(2)$ up to $\Delta C\approx14$. If that holds further out, TR1 is at about $4.9\sigma$. Zero of 20,000 alone gives better than about $3.8\sigma$, so the paper should say "nominal $5\sigma$". GRB080916C EX0 and GRB131014A EX1 were not simulated; both have larger margins (1.8 and 1.6, against 0.19 for TR1).
+Chance gains are 1.3 to 1.6 times as frequent as $\chi^2(2)$ up to $\Delta C\approx16$ and about twice as frequent at 20 (10 spectra). Extrapolated, TR1 is at about 4.6 to $5.0\sigma$. Zero of 100,000 alone gives better than about $4.2\sigma$, so the paper should say "nominal $5\sigma$". GRB080916C EX0 and GRB131014A EX1 were not simulated; both have larger margins (1.8 and 1.6, against 0.19 for TR1).
 
-### A4. A second blackbody solution in GRB231129C and GRB131014A (adopted and rerun; paper text open, first priority)
+### A4. A second blackbody solution in GRB231129C and GRB131014A (adopted, rerun and applied to the paper; PDF check open)
 *All fits and numbers: `codes-for-paper/hot_blackbody/hot_blackbody.md`.*
 
 RMFIT fits by the user, 2026-12-27, from starting values found with `LAT_analysis/hot_blackbody_search.py`.
@@ -74,7 +74,7 @@ RMFIT fits by the user, 2026-12-27, from starting values found with `LAT_analysi
 - GRB080916C and GRB140206B: no better hot solution in the approximation; not checked in RMFIT.
 - **Index rule (user):** BASE fits with $\alpha>0$ are kept; BASE+BB fits with $\alpha\geq0$ are reported as ambiguous and are never BEST.
 - **Open point:** the selected $kT$ of GRB131014A rises from 44 keV (TR1) to 105 keV (TR2) because the solution changes. It must not be described as heating.
-- [ ] **Joint T90 of GRB131014A: refitted in RMFIT (2026-12-28), all 14 fits checked, the 11 stored files replaced, `results.json` regenerated, pipeline rerun (`2888f27`). Still to do: correct the T90 numbers in the paper.** NaI 11 started at 0.896 s in all 11 stored fits and in the 3 hot ones; the other detectors started at 0.960 s. NaI 11 therefore had one 64 ms bin (295 counts, 0.5%) too many. All other episodes of the four bursts, and the GBM-only T90, are consistent. It affects every T90 number of this burst in the paper. Details: `codes-for-paper/hot_blackbody/REPLACEMENT_PLAN.md`.
+- [x] **Joint T90 of GRB131014A: refitted in RMFIT (2026-12-28), all 14 fits checked, the 11 stored files replaced, `results.json` regenerated, pipeline rerun (`2888f27`), and the paper updated (2026-12-28).** NaI 11 started at 0.896 s in all 11 stored fits and in the 3 hot ones; the other detectors started at 0.960 s. NaI 11 therefore had one 64 ms bin (295 counts, 0.5%) too many. All other episodes of the four bursts, and the GBM-only T90, are consistent. It affects every T90 number of this burst in the paper. Details: `codes-for-paper/hot_blackbody/REPLACEMENT_PLAN.md`.
 - [x] Hot +PL+BB checked approximately for both bursts: none can change a selected model (`codes-for-paper/hot_blackbody/APPROX_PLBB.md`).
 - [x] RMFIT, GBM only: all 15 hot BASE+BB fits of GRB131014A (2026-12-28). The same solution is preferred as in the joint fits in all five episodes (`codes-for-paper/hot_blackbody/SUMMARY.md`). Section 6 needs new numbers if the hot fits are adopted: `REWRITE.md` P4.
 - [x] **Decided yes (user, 2026-12-28).** User and co-author: adopt the hot fits (13 files, 5 of them selected models)? Justification and draft text: `REWRITE.md` section P.
@@ -82,8 +82,10 @@ RMFIT fits by the user, 2026-12-27, from starting values found with `LAT_analysi
 - [x] Hot fits swapped in, `results.json` regenerated, index rule coded, pipeline rerun and compared (`2888f27`), affected passages listed (`codes-for-paper/hot_blackbody/PAPER_CHANGES.md`), 2026-12-28.
 - [x] Hot 2SBPL+BB fitted (user). The index rule also applies to 2SBPL+BB (user), and no episode passes all criteria for a blackbody on top of two breaks (`codes-for-paper/two_sbpl/two_sbpl.md`).
 - [x] The solution that is not selected stays in the paper as a secondary minimum only (user): a few sentences in section 4 and an appendix table (`two_solutions.py`; `REWRITE.md` P2, P3).
-- [ ] Agree on `REWRITE.md` P and the passages in `PAPER_CHANGES.md`; revise I, L and O4 to match; then edit the paper and run `sync_paper_assets.py`. V-057 lists the checks for the new table.
-- [ ] Until the paper is updated, hold `REWRITE.md` sections I, L and O4, and every $kT$, $f_\mathrm{BB}$, $\Gamma$, $r_0$ and $r_\mathrm{ph}$ of these two bursts.
+- [x] `REWRITE.md` P1 to P4 agreed by the user and the co-author (2026-12-28).
+- [x] Drafted the remaining passages of `PAPER_CHANGES.md` (`REWRITE.md` Q) and revised I, L, O4 and N4 to match; N1 and N3 are withdrawn (2026-12-28).
+- [x] `REWRITE.md` Q, I, L, O4 and N4 agreed (user and co-author) and applied with P and N2; tables and figures synced (2026-12-28).
+- [ ] User: check the PDF (V-057).
 
 ### A5. Upper limits on $f_\mathrm{BB}$
 *Recorded and open (RF §4).*
@@ -106,20 +108,20 @@ A scratch estimate gives 0.02–0.17, which overlaps the detections; GRB080916C 
 *Checked. New as a combination.*
 
 - [x] Decided by the user, 2026-12-27: keep $\Gamma$ with a qualification, drop $r_\mathrm{ph}$ from the abstract. Drafted in `REWRITE.md` section K.
-- [ ] Apply K1 (`abs:9`) and K2 (after `s6:18`). Section 7 needs no change.
+- [x] Applied K1 (`abs:9`) and K2 (after `s6:18`), agreed by the co-author (2026-12-28). Section 7 needs no change.
 
 They rest on GRB080916C, whose only independent detection is TR1 (T90 and EX0 contain it). The simulation (A3) supports the detection against a Band continuum. What remains is the second break: a synchrotron 2SBPL is acceptable in TR1, and a blackbody added to the free 2SBPL gains only 7.4.
 
 ### B2. Threshold caveat
 *Checked. Reopens the 2026-12-11 decision to keep it commented out.*
 
-- [x] Drafted in `REWRITE.md` section J, with the simulation result; not applied. Say at `s4:28` that $\chi^2(\Delta k)$ is nominal here, citing Protassov et al. 2002: the blackbody amplitude is on a boundary and $kT$ is undefined under the null.
+- [x] Applied (`REWRITE.md` section J, 2026-12-28), with the result of 100,000 simulated spectra; the old commented-out caveat is deleted. Say at `s4:28` that $\chi^2(\Delta k)$ is nominal here, citing Protassov et al. 2002: the blackbody amplitude is on a boundary and $kT$ is undefined under the null.
 - [ ] Optional, not in the draft: add the existing scan: the 13 detections are the same for thresholds from 25 to 28.9; at 40, eight remain, none of them in GRB080916C (GRB131014A EX1 and GRB140206B TR1 are also lost).
 
 ### B3. GRB131014A TR2 "outlier"
 *Checked. New for this claim.*
 
-- [x] Drafted in `REWRITE.md` section L; not applied. Rewrite `s5:534` ("the only pronounced intra-burst variation", 70%) and check `s5:526`, which uses the same value.
+- [x] Applied (`REWRITE.md` section L, 2026-12-28). The table below has the cool fits. Rewrite `s5:534` ("the only pronounced intra-burst variation", 70%) and check `s5:526`, which uses the same value.
 
 The sentence compares TR2 under SBPL+BB with the others under Band+BB:
 
@@ -143,24 +145,24 @@ The sentence compares TR2 under SBPL+BB with the others under Band+BB:
 - [x] **Ravasio et al. 2019, A&A 625, A60:** break in 8 of the 10 brightest long bursts and none of 10 short ones; none of our four is in that sample. It should also replace Ravasio et al. 2018 at `s1:35`, which covers a single burst (O1).
 - [x] **Vereshchagin, Li & Bégué 2022, MNRAS 512, 4846** (GRB080916C): blackbody of 41 keV in 0 to 7 s only, as in our EX0 and TR1. $\Gamma=1080$ against our 850 to 860, probably because they used $Y\approx2$ (inferred). They argue against magnetic dominance (O2, O3).
 - [x] **Chen et al. 2024, ApJ 972, 132** (GRB231129C): $kT\approx90$ keV with the Band peak at 137 keV. Our fit has nearly the same two peaks with the roles exchanged, which is a second minimum of the fit (confirmed in A4; O4).
-- [ ] **Rewrite O4 before applying it.** A4 confirms the second minimum, and the lower C-stat agrees broadly with Chen et al. ($kT=79.8\pm2.8$ keV in T90 with SBPL+BB).
+- [x] **O4 rewritten and applied (2026-12-28).** A4 confirms the second minimum, and the lower C-stat agrees broadly with Chen et al. ($kT=79.8\pm2.8$ keV in T90 with SBPL+BB).
 - [x] **Guiriec et al. 2015, ApJ 814, 10** (GRB131014A): thermal component with about half of the energy, but with a broader shape than a blackbody and a fixed non-thermal index. New key `Guiriec2015b` (O5).
 - [x] **Bordoloi & Iyyani 2025, ApJ 994, 10** (GRB131014A, doi 10.3847/1538-4357/ae073a): two Band functions and a blackbody of 11 to 15 keV, close to our 12 keV in TR2 with two breaks (O5).
 - [x] **Macera et al. 2025, arXiv:2501.10507:** synchrotron fits of GRB080916C and also GRB140206B, with no blackbody test reported (O6). Look up the journal reference.
 - [x] Applied O1, O2, O3, O5 and O6 (user, 2026-12-27).
-- [ ] Apply O4 and the `Chen2024` entry after the refit.
+- [x] Applied O4 and the `Chen2024` entry (2026-12-28).
 
 ### B6. Interpretation
-- [x] Drafted (M1). **Fading photosphere** (`s6:17`, `s7:10`; recorded): both say the non-detections are "compatible with a photosphere becoming optically thin". `s6:17` already adds that a weaker component is not excluded. Drop the reading or tie it to A5.
-- [x] Drafted (M2). **Dissipation against Pe'er (2007)** (`s6:92` and section 5.6; new): the text explains the weak blackbody by sub-photospheric dissipation, while the method assumes an unmodified thermal component. State the tension.
-- [x] Drafted (M3). **`s7:53`** (new): "depends critically on the dissipation efficiency" is not measured here. Soften or remove.
+- [x] Applied (M1). **Fading photosphere** (`s6:17`, `s7:10`; recorded): both say the non-detections are "compatible with a photosphere becoming optically thin". `s6:17` already adds that a weaker component is not excluded. Drop the reading or tie it to A5.
+- [x] Applied (M2). **Dissipation against Pe'er (2007)** (`s6:92` and section 5.6; new): the text explains the weak blackbody by sub-photospheric dissipation, while the method assumes an unmodified thermal component. State the tension.
+- [x] Applied (M3). **`s7:53`** (new): "depends critically on the dissipation efficiency" is not measured here. Soften or remove.
 
 ### B7. Smaller points
 - [x] Drafted (N1). "Three of the five episodes" (`abs:7`): define the comparison. Against the selected model it is four, since 2SBPL and SBPL+BB tie in GRB131014A TR2 (704.29 and 704.63). *Checked.*
 - [x] Drafted (N2). `s4:113` compares GRB080916C TR1 with SBPL+BB, but the selected model is Band+BB. *Checked.*
 - [x] Drafted (N3). `s5:81` says GRB131014A shows no distinct shoulder and `s4:157` says the blackbody appears as a shallow shoulder. Reconcile. *Checked.*
 - [x] Drafted (N4). "Persistent across all five" (`s6:10`): only two of the five intervals are independent. *Checked.*
-- [x] Drafted (N5). `s6:79` cites Rees & Mészáros (2005) for magnetic suppression of the photosphere; that paper does not support it. Zhang & Pe'er (2009) and Gao & Zhang (2015) do. *Checked.*
+- [x] Applied (N5). `s6:79` cites Rees & Mészáros (2005) for magnetic suppression of the photosphere; that paper does not support it. Zhang & Pe'er (2009) and Gao & Zhang (2015) do. *Checked.*
 - [x] Drafted (N6): 2FLGC, TS of at least 20 in the GBM window, then selected for a blackbody (user).
 - [ ] User: ask the colleague who did the blackbody survey for agreement to use it, and how to credit her (N6). It is cited as unpublished; the thesis is not cited.
 - [ ] Co-author: agree on the stated reason for leaving out GRB110721A and GRB190114C, which both have blackbody detections by our criteria. "Contamination" and "too bright" are not supported by what was found (`REWRITE.md` N6). GRB231129C was added as a bright, LAT-detected burst (user). Sample selection: *Reviewer, recorded.*
@@ -189,19 +191,19 @@ The sentence compares TR2 under SBPL+BB with the others under Band+BB:
 ## D. Decisions to discuss
 
 1. **Main message.** Is the paper about photospheric emission, or about how the continuum decides whether a blackbody is found? Recommended: the second, with $\Gamma$ and $r_\mathrm{ph}$ as conditional results. The title and abstract follow from this.
-2. **LAT mismatch (A1, A2).** *Settled by the user:* no comparison across the sample. Still to agree: the text of `REWRITE.md` section I.
-3. **Threshold (A3, B2).** Restore the caveat, with the simulation result (`REWRITE.md` section J)? Recommended: yes.
-4. **$\Gamma$ in the abstract (B1).** *Settled by the user:* qualify it, and drop $r_\mathrm{ph}$ from the abstract. The co-author still has to read it.
+2. **LAT mismatch (A1, A2).** *Settled by the user:* no comparison across the sample. The text of `REWRITE.md` section I is applied (2026-12-28).
+3. **Threshold (A3, B2).** *Settled (user and co-author, 2026-12-28):* restored, with the simulation result.
+4. **$\Gamma$ in the abstract (B1).** *Settled by the user:* qualify it, and drop $r_\mathrm{ph}$ from the abstract. Agreed by the co-author and applied (2026-12-28).
 5. **Two-stage selection.** Keep it? Recommended: yes, and disclose its effect (B3). The effect on $\Gamma$, $r_0$ and $r_\mathrm{ph}$ is held for the referee (B4, user).
 6. **Amati section.** Keep, shorten or cut?
-7. **Hot blackbody solutions (A4).** Adopt the five fits? **Remaining RMFIT work (A6).** Is it worth doing before submission?
+7. **Hot blackbody solutions (A4).** *Settled: adopted and applied.* **Remaining RMFIT work (A6).** Is it worth doing before submission?
 
 ## E. Sound, keep as is
 
 - Independent recomputation agrees within 2% for $f_\mathrm{BB}$, $\Gamma$, $r_0$, $r_\mathrm{ph}$ and $E_\mathrm{iso}$ (selected episodes), and exactly for all ten GRB080916C opacity limits. *Reviewer.*
 - `results.json` matches the `.fit` files, and registered tables and figures are identical in both repos. *Reviewer.*
 - Standard synchrotron slopes fail in GRB131014A and GRB231129C.
-- GRB131014A TR2 is the strongest blackbody case: a gain of 73.3 on top of two breaks.
+- The blackbody models beat two breaks alone in GRB131014A TR2 (by 39.4) and GRB231129C TR1 (by 48.7), with equal numbers of parameters. (Replaces "TR2 is the strongest case: a gain of 73.3 on top of two breaks"; the new fit has 82.6 but does not pass our criteria.)
 - The last sentence of the abstract, on dependence on the continuum.
 
 ## F. Not reviewed
