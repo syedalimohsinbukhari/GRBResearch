@@ -91,6 +91,7 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 | V-059 | 2026-12-28 | $\Gamma$ qualified and $r_\mathrm{ph}$ removed in the abstract | PENDING | `abs:9`, `s6:18-19` |
 | V-060 | 2026-12-28 | Interpretation of the thermal component, and a corrected citation | PENDING | `s6:17-19,91-92,107-109`, `s7:10,15,54` |
 | V-061 | 2026-12-28 | How the sample was chosen | PENDING | `s1:46-67`, `ref.bib` |
+| V-062 | 2026-12-28 | Bursts fitted but not in the sample, with more citations | PENDING | `s1:61-67`, `ref.bib` |
 
 ---
 
@@ -119,7 +120,7 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 
 **What to check:**
 - **Abstract:** "35-107 keV", "5-24 %", "three of the five episodes", and "No episode passes all our criteria for a blackbody in addition to two breaks".
-- **Section 4.2:** the paragraph "A blackbody can lie below or above the peak"; "Three PL-augmented models" with "36.5-62.9"; "1.5 predicted against 11 observed"; "98.6".
+- **Section 4.2:** the paragraph "A blackbody can lie below or above the peak"; "Three PL-augmented models" with "36.5-62.9"; "1.5 predicted against 11 observed"; the paragraph ends with "beyond the scope of this paper", and "98.6" no longer appears (removed later on 2026-12-28).
 - **Section 4.3:** gains 82.6, 16.0, 7.4, 2.1 and 74.1, the same as in the last column of the C-stat table; no bold value there for GRB131014A TR2 or GRB231129C TR1.
 - **Section 4.4:** no statement that all blackbodies are low-energy shoulders; the paragraph on the two solutions with 59.7, 12.9, 8.9, 39.8, 42.1, 11.3, 3.3 and 4.5; nowhere is the step from 44 to 105 keV called heating.
 - **Section 5:** $f_\mathrm{BB}$ from 0.050 to 0.240; GRB231129C 0.20-0.24; ratios 2.9-4.8 and 2.0-3.2; $\Gamma$ ratios 1.4-4.0 and 3.3-8.5; "Four of the ten episodes use a duration-based upper bound". The numbers must agree with the tables next to them.
@@ -185,10 +186,27 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 **What to check:**
 - Section 1, before the list: "All four bursts meet two requirements of our analysis", and not "were selected to satisfy two criteria". After the new paragraphs: "substantiating requirement (ii)".
 - After the list: "186 bursts", "81 are significantly detected", "in 15 of them", "illustrative and not complete", "not chosen by a quantitative criterion".
-- Second new paragraph: GRB110721A and GRB190114C, citing Axelsson et al. (2012), Iyyani et al. (2013) and Ajello et al. (2020), and a working reference to section 6.1 for GRB080916C.
-- Last sentence of that paragraph: "We also fitted GRB110731A, which is one of the 15, and GRB150210A; neither shows a blackbody by our criteria".
-- The three papers are in the reference list with complete details.
+- Second new paragraph (rewritten by the user later on 2026-12-28): the four fitted bursts that are left out, with five citations each for GRB110721A and GRB190114C, and working references to section 4.2 and, for GRB080916C, to section 6.1.
+- Same paragraph: "Neither GRB110731A nor GRB150210A shows a blackbody component by our criteria in any interval". No sentence on continuum+PL competing with continuum+BB. Instead: "we consider an additional PL component only together with a BB component, and not on its own".
+- All papers cited in that paragraph are in the reference list with complete details.
 
 **Why:** a failure means that the paper still claims a selection by criteria that other bursts also meet, or that a citation is broken.
+
+**Status:** PENDING
+
+---
+
+### V-062 — 2026-12-28 — Bursts fitted but not in the sample, with more citations
+
+**What changed:** `section-1-introduction.tex`, the paragraph on the bursts that were fitted but left out, rewritten to the user's outline and then edited by the user; eight new entries in `ref.bib` (`Zhang2012`, `Burgess2014Correlation`, `Chand2020`, `Moradi2021`, `Li2023`, `LiWang2024`, `Hamburg2019GCN23707`, `Ravasio2019GRB190114C`). It replaces the paragraph described in the third and fourth checks of V-061, which no longer apply.
+
+**What to check:**
+- Section 1: the paragraph starts "We also fitted GRB110721A, GRB110731A, GRB150210A and GRB190114C, but do not include them in the sample".
+- Five papers are cited for GRB110721A and five for GRB190114C, each group after the name of its burst, with no "?" in the text.
+- "strongly favoured in some intervals even when no blackbody is included" cites Ravasio et al. (2019b); the triple power-law paper is now 2019a here and in section 6.
+- The references to section 4.2 (model selection) and section 6.1 (GRB080916C) work.
+- The eight new papers are in the reference list with complete details.
+
+**Why:** a failure means a broken citation, or that the two Ravasio et al. (2019) papers are confused.
 
 **Status:** PENDING

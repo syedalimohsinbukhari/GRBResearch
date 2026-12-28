@@ -312,6 +312,7 @@ We do not model the high-energy component further, and we did not make this comp
 ```
 
 - **Changed from the version of 2026-12-27:** five models became three (GRB131014A EX1 and GRB231129C T90 drop out, because the hot +BB fit is better); 0.1 predicted counts became 1.5. The sentence that the power law leaves $kT$ unchanged is removed: it held for the cool fit, and for the hot one only an approximate value exists (80 to 92 keV, `APPROX_PLBB.md`).
+- **Removed from the paper (user, 2026-12-28):** the sentence with 98.6. Comparing continuum+PL with continuum+BB is not for this paper; the last sentence of the paragraph now says that it is beyond its scope. The check below is kept for a referee reply. The SBPL+PL fit is not SAFE, and it is the only such fit.
 - **The comparison with SBPL+PL is now direct:** 876.12 (RMFIT, user, `LAT_analysis/rmfit_checks/`) against 777.49 for SBPL+BB, both with six free parameters. It replaces the gain of 120.3, which used the cool SBPL+PL+BB fit.
 
 Notes of 2026-12-27, written for the cool fits:
