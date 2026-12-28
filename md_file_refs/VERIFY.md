@@ -16,7 +16,7 @@ Status key:
 
 ## Index
 
-- 60 entries, 5 PENDING (V-056 to V-060). IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-061`. 
+- 61 entries, 6 PENDING (V-056 to V-061). IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-062`. 
 - V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
 - V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
 - V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.
@@ -90,6 +90,7 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 | V-058 | 2026-12-28 | Nominal $5\sigma$ threshold and its simulation (section 4.2) | PENDING | `s4:28-31`, `s4:153-157` |
 | V-059 | 2026-12-28 | $\Gamma$ qualified and $r_\mathrm{ph}$ removed in the abstract | PENDING | `abs:9`, `s6:18-19` |
 | V-060 | 2026-12-28 | Interpretation of the thermal component, and a corrected citation | PENDING | `s6:17-19,91-92,107-109`, `s7:10,15,54` |
+| V-061 | 2026-12-28 | How the sample was chosen | PENDING | `s1:46-67`, `ref.bib` |
 
 ---
 
@@ -172,5 +173,21 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 - Section 7, last paragraph: "dissipation efficiency" is gone from the sentence on the detection; it now names GRB140206B TR1 and EX0.
 
 **Why:** a failure means that the paper still claims a fading photosphere without upper limits, or cites a paper that does not support the statement.
+
+**Status:** PENDING
+
+---
+
+### V-061 — 2026-12-28 — How the sample was chosen
+
+**What changed:** `section-1-introduction.tex`: two new paragraphs after the numbered list, and the line before the list reworded (`REWRITE.md` N6); three new entries in `ref.bib`.
+
+**What to check:**
+- Section 1, before the list: "All four bursts meet two requirements of our analysis", and not "were selected to satisfy two criteria". After the new paragraphs: "substantiating requirement (ii)".
+- After the list: "186 bursts", "81 are significantly detected", "in 15 of them", "illustrative and not complete", "not chosen by a quantitative criterion".
+- Second new paragraph: GRB110721A and GRB190114C, citing Axelsson et al. (2012), Iyyani et al. (2013) and Ajello et al. (2020), and a working reference to section 6.1 for GRB080916C.
+- The three papers are in the reference list with complete details.
+
+**Why:** a failure means that the paper still claims a selection by criteria that other bursts also meet, or that a citation is broken.
 
 **Status:** PENDING

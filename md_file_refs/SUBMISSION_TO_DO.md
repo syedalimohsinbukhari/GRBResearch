@@ -1,7 +1,7 @@
 # Work to do before submission
 
 Written 2026-12-27 by Claude, from two read-only reviews made that day (one of the manuscript, one of the code), for discussion between the user and the co-author.
-**Updated later the same day** with the results for A1 to A3. **State on 2026-12-28:** `REWRITE.md` sections I to Q are applied to the paper, except N6 (N1 and N3 are withdrawn); the PDF checks V-056 to V-060 are open. Items that reopen an earlier decision say so. File shorthand: `s4:28` is `tex_files/section-4-*.tex` line 28; `abs` is `abstract_short.tex`. Line numbers are of 2026-12-27.
+**Updated later the same day** with the results for A1 to A3. **State on 2026-12-28:** `REWRITE.md` sections I to Q are applied to the paper (N1 and N3 are withdrawn); the PDF checks V-056 to V-061 are open. Items that reopen an earlier decision say so. File shorthand: `s4:28` is `tex_files/section-4-*.tex` line 28; `abs` is `abstract_short.tex`. Line numbers are of 2026-12-27.
 
 **Tags.** *Checked*: Claude confirmed it against the files after the review. *Reviewer*: reported by a review agent, not re-checked. *Recorded*: already in `REVIEW_FINDINGS.md` (RF) or another note. *New*: not found in the notes.
 
@@ -23,11 +23,11 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | B4 | Effect of the continuum choice on $r_0$, $r_\mathrm{ph}$, $\Gamma$ | Nothing, unless a referee asks | Held (user), answer prepared |
 | B5 | Missing papers | Journal reference of Macera et al. | Applied (V-056, V-057) |
 | B6 | Interpretation of the thermal component | Nothing further | Applied (V-060) |
-| B7 | Smaller wording points | `REWRITE.md` N6: colleague's agreement, and the reason for leaving out two bursts | Applied except N6 (V-060) |
+| B7 | Smaller wording points | `REWRITE.md` N6: agreement of the colleague (and credit) and of the co-author | Applied (V-060, V-061) |
 | C1 | ApJ format and required sections | Formatting | Before submission |
 | C2 | Data and code release | Repo work | Before submission |
 
-**Suggested order:** check the PDF (V-056 to V-060), then settle `REWRITE.md` N6. C1 comes last.
+**Suggested order:** check the PDF (V-056 to V-061), and get the two agreements for `REWRITE.md` N6. C1 comes last.
 
 ## A. Analysis
 
@@ -163,9 +163,10 @@ The sentence compares TR2 under SBPL+BB with the others under Band+BB:
 - [x] Drafted (N3). `s5:81` says GRB131014A shows no distinct shoulder and `s4:157` says the blackbody appears as a shallow shoulder. Reconcile. *Checked.*
 - [x] Drafted (N4). "Persistent across all five" (`s6:10`): only two of the five intervals are independent. *Checked.*
 - [x] Applied (N5). `s6:79` cites Rees & Mészáros (2005) for magnetic suppression of the photosphere; that paper does not support it. Zhang & Pe'er (2009) and Gao & Zhang (2015) do. *Checked.*
-- [x] Drafted (N6): 2FLGC, TS of at least 20 in the GBM window, then selected for a blackbody (user).
+- [x] Applied (N6, 2026-12-28): 2FLGC, TS of at least 20 in the GBM window, then selected for a blackbody (user).
 - [ ] User: ask the colleague who did the blackbody survey for agreement to use it, and how to credit her (N6). It is cited as unpublished; the thesis is not cited.
 - [ ] Co-author: agree on the stated reason for leaving out GRB110721A and GRB190114C, which both have blackbody detections by our criteria. "Contamination" and "too bright" are not supported by what was found (`REWRITE.md` N6). GRB231129C was added as a bright, LAT-detected burst (user). Sample selection: *Reviewer, recorded.*
+- [ ] Co-author: agree on the new text on the other bursts of the survey (N6, applied in its short form). The user does not remember why GRB140206B was chosen over GRB150902A, GRB160821A and GRB180720B, so the paper says that there was no quantitative criterion.
 - [ ] Hard indices and Amati for time slices: still open in RF §4.
 
 ## C. Submission

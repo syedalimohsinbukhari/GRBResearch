@@ -576,3 +576,10 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 - **Interpretation (M) and citation (N5) applied.**
 - **Next:** the user checks V-056 to V-060; then `REWRITE.md` N6 (sample selection), which needs the colleague's agreement and a reason for leaving out two bursts.
 - **Commit state:** the simulation script and its result are committed (`2529b68`, `bee4cf5`); the paper edits and these notes are committed in both repos on the user's request, in the commit that adds this line and the matching one in `GRBResearchPaper`; not pushed. The `draft` switch in `main.tex` is left out on purpose.
+
+**2026-12-28, sample selection applied (N6; read this first).** `s1` now says how the sample was chosen, that it is illustrative, and why GRB110721A and GRB190114C are left out. Test build of a clean copy: no errors, 46 pages, no undefined references.
+
+- **Still needed:** the colleague's agreement to the use of the unpublished survey, and the credit; the co-author's agreement to the text. Neither is recorded.
+- **Evidence for a referee reply** (fluence groups, LAT photon counts of the 12 "High" bursts): `REWRITE.md`, end of N6.
+- **Next:** the user checks V-056 to V-061; then to-do A5.
+- **Commit state:** committed in both repos on the user's request, not pushed; the `draft` switch in `main.tex` is left out on purpose.

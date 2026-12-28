@@ -429,7 +429,7 @@ Its detection also depends on the temporal resolution of the spectral analysis: 
 - **Citations:** Rees2005 and PeerMR2006 are no longer cited at `s6:17` and `s7:10`; both are still cited in sections 1 and 6.
 - **M2 checked against the Pe'er et al. (2007) PDF, 2026-12-27:** the cooling law $T\propto(r_\mathrm{ph}/r_s)^{-2/3}$ is their eq. (3) and enters $r_0$ (eq. 5); $\Gamma$ (eq. 4) depends on $\mathcal{R}$ and the total flux only. They also argue that a smooth $\mathcal{R}(t)$ implies no significant dissipation below the photosphere, a test that our few episodes do not allow.
 
-## N. Wording fixes (N2, N4 and N5 APPLIED 2026-12-28; N1 and N3 withdrawn; N6 DRAFT, not applied)
+## N. Wording fixes (N2, N4 and N5 APPLIED 2026-12-28; N1 and N3 withdrawn; N6 APPLIED 2026-12-28 in its short form)
 
 **N1 is WITHDRAWN (2026-12-28).** With the hot fits, TR2 of GRB131014A is worse with two breaks by 39.4, so "three of the five episodes" is correct against the selected model as well. Keep `abstract_short.tex:7`. Former draft:
 
@@ -471,7 +471,12 @@ A weak photospheric component is also expected if the outflow is strongly magnet
 - **The two papers that do** (PDFs in `Literature Review/`, searched for the relevant passages, not read in full): Zhang & Pe'er (2009) say that the thermal component "can be much dimmer if the outflow is Poynting flux dominated", and Gao & Zhang (2015) that for smaller $\eta$ and larger $\sigma_0$ "the thermal emission is suppressed". Both keys are in `ref.bib` and cited in section 6.4.
 - "The latter" in the old sentence had no clear antecedent; the new one does not need it.
 
-**N6. Introduction, sample selection (DRAFT, needs the co-author).** Insert after `\end{enumerate}` (`s1:50`). Source: the user, with the selection files of 2019 (outside the repos, thesis folder `task_012__data_categorization_TS`):
+**N6 is APPLIED (2026-12-28, on the user's request)** to `s1`, after the list of requirements, with the three new entries in `ref.bib`. Differences from the drafts below:
+- Of the addition, only its first two sentences are used ("illustrative and not complete", no quantitative criterion). The sentences on GRB130427A, GRB160625B and GRB160509A are left out and kept here for a referee reply.
+- "These four bursts were selected to satisfy two criteria simultaneously" contradicted this and now reads "All four bursts meet two requirements of our analysis"; "criterion~(ii)" became "requirement~(ii)".
+- **Not recorded yet:** the co-author's agreement (including the reason for leaving out GRB110721A and GRB190114C) and the colleague's agreement and credit.
+
+**N6. Introduction, sample selection (drafts).** Insert after `\end{enumerate}` (`s1:50`). Source: the user, with the selection files of 2019 (outside the repos, thesis folder `task_012__data_categorization_TS`):
 
 ```latex
 The sample was chosen to study bursts with a blackbody component.
@@ -524,7 +529,7 @@ We keep \grbzeroeightzeroninesixteenC, which is equally well studied, as a bench
   - `Siddique2022` (GRB 130518A) does *not* describe the selection or the survey: the journal PDF was searched for the sample, the catalog and the three bursts. Do not cite it for this. It does support the fitting method.
   - The survey itself (`BB_all_methods56.ods`) was done by a colleague of the user and is not in the user's MS thesis, which has only the split by fluence (user, 2026-12-27). It is therefore given as unpublished, with no thesis citation. "Consistently" means TRUE in all five columns of the table; how the five methods differ is known only from its headers. The colleague should agree to the use of the result and be credited (acknowledgements or authorship).
   - 81 and not 82: the TS cut alone leaves 82, and the paper and the table leave out GRB120911B, which has no GBM fluence.
-- **Entries for `ref.bib`** (not added yet; none of the three papers is in it). Details from Crossref and INSPIRE, 2026-12-27. Long author lists are shortened with "and others". The abstracts of Axelsson et al. and Iyyani et al. support "thermal emission studied in detail"; Ajello et al. fit Band+BB to the first pulse of GRB190114C.
+- **Entries for `ref.bib`** (added 2026-12-28). Details from Crossref and INSPIRE, 2026-12-27. Long author lists are shortened with "and others". The abstracts of Axelsson et al. and Iyyani et al. support "thermal emission studied in detail"; Ajello et al. fit Band+BB to the first pulse of GRB190114C.
 
 ```bibtex
 @ARTICLE{Axelsson2012,
@@ -577,6 +582,55 @@ We keep \grbzeroeightzeroninesixteenC, which is equally well studied, as a bench
 - **GBM fluence rank** (10 to 1000 keV) among the 82: GRB131014A 7th, GRB140206B 14th, GRB080916C 23rd; 6.0e-5 is not a cut. GRB231129C is about 7.6e-5 erg cm$^{-2}$ in the same band (own estimate, scratch run, good to about 25%).
 - **Column names:** `FLUENCE` is the GBM catalog fluence; `gbmFluence` in the CSV is the *LAT* fluence in the GBM time window.
 - **If applied:** check the sentences that count bursts, `abstract_short.tex:3` ("in at least one episode of every burst") and `s7:8` ("in all four bursts").
+
+**N6, addition of 2026-12-28: why the other bursts of the survey are not included (only the first two sentences are applied).**
+
+The question a referee will ask: 15 bursts show a blackbody in all five columns of the survey, and the paper uses three of them. The reasons below are the user's (2026-12-28), except where marked; the numbers were checked against the files. They should go into the paper only if they were the real reasons at the time.
+
+*Fluence groups.* The survey table groups the bursts by GBM fluence, and the groups are close to quarters of the sample ("High" is the top 20 of 82, at least $8.3\times10^{-5}$ erg cm$^{-2}$).
+
+| Group | In the paper | Not in the paper |
+|---|---|---|
+| High (12) | GRB131014A (7th), GRB140206B (14th) | GRB130427A, 160625B, 160821A, 180720B, 100724B, 160509A, 170214A, 100826A, 130518A, 150902A |
+| Medium High (2) | GRB080916C (23rd) | GRB110721A (31st) |
+| Medium Low (1) | none | GRB110731A (45th) |
+
+- GRB110721A and GRB080916C are the only two of the 15 in "Medium High". Leaving out GRB110721A for its lower fluence is accurate, with GRB080916C kept as the benchmark (user).
+- **Fluence cannot be the criterion for the whole sample:** ten "High" bursts are left out, five of them brighter than GRB131014A and three between our two.
+- GRB190114C is later than the catalog, so it has no group.
+
+*LAT photons.* Counted in the `gtsrcprob` files of the user's light-curve folder (outside the repos), above 100 MeV within $T_{90}$; "likely" means a probability of at least 0.9 for the GRB.
+
+| Burst | Likely | Likely, > 1 GeV | Highest energy [GeV] | Reason for leaving it out |
+|---|---|---|---|---|
+| **GRB131014A** | 10 | 2 | 1.2 | in the paper |
+| **GRB140206B** | 30 | 0 | 0.75 | in the paper |
+| GRB130427A | 305 | 49 | 77 | already studied extensively |
+| GRB160625B | 298 | 21 | 15 | already studied extensively (e.g. `Ravasio2018`) |
+| GRB100724B | 29 | 0 | 0.38 | thermal component already published (`Guiriec2011`, cited at `s1:30`; proposed by Claude) |
+| GRB160509A | 105 | 8 | 52 | $T_{90}$ mostly background, see below |
+| GRB170214A | 124 | 5 | 7.8 | the 5 GeV photons are spread over 40 s (81 to 121 s), 4 of them after the main GBM emission |
+| GRB100826A | 5 | 2 | 1.7 | fewer likely photons than either of ours (proposed by Claude) |
+| GRB130518A | 9 | 0 | 0.39 | fewer likely photons than either of ours (proposed by Claude); also already published by the group (`Siddique2022`) |
+| GRB150902A | 20 | 0 | 0.41 | none remembered |
+| GRB160821A | 43 | 0 | 0.68 | none remembered |
+| GRB180720B | 20 | 0 | 0.63 | none remembered |
+
+- **"Too few photons above 1 GeV" cannot be used as a general criterion:** GRB140206B has none, and neither has GRB231129C (highest 0.72 GeV).
+- **GRB160509A:** the main pulse ends at about 40 s, and weak emission returns at about 360 to 380 s, which gives $T_{90}=370$ s. From about 50 to 350 s there is little GBM signal above a long background interval (user; agrees with the light curve). Seven of the eight GeV photons (76 to 242 s) arrive in it. Do not write that the GBM data are unusable: the main pulse (about 10 to 30 s) is bright, and most of the likely LAT photons arrive in or just after it.
+
+*Suggested text*, after the sentences on GRB110721A, GRB190114C and GRB080916C:
+
+```latex
+The sample is illustrative and not complete.
+The bursts were not chosen by a quantitative criterion, and other bursts of the survey would also be suitable for this analysis.
+Of the other bursts in which our group found a blackbody, some have already been studied extensively (e.g. GRB130427A and GRB160625B).
+GRB160509A is not included because its $T_{90}$ of 370~s is dominated by a long interval (about 50 to 350~s) with little \ac{GBM} signal above the background, during which most of its GeV photons arrive.
+```
+
+- **Why GRB140206B and not GRB150902A, GRB160821A or GRB180720B:** the user does not remember (2026-12-28); none of the four has a likely photon above 1 GeV. No reason is to be constructed afterwards, so the second sentence says that there was no quantitative criterion.
+- The first two sentences are enough on their own. Keep the other two only if those reasons were used at the time.
+- A reference for GRB130427A is missing in `ref.bib`.
 
 ## O. Missing papers (to-do B5) (O1, O2, O3, O5, O6 APPLIED 2026-12-27; O4 APPLIED 2026-12-28)
 
@@ -784,7 +838,7 @@ In EX0 and TR1 of \grbthirteentenfourteenA\ the hotter solution is not SAFE and 
 
 ## Q. All other passages changed by the hot blackbody fits (to-do A4) (agreed by the user and the co-author, APPLIED 2026-12-28)
 
-**Still open:** N6 only (section 1, not affected by these edits).
+**Still open:** nothing; N6 was applied later the same day.
 
 P1 to P4 are agreed (2026-12-28); this section covers the passages of `PAPER_CHANGES.md` for which P has no text. Line numbers are those of `GRBResearchPaper` at `5c72d5b`. "Numbers only" lists at the end need no agreement. I, L, O4, N1, N3 and N4 are revised in their own sections and must be applied together with P and Q.
 
