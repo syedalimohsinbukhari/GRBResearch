@@ -52,10 +52,6 @@ active:
         script: bb_fraction/bb_flux_fraction.py
         item: "Blackbody flux fraction $f_\\mathrm{BB}$"
         cref: "\\cref{fig:bbfraction,fig:bbfraction-rest-vs-z}"
-    bb_fraction_sensitivity:
-        script: bb_fraction/bb_fraction_sensitivity.py
-        item: "$f_\\mathrm{BB}$ with the alternative continuum model"
-        cref: "Section~\\ref{subsec:bb-fraction}"
     gbm_only_refit:
         script: gbm_only_refit/gbm_only_refit.py
         item: "\\ac{GBM}-only refit comparison"
@@ -86,6 +82,9 @@ active:
         cref: "\\cref{tab:two_solutions}"
 
 unused:
+    bb_fraction_sensitivity:
+        script: bb_fraction/bb_fraction_sensitivity.py
+        note: "Band+BB check of GRB231129C; removed from section 5 on 2026-12-29 (user)"
     outflow_composition_stage1:
         script: outflow_composition/gao_zhang_inversion.py
         note: "Gao & Zhang inversion; outflow composition section removed from the paper 2026-12-27 (REWRITE.md section H)"

@@ -5,7 +5,7 @@
     \caption{
         Deterministic per-script Monte Carlo seed for every script in this project's analysis pipeline that performs random sampling, each derived by hashing the script's file name together with a master seed of 2828702241.
         The master seed itself was drawn from a cryptographic random-number generator prior to any analysis, so it is auditable and was not chosen to influence any result.
-        Deriving each script's seed this way, rather than sharing one literal value, ensures independent analyses draw from independent, uncorrelated random streams while remaining exactly reproducible from this table alone.
+        Deriving each script's seed this way, rather than sharing one literal value, ensures independent analyses draw from independent, uncorrelated random streams while keeping every random draw reproducible.
     }
     \label{tab:seed_table}
     \resizebox{\textwidth}{!}{
@@ -22,7 +22,6 @@
         3962326526 & Lorentz factor, Limit B, redshift sweep & \cref{tab:lorentz_limit_b_unknown_z} \\
         3315768413 & Photospheric radius / thermal $\Gamma$ & \cref{fig:photospheric,fig:gamma_comparison} \\
         668559939 & Blackbody flux fraction $f_\mathrm{BB}$ & \cref{fig:bbfraction,fig:bbfraction-rest-vs-z} \\
-        873328032 & $f_\mathrm{BB}$ with the alternative continuum model & Section~\ref{subsec:bb-fraction} \\
         3624228654 & \ac{GBM}-only refit comparison & near \cref{fig:gbmonly-kt} (not itself \acl{MC} derived) \\
         2285298891 & \ac{GBM} fluence & \cref{tab:fluence} \\
         3806256479 & Norris-pulse $t_\mathrm{v}$ fit, GRB080916C & \cref{tab:lorentz_combined} \\

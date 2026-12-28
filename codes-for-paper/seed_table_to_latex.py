@@ -61,7 +61,7 @@ CAPTION_SENTENCES = [
     r"The master seed itself was drawn from a cryptographic random-number generator prior to any analysis, so it is "
     r"auditable and was not chosen to influence any result.",
     r"Deriving each script's seed this way, rather than sharing one literal value, ensures independent analyses draw "
-    r"from independent, uncorrelated random streams while remaining exactly reproducible from this table alone.",
+    r"from independent, uncorrelated random streams while keeping every random draw reproducible.",
 ]
 
 lines = [
