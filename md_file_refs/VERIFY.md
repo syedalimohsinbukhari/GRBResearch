@@ -16,7 +16,7 @@ Status key:
 
 ## Index
 
-- 61 entries, 6 PENDING (V-056 to V-061). IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-062`. 
+- 62 entries, 7 PENDING (V-056 to V-062). IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-063`. 
 - V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
 - V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
 - V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.

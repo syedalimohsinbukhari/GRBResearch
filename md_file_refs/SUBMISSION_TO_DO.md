@@ -1,7 +1,7 @@
 # Work to do before submission
 
 Written 2026-12-27 by Claude, from two read-only reviews made that day (one of the manuscript, one of the code), for discussion between the user and the co-author.
-**Updated later the same day** with the results for A1 to A3. **State on 2026-12-28:** `REWRITE.md` sections I to Q are applied to the paper (N1 and N3 are withdrawn); the PDF checks V-056 to V-061 are open. Items that reopen an earlier decision say so. File shorthand: `s4:28` is `tex_files/section-4-*.tex` line 28; `abs` is `abstract_short.tex`. Line numbers are of 2026-12-27.
+**Updated later the same day** with the results for A1 to A3. **State on 2026-12-28:** `REWRITE.md` sections I to Q are applied to the paper (N1 and N3 are withdrawn); the PDF checks V-056 to V-062 are open. Items that reopen an earlier decision say so. File shorthand: `s4:28` is `tex_files/section-4-*.tex` line 28; `abs` is `abstract_short.tex`. Line numbers are of 2026-12-27.
 
 **Tags.** *Checked*: Claude confirmed it against the files after the review. *Reviewer*: reported by a review agent, not re-checked. *Recorded*: already in `REVIEW_FINDINGS.md` (RF) or another note. *New*: not found in the notes.
 
@@ -27,7 +27,7 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | C1 | ApJ format and required sections | Formatting | Before submission |
 | C2 | Data and code release | Repo work | Before submission |
 
-**Suggested order:** check the PDF (V-056 to V-061), and get the two agreements for `REWRITE.md` N6. C1 comes last.
+**Suggested order:** check the PDF (V-056 to V-062), and get the two agreements for `REWRITE.md` N6. C1 comes last.
 
 ## A. Analysis
 
