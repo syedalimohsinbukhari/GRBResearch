@@ -67,13 +67,13 @@ Sample count unchanged from before this fix; matches every other CSV in `codes-f
   Fermi LAT GRB catalog (the catalog this sample was originally drawn from). The catalog's GBM
   fluences are not numerically identical to `tab:fluence`'s values (expected — different band,
   and the catalog is a standard on-board/ground pipeline value rather than this project's own
-  RMFIT best-fit integration) but the **rank order matches exactly** for the three bursts present
-  in that catalog: GRB231129C > GRB131014A > GRB140206B > GRB080916C in `tab:fluence`, and
-  GRB131014A > GRB140206B > GRB080916C for the same three in the LAT catalog (GRB231129C isn't in
-  that catalog at all — it's the more recent of the four bursts). GRB231129C also being the
-  fluence-brightest burst here is independently consistent with it being the burst that isn't yet
-  catalogued, i.e. plausibly a more recent/less-processed detection rather than a computational
-  artifact. This is a real independent check, not just an internal consistency check.
+  RMFIT best-fit integration) but the **rank order matches** for the three bursts present in that
+  catalog: GRB131014A > GRB140206B > GRB080916C in both. GRB231129C is not in the catalog, so this
+  check says nothing about it; in `tab:fluence` it has the lowest T90 fluence of the four (0.84,
+  against 1.66 to 2.39, in 10⁻⁴ erg cm⁻²). *(Corrected 2026-12-29: this paragraph called GRB231129C
+  the brightest of the four, which contradicts the table.)*
+- **Error directions, 2026-12-29.** The lower and upper errors were swapped until this date
+  (`BUGS.md` BUG-30). The regenerated CSVs equal the old ones with the two errors exchanged.
 
 ## 4. Limitations and open questions
 

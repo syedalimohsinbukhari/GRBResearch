@@ -11,7 +11,7 @@ Entries that were fixed later carry the resolution first, then **Original diagno
 <!-- INDEX:BEGIN — generated from the ### headings below; regenerate rather than hand-edit. -->
 ## Index
 
-46 entries: 29 bugs, 16 observations, 1 plan note. **All entries closed, resolved, noted as deliberate (OBS-05, OBS-09) or reverted (BUG-16) except OBS-11 (DEFERRED, user's call).** BUG-23 closed 2026-09-23 (superseded by a structural fix — sum all NaI detectors instead of picking one — applied to all four bursts, not just GRB080916C; see the entry for the full writeup, including the GRB131014A iteration-budget fix and the GRB080916C pulse-drop that came out of re-running all four fits with it). BUG-24 closed 2026-09-26 (GRB140206B's toggle-comment `P0` desynced its normalized/unnormalized comparison twice; replaced with two permanent explicit arrays, `P0`/`Q0`, the latter adopted as definitive). BUG-25 closed 2026-09-26 (`norris_fit.py`'s `tv_mc_summary()` defaulted to a hardcoded literal seed instead of this project's per-script `seed_from_name()` convention; fixed across every affected script in `variability_analysis/`). BUG-26 closed 2026-09-27 (`norris_fit.py`'s `norris_pulse()` could overflow to NaN when a fit's optimizer probed an extreme `tau1/tau2` ratio; fixed by porting the already-validated clipped-exponent form from `experiments/new_three_model/pulse3.py` into all 5 copies).
+47 entries: 30 bugs, 16 observations, 1 plan note. **All entries closed, resolved, noted as deliberate (OBS-05, OBS-09) or reverted (BUG-16) except OBS-11 (DEFERRED, user's call).** BUG-23 closed 2026-09-23 (superseded by a structural fix — sum all NaI detectors instead of picking one — applied to all four bursts, not just GRB080916C; see the entry for the full writeup, including the GRB131014A iteration-budget fix and the GRB080916C pulse-drop that came out of re-running all four fits with it). BUG-24 closed 2026-09-26 (GRB140206B's toggle-comment `P0` desynced its normalized/unnormalized comparison twice; replaced with two permanent explicit arrays, `P0`/`Q0`, the latter adopted as definitive). BUG-25 closed 2026-09-26 (`norris_fit.py`'s `tv_mc_summary()` defaulted to a hardcoded literal seed instead of this project's per-script `seed_from_name()` convention; fixed across every affected script in `variability_analysis/`). BUG-26 closed 2026-09-27 (`norris_fit.py`'s `norris_pulse()` could overflow to NaN when a fit's optimizer probed an extreme `tau1/tau2` ratio; fixed by porting the already-validated clipped-exponent form from `experiments/new_three_model/pulse3.py` into all 5 copies).
 
 **Everything else, in discovery order** (the order below is the order found, not ID order):
 
@@ -62,6 +62,7 @@ Entries that were fixed later carry the resolution first, then **Original diagno
 | `BUG-27` | the four-extra-parameter $\Delta$C-stat threshold was 36.86 instead of the stated $5\sigma$ value 34.56 | FIXED (2026-11-28) |
 | `BUG-28` | the magnetisation bound used durations for two episodes with measured $t_\text{v}$ | FIXED (2026-11-29) |
 | `BUG-29` | `_sbpl_pl_bb_valid` in `grb_calculations.py` has its mask inverted | FIXED (2026-12-11) |
+| `BUG-30` | Lower and upper errors swapped in the fluence outputs and `tab:fluence` | FIXED (2026-12-29) |
 | `OBS-16` | factual and numerical statements in the paper disagreed with the data or the cited sources (2026-11-27 review, section 1) | FIXED (2026-11-28) |
 
 <!-- INDEX:END -->
@@ -828,3 +829,13 @@ Item-by-item list with the fixes: `REVIEW_FINDINGS.md` section 1. Covered: the G
 **Effect on the paper: none found.** None of the 26 best-fit models of the four bursts is SBPL+PL+BB (checked 2026-12-11 from `get_all_best_models()`), and `beta_lat_consistency.py`, the only other script that names SBPL+PL+BB, draws no samples. Any future use of SBPL+PL+BB draws would be wrong.
 
 **Fix (user, 2026-12-11).** The `~` is dropped, and the comment in `_sbpl_pl_bb_valid` says the mask is `True` for valid rows. The same synthetic test now converges in 3 rounds with no warning, and every final draw satisfies the condition; a harder case with the best-fit $\lambda_2=-2.02$ (inside the margin band, 42% of raw draws pass) converges in 22 rounds, again with every draw valid. The `SBPL` and `SBPL+BB` resamplers were not touched. No committed CSV names `SBPL_PL_BB`, so no output changes; the test is not kept as a script.
+
+### BUG-30 — lower and upper errors swapped in the fluence outputs — **FIXED, 2026-12-29**
+
+`FluxFluenceCalculator.calculate()` returns (median, upper error, lower error), as its docstring says, but `codes-for-paper/fluence/grb_fluence.py` unpacked it as (median, lower, upper). Found by the independent audit (finding F-11).
+
+**Effect.** The error directions were exchanged in `flux_fluence.csv`, `flux_energy_flux.csv`, `flux_vs_energy_flux.pdf`/`.png` (not in the paper) and the paper's `tab:fluence`. Central values and conclusions are unchanged. No other script calls `calculate()`, and the scripts behind the $f_\mathrm{BB}$, photosphere, $\Gamma_{\min}$, $t_\mathrm{v}$ and Amati values have the right order.
+
+**Fix.** The unpacking order is corrected, the outputs are regenerated and the table is copied to the paper. `from black import Path` in the same script is now `from pathlib import Path`.
+
+**Verified.** A simulation with another seed gives the corrected directions for all four T90 intervals. All 26 rows of both CSVs equal the old ones after exchanging the two errors (largest relative difference 5e-9). PDF check: `V-064`.

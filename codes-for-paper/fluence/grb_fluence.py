@@ -1,8 +1,9 @@
 """Created on Apr 28 07:04:07 2026"""
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-from black import Path
 
 from grb_research import EpisodeTypes, FluxFluenceCalculator, find_project_root, get_rng, prepare_grbs, seed_from_name
 from grb_research.grb_constants import N_SAMPLES
@@ -51,11 +52,12 @@ def compute_flux_fluence(
     """Calculate flux and fluence with uncertainties for a single model, over `log_energy_range`."""
     fc = FluxFluenceCalculator(model, rng=rng, n_samples=n_samples, log_energy_range=log_energy_range)
 
-    flux_val, flux_lo, flux_hi = fc.calculate("flux")
+    # calculate() returns (median, upper error, lower error)
+    flux_val, flux_hi, flux_lo = fc.calculate("flux")
     if get_energy_flux:
-        fluence_val, fluence_lo, fluence_hi = fc.calculate("fluence", in_ergs=True, energy_flux=True)
+        fluence_val, fluence_hi, fluence_lo = fc.calculate("fluence", in_ergs=True, energy_flux=True)
     else:
-        fluence_val, fluence_lo, fluence_hi = fc.calculate("fluence", in_ergs=True)
+        fluence_val, fluence_hi, fluence_lo = fc.calculate("fluence", in_ergs=True)
 
     return {
         "grb_name": None,  # Will be filled in loop
