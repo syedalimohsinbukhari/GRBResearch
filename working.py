@@ -14,6 +14,12 @@ log_filename = f"cstat_run_{timestamp}.log"
 req_dir = ["GRB080916009", "GRB131014215", "GRB140206275", "GRB231129779"]
 req_dir.append("GRB131014215GBM")
 
+# order of the models within BEST, SAFE, MARGINAL and UNSAFE, in the log and in results.json
+MODEL_ORDER = ["PL", "PL_BB", "SBPL", "SBPL_BB", "SBPL_PL_BB"]
+MODEL_ORDER += ["BAND", "BAND_BB", "BAND_PL_BB", "CPL", "CPL_BB", "CPL_PL_BB"]
+if set(MODEL_ORDER) != sgb.ALLOWED_MODELS:
+    raise ValueError("MODEL_ORDER and ALLOWED_MODELS do not hold the same models")
+
 orig_stdout, orig_stderr = sys.stdout, sys.stderr
 with open(log_filename, "w", buffering=1) as log_file:
     sys.stdout = log_file
@@ -40,7 +46,7 @@ with open(log_filename, "w", buffering=1) as log_file:
                     ep_ext = f"TR{tr_count + 1}"
                 print(f"\n[RUN] Started at {timestamp} on directory {cwd_}/{out_}/{in_}\n")
                 cwd = f"{cwd_}/{out_}/{in_}"
-                candidates = [m + ".fit" for m in sorted(sgb.ALLOWED_MODELS)]
+                candidates = [m + ".fit" for m in MODEL_ORDER]
                 existing = [f for f in candidates if os.path.exists(os.path.join(cwd, f))]
                 mapping = sgb.collect_model_cstat([os.path.join(cwd, f) for f in existing])
                 for k, v in mapping.items():
@@ -138,14 +144,14 @@ with open(log_filename, "w", buffering=1) as log_file:
                     best_pl_bb = None
                     print(f"No +PL+BB candidate defined for {best_simple}")
 
-                safe_dict = sgb.filter_models_by_error(c_stats=mapping, folder_path=cwd, candidates=sgb.ALLOWED_MODELS)
+                safe_dict = sgb.filter_models_by_error(c_stats=mapping, folder_path=cwd, candidates=MODEL_ORDER)
                 safe = list(safe_dict.keys())
 
                 marginal_dict = sgb.filter_models_by_error(
-                    c_stats=mapping, folder_path=cwd, candidates=sgb.ALLOWED_MODELS, par_constraint=0.5
+                    c_stats=mapping, folder_path=cwd, candidates=MODEL_ORDER, par_constraint=0.5
                 )
                 _marginal = list(marginal_dict.keys())
-                marginal = list(set(safe) ^ set(_marginal))
+                marginal = [m for m in _marginal if m not in safe]
 
                 if marginal:
                     new_list = safe + marginal
@@ -161,9 +167,6 @@ with open(log_filename, "w", buffering=1) as log_file:
                 if best_pl_bb:
                     good_n.append(best_pl_bb)
 
-                safe.sort()
-                unsafe.sort()
-
                 # EXTRACT BEST_CURRENT MODEL FROM SAFE_DICT to BEST_DICT
                 if best_current:
                     best_dict = {best_current: safe_dict[best_current]}
@@ -174,13 +177,13 @@ with open(log_filename, "w", buffering=1) as log_file:
                     cwd_=cwd, fit_type=list(best_dict.keys()), string="BEST", result_dict=res_best, ep_ext=ep_ext
                 )
 
-                print(f"SAFE models: {sorted(safe_dict.keys())}")
+                print(f"SAFE models: {list(safe_dict.keys())}")
                 sgb.list_par_err(
                     cwd_=cwd, fit_type=list(safe_dict.keys()), string="SAFE", result_dict=res_safe, ep_ext=ep_ext
                 )
                 if marginal:
                     marginal_dict = {k: v for k, v in marginal_dict.items() if k in marginal}
-                    print(f"MARGINAL models: {sorted(marginal_dict.keys())}")
+                    print(f"MARGINAL models: {list(marginal_dict.keys())}")
                     sgb.list_par_err(
                         cwd_=cwd,
                         fit_type=list(marginal_dict.keys()),
@@ -188,7 +191,7 @@ with open(log_filename, "w", buffering=1) as log_file:
                         result_dict=res_marginal,
                         ep_ext=ep_ext,
                     )
-                print(f"UNSAFE models: {sorted(unsafe)}")
+                print(f"UNSAFE models: {unsafe}")
                 sgb.list_par_err(cwd_=cwd, fit_type=unsafe, string="UNSAFE", result_dict=res_unsafe, ep_ext=ep_ext)
                 print(f"[RUN] Finished at {datetime.now().strftime('%Y%m%d_%H%M%S')}")
                 for i in [res_best, res_safe, res_marginal, res_unsafe]:
