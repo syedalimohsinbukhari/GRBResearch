@@ -55,7 +55,7 @@ active:
     bb_fraction_sensitivity:
         script: bb_fraction/bb_fraction_sensitivity.py
         item: "$f_\\mathrm{BB}$ with the alternative continuum model"
-        cref: "\\cref{subsec:bb-fraction}"
+        cref: "Section~\\ref{subsec:bb-fraction}"
     gbm_only_refit:
         script: gbm_only_refit/gbm_only_refit.py
         item: "\\ac{GBM}-only refit comparison"

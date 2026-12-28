@@ -163,7 +163,7 @@ def table(df):
                 marks = []
                 if r.status != "SAFE":
                     marks.append("a")
-                    notes["a"] = "Not SAFE by the criterion of \\cref{subsec:safe-marginal-models}."
+                    notes["a"] = "Not SAFE by the criterion of Section~\\ref{subsec:safe-marginal-models}."
                 if r.alpha >= 0:
                     marks.append("b")
                     notes["b"] = "The low-energy index is not negative, so the fit cannot be selected."

@@ -135,7 +135,7 @@ def build_latex_table(results, limit):
         r"\begin{table}[!ht]" "\n"
         r"\centering" "\n"
         rf"\caption{{{what}" "\n"
-        r"The optical-depth condition is solved with the fitted non-thermal continuum (\cref{subsubsec:limit-a,subsubsec:limit-b})." "\n"
+        r"The optical-depth condition is solved with the fitted non-thermal continuum (Sections~\ref{subsubsec:limit-a} and \ref{subsubsec:limit-b})." "\n"
         rf"Errors are the statistical $1\sigma$ interval from $10^{{4}}$ Monte Carlo draws (seed {seed}) "
         r"of the spectral parameters~\citep{Lithwick2001}.}" "\n"
         rf"\label{{{label}}}" "\n"

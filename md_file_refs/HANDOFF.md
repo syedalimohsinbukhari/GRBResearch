@@ -31,6 +31,8 @@ Everything below is **working-tree only. Nothing has been committed in either re
 
 The paper compiled clean at the time this table was written: **0 errors, 0 undefined references, 24 pages** (was 18 at the start; **stale** — §13 recorded 28 pages on 2026-09-03 and the page count has not been re-measured since; `VERIFY.md` records only that the user reported on 2026-10-02 that the paper compiles).
 
+**AASTeX since 2026-12-28:** the paper uses `aastex701.cls` and `aasjournalv7.bst` from the TeX installation, so AASTeX v7.0.1 must be installed; the `bibtex/aa.bst` remarks below are out of date. The draft switch is now `\setkeys{Gin}{draft}` in `main.tex`, and stays out of commits.
+
 **Build command changed 2026-08-21, at the user's request: `pdflatex`+`bibtex` directly, not `latexmk`.** `latexmk` was this project's build tool up to that point (chosen for its automatic rerun-until-stable behavior); the user asked to switch after prior bad experience with it elsewhere. Manual sequence, run from `GRBResearchPaper/`:
 
 ```bash
@@ -581,5 +583,7 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 
 - **Still needed:** the colleague's agreement to the use of the unpublished survey, and the credit; the co-author's agreement to the text. Neither is recorded.
 - **Evidence for a referee reply** (fluence groups, LAT photon counts of the 12 "High" bursts): `REWRITE.md`, end of N6.
-- **Next:** the user checks V-056 to V-062; then the agreements for N6 and to-do C1. A5 (upper limits on $f_\mathrm{BB}$) and A6 (fit quality, `codes-for-paper/background_check/`) are not for this paper (user, 2026-12-28).
-- **Commit state:** committed in both repos on the user's request, not pushed; the `draft` switch in `main.tex` is left out on purpose.
+- **Session closed 2026-12-28 with the AASTeX conversion committed in both repos, not pushed.** The save points before it are paper `05b899f` and work `b81d4a6`. The conversion builds without errors (43 pages); the layout is not checked (V-063). `\setkeys{Gin}{draft}` in `main.tex` is commented out in the commit and active in the working tree.
+- **Needed from the authors:** e-mails of Iqra Siddique and Asad Ali, the corresponding author (S. A. M. Bukhari for now), funding and people to thank, edits to the AI disclosure, and whether the charge of about $5,581 is acceptable or support is requested. Affiliations are settled (user): GSSI and Trento for Iqra Siddique, since most of the work was done during the PhD (finished July 2026) and there is no newer institute.
+- **Next:** the user checks V-056 to V-063; then the agreements for N6 and the open points of to-do C1 (e-mails, end matter, export in one folder). A5 (upper limits on $f_\mathrm{BB}$) and A6 (fit quality, `codes-for-paper/background_check/`) are not for this paper (user, 2026-12-28).
+- **Commit state:** everything is committed in both repos, not pushed; the `draft` switch in `main.tex` is left out on purpose.

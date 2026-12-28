@@ -16,7 +16,7 @@ Status key:
 
 ## Index
 
-- 62 entries, 7 PENDING (V-056 to V-062). IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-063`. 
+- 63 entries, 8 PENDING (V-056 to V-063). IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-064`. 
 - V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
 - V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
 - V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.
@@ -92,6 +92,7 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 | V-060 | 2026-12-28 | Interpretation of the thermal component, and a corrected citation | PENDING | `s6:17-19,91-92,107-109`, `s7:10,15,54` |
 | V-061 | 2026-12-28 | How the sample was chosen | PENDING | `s1:46-67`, `ref.bib` |
 | V-062 | 2026-12-28 | Bursts fitted but not in the sample, with more citations | PENDING | `s1:61-67`, `ref.bib` |
+| V-063 | 2026-12-28 | Conversion to AASTeX v7 | PENDING | `main.tex`, `preamble.tex`, `end_matter.tex`, all section references |
 
 ---
 
@@ -208,5 +209,20 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 - The eight new papers are in the reference list with complete details.
 
 **Why:** a failure means a broken citation, or that the two Ravasio et al. (2019) papers are confused.
+
+**Status:** PENDING
+
+### V-063 — 2026-12-28 — Conversion to AASTeX v7
+
+**What changed:** `main.tex` uses the class `aastex701`; 78 section references written as `Section~\ref` or `Appendix~\ref`; new `tex_files/end_matter.tex`; five software papers and the journal reference of Macera et al. in `ref.bib`. The appendices now come before the reference list. A clean test build has 43 pages, no errors and no undefined references.
+
+**What to check** (with the line `\setkeys{Gin}{draft}` in `main.tex` commented out):
+- First page: the title, three authors with their affiliations, and the abstract.
+- Every figure and table is readable at the new column width, above all the four parameter tables in Appendix B; no table runs off the page, and floats are near their text.
+- Section references read "Section 4.3" or "Appendix B", also in the captions of the $\Gamma_{\min}$ tables ("Sections 5.4.1 and 5.4.2").
+- After section 7: acknowledgements, use of AI tools, facilities, software, then the appendices, then the references.
+- Macera et al. (2025) is listed as A&A, 700, A88.
+
+**Why:** a clean build does not show whether the layout is readable or a reference points to the right section.
 
 **Status:** PENDING

@@ -108,7 +108,7 @@ def csv_to_latex_table(csv_path=HERE / "two_sbpl_results.csv", output_path=HERE 
     if any_unsafe:
         lines.append(
             f"        \\multicolumn{{{n_columns}}}{{l}}{{\\footnotesize $^{{a}}$ Not SAFE by the criterion of "
-            "\\cref{subsec:safe-marginal-models}.} \\\\"
+            "Section~\\ref{subsec:safe-marginal-models}.} \\\\"
         )
     if any_merged:
         lines.append(

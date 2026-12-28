@@ -88,7 +88,7 @@ def csv_to_latex_table(csv_path="flux_fluence.csv", output_path="fluence_table.t
         "    \\centering",
         (
             "    \\caption{Time-integrated (\\tnty) \\ac{GBM} bolometric fluence, substantiating "
-            "the ``high fluence'' sample-selection criterion (\\cref{sec:introduction}).\n"
+            "the ``high fluence'' sample-selection criterion (Section~\\ref{sec:introduction}).\n"
             f"        The fluence is integrated over the observed {e_min:.0f}~keV to "
             f"{e_max / 1e3:.0f}~MeV band from the best-fit spectral model of each burst's \\tnty\\ "
             "interval; being purely observer-frame, it does not depend on redshift or cosmology.\n"

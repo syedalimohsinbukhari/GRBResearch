@@ -183,24 +183,24 @@ The sentence compares TR2 under SBPL+BB with the others under Band+BB:
 Checked on 2026-12-28 against the AAS author pages, and with a trial build of a temporary copy in AASTeX v7.0.1.
 
 **Required by the journal**
-- [ ] **AI-use disclosure.** A statement is required at submission: which tool, and what it was used for (`journals.aas.org/author-llm-guidelines`, posted 2026-09-09). Claude drafted text, wrote code and looked up references here, so it applies. The authors must have read all text and checked the references. The wording is the authors' decision.
-- [ ] One `\author`, `\affiliation` and `\email` per author; v7 does not compile without the e-mail. ORCID optional. The old block is commented out in `main.tex:20-27`, in A&A syntax.
-- [ ] Line numbers (class option `linenumbers`). Abstract below 250 words: it has about 200.
+- [ ] **AI-use disclosure.** *Draft in `tex_files/end_matter.tex`, for the authors to edit.* A statement is required at submission: which tool, and what it was used for (`journals.aas.org/author-llm-guidelines`, posted 2026-09-09). Claude drafted text, wrote code and looked up references here, so it applies. The authors must have read all text and checked the references. The wording is the authors' decision.
+- [ ] One `\author`, `\affiliation` and `\email` per author. *Applied for three authors;* still needed: e-mails of the first and third author (placeholders now), who is corresponding author, ORCIDs (optional).
+- [x] Line numbers (class option `linenumbers`). Abstract below 250 words: it has about 200.
 - [ ] All files in one folder: the upload system cannot read subfolders, so `tex_files/`, `images/` and `appendices/` must be flattened in an export copy.
 - [ ] Cite the archive data used, following the archive's own wording.
 
 **Expected, not strictly required**
-- [ ] AASTeX v7 with `aasjournalv7.bst` ("strongly encouraged").
-- [ ] Acknowledgements, `\facilities{Fermi(GBM), Fermi(LAT)}` and `\software{...}` with citations. Keywords are not written in the paper: 1 to 12 UAT concepts are chosen at submission. A data availability section was not found as a requirement.
+- [x] AASTeX v7 with `aasjournalv7.bst` ("strongly encouraged").
+- [ ] *Draft in `end_matter.tex`; funding and people are missing.* Acknowledgements, `\facilities{Fermi(GBM), Fermi(LAT)}` and `\software{...}` with citations. Keywords are not written in the paper: 1 to 12 UAT concepts are chosen at submission. A data availability section was not found as a requirement.
 
 **What the trial build showed**
-- [ ] `cleveref` loses the type of section labels in AASTeX, so every `\cref` to a section fails (18 errors, from three captions that cite two sections). Write `Section~\ref{...}` instead. Equations, figures and tables work.
-- [ ] Remove from the preamble: `txfonts`, `aastex_hack`, `lineno`, and the `natbib` and `hyperref` options; `\onecolumn` becomes `\onecolumngrid`. The layout was not checked.
+- [x] `cleveref` loses the type of section labels in AASTeX, so every `\cref` to a section fails (18 errors, from three captions that cite two sections). Write `Section~\ref{...}` instead. Equations, figures and tables work.
+- [x] Remove from the preamble: `txfonts`, `aastex_hack`, `lineno`, and the `natbib` and `hyperref` options; `\onecolumn` becomes `\onecolumngrid`. The layout is for the user to check (V-063).
 
 **Other**
 - [ ] Turn off `draft` in `graphicx`, then check every figure.
 - [ ] Shorten: the reviewer counted 43 pages and suggested the GCN detail in section 2, the Amati section and the seed table. The charge depends on length (350 words, one figure or one table = 1 quantum). The paper has about 17,100 words, 16 figures and 20 tables, so about 85. Rates: 31 to 50 quanta $3,162, 51 to 100 $5,581 (2026). Support can be requested from the AAS Publication Support Fund at submission.
-- [ ] Clean up: `\newcommand` in the text (`s4:149`; AAS wants it in the preamble), label `subsec:grb131024a` for GRB131014A (`s2:14`), label `acro:GRB` defined twice.
+- [x] Clean up: `\newcommand` in the text (`s4:149`; AAS wants it in the preamble), label `subsec:grb131024a` for GRB131014A (`s2:14`), label `acro:GRB` defined twice.
 
 ### C2. Data and code release
 *Reviewer, except where noted.*
