@@ -202,6 +202,13 @@ Checked on 2026-12-28 against the AAS author pages, and with a trial build of a 
 - [ ] Shorten: the reviewer counted 43 pages and suggested the GCN detail in section 2, the Amati section and the seed table. The charge depends on length (350 words, one figure or one table = 1 quantum). The paper has about 17,100 words, 16 figures and 20 tables, so about 85. Rates: 31 to 50 quanta $3,162, 51 to 100 $5,581 (2026). Support can be requested from the AAS Publication Support Fund at submission.
 - [x] Clean up: `\newcommand` in the text (`s4:149`; AAS wants it in the preamble), label `subsec:grb131024a` for GRB131014A (`s2:14`), label `acro:GRB` defined twice.
 
+**arXiv copy** (user, 2026-12-28; AAS and arXiv pages checked that day)
+- [ ] Decide when to post. AAS allows preprints; no current rule on the timing was found. Suggested by Claude: after acceptance, or at least after the first referee report, because every arXiv version stays public and the background question of A6 is open. If it is posted at submission, do the RMFIT check of A6 first. For anonymous review, do not post before the review.
+- [ ] Licence: CC-BY or the arXiv non-exclusive licence only (AAS rule).
+- [ ] Make the copy from the same source as the ApJ one: without `linenumbers`, without comments and TODO notes (the source is public), with `aastex701.cls` and the `.bbl` file, and with the AI disclosure kept.
+- [ ] Check the "Figure" and "Table" references in arXiv's preview: arXiv warns that `cleveref` can print wrong names with its default TeX Live 2025. TeX Live 2023 can be selected instead.
+- [ ] Submitter: an author who has already posted in astro-ph.HE, if there is one; a first-time submitter may need endorsement.
+
 ### C2. Data and code release
 *Reviewer, except where noted.*
 

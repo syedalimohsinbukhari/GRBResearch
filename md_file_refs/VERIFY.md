@@ -219,10 +219,15 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 **What to check** (with the line `\setkeys{Gin}{draft}` in `main.tex` commented out):
 - First page: the title, three authors with their affiliations, and the abstract.
 - Every figure and table is readable at the new column width, above all the four parameter tables in Appendix B; no table runs off the page, and floats are near their text.
+- All pages are upright with nothing cut off on the right (`lscape` clashed with AASTeX and was removed).
+- Wide tables fill the full text width from the left margin, and one-column tables are centred (AASTeX v7.0.1 printed stray spaces before every table; patched in `preamble.tex`).
+- In the four parameter tables of Appendix B and the two-solutions table, the selected rows are bold, including their numbers, and nothing is shaded gray (user: bold instead of colour); the captions say "printed in bold".
 - Section references read "Section 4.3" or "Appendix B", also in the captions of the $\Gamma_{\min}$ tables ("Sections 5.4.1 and 5.4.2").
 - After section 7: acknowledgements, use of AI tools, facilities, software, then the appendices, then the references.
 - Macera et al. (2025) is listed as A&A, 700, A88.
 
 **Why:** a clean build does not show whether the layout is readable or a reference points to the right section.
+
+**Confirmed by the user (2026-12-28):** upright pages, bold selected rows without gray, full-width tables. The other checks are open.
 
 **Status:** PENDING

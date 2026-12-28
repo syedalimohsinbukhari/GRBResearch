@@ -31,7 +31,7 @@ Everything below is **working-tree only. Nothing has been committed in either re
 
 The paper compiled clean at the time this table was written: **0 errors, 0 undefined references, 24 pages** (was 18 at the start; **stale** — §13 recorded 28 pages on 2026-09-03 and the page count has not been re-measured since; `VERIFY.md` records only that the user reported on 2026-10-02 that the paper compiles).
 
-**AASTeX since 2026-12-28:** the paper uses `aastex701.cls` and `aasjournalv7.bst` from the TeX installation, so AASTeX v7.0.1 must be installed; the `bibtex/aa.bst` remarks below are out of date. The draft switch is now `\setkeys{Gin}{draft}` in `main.tex`, and stays out of commits.
+**AASTeX since 2026-12-28:** the paper uses `aastex701.cls` and `aasjournalv7.bst` from the TeX installation, so AASTeX v7.0.1 must be installed; the `bibtex/aa.bst` remarks below are out of date. `preamble.tex` patches one AASTeX v7.0.1 bug (stray spaces that push tables to the right): remove the patch if a newer AASTeX fixes it. Do not load `lscape` (rotates every page) or `colortbl` (row colours run on); selected table rows use `\best{}` (bold). The draft switch is now `\setkeys{Gin}{draft}` in `main.tex`, and stays out of commits.
 
 **Build command changed 2026-08-21, at the user's request: `pdflatex`+`bibtex` directly, not `latexmk`.** `latexmk` was this project's build tool up to that point (chosen for its automatic rerun-until-stable behavior); the user asked to switch after prior bad experience with it elsewhere. Manual sequence, run from `GRBResearchPaper/`:
 

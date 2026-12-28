@@ -140,7 +140,7 @@ def table(df):
         "    \\centering",
         "    \\caption{The two C-stat minima of the BEST model in the episodes of \\grbthirteentenfourteenA\\ and "
         "\\grbtwentythreeeleventwentynineC\\ whose BEST model includes a \\bb\\ component.",
-        "        The selected solution is highlighted with a light gray strip.",
+        "        The selected solution is printed in bold.",
         "        $\\alpha$ and $\\beta$ are the low- and high-energy photon indices of the continuum, and "
         "$\\Delta C$ is the C-stat relative to the selected solution.",
         f"        $f_\\mathrm{{BB}}$ is the median with $1\\sigma$ errors from ${N_SAMPLES}$ Monte Carlo samples, in "
@@ -175,7 +175,7 @@ def table(df):
                          "--" if r.selected else f"{r.delta_c_stat:.1f}",
                          f"${r.f_bb:.3f}_{{-{r.f_bb_err_lower:.3f}}}^{{+{r.f_bb_err_upper:.3f}}}$"]
                 if r.selected:
-                    lines.append("        \\rowcolor{lgray}")
+                    cells = [f"\\best{{{c}}}" if c else "" for c in cells]
                 lines.append(f"        {' & '.join(cells)} \\\\")
     lines.append("        \\bottomrule")
     for k, v in sorted(notes.items()):

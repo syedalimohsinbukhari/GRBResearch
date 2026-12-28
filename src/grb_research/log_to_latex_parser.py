@@ -25,6 +25,13 @@ GRB_TEX_NAMES = {
 }
 
 
+def bold_row(row: str) -> str:
+    """Wrap every non-empty cell of a finished table row in the paper's ``\\best`` macro (bold)."""
+    indent = row[: len(row) - len(row.lstrip())]
+    cells = row.strip().removesuffix("\\\\").split("&")
+    return indent + " & ".join(f"\\best{{{c.strip()}}}" if c.strip() else "" for c in cells) + " \\\\"
+
+
 class LogParser:
     """Parser for GRB spectral analysis log files."""
 
@@ -510,7 +517,7 @@ class LaTeXTableGenerator:
             f"         Fitted parameters for time-integrated and time-resolved spectral analysis of {display_name}."
         )
         lines.append("         The values in parentheses are the uncertainties in the measured parameters.")
-        lines.append("         The BEST models are highlighted with a light gray strip.")
+        lines.append("         The BEST models are printed in bold.")
         lines.append(
             "         The marked parameters in red indicate the values that are just beyond the error "
             + "criteria limit."
@@ -590,10 +597,10 @@ class LaTeXTableGenerator:
         # Model rows in the specified order
         for model in MODEL_ORDER:
             if model in episode["model_parameters"]:
-                if model in episode["best_models"]:
-                    lines.append("            \\rowcolor{lgray}")
                 params = episode["model_parameters"][model]
                 row = self._generate_model_row(model, params)
+                if model in episode["best_models"]:
+                    row = bold_row(row)
                 lines.append(row)
 
         lines.append("    \\midrule")
