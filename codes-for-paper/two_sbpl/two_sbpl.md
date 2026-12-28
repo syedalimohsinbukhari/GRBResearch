@@ -1,6 +1,6 @@
 # 2SBPL in RMFIT: method note
 
-Written 2026-12-26 by Claude, last updated 2026-12-27.
+Written 2026-12-26 by Claude, last updated 2026-12-28.
 
 **Status: done.** The model is built and passes its numerical checks, and in RMFIT it reproduces the stored SBPL fit. The free 2SBPL, the 2SBPL with synchrotron slopes and the free 2SBPL plus a blackbody are fitted in all five time-resolved episodes whose BEST model has a blackbody: TR1 of GRB080916C, GRB131014A, GRB140206B and GRB231129C, and TR2 of GRB131014A.
 The results are in the paper since 2026-12-27: section 4.3 with the C-stat table `tab:two_sbpl_cstat`, appendix B with the parameter table `tab:two_sbpl`, and the abstract and sections 1, 5, 6 and 7. The check of the rendered PDF is `VERIFY.md` V-054. What was left out is under "Not needed" and "Not done".
@@ -104,14 +104,28 @@ C-stat, with the number of free parameters in brackets. "Sync" means alpha1 = -0
 | Episode | 2SBPL, sync [4] | 2SBPL [6] | 2SBPL+BB [8] | BAND+BB [6] | SBPL+BB [6] | BAND [4] | SBPL [4] |
 |---|---|---|---|---|---|---|---|
 | GRB080916C TR1 | 414.04 | 411.29 | 403.85 | 406.63 | 405.10 | 435.56 | 443.62 |
-| GRB131014A TR1 | 2512.86 | 579.87 | 563.85 | 587.36 | 592.02 | 751.59 | 860.20 |
-| GRB131014A TR2 | 1068.33 | 704.29 | 631.03 | 678.46 | 704.63 | 786.98 | 778.97 |
+| GRB131014A TR1 | 2512.86 | 579.87 | 563.85 | 587.36 | 580.37 | 751.59 | 860.20 |
+| GRB131014A TR2 | 1068.33 | 704.29 | 621.65 | 678.46 | 664.87 | 786.98 | 778.97 |
 | GRB140206B TR1 | 419.23 | 407.09 | 404.95 | 414.78 | 419.56 | 453.20 | 462.64 |
-| GRB231129C TR1 | 1960.87 | 728.13 | 660.55 | 679.30 | 688.35 | 802.02 | 798.53 |
+| GRB231129C TR1 | 1960.87 | 728.13 | 653.99 | 679.30 | 679.43 | 802.02 | 798.53 |
 
 - Standard synchrotron slopes alone fail in GRB131014A and GRB231129C, are disfavoured in GRB140206B (p = 0.002) and are acceptable in GRB080916C.
-- Adding a blackbody to the free 2SBPL passes the 28.74 threshold in GRB131014A TR2 (73.26) and GRB231129C TR1 (67.58), not in GRB131014A TR1 (16.02), GRB080916C TR1 (7.44) or GRB140206B TR1 (2.14). The GRB231129C fit is not SAFE, so only GRB131014A TR2 counts as a detection by the paper's criteria.
-- The temperature and flux of the blackbody depend strongly on the continuum model.
+- Adding a blackbody to the free 2SBPL passes the 28.74 threshold in GRB131014A TR2 (82.64) and GRB231129C TR1 (74.14), not in GRB131014A TR1 (16.02), GRB080916C TR1 (7.44) or GRB140206B TR1 (2.14). Neither counts as a detection: in GRB131014A TR2 alpha1 is unconstrained (0.03 +/- 0.10, UNSAFE) and not negative, and in GRB231129C TR1 it is positive (0.33 +/- 0.12). **No episode passes all criteria with two breaks.**
+- The rule alpha >= 0 applies to 2SBPL+BB as to BASE+BB (user, 2026-12-28; `src/grb_research/CRITERIA.md`).
+- With the hot solutions the temperature hardly depends on the number of breaks: 103.0 +/- 3.6 against 104.5 +/- 4.6 keV (SBPL+BB) in GRB131014A TR2, and 87.4 +/- 2.8 against 92.1 +/- 3.9 keV in GRB231129C TR1.
+
+### Hot 2SBPL+BB fits (2026-12-28)
+
+Fitted by the user from the starting values in `APPROX_2SBPL_BB.md` (`LAT_analysis/hot_two_sbpl_bb.py`). They replace the cool fits as the best 2SBPL+BB fits of these two episodes. Data selection identical to the stored fits; the two starts of each episode agree.
+
+| Episode, files | C-stat | Cool fit | kT [keV] | alpha1 | E_break [keV] | alpha2 | E_peak [keV] | beta | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| GRB131014A TR2, `_Eb024_BBhot`, `_Eb040_BBhot` | 621.65 | 631.03 | 103.0 +/- 3.6 | 0.030 +/- 0.104 | 24.6 +/- 3.2 | -0.716 +/- 0.040 | 146.4 +/- 3.7 | -2.631 +/- 0.042 | UNSAFE, alpha1 >= 0 |
+| GRB231129C TR1, `_Eb032_BBhot`, `_Eb040_BBhot` | 653.99 | 660.55 | 87.4 +/- 2.8 | 0.334 +/- 0.119 | 31.2 +/- 3.3 | -0.581 +/- 0.047 | 138.4 +/- 3.2 | -2.833 +/- 0.060 | SAFE, alpha1 >= 0 |
+
+The break lies near the lower end of the NaI range, and in GRB231129C near the iodine K-edge (33 keV), so it should not be given a physical meaning.
+
+**The sections on single episodes below describe the cool fits** and the stored BASE+BB fits before the change of 2026-12-28, where they concern GRB131014A TR1 and TR2 or GRB231129C TR1.
 
 ### Approximate fits
 
@@ -315,8 +329,8 @@ With sync slopes there is only the approximate fit, where the best blackbody amp
 **2SBPL with synchrotron slopes plus a blackbody** (alpha1 = -0.6667 and alpha2 = -1.5 fixed). Only GRB231129C TR1 has this fit in RMFIT; it is not used in the paper. Decided by the user on 2026-12-27, on Claude's proposal, not to run it for the other four episodes:
 
 - **GRB080916C TR1 and GRB140206B TR1:** the model is nested in the free 2SBPL plus a blackbody, so its C-stat cannot be below 403.85 and 404.95, provided those fits are at the global minimum. The blackbody could then improve the fixed-slope 2SBPL (414.04 and 419.23) by at most 10.2 and 14.3, below the threshold of 28.74.
-- **GRB131014A TR1 and TR2:** with free slopes and a blackbody, alpha1 is still -0.258 +/- 0.015 and -0.253 +/- 0.064, about 27 and 6 sigma from -2/3, so a poor fit is expected. This is an inference, not a test.
-- **GRB231129C TR1:** the fit is worse than the free 2SBPL plus a blackbody by 38.76 for two fewer parameters, and its two breaks are equal within the errors.
+- **GRB131014A TR1 and TR2:** with free slopes and a blackbody, alpha1 is still -0.258 +/- 0.015 and 0.030 +/- 0.104, about 27 and 7 sigma from -2/3, so a poor fit is expected. This is an inference, not a test.
+- **GRB231129C TR1:** the fit is worse than the free 2SBPL plus a blackbody by 45.32 for two fewer parameters, and its two breaks are equal within the errors.
 
 ## Not done
 

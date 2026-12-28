@@ -94,6 +94,11 @@ scripts:
             f_BB sensitivity checks quoted in section 5: total-flux band (bb_band_dependence.csv, no randomness) and the
             alternative BAND_BB model for GRB231129C (bb_model_sensitivity.csv, seeded MC). Reads results.json only, so
             it has no run-order dependency
+    -   path: hot_blackbody/two_solutions.py
+        note: >-
+            Both blackbody solutions (cooler and hotter) of the selected model for GRB131014A and GRB231129C
+            (two_solutions.csv, two_solutions_table.tex); seeded MC. Reads bb_flux_fraction.csv, so it must run after
+            bb_flux_fraction.py; raises if that file is older than results.json or if two fits use different data
     -   path: photospheric_radius/pe_er_photosphere.py
         note: Photospheric radius / Lorentz factor CSV (Pe'er 2007)
     -   path: photospheric_radius/csv_to_latex.py

@@ -81,6 +81,9 @@ active:
         dest: tex_files/generated/two_sbpl_cstat_table.tex
 
 unused:
+    two_solutions_table:
+        source: codes-for-paper/hot_blackbody/two_solutions_table.tex
+        note: "both blackbody solutions of the selected model; draft for the appendix (REWRITE.md P3), planned dest tex_files/generated/two_solutions_table.tex; move to active when the paper inputs it"
     outflow_stage1_table:
         source: codes-for-paper/outflow_composition/tables/outflow_stage1_table.tex
         note: "outflow composition section removed from the paper 2026-12-27 (REWRITE.md section H); former dest tex_files/generated/outflow_stage1_table.tex"

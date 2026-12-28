@@ -14,7 +14,7 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | A1 | LAT counts against the selected models | Apply `REWRITE.md` I | Answered, text drafted |
 | A2 | Continuum + power law, with and without a blackbody | Nothing further | Closed (user), one check made |
 | A3 | Calibrate the detection threshold by simulation | Nothing further | Done for TR1 |
-| A4 | Second, hotter blackbody solution in GRB231129C and GRB131014A | RMFIT done; decide on adoption | **First priority** |
+| A4 | Second, hotter blackbody solution in GRB231129C and GRB131014A | Update the paper (`REWRITE.md` P, `PAPER_CHANGES.md`) | **First priority**; adopted, pipeline rerun |
 | A5 | Upper limits on $f_\mathrm{BB}$ for the non-detections | Method to be chosen | Advised |
 | A6 | Fit quality and other systematics | RMFIT | Advised |
 | B1 | $\Gamma$ and $r_\mathrm{ph}$ in the abstract | Apply `REWRITE.md` K | Text drafted, for the co-author |
@@ -27,7 +27,7 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | C1 | ApJ format and required sections | Formatting | Before submission |
 | C2 | Data and code release | Repo work | Before submission |
 
-**Suggested order:** decide on A4 and rerun the pipeline, revise `REWRITE.md` I, L and O4 to match, then agree on I to N. C1 comes last.
+**Suggested order:** agree on the text for A4, revise `REWRITE.md` I, L and O4 to match, then agree on I to N. C1 comes last.
 
 ## A. Analysis
 
@@ -63,24 +63,27 @@ Not tested in the other intervals; the draft in `REWRITE.md` section I says so.
 
 Chance gains are 1.3 to 1.6 times as frequent as $\chi^2(2)$ up to $\Delta C\approx14$. If that holds further out, TR1 is at about $4.9\sigma$. Zero of 20,000 alone gives better than about $3.8\sigma$, so the paper should say "nominal $5\sigma$". GRB080916C EX0 and GRB131014A EX1 were not simulated; both have larger margins (1.8 and 1.6, against 0.19 for TR1).
 
-### A4. A second blackbody solution in GRB231129C and GRB131014A (RMFIT done; adoption open, first priority)
+### A4. A second blackbody solution in GRB231129C and GRB131014A (adopted and rerun; paper text open, first priority)
 *All fits and numbers: `codes-for-paper/hot_blackbody/hot_blackbody.md`.*
 
 RMFIT fits by the user, 2026-12-27, from starting values found with `LAT_analysis/hot_blackbody_search.py`.
 
 - [x] **The selected temperature changes in five episodes, the selected model in none.** GRB231129C: T90 29.9 → 79.8 keV, EX0 31.2 → 106.9, TR1 31.0 → 92.1. GRB131014A: TR2 27.2 → 104.5, EX1 28.0 → 91.7.
-- [x] GRB131014A T90, EX0 and TR1 keep the stored fit (hot fit worse by 11.3, 3.4 and 4.5; $\alpha\geq0$ in EX0 and TR1).
+- [x] GRB131014A T90, EX0 and TR1 keep the stored fit (hot fit worse by 11.3, 3.3 and 4.5; $\alpha\geq0$ in EX0 and TR1).
 - [x] GRB231129C TR2 and EX1 stay without a blackbody (gains 27.14 and 21.16 over SBPL, threshold 28.74).
 - GRB080916C and GRB140206B: no better hot solution in the approximation; not checked in RMFIT.
 - **Index rule (user):** BASE fits with $\alpha>0$ are kept; BASE+BB fits with $\alpha\geq0$ are reported as ambiguous and are never BEST.
 - **Open point:** the selected $kT$ of GRB131014A rises from 44 keV (TR1) to 105 keV (TR2) because the solution changes. It must not be described as heating.
-- [ ] **Joint T90 of GRB131014A: refitted in RMFIT (2026-12-28), all 14 fits checked, the 11 stored files replaced, `results.json` regenerated. Still to do: rerun the pipeline and correct the T90 numbers in the paper.** NaI 11 started at 0.896 s in all 11 stored fits and in the 3 hot ones; the other detectors started at 0.960 s. NaI 11 therefore had one 64 ms bin (295 counts, 0.5%) too many. All other episodes of the four bursts, and the GBM-only T90, are consistent. It affects every T90 number of this burst in the paper. Details: `codes-for-paper/hot_blackbody/REPLACEMENT_PLAN.md`.
+- [ ] **Joint T90 of GRB131014A: refitted in RMFIT (2026-12-28), all 14 fits checked, the 11 stored files replaced, `results.json` regenerated, pipeline rerun (`2888f27`). Still to do: correct the T90 numbers in the paper.** NaI 11 started at 0.896 s in all 11 stored fits and in the 3 hot ones; the other detectors started at 0.960 s. NaI 11 therefore had one 64 ms bin (295 counts, 0.5%) too many. All other episodes of the four bursts, and the GBM-only T90, are consistent. It affects every T90 number of this burst in the paper. Details: `codes-for-paper/hot_blackbody/REPLACEMENT_PLAN.md`.
 - [x] Hot +PL+BB checked approximately for both bursts: none can change a selected model (`codes-for-paper/hot_blackbody/APPROX_PLBB.md`).
 - [x] RMFIT, GBM only: all 15 hot BASE+BB fits of GRB131014A (2026-12-28). The same solution is preferred as in the joint fits in all five episodes (`codes-for-paper/hot_blackbody/SUMMARY.md`). Section 6 needs new numbers if the hot fits are adopted: `REWRITE.md` P4.
 - [x] **Decided yes (user, 2026-12-28).** User and co-author: adopt the hot fits (13 files, 5 of them selected models)? Justification and draft text: `REWRITE.md` section P.
 - [x] **Decided yes (user, 2026-12-28); state the dependence in the paper.** User and co-author: keep the two-stage selection for GRB131014A T90, EX0 and TR1? Hot SBPL+BB is 3.8, 8.4 and 7.0 lower there than the selected Band+BB (`codes-for-paper/hot_blackbody/SUMMARY.md`).
-- [ ] Hot fits swapped in and `results.json` regenerated, index rule coded (2026-12-28); the pipeline, the rule in section 4 and the list of passages remain. Follow `codes-for-paper/hot_blackbody/REPLACEMENT_PLAN.md`: replace the 13 stored fits and the 5 GBM-only ones, regenerate `results.json`, code the index rule in `safe_good_best.py` and `CRITERIA.md` and state it in section 4, then list the affected passages before editing the paper.
-- [ ] Until then, hold `REWRITE.md` sections I, L and O4, and every $kT$, $f_\mathrm{BB}$, $\Gamma$, $r_0$ and $r_\mathrm{ph}$ of these two bursts.
+- [x] Hot fits swapped in, `results.json` regenerated, index rule coded, pipeline rerun and compared (`2888f27`), affected passages listed (`codes-for-paper/hot_blackbody/PAPER_CHANGES.md`), 2026-12-28.
+- [x] Hot 2SBPL+BB fitted (user). The index rule also applies to 2SBPL+BB (user), and no episode passes all criteria for a blackbody on top of two breaks (`codes-for-paper/two_sbpl/two_sbpl.md`).
+- [x] The solution that is not selected stays in the paper as a secondary minimum only (user): a few sentences in section 4 and an appendix table (`two_solutions.py`; `REWRITE.md` P2, P3).
+- [ ] Agree on `REWRITE.md` P and the passages in `PAPER_CHANGES.md`; revise I, L and O4 to match; then edit the paper and run `sync_paper_assets.py`. V-057 lists the checks for the new table.
+- [ ] Until the paper is updated, hold `REWRITE.md` sections I, L and O4, and every $kT$, $f_\mathrm{BB}$, $\Gamma$, $r_0$ and $r_\mathrm{ph}$ of these two bursts.
 
 ### A5. Upper limits on $f_\mathrm{BB}$
 *Recorded and open (RF §4).*

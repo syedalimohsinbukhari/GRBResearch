@@ -82,6 +82,9 @@ active:
         cref: "\\cref{tab:lorentz_unknown_z,tab:lorentz_limit_b_unknown_z}"
 
 unused:
+    two_solutions:
+        script: hot_blackbody/two_solutions.py
+        note: "f_BB of the blackbody solution that is not selected; draft appendix table (REWRITE.md P3); move to active, with cref tab:two_solutions, when the paper inputs it"
     outflow_composition_stage1:
         script: outflow_composition/gao_zhang_inversion.py
         note: "Gao & Zhang inversion; outflow composition section removed from the paper 2026-12-27 (REWRITE.md section H)"

@@ -95,7 +95,7 @@ File names of the first 11 fits can carry the starting temperature; the others c
 
 - The selected temperature changes in five episodes: GRB231129C T90, EX0, TR1 and GRB131014A TR2, EX1. No selected model changes.
 - Over all 30 fits, the hot solution is accepted in 13, the stored one stays in 16 (9 hot fits are worse, 5 have $\alpha\geq0$, 2 are UNSAFE) and one is the same fit.
-- GRB131014A T90, EX0 and TR1 keep the stored Band+BB solution, by 3.4 to 11.3 units.
+- GRB131014A T90, EX0 and TR1 keep the stored Band+BB solution, by 3.3 to 11.3 units.
 - **In the same three episodes hot SBPL+BB is lower than the selected Band+BB fit**, by 3.8, 8.4 and 7.0, with the same number of parameters. It is not selected because Band is the better continuum without a blackbody, so the selected 35 to 44 keV depend on the order of the selection.
 - Hot SBPL+BB is SAFE with $\alpha<0$ in all ten episodes, and $kT$ falls from TR1 to TR2 in both bursts: 163 to 105 keV (GRB131014A) and 92 to 64 keV (GRB231129C, where TR2 is not a detection).
 - In GRB131014A the selected $kT$ goes from 44 keV (TR1) to 105 keV (TR2) because the solution changes. Within one solution it falls: 44 to 27 keV (cool) or 176 to 105 keV (hot), a factor of about 0.6 in both. These pairs compare Band+BB (TR1) with SBPL+BB (TR2); with SBPL+BB in both it is 41 to 27 keV (cool) and 163 to 105 keV (hot).
@@ -140,3 +140,11 @@ Started from a blackbody above the continuum peak, as in Chen et al. (2024), the
 ## Open
 
 Running the pipeline and listing the affected passages of the paper: `md_file_refs/SUBMISSION_TO_DO.md`, A4.
+
+## Table with both solutions (2026-12-28)
+
+`two_solutions.py` writes `two_solutions.csv` and `two_solutions_table.tex`: both minima of the selected model in the eight episodes with a selected blackbody. It is a draft for the appendix (`md_file_refs/REWRITE.md` P2, P3) and is not in the paper yet.
+
+- The selected solution comes from `results.json` and `bb_flux_fraction.csv`; the other one from the `.fit` files here and in `cool_fits_backup/`. The script stops if the two fits differ in detectors, channels or intervals.
+- $f_\mathrm{BB}$ of the other solution is a seeded Monte Carlo (observer frame, 1 keV to 10 MeV). Unlike in `bb_flux_fraction.py`, draws with $\alpha>0$ are kept, because hot EX0 and TR1 of GRB131014A have $\alpha=+0.03$. Applied to the eight selected fits, the same function reproduces the stored medians within 0.0006.
+- $f_\mathrm{BB}$ hardly depends on the solution in GRB231129C (hot/cool ratio 0.86 to 1.00), but it does in GRB131014A (1.4 to 3.8).

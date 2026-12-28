@@ -1,7 +1,8 @@
 """Convert two_sbpl_results.csv to the paper's C-stat comparison table (two_sbpl_cstat_table.tex, section 4.3).
 
 One row per episode, one column per model (the start with the lowest C-stat), grouped by number of free parameters,
-with the C-stat gain from adding a blackbody to the free 2SBPL. The fitted
+with the C-stat gain from adding a blackbody to the free 2SBPL. A blackbody fit whose low-energy index is not negative
+is marked as ambiguous and not counted, as for the other models (src/grb_research/CRITERIA.md). The fitted
 parameters are in the table made by csv_to_latex.py. Never hand-edit the generated .tex.
 """
 
@@ -58,7 +59,7 @@ def csv_to_latex_table(csv_path=HERE / "two_sbpl_results.csv", output_path=HERE 
         "        In the column marked ``fixed'', $\\alpha_1$ and $\\alpha_2$ are held at the synchrotron values "
         "$-2/3$ and $-3/2$.",
         "        $\\Delta C_\\mathrm{BB}$ is the C-stat of \\twosbpl\\ minus that of \\twosbplbb; it is printed in "
-        f"bold where it exceeds ${THRESHOLD}$ and the \\twosbplbb\\ fit is SAFE.}}",
+        f"bold where it exceeds ${THRESHOLD}$ and the \\twosbplbb\\ fit is SAFE and has $\\alpha_1<0$.}}",
         "    \\label{tab:two_sbpl_cstat}",
         "    \\renewcommand{\\arraystretch}{1.1}",
         "    \\resizebox{\\textwidth}{!}{",
@@ -68,7 +69,7 @@ def csv_to_latex_table(csv_path=HERE / "two_sbpl_results.csv", output_path=HERE 
         f"        {' '.join(rules)}",
         f"        Episode & $N$ & {' & '.join(MODELS.values())} & $\\Delta C_\\mathrm{{BB}}$ \\\\",
     ]
-    any_unsafe = False
+    any_unsafe = any_ambiguous = False
     episodes = list(dict.fromkeys(zip(best.index.get_level_values(0), best.index.get_level_values(1))))
     for grb_name, episode in episodes:
         fits = best.loc[(grb_name, episode)]
@@ -77,12 +78,16 @@ def csv_to_latex_table(csv_path=HERE / "two_sbpl_results.csv", output_path=HERE 
         cells = []
         for model in MODELS:
             unsafe = fits.loc[model, "status"] != "SAFE"
+            ambiguous = model.endswith("_BB") and fits.loc[model, "alpha1"] >= 0
             any_unsafe |= unsafe
+            any_ambiguous |= ambiguous
+            marks = ",".join(mark for mark, applies in (("a", unsafe), ("b", ambiguous)) if applies)
             # \rlap keeps the footnote mark from shifting the centred number
-            cells.append(f"{fits.loc[model, 'c_stat']:.2f}" + ("\\rlap{$^{a}$}" if unsafe else ""))
+            cells.append(f"{fits.loc[model, 'c_stat']:.2f}" + (f"\\rlap{{$^{{{marks}}}$}}" if marks else ""))
         # From the rounded values, so that it equals the difference of the printed columns
         gain = round(fits.loc["2SBPL", "c_stat"], 2) - round(fits.loc["2SBPL_BB", "c_stat"], 2)
-        detected = gain > THRESHOLD and fits.loc["2SBPL_BB", "status"] == "SAFE"
+        with_bb = fits.loc["2SBPL_BB"]
+        detected = gain > THRESHOLD and with_bb["status"] == "SAFE" and with_bb["alpha1"] < 0
         cells.append(f"\\textbf{{{gain:.2f}}}" if detected else f"{gain:.2f}")
         # Two lines per episode: the burst name above the episode label, all numbers centred across both lines
         cells = [f"\\multirow{{2}}{{*}}{{{cell}}}" for cell in [fits["n_channels"].iloc[0], *cells]]
@@ -96,6 +101,11 @@ def csv_to_latex_table(csv_path=HERE / "two_sbpl_results.csv", output_path=HERE 
         lines.append(
             f"        \\multicolumn{{{len(MODELS) + 3}}}{{l}}{{\\footnotesize $^{{a}}$ Not SAFE by the criterion of "
             "\\cref{subsec:safe-marginal-models}.} \\\\"
+        )
+    if any_ambiguous:
+        lines.append(
+            f"        \\multicolumn{{{len(MODELS) + 3}}}{{l}}{{\\footnotesize $^{{b}}$ The low-energy index of the "
+            "continuum is not negative, so the fit is not counted as a \\bb\\ detection.} \\\\"
         )
     lines += ["    \\end{tabular}", "    }", "\\end{table*}"]
 

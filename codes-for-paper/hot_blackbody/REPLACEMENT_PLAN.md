@@ -126,8 +126,8 @@ In the steps below, "13" then means these 18 files; in step 5 the five GBM-only 
    Any other change stops the work.
 6. **Index rule (done 2026-12-28).** A +BB or +PL+BB fit with $\alpha\geq0$ is never BEST (`has_ambiguous_blackbody` in `safe_good_best.py`, described in `CRITERIA.md`). `results.json` did not change; a test copy with $\alpha$ set to 0.33 fell back to the continuum, as intended.
 7. **Stop for the user's check.** Then commit steps 3 to 6 if the user asks.
-8. **Rerun the pipeline** with `codes-for-paper/runner_all.py`, compare the CSVs, and update the generated tables and figures with `sync_paper_assets.py`.
-9. **List the affected passages** of the paper before editing any.
+8. **Rerun the pipeline (run and compared 2026-12-28, `2888f27`; the copy into the paper is not done)** with `codes-for-paper/runner_all.py`, compare the CSVs, and update the generated tables and figures with `sync_paper_assets.py`.
+9. **List the affected passages (done 2026-12-28, `PAPER_CHANGES.md`)** of the paper before editing any.
 
 **To undo steps 4 and 5:** copy the 13 backups to their original paths and regenerate, or restore the files from git.
 

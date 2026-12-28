@@ -126,6 +126,8 @@ Added 2026-12-28. A `+BB` or `+PL+BB` fit on a CPL, BAND or SBPL continuum with 
 
 **Functions**: `has_ambiguous_blackbody(path)` and `drop_ambiguous(c_stats, folder_path)` (`safe_good_best.py`), called in `working.py` before the +BB and the +PL+BB comparison.
 
+The same rule applies to 2SBPL+BB, with $\alpha_1$ (user, 2026-12-28). Those fits are not in `results.json`; `codes-for-paper/two_sbpl/csv_to_latex_cstat.py` applies it.
+
 ---
 
 ## Model Classification Flow

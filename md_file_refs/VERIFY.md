@@ -16,7 +16,7 @@ Status key:
 
 ## Index
 
-- 56 entries, 1 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-057`. 
+- 57 entries, 2 PENDING (V-057 cannot be checked before its text is in the paper). IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-058`. 
 - V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
 - V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
 - V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.
@@ -86,6 +86,7 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 | V-054 | 2026-12-27 | 2SBPL result carried through the paper: abstract, sections 1, 4.3, 5, 6, 7, appendix B; C-stat table and parameter table                                                | CONFIRMED (2026-12-27) | `HISTORIC_VERIFY_2026-12-10.md`                                                                                                                                                                                                              |
 | V-055 | 2026-12-27 | Outflow composition section removed; one paragraph kept in section 6.2; short abstract | CONFIRMED (2026-12-27) | `HISTORIC_VERIFY_2026-12-10.md` |
 | V-056 | 2026-12-27 | Missing papers cited in sections 1 and 6; five new bibliography entries | PENDING | `s1:35-38`, `s6:29-30,45-50,94,114-115` |
+| V-057 | 2026-12-28 | Two blackbody solutions: section 4 text and appendix table | PENDING (not in the paper yet) | not applied; see the entry |
 
 ---
 
@@ -105,3 +106,24 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 **Why:** a failure means a wrong or missing citation, or the old, incorrect Burgess et al. claim still in the paper.
 
 **Status:** PENDING
+
+---
+
+### V-057 — 2026-12-28 — Two blackbody solutions: section 4 text and appendix table
+
+**Not in the paper yet.** Check only after `REWRITE.md` P1, P2 and P3 have been applied and the tables synced. The table has not been compiled in LaTeX.
+
+**What will change:** section 4 (P1, P2), a new appendix subsection "Two blackbody solutions" before "2SBPL fits" (P3), `tex_files/generated/two_solutions_table.tex`, `ref.bib` (Chen et al. 2024) and the seed table.
+
+**What to check:**
+- The table has 16 rows, two per episode: GRB131014A T90, EX0, TR1, TR2, EX1 and GRB231129C T90, EX0, TR1. It fits the page width.
+- The gray strip is on the row with "--" under $\Delta C$: the cooler solution in GRB131014A T90, EX0 and TR1, the hotter one in the other five.
+- $\Delta C$ of the other rows, in the order above: 11.3, 3.3, 4.5, 39.8, 42.1, 59.7, 12.9, 8.9. Section 4 quotes the same numbers.
+- Footnotes a and b are on the hotter solution of GRB131014A EX0 and TR1 only, and both are printed below the table.
+- $kT$ and $f_\mathrm{BB}$ of the gray rows agree with the blackbody-fraction table (there $f_\mathrm{BB}$ is in units of $10^{-3}$).
+- Section 4 calls the other solution "disfavoured but not excluded", and nowhere is the step from 44 to 105 keV in GRB131014A called heating.
+- The references to the table, to the SAFE criterion and to Chen et al. (2024) resolve; no "?".
+
+**Why:** a failure means that the paper shows the wrong solution as selected, or that the text and the table disagree.
+
+**Status:** PENDING (not in the paper yet)
