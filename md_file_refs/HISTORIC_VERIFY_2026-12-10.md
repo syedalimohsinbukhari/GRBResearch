@@ -1,4 +1,4 @@
-# Historic archive — VERIFY.md entries V-001 to V-055
+# Historic archive — VERIFY.md entries V-001 to V-063
 
 Archived 2026-12-10 (UTC) from `VERIFY.md`: every entry from 2026-08-31 to 2026-10-25, all CONFIRMED, preserved **verbatim** below
 (only the `V-XXX` IDs added the same day, and the ordering: by ID, which is date order, not the old file order).
@@ -11,6 +11,7 @@ V-050 and V-051 (2026-12-13 and 2026-12-14, both CONFIRMED) were appended on 202
 V-052 (2026-12-26, CONFIRMED) was appended on 2026-12-26 (UTC), at the user's request.
 V-053 (2026-12-26) and V-054 (2026-12-27), both CONFIRMED, were appended on 2026-12-27, at the user's request.
 V-055 (2026-12-27, CONFIRMED) was appended the same day, at the user's request.
+V-056 (2026-12-27) to V-063 (2026-12-28), all CONFIRMED, were appended on 2026-12-28, at the user's request.
 New entries are never written here; closed ones are appended.
 
 ---
@@ -1795,3 +1796,209 @@ Status: **CONFIRMED** (2026-12-27)
 **Why:** a failed check means that the text still refers to results that are no longer in the paper.
 
 Status: **CONFIRMED** (2026-12-27)
+
+---
+
+### V-056 — 2026-12-27 — Missing papers cited in sections 1 and 6
+
+**What changed:** `section-1-introduction.tex`, `section-6-discussion.tex`, `ref.bib` (`REWRITE.md` section O without O4).
+
+**What to check:**
+- Section 1, paragraph "An alternative explanation ...": "eight of ten long bursts and in none of ten short ones", and Burgess et al. (2020) with "19 single-pulse Fermi bursts" and "95 %". The words "statistically competitive" must be gone.
+- Section 6.1, GRB080916C: Vereshchagin et al. (2022) with "$kT=41^{+4}_{-3}$ keV" and "$\Gamma=1080\pm28$".
+- Section 6.1, GRB131014A: Guiriec et al. (2015) with "about half of the total energy", and Bordoloi & Iyyani (2025) with "11-15 keV".
+- Section 6.1, after "possible but not required": Macera et al. (2025).
+- Section 6.2: Vereshchagin et al. (2022) directly after the Zhang & Pe'er (2009) sentence, with "$2.6\times10^{6}$ cm".
+- The two Guiriec et al. (2015) papers must be told apart, as 2015a and 2015b, in the text and in the reference list.
+- No "?" in place of a citation. ~~Chen et al. (2024) must not appear yet.~~ *Superseded by V-057: Chen et al. (2024) is now cited, in sections 4 and 6.*
+- Since the change to AASTeX (V-063), citations also show initials, for example "G. Vereshchagin et al. (2022)".
+
+**Where** (source line, PDF page, L/R = column; Claude's test build of 2026-12-28 in AASTeX with the figures shown, 44 pages; numbered in the order of the checks above):
+
+- 1: `s1:36` p.2 L; `s1:38` p.2 R
+- 2: `s6:32-33` p.27 R
+- 3: `s6:50-53` p.28 L
+- 4: `s6:99-100` p.29 R
+- 5: `s6:122-123` p.30 L, bottom, to p.30 R
+- 6: `s6:26` p.27 R (2015b); `s6:50` p.28 L (2015a); reference list p.42-44
+- 7: `s4:195` p.12 L; `s6:54` p.28 L
+
+**Why:** a failure means a wrong or missing citation, or the old, incorrect Burgess et al. claim still in the paper.
+
+**Status:** CONFIRMED (user, 2026-12-28). Found afterwards: the two Guiriec et al. (2015) papers were both printed as "2015", because the first author was written with braces in one entry of `ref.bib` and without in the other. Fixed the same day; the GRB131014A paper is now 2015a and the GRB080916C paper 2015b. To be seen in the next build (V-063).
+
+---
+
+### V-057 — 2026-12-28 — Hot blackbody fits: text, tables and figures of the whole paper
+
+**What changed:** abstract, sections 4 to 7, the appendix (`main.tex`), `ref.bib` (Chen et al. 2024), and all synced tables and figures (`REWRITE.md` I, L, N2, N4, O4, P, Q). A test build of a clean copy had no errors and no undefined references.
+
+**What to check:**
+- **Abstract:** "35-107 keV", "5-24 %", "three of the five episodes", and "No episode passes all our criteria for a blackbody in addition to two breaks".
+- **Section 4.2:** the paragraph "A blackbody can lie below or above the peak"; "Three PL-augmented models" with "36.5-62.9"; "1.5 predicted against 11 observed"; the paragraph ends with "beyond the scope of this paper", and "98.6" no longer appears (removed later on 2026-12-28).
+- **Section 4.3:** gains 82.6, 16.0, 7.4, 2.1 and 74.1, the same as in the last column of the C-stat table; no bold value there for GRB131014A TR2 or GRB231129C TR1.
+- **Section 4.4:** no statement that all blackbodies are low-energy shoulders; the paragraph on the two solutions with 59.7, 12.9, 8.9, 39.8, 42.1, 11.3, 3.3 and 4.5; nowhere is the step from 44 to 105 keV called heating.
+- **Section 5:** $f_\mathrm{BB}$ from 0.050 to 0.240; GRB231129C 0.20-0.24; ratios 2.9-4.8 and 2.0-3.2; $\Gamma$ ratios 1.4-4.0 and 3.3-8.5 for all ten episodes (in the displayed equation; the text below it splits the second range into 4.2-8.5 for four episodes and 3.3-6.6 for the other six); "Four of the ten episodes use a duration-based upper bound". The numbers must agree with the tables next to them.
+- **Section 6:** "35-105 keV", "950-2850"; GBM-only 73-382; Chen et al. (2024) after Bordoloi & Iyyani (2025).
+- **Appendix, "Two blackbody solutions":** 16 rows, two per episode, inside the page width; the rows with "--" under $\Delta C$ are in bold (*was: gray strip; superseded by V-063*) (cooler in GRB131014A T90, EX0 and TR1, hotter in the other five); footnotes a and b on the hotter solution of GRB131014A EX0 and TR1 only.
+- **Figures, with `\setkeys{Gin}{draft}` commented out in `main.tex`** (*the old `draft` option is gone, V-063*): the high-energy index of GRB131014A rises from TR1 to TR2 (-2.95 to -2.71); the GBM-only figures show TR2 and EX1 near 100 keV; the spectra of the two bursts have a single maximum.
+- No "?" in place of a reference or citation.
+
+**Where** (source line, PDF page, L/R = column; Claude's test build of 2026-12-28 in AASTeX with the figures shown, 44 pages; numbered in the order of the checks above):
+
+- 1 (abstract): `abs:3-8` p.1
+- 2 (section 4.2): `s4:36` p.7 L; `s4:41-44` p.7 R
+- 3 (section 4.3): `s4:123-126` p.10 L; table 3 p.11
+- 4 (section 4.4): `s4:159-161` p.10 R to p.11 L; `s4:186-187` p.11 R; `s4:194` p.12 L
+- 5 (section 5): `s5:501-507` p.20 R; `s5:663-665` p.25 L; `s5:671` p.25 R; the ratios 2.9-4.8 and 2.0-3.2 are written out in `s7:9` p.30 R
+- 6 (section 6): `s6:54` p.28 L; `s6:59` p.28 R; `s6:85` p.28 R
+- 7 (appendix B.5): table 18 p.39
+- 8 (figures): figure 4 p.9; figure 7 p.13 R; figures 15 and 16 p.29
+
+**Why:** a failure means that text, tables and figures come from different fits, or that the paper shows the wrong solution as selected.
+
+**Status:** CONFIRMED (user, 2026-12-28)
+
+---
+
+### V-058 — 2026-12-28 — Nominal $5\sigma$ threshold and its simulation (section 4.2)
+
+**What changed:** `section-4-joint-analysis-results.tex`: `REWRITE.md` J applied, the old commented-out caveat deleted, and "nominal" added to the $5\sigma$ statement on GRB131014A TR2 in section 4.4.
+
+**What to check:**
+- Section 4.2: "a nominal $5\sigma$ threshold", Protassov et al. (2002) cited, "100,000 spectra", "1.3-1.6 times", "about twice as frequent at 20", "the largest improvement is 24.9". The sentence with the threshold 28.74 follows directly.
+- Section 4.4, GRB131014A TR2: "required for a nominal $5\sigma$ detection".
+
+**Where** (source line, PDF page, L/R = column; Claude's test build of 2026-12-28 in AASTeX with the figures shown, 44 pages; numbered in the order of the checks above):
+
+- 1: `s4:28-32` p.6 R, bottom, to p.7 L
+- 2: `s4:156` p.10 R
+
+**Why:** a failure means that the paper still claims an exact $5\sigma$, or quotes numbers of the older 20,000 run.
+
+**Status:** CONFIRMED (user, 2026-12-28)
+
+---
+
+### V-059 — 2026-12-28 — $\Gamma$ qualified and $r_\mathrm{ph}$ removed in the abstract
+
+**What changed:** `abstract_short.tex` line 9 and one new sentence in section 6.1 (`REWRITE.md` K).
+
+**What to check:**
+- Abstract: "If the blackbody in GRB080916C is photospheric, it implies a bulk Lorentz factor", 750-860, ending with "synchrotron emission with a second break is an acceptable alternative". No photospheric radius in cm anywhere in the abstract.
+- Section 6.1, directly after the sentence with the radii and $\Gamma$ of GRB080916C: "These values are conditional on the blackbody interpretation", with a working reference to the two-break section.
+
+**Where** (source line, PDF page, L/R = column; Claude's test build of 2026-12-28 in AASTeX with the figures shown, 44 pages; numbered in the order of the checks above):
+
+- 1: `abs:9` p.1
+- 2: `s6:20-21` p.27 L
+
+**Why:** a failure means that the abstract still presents $\Gamma$ and $r_\mathrm{ph}$ as unconditional results.
+
+**Status:** CONFIRMED (user, 2026-12-28)
+
+---
+
+### V-060 — 2026-12-28 — Interpretation of the thermal component, and a corrected citation
+
+**What changed:** sections 6 and 7 (`REWRITE.md` M and N5).
+
+**What to check:**
+- Sections 6.1 and 7: "optically thin" no longer appears as an explanation of the non-detections in GRB080916C or GRB140206B. Section 6.1 says "we cannot tell whether the thermal component weakened or was only too faint to detect".
+- Section 6.1, end of the GRB140206B paragraph: "less of its energy is then carried by the thermal fireball", citing Zhang & Pe'er (2009) and Gao & Zhang (2015), not Rees & Meszaros (2005).
+- Section 6.2, after the first sentence: "The photospheric quantities ... do not include this effect", with Pe'er et al. (2007) cited.
+- Section 7, last paragraph: "dissipation efficiency" is gone from the sentence on the detection; it now names GRB140206B TR1 and EX0.
+
+**Where** (source line, PDF page, L/R = column; Claude's test build of 2026-12-28 in AASTeX with the figures shown, 44 pages; numbered in the order of the checks above):
+
+- 1: `s6:17-19` p.27 L; `s7:10` p.30 R; `s7:15` p.31 L
+- 2: `s6:92` p.29 R
+- 3: `s6:107-109` p.30 L
+- 4: `s7:54` p.32 L
+
+**Why:** a failure means that the paper still claims a fading photosphere without upper limits, or cites a paper that does not support the statement.
+
+**Status:** CONFIRMED (user, 2026-12-28)
+
+---
+
+### V-061 — 2026-12-28 — How the sample was chosen
+
+**What changed:** `section-1-introduction.tex`: two new paragraphs after the numbered list, and the line before the list reworded (`REWRITE.md` N6); three new entries in `ref.bib`.
+
+**What to check:**
+- Section 1, before the list: "All four bursts meet two requirements of our analysis", and not "were selected to satisfy two criteria". After the new paragraphs: "substantiating requirement (ii)".
+- After the list: "186 bursts", "81 are significantly detected", "in 15 of them", "illustrative and not complete", "not chosen by a quantitative criterion".
+- *(Covered by V-062, check it there.)* Second new paragraph (rewritten by the user later on 2026-12-28): the four fitted bursts that are left out, with five citations each for GRB110721A and GRB190114C, and working references to section 4.2 and, for GRB080916C, to section 6.1.
+- *(Covered by V-062, check it there; these sentences are still in the text.)* Same paragraph: "Neither GRB110731A nor GRB150210A shows a blackbody component by our criteria in any interval". No sentence on continuum+PL competing with continuum+BB. Instead: "we consider an additional PL component only together with a BB component, and not on its own".
+- All papers cited in that paragraph are in the reference list with complete details.
+
+**Where** (source line, PDF page, L/R = column; Claude's test build of 2026-12-28 in AASTeX with the figures shown, 44 pages; numbered in the order of the checks above):
+
+- 1: `s1:47` p.2 R; `s1:68` p.3 L
+- 2: `s1:54-58` p.2 R, bottom, to p.3 L
+- 3 and 4: see V-062
+- 5: reference list p.42-44
+
+**Why:** a failure means that the paper still claims a selection by criteria that other bursts also meet, or that a citation is broken.
+
+**Status:** CONFIRMED (user, 2026-12-28)
+
+---
+
+### V-062 — 2026-12-28 — Bursts fitted but not in the sample, with more citations
+
+**What changed:** `section-1-introduction.tex`, the paragraph on the bursts that were fitted but left out, rewritten to the user's outline and then edited by the user; eight new entries in `ref.bib` (`Zhang2012`, `Burgess2014Correlation`, `Chand2020`, `Moradi2021`, `Li2023`, `LiWang2024`, `Hamburg2019GCN23707`, `Ravasio2019GRB190114C`). It replaces the paragraph described in the third and fourth checks of V-061. The sentences quoted there are still in the text (`s1:62`, `s1:65`), so check them here.
+
+**What to check:**
+- Section 1: the paragraph starts "We also fitted GRB110721A, GRB110731A, GRB150210A and GRB190114C, but do not include them in the sample".
+- Five papers are cited for GRB110721A and five for GRB190114C, each group after the name of its burst, with no "?" in the text.
+- "strongly favoured in some intervals even when no blackbody is included" cites Ravasio et al. (2019b); the triple power-law paper is now 2019a here and in section 6.
+- The references to section 4.2 (model selection) and section 6.1 (GRB080916C) work.
+- The eight new papers are in the reference list with complete details.
+
+**Where** (source line, PDF page, L/R = column; Claude's test build of 2026-12-28 in AASTeX with the figures shown, 44 pages; numbered in the order of the checks above):
+
+- 1: `s1:61` p.3 L
+- 2: `s1:63` p.3 L
+- 3: `s1:64` p.3 L (2019b); `s1:36` p.2 L and `s6:48` p.28 L (2019a)
+- 4: `s1:65-66` p.3 L
+- 5: reference list p.42-44
+
+**Why:** a failure means a broken citation, or that the two Ravasio et al. (2019) papers are confused.
+
+**Status:** CONFIRMED (user, 2026-12-28)
+
+---
+
+### V-063 — 2026-12-28 — Conversion to AASTeX v7
+
+**What changed:** `main.tex` uses the class `aastex701`; 78 section references written as `Section~\ref` or `Appendix~\ref`; new `tex_files/end_matter.tex`; five software papers and the journal reference of Macera et al. in `ref.bib`. The appendices now come before the reference list. A clean test build has 44 pages (43 before the table fixes), no errors and no undefined references.
+
+**What to check** (with the line `\setkeys{Gin}{draft}` in `main.tex` commented out):
+- First page: the title, three authors with their affiliations, and the abstract.
+- Every figure and table is readable at the new column width, above all the four parameter tables in Appendix B; no table runs off the page, and floats are near their text.
+- All pages are upright with nothing cut off on the right (`lscape` clashed with AASTeX and was removed).
+- Wide tables fill the full text width from the left margin, and one-column tables are centred (AASTeX v7.0.1 printed stray spaces before every table; patched in `preamble.tex`).
+- In the four parameter tables of Appendix B and the two-solutions table, the selected rows are bold, including their numbers, and nothing is shaded gray (user: bold instead of colour); the captions say "printed in bold".
+- Section references read "Section 4.3" or "Appendix B", also in the captions of the $\Gamma_{\min}$ tables ("Sections 5.4.1 and 5.4.3"; this entry first said 5.4.2, which was wrong).
+- After section 7: acknowledgements, use of AI tools, facilities, software, then the appendices, then the references.
+- Macera et al. (2025) is listed as A&A, 700, A88.
+- The two Guiriec et al. (2015) papers are 2015a (GRB131014A) and 2015b (GRB080916C), in the text and in the reference list.
+
+**Where** (source line, PDF page, L/R = column; Claude's test build of 2026-12-28 in AASTeX with the figures shown, 44 pages; numbered in the order of the checks above):
+
+- 1: `main.tex:14-31`, `abs:1-11` p.1
+- 2: figures and tables throughout; appendix B tables p.35-38, table 18 p.39, 2SBPL parameters p.40
+- 3: every page
+- 4: for example table 1 p.3, table 2 p.6, tables p.35-38
+- 5: p.35-39; `main.tex:62` p.34
+- 6: tables 6 p.18, 7 and 8 p.19
+- 7: `end_matter.tex` p.32; appendices from p.33; references p.42-44
+- 8 and 9: reference list p.42-44
+
+**Why:** a clean build does not show whether the layout is readable or a reference points to the right section.
+
+**Confirmed by the user (2026-12-28):** upright pages, bold selected rows without gray, full-width tables. The other checks followed later the same day.
+
+**Status:** CONFIRMED (user, 2026-12-28)

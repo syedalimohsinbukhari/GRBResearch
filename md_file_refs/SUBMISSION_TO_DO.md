@@ -1,7 +1,7 @@
 # Work to do before submission
 
 Written 2026-12-27 by Claude, from two read-only reviews made that day (one of the manuscript, one of the code), for discussion between the user and the co-author.
-**Updated later the same day** with the results for A1 to A3. **State on 2026-12-28:** `REWRITE.md` sections I to Q are applied to the paper (N1 and N3 are withdrawn); the PDF checks V-056 to V-062 are open. Items that reopen an earlier decision say so. File shorthand: `s4:28` is `tex_files/section-4-*.tex` line 28; `abs` is `abstract_short.tex`. Line numbers are of 2026-12-27.
+**Updated later the same day** with the results for A1 to A3. **State on 2026-12-28:** `REWRITE.md` sections I to Q are applied to the paper (N1 and N3 are withdrawn); the PDF checks V-056 to V-063 are confirmed (user). Items that reopen an earlier decision say so. File shorthand: `s4:28` is `tex_files/section-4-*.tex` line 28; `abs` is `abstract_short.tex`. Line numbers are of 2026-12-27.
 
 **Tags.** *Checked*: Claude confirmed it against the files after the review. *Reviewer*: reported by a review agent, not re-checked. *Recorded*: already in `REVIEW_FINDINGS.md` (RF) or another note. *New*: not found in the notes.
 
@@ -14,7 +14,7 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | A1 | LAT counts against the selected models | Nothing further | Applied (V-057) |
 | A2 | Continuum + power law, with and without a blackbody | Nothing further | Closed (user), one check made |
 | A3 | Calibrate the detection threshold by simulation | Nothing further | Done for TR1 |
-| A4 | Second, hotter blackbody solution in GRB231129C and GRB131014A | Check the PDF (V-057) | Applied to the paper, 2026-12-28 |
+| A4 | Second, hotter blackbody solution in GRB231129C and GRB131014A | Nothing further | Applied to the paper, 2026-12-28 |
 | A5 | Upper limits on $f_\mathrm{BB}$ for the non-detections | Nothing, unless a referee asks | Not for this paper (user), method prepared |
 | A6 | Fit quality and other systematics | Nothing, unless a referee asks | Not for this paper (user), fit quality explained for GRB080916C |
 | B1 | $\Gamma$ and $r_\mathrm{ph}$ in the abstract | Nothing further | Applied (V-059) |
@@ -27,7 +27,7 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | C1 | ApJ format and required sections | Formatting | Before submission |
 | C2 | Data and code release | Repo work | Before submission |
 
-**Suggested order:** check the PDF (V-056 to V-062), and get the two agreements for `REWRITE.md` N6. C1 comes last.
+**Suggested order:** get the two agreements for `REWRITE.md` N6. C1 comes last.
 
 ## A. Analysis
 
@@ -85,7 +85,7 @@ RMFIT fits by the user, 2026-12-27, from starting values found with `LAT_analysi
 - [x] `REWRITE.md` P1 to P4 agreed by the user and the co-author (2026-12-28).
 - [x] Drafted the remaining passages of `PAPER_CHANGES.md` (`REWRITE.md` Q) and revised I, L, O4 and N4 to match; N1 and N3 are withdrawn (2026-12-28).
 - [x] `REWRITE.md` Q, I, L, O4 and N4 agreed (user and co-author) and applied with P and N2; tables and figures synced (2026-12-28).
-- [ ] User: check the PDF (V-057).
+- [x] User: check the PDF (V-057), confirmed 2026-12-28.
 
 ### A5. Upper limits on $f_\mathrm{BB}$
 *Recorded and open (RF §4).*
@@ -195,10 +195,10 @@ Checked on 2026-12-28 against the AAS author pages, and with a trial build of a 
 
 **What the trial build showed**
 - [x] `cleveref` loses the type of section labels in AASTeX, so every `\cref` to a section fails (18 errors, from three captions that cite two sections). Write `Section~\ref{...}` instead. Equations, figures and tables work.
-- [x] Remove from the preamble: `txfonts`, `aastex_hack`, `lineno`, and the `natbib` and `hyperref` options; `\onecolumn` becomes `\onecolumngrid`. The layout is for the user to check (V-063).
+- [x] Remove from the preamble: `txfonts`, `aastex_hack`, `lineno`, and the `natbib` and `hyperref` options; `\onecolumn` becomes `\onecolumngrid`. The layout is confirmed (V-063).
 
 **Other**
-- [ ] Turn off `draft` in `graphicx`, then check every figure.
+- [x] Turn off `draft`, then check every figure (V-063, confirmed by the user 2026-12-28).
 - [ ] Shorten: the reviewer counted 43 pages and suggested the GCN detail in section 2, the Amati section and the seed table. The charge depends on length (350 words, one figure or one table = 1 quantum). The paper has about 17,100 words, 16 figures and 20 tables, so about 85. Rates: 31 to 50 quanta $3,162, 51 to 100 $5,581 (2026). Support can be requested from the AAS Publication Support Fund at submission.
 - [x] Clean up: `\newcommand` in the text (`s4:149`; AAS wants it in the preamble), label `subsec:grb131024a` for GRB131014A (`s2:14`), label `acro:GRB` defined twice.
 
