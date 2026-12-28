@@ -16,7 +16,7 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | A3 | Calibrate the detection threshold by simulation | Nothing further | Done for TR1 |
 | A4 | Second, hotter blackbody solution in GRB231129C and GRB131014A | Nothing further | Applied to the paper, 2026-12-28 |
 | A5 | Upper limits on $f_\mathrm{BB}$ for the non-detections | Nothing, unless a referee asks | Not for this paper (user), method prepared |
-| A6 | Fit quality and other systematics | Nothing, unless a referee asks | Not for this paper (user), fit quality explained for GRB080916C |
+| A6 | Fit quality and other systematics | Nothing, unless a referee asks | Not for this paper (user), fit quality explained for GRB080916C; RMFIT check done, TR1 just below the threshold with a wider background |
 | B1 | $\Gamma$ and $r_\mathrm{ph}$ in the abstract | Nothing further | Applied (V-059) |
 | B2 | Threshold caveat | Nothing further | Applied (V-058) |
 | B3 | GRB131014A TR2 "outlier" | Nothing further | Applied (V-057) |
@@ -102,7 +102,7 @@ A scratch estimate gives 0.02–0.17, which overlaps the detections; GRB080916C 
 
 **Not for this paper (user, 2026-12-28); kept for a referee reply.** Checked for GRB080916C T90 (`codes-for-paper/background_check/background_check.md`): the high C-stat/dof comes from the background, which has only 18 s before the burst. With longer CSPEC intervals it falls from 2.55 to 1.21 (GBM only), and the blackbody stays at 44 to 46 keV.
 
-- Open: whether T90 (gain 38.3) and TR1 (28.93) stay above 28.74 with the longer background and LAT. This needs RMFIT; the note says what to run.
+- **RMFIT check with a wider TTE background (user, 2026-12-28; not in the paper, kept for a referee):** T90 stays above 28.74 (38.3 to 32.4). **TR1 falls just below it (28.93 to 28.14)** and would select Band; $kT$ is unchanged. Table and a draft sentence for section 4.2: last section of `background_check.md`. Not run: the longer CSPEC background in RMFIT, and the other intervals.
 - [ ] C-stat/dof reaches 4.16 (GRB140206B T90) and 2.46 (GRB080916C T90): explain it or show residuals.
 - [ ] Test one bright and one long episode with a different background order and window.
 - [ ] Test free detector normalisations in the same two episodes.
@@ -203,7 +203,7 @@ Checked on 2026-12-28 against the AAS author pages, and with a trial build of a 
 - [x] Clean up: `\newcommand` in the text (`s4:149`; AAS wants it in the preamble), label `subsec:grb131024a` for GRB131014A (`s2:14`), label `acro:GRB` defined twice.
 
 **arXiv copy** (user, 2026-12-28; AAS and arXiv pages checked that day)
-- [ ] Decide when to post. AAS allows preprints; no current rule on the timing was found. Suggested by Claude: after acceptance, or at least after the first referee report, because every arXiv version stays public and the background question of A6 is open. If it is posted at submission, do the RMFIT check of A6 first. For anonymous review, do not post before the review.
+- [ ] Decide when to post. AAS allows preprints; no current rule on the timing was found. Suggested by Claude: after acceptance, or at least after the first referee report, because every arXiv version stays public and TR1 of GRB080916C depends on the background (A6, RMFIT check done 2026-12-28). For anonymous review, do not post before the review.
 - [ ] Licence: CC-BY or the arXiv non-exclusive licence only (AAS rule).
 - [ ] Make the copy from the same source as the ApJ one: without `linenumbers`, without comments and TODO notes (the source is public), with `aastex701.cls` and the `.bbl` file, and with the AI disclosure kept.
 - [ ] Check the "Figure" and "Table" references in arXiv's preview: arXiv warns that `cleveref` can print wrong names with its default TeX Live 2025. TeX Live 2023 can be selected instead.
@@ -225,7 +225,7 @@ Checked on 2026-12-28 against the AAS author pages, and with a trial build of a 
 4. **$\Gamma$ in the abstract (B1).** *Settled by the user:* qualify it, and drop $r_\mathrm{ph}$ from the abstract. Agreed by the co-author and applied (2026-12-28).
 5. **Two-stage selection.** Keep it? Recommended: yes, and disclose its effect (B3). The effect on $\Gamma$, $r_0$ and $r_\mathrm{ph}$ is held for the referee (B4, user).
 6. **Amati section.** Keep, shorten or cut?
-7. **Hot blackbody solutions (A4).** *Settled: adopted and applied.* **Remaining RMFIT work (A6).** Is it worth doing before submission?
+7. **Hot blackbody solutions (A4).** *Settled: adopted and applied.* **RMFIT work (A6).** *Done for T90 and TR1 of GRB080916C (2026-12-28); the result is kept for a referee.*
 
 ## E. Sound, keep as is
 
