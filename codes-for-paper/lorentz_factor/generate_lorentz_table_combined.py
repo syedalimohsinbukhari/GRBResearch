@@ -59,7 +59,7 @@ def build_latex_table(results):
 \caption{Minimum bulk Lorentz factor $\Gamma_{\min}$ from the two limits of \citet{Lithwick2001}, for the episodes of \grbzeroeightzeroninesixteenC\ whose highest-energy \ac{LAT} photon exceeds 1~GeV, and for EX0 and TR1.
 Both limits are solved with the fitted non-thermal continuum (Sections~\ref{subsubsec:limit-a} and \ref{subsubsec:limit-b}).
 $E_{\rm GeV}$ and $t_{\rm arr}$ are the energy and arrival time (relative to $T_0$) of the episode's highest-energy \ac{LAT} photon; $t_{\rm v}$ is the variability timescale and $\beta$ the high-energy photon index of the best-fit model.
-Errors are the statistical $1\sigma$ interval from $10^{4}$ Monte Carlo draws (seeds __SEED_A__ for A, __SEED_B__ for B) of the spectral parameters. %; they are far smaller than the systematic uncertainty from the analytic approximation adopted.
+Errors are the statistical $1\sigma$ interval from $10^{4}$ Monte Carlo draws (seeds __SEED_A__ for A, __SEED_B__ for B) of the spectral parameters and of $t_{\rm v}$ where it is measured. %; they are far smaller than the systematic uncertainty from the analytic approximation adopted.
 % Only \grbzeroeightzeroninesixteenC\ has a measured (photometric) redshift ($z = 4.35$); the other three bursts lack one and are omitted.
 }
 \label{tab:lorentz_combined}

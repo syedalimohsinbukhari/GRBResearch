@@ -30,7 +30,7 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 
 **Suggested order:** get the two agreements for `REWRITE.md` N6. C1 comes last.
 
-**Audit:** answers in `audit_scratch/AUDIT_ANSWERED.md`, outside both repos. Its last section lists the checks still to do, first the formulas of sections 5.4 and 5.6. The Monte Carlo sampling is checked.
+**Audit:** answers in `audit_scratch/AUDIT_ANSWERED.md`, outside both repos. The Monte Carlo sampling, the formulas of sections 5.4 and 5.6, the numbers in the text (corrected, V-066), the captions (corrected, V-067), the citations (corrected, V-068), the detector angles of section 3 (two corrected, V-069) and the full rebuild on the lab machine are checked. Still to do: the detector choices, by a specialist.
 
 ## A. Analysis
 

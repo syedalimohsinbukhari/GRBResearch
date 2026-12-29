@@ -107,7 +107,7 @@ def build_table(per_grb: dict[str, dict[str, TimeInterval]]) -> str:
         r"""\begin{table*}[!ht]
     \caption{
         Time-integrated and time-resolved duration for the selected GRBs.
-        The EX episodes are outside the standard \tnty~duration, taken to accommodate excess onset or fading tail release of GRBs.
+        The EX episodes extend beyond the \tnty\ interval, to include the onset before it (EX0) or the fading tail after it (EX1), and contain the adjacent time-resolved episode.
     }
     \label{table:time-integrated-duration}
     \centering

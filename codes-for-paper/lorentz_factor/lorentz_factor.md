@@ -824,3 +824,20 @@ Same condition, solver, $t_\mathrm{v}$ precedence and cosmology as `lorentz_fact
 - **Cutoff power law (proposed by Claude):** the full-continuum solver integrates the fitted spectrum, whose tail above the grid is zero (asserted), so no index is needed. The fit does not describe the 526 MeV photon the limit is built on, so this is weaker evidence than the other limits.
 - **Validation:** the solve reproduces `lorentz_results.csv` to $10^{-9}$ for the five tabulated GRB080916C episodes.
 - **Result, Limit A:** TR4 360, TR5 260 (TS < 25), EX1 375; TR6 89, 135, 175, 245, 306 at $z=1,2,3,5,7$ (TS < 25). Limit B is smaller in every case.
+
+## 26. Cross-section used in Limit B — **kept for a referee, user decision, 2026-12-29**
+
+Limit B concerns Compton scattering by the created pairs, for which the cross-section is $\sigma_\mathrm{T}$. Lithwick & Sari (2001, p. 543) use $\frac{11}{180}\sigma_\mathrm{T}$ there as well, "for simplicity", and say that the correct value raises the limit by $(180/11)^{1/(6+2\alpha)}$, "a correction we will ignore". We follow them, and section 5 says so without numbers (user).
+
+**Where the factor comes from.** Near the self-annihilation energy the number of pairs is about $\tau N$, with $\tau$ the pair-production depth. The scattering depth is then $(180/11)\,\tau^2$, so the condition is $\tau=\sqrt{11/180}$ instead of $\tau=1$.
+
+**Size, solved with the fitted continua** (`audit_scratch/check_formulas.py`, outside the repo; 90 values):
+
+| Quantity | As tabulated | With $\sigma_\mathrm{T}$ |
+|---|---|---|
+| $\Gamma_{\min,B}$ | as printed | higher by 26 to 31% |
+| Smallest Limit A / Limit B | 1.35 | 1.04 (GRB140206B TR2, $z=2$) |
+| Thermal $\Gamma$ / Limit B, GRB080916C | 3.9 to 6.6 | 3.0 to 5.0 |
+| Thermal $\Gamma$ / Limit B, other bursts | 3.3 to 8.5 | 2.6 to 6.7 |
+
+Limit A stays the larger bound in all 90 cases, so no adopted value changes. The ratios in §20 (1.1 to 3.0 and 2.7 to 9.4 for the unknown-$z$ bursts) are older than the hot blackbody fits; the paper has the current ones.

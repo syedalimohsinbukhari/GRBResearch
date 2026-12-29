@@ -16,7 +16,7 @@ Status key:
 
 ## Index
 
-- 64 entries, none PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-065`. 
+- 69 entries, V-065 to V-069 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-070`. 
 - V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
 - V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
 - V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.
@@ -94,5 +94,64 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 | V-062 | 2026-12-28 | Bursts fitted but not in the sample, with more citations | CONFIRMED (2026-12-28) | `HISTORIC_VERIFY_2026-12-10.md` |
 | V-063 | 2026-12-28 | Conversion to AASTeX v7 | CONFIRMED (2026-12-28) | `HISTORIC_VERIFY_2026-12-10.md` |
 | V-064 | 2026-12-29 | Changes after the independent audit: wording, fluence errors, seed table | CONFIRMED (2026-12-29) | `HISTORIC_VERIFY_2026-12-10.md` |
+| V-065 | 2026-12-29 | Cross-section used in Limit B | PENDING | `s5:348` |
+| V-066 | 2026-12-29 | Corrections after the check of the numbers in the text | PENDING | `s4:152,200`, `s5:15-42,387,460`, `s6:15` |
+| V-067 | 2026-12-29 | Six captions and one figure legend | PENDING | `s5:47-91,200,652,677`, `s6:68` |
+| V-068 | 2026-12-29 | Nine corrections after the check of the citations | PENDING | `s2:9,12,23,40,44`, `s6:25,115`, `s7:25,28` |
+| V-069 | 2026-12-29 | Two detector angles in section 3 | PENDING | `s3:94,112` |
 
 ---
+
+### V-065 — 2026-12-29 — Cross-section used in Limit B
+
+**What changed:** one sentence in section 5, in the subsection on scattering by the created pairs. No value changed.
+
+**What to check:** after the single-power-law equation of Limit B, the text reads "Following Lithwick & Sari (2001), we use the cross-section of Equation (...) for the scattering as well; with σ_T instead, Γ_min,B would be somewhat higher, but still below Limit A in every case evaluated here." The equation reference points to the optical depth τ_γγ.
+
+**Where** (source line as of 2026-12-29; the PDF was not built): `s5:348`
+
+### V-066 — 2026-12-29 — Corrections after the check of the numbers in the text
+
+**What changed:** eight places in sections 4, 5 and 6; no table or figure.
+
+**What to check:**
+1. Section 4: peak energy 0.24-0.27 MeV in TR4, EX1 and TR5 of GRB080916C; high-energy index of the other bursts -3.0 to -2.1.
+2. Section 5: errors of the opacity limits 0.4-7%; growth of the limits 3.5-3.6 (A) and 3.4-3.5 (B); f_BB falls by about 6% or less for the other two bursts.
+3. Section 5.1: the decrease of the peak energy is stated for three bursts, with GRB231129C similar in TR1 (152 +/- 3 keV) and TR2 (157 +/- 2 keV); the 1.3 combined errors have the exception of EX0 and TR1 of GRB231129C (3.0).
+4. Section 6: GRB140206B lies within the range of GRB131014A from z of about 2.
+
+### V-067 — 2026-12-29 — Six captions and one figure legend
+
+**What changed:** captions in sections 3, 5 and 6 and in the tables of the opacity limits; the legend position in one figure. No value changed.
+
+**What to check:**
+1. Figure of the GBM-only blackbody temperatures (section 6): the legend is at the upper left and covers no point; the caption no longer says that the legend lists the episodes.
+2. The three tables of the opacity limits and the figure comparing Limits A and B: the draws include t_v where it is measured.
+3. Amati figure: the caption names the 1, 2 and 3 sigma bands and explains the dashed lines that join the assumed redshifts.
+4. Figures of the lower and higher index: values and errors are those of the fit.
+5. Peak-energy and higher-index figures (GRB140206B): the TR6 inset and the missing points are explained.
+6. Table of the durations (section 3): the EX episodes extend beyond T90 and contain the adjacent TR episode.
+
+**Where** (source lines as of 2026-12-29; the PDF was not built): `s5:47,72,86,200,652,677`, `s6:68`, and the generated tables
+
+### V-068 — 2026-12-29 — Nine corrections after the check of the citations
+
+**What changed:** sections 2, 6 and 7, and `ref.bib` (two new circulars, one year). No result changed. BibTeX must be run.
+
+**What to check:**
+1. Section 2, GRB080916C: position (119.85, -56.64); "X-ray, optical, and near-infrared".
+2. Section 2, GRB131014A: "previously reported 2.3 arcsec" cites two circulars by Evans et al. (15339 and 15351).
+3. Section 2, GRB231129C: Source 2 at (11.18, -81.99); the likely afterglow cites the second circular by Gropp et al. (35251).
+4. Section 6: Abdo et al. fit Band functions to five time bins up to about T0+101 s, with a power law tested in one; no mention of EX0/EX1. "candidate photospheric emission" has no citation.
+5. Section 7: the same sentence has no citation; the tighter limits cite only Abdo et al.
+6. References: Abdollahi et al. has the year 2020; no undefined citation.
+
+**Where** (source lines as of 2026-12-29; the PDF was not built): `s2:9,12,23,40,44`, `s6:25,115`, `s7:25,28`
+
+### V-069 — 2026-12-29 — Two detector angles in section 3
+
+**What changed:** angular separations of three NaI detectors. The detectors used are the same.
+
+**What to check:** GRB080916C has n3 at 11 degrees (n4 41); GRB140206B has n0 at 31 and n1 at 25 degrees.
+
+**Where** (source lines as of 2026-12-29; the PDF was not built): `s3:94,112`

@@ -455,7 +455,7 @@ def make_plot(df, episode_markers, path_stub="gbm_only_refit_kt_comparison"):
         title="Fit type",
         fontsize=LEGEND_FONT_SIZE,
         title_fontsize=LEGEND_TITLE_FONT_SIZE,
-        loc="best",
+        loc="upper left",
     )
     ax.add_artist(fit_legend)
     save_fig(fig, path_stub)
