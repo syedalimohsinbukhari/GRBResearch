@@ -16,7 +16,7 @@ Status key:
 
 ## Index
 
-- 69 entries, V-065 to V-069 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-070`. 
+- 72 entries, V-065 to V-072 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-073`. 
 - V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
 - V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
 - V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.
@@ -99,6 +99,9 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 | V-067 | 2026-12-29 | Six captions and one figure legend | PENDING | `s5:47-91,200,652,677`, `s6:68` |
 | V-068 | 2026-12-29 | Nine corrections after the check of the citations | PENDING | `s2:9,12,23,40,44`, `s6:25,115`, `s7:25,28` |
 | V-069 | 2026-12-29 | Two detector angles in section 3 | PENDING | `s3:94,112` |
+| V-070 | 2026-12-29 | Citation for joint GBM and LAT fits in the introduction | PENDING | `s1:44` |
+| V-071 | 2026-12-29 | Six corrections to general citations | PENDING | `s1:4,23,25,43`, `s5:215`, `s6:61,109` |
+| V-072 | 2026-12-29 | Four papers added | PENDING | `s4:184`, `s6:45,46,47,92,123` |
 
 ---
 
@@ -155,3 +158,33 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 **What to check:** GRB080916C has n3 at 11 degrees (n4 41); GRB140206B has n0 at 31 and n1 at 25 degrees.
 
 **Where** (source lines as of 2026-12-29; the PDF was not built): `s3:94,112`
+
+### V-070 — 2026-12-29 — Citation for joint GBM and LAT fits in the introduction
+
+**What changed:** one citation; Gruber et al. (2014) and Ajello et al. (2019) are replaced by Fana Dirirsa et al. (2019).
+
+**What to check:** the sentence "Joint GBM+LAT spectral analysis enables tight constraints ..." cites only Fana Dirirsa et al. (2019).
+
+**Where** (source line as of 2026-12-29; the PDF was not built): `s1:44`
+
+### V-071 — 2026-12-29 — Six corrections to general citations
+
+**What changed:** wording and citations in sections 1 and 6, and the entry `Fenimore1993` in `ref.bib` (another paper). BibTeX must be run. No result changed.
+
+**What to check:**
+1. Section 1: energies of about 1e50 to 1e54 erg, citing Amati (2006); "neutron decay"; the flat slope "at late times, after the central engine has stopped"; LAT data used above 100 MeV.
+2. Section 5: the pair-production sentence cites Lithwick & Sari (2001) and Fenimore et al. (1993), which the reference list gives as "The escape of 100 MeV photons from cosmological gamma-ray bursts", 97, 59.
+3. Section 6: "the LAT data used here start at 100 MeV"; the sub-photospheric dissipation sentence cites Rees & Meszaros (2005) and Pe'er et al. (2006) only.
+
+**Where** (source lines as of 2026-12-29; the PDF was not built): `s1:4,23,25,43`, `s5:215`, `s6:61,109`
+
+### V-072 — 2026-12-29 — Four papers added
+
+**What changed:** Preece et al. (1998), Acuner et al. (2019), Li et al. (2021) and Li et al. (2024) are cited in sections 4 and 6, with four new sentences in section 6. Four new entries in `ref.bib`, so BibTeX must be run. No result changed.
+
+**What to check:**
+1. The line of death is cited as "(alpha = -2/3; Preece et al. 1998)" in sections 4 and 6.
+2. Section 6: simulated spectra of a photosphere without dissipation give -0.4 < alpha < 0.0 (Acuner et al. 2019); Li et al. (2021) for GRB131014A and for the first 26 s of GRB140206B; Li et al. (2024) with 1+sigma0 >= 1.84 at r0 = 1e10 cm for GRB080916C.
+3. The reference list has the four papers, and Li (2019), Li et al. (2021) and Li et al. (2024) are distinct.
+
+**Where** (source lines as of 2026-12-29; the PDF was not built): `s4:184`, `s6:45,46,47,92,123`
