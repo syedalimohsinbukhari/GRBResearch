@@ -16,11 +16,11 @@ Status key:
 
 ## Index
 
-- 64 entries, V-064 PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-065`. 
+- 64 entries, none PENDING. IDs are `V-XXX`, assigned in date order (ties broken by position in the original file); the next new entry is `V-065`. 
 - V-001 to V-022 (all CONFIRMED, 2026-08-31 to 2026-10-25) were archived verbatim on 2026-12-10 to `HISTORIC_VERIFY_2026-12-10.md`.
 - V-023 to V-031 (all CONFIRMED, 2026-11-25 to 2026-12-07) were appended to it on 2026-12-18.
 - V-032 to V-044 (all CONFIRMED, 2026-12-08 to 2026-12-13) on 2026-12-24.
-- V-045 to V-052 (all CONFIRMED, 2026-12-13 to 2026-12-26) on 2026-12-26, V-053 to V-055 (CONFIRMED) on 2026-12-27, and V-056 to V-063 (CONFIRMED) on 2026-12-28; their rows stay in this table, and new entries are added here, at the bottom. 
+- V-045 to V-052 (all CONFIRMED, 2026-12-13 to 2026-12-26) on 2026-12-26, V-053 to V-055 (CONFIRMED) on 2026-12-27, V-056 to V-063 (CONFIRMED) on 2026-12-28, and V-064 (CONFIRMED) on 2026-12-29; their rows stay in this table, and new entries are added here, at the bottom. 
 - For a pending entry the Where column lists the source lines to check, as `file:line` (`s6:41` is line 41 of section 6; `abs` is the abstract; lines as of 2026-12-28 for V-056 onwards); PDF pages are in the entry's own 
 
 **Where** block. Otherwise, it says where the entry is kept (`here`, or the archive file). 
@@ -93,35 +93,6 @@ Regenerate this table rather than hand-editing it; the Status column is the last
 | V-061 | 2026-12-28 | How the sample was chosen | CONFIRMED (2026-12-28) | `HISTORIC_VERIFY_2026-12-10.md` |
 | V-062 | 2026-12-28 | Bursts fitted but not in the sample, with more citations | CONFIRMED (2026-12-28) | `HISTORIC_VERIFY_2026-12-10.md` |
 | V-063 | 2026-12-28 | Conversion to AASTeX v7 | CONFIRMED (2026-12-28) | `HISTORIC_VERIFY_2026-12-10.md` |
-| V-064 | 2026-12-29 | Changes after the independent audit: wording, fluence errors, seed table | PENDING | `abs:3`; `s3:86`; `s4:33-34, 97, 125`; `s5:512-524, 640`; `s7:9, 28`; `fluence_table.tex:15-18`; `seed_table.tex:8` |
+| V-064 | 2026-12-29 | Changes after the independent audit: wording, fluence errors, seed table | CONFIRMED (2026-12-29) | `HISTORIC_VERIFY_2026-12-10.md` |
 
 ---
-
-### V-064 — 2026-12-29 — Changes after the independent audit
-
-**What changed:** wording in the abstract and sections 4, 5 and 7; one sentence in section 3; the lower and upper errors of the fluence table, which were swapped; one row and the caption of the seed table. No fit, C-stat, central value or figure of the paper changed. The findings and decisions are in `audit_scratch/AUDIT_ANSWERED.md`, outside both repos.
-
-**What to check:**
-1. Abstract: the blackbody "improves the fit above our detection threshold in at least one episode of every burst".
-2. Section 4, after the simulation of the threshold: two new sentences, with "less than 3×10⁻⁵ (95% confidence), about 4.2σ for a single test" and the definition of "significant".
-3. Section 4, after the 2SBPL equation: a new sentence on E_p, ending "by up to 16% in the fits with constrained parameters".
-4. Section 4: the 2SBPL is worse than SBPL+BB "by 39.4 and 48.7", with no comparison to Band+BB after it.
-5. Section 5, blackbody fraction: the passage on GRB231129C with Band+BB instead of SBPL+BB is gone, and the text around the gap reads well.
-6. Section 5, end of the opacity discussion: "using only the non-thermal continuum of the fit" and "from the blackbody component".
-7. Section 7: "a ranking robust to this choice of comparison band, for the selected models", and "derived from the thermal component" without "independently".
-8. Fluence table (table 1): errors −0.0810 +0.0568 (GRB080916C), −0.0208 +0.0228 (GRB131014A), −0.0354 +0.0333 (GRB140206B), −0.0092 +0.0096 (GRB231129C).
-9. Seed table: 16 rows, none for "the alternative continuum model"; the caption ends "while keeping every random draw reproducible".
-10. Section 3, after the sentence on `gtbin` and `gtrspgen`: "The relative normalisations of the detectors were not left free, and no effective-area correction was applied."
-
-**Where** (source lines as of 2026-12-29; the PDF was not built, so no page numbers):
-
-- 1: `abs:3`
-- 2: `s4:33-34`
-- 3: `s4:97`
-- 4: `s4:125`
-- 5: `s5:512-524`
-- 6: `s5:640`
-- 7: `s7:9`, `s7:28`
-- 8: `generated/fluence_table.tex:15-18`
-- 9: `generated/seed_table.tex:8` and the rows below it
-- 10: `s3:86`

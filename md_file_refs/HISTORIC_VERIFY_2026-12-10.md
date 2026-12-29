@@ -2002,3 +2002,34 @@ Status: **CONFIRMED** (2026-12-27)
 **Confirmed by the user (2026-12-28):** upright pages, bold selected rows without gray, full-width tables. The other checks followed later the same day.
 
 **Status:** CONFIRMED (user, 2026-12-28)
+
+### V-064 — 2026-12-29 — Changes after the independent audit
+
+**What changed:** wording in the abstract and sections 4, 5 and 7; one sentence in section 3; the lower and upper errors of the fluence table, which were swapped; one row and the caption of the seed table. No fit, C-stat, central value or figure of the paper changed. The findings and decisions are in `audit_scratch/AUDIT_ANSWERED.md`, outside both repos.
+
+**What to check:**
+1. Abstract: the blackbody "improves the fit above our detection threshold in at least one episode of every burst".
+2. Section 4, after the simulation of the threshold: two new sentences, with "less than 3×10⁻⁵ (95% confidence), about 4.2σ for a single test" and the definition of "significant".
+3. Section 4, after the 2SBPL equation: a new sentence on E_p, ending "by up to 16% in the fits with constrained parameters".
+4. Section 4: the 2SBPL is worse than SBPL+BB "by 39.4 and 48.7", with no comparison to Band+BB after it.
+5. Section 5, blackbody fraction: the passage on GRB231129C with Band+BB instead of SBPL+BB is gone, and the text around the gap reads well.
+6. Section 5, end of the opacity discussion: "using only the non-thermal continuum of the fit" and "from the blackbody component".
+7. Section 7: "a ranking robust to this choice of comparison band, for the selected models", and "derived from the thermal component" without "independently".
+8. Fluence table (table 1): errors −0.0810 +0.0568 (GRB080916C), −0.0208 +0.0228 (GRB131014A), −0.0354 +0.0333 (GRB140206B), −0.0092 +0.0096 (GRB231129C).
+9. Seed table: 16 rows, none for "the alternative continuum model"; the caption ends "while keeping every random draw reproducible".
+10. Section 3, after the sentence on `gtbin` and `gtrspgen`: "The relative normalisations of the detectors were not left free, and no effective-area correction was applied."
+
+**Where** (source lines as of 2026-12-29; the PDF was not built, so no page numbers):
+
+- 1: `abs:3`
+- 2: `s4:33-34`
+- 3: `s4:97`
+- 4: `s4:125`
+- 5: `s5:512-524`
+- 6: `s5:640`
+- 7: `s7:9`, `s7:28`
+- 8: `generated/fluence_table.tex:15-18`
+- 9: `generated/seed_table.tex:8` and the rows below it
+- 10: `s3:86`
+
+**Status:** CONFIRMED (2026-12-29, user).

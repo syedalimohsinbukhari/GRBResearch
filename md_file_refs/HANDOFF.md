@@ -591,11 +591,12 @@ Mechanics when the section lands: move the four tables (and any figure) from `un
 
 **2026-12-29, independent audit answered (read this first).** All findings (F-01 to F-11) and known limitations (K1 to K13) of `audit_scratch/AUDIT.md` were gone through one at a time with the user. Answers and decisions: `audit_scratch/AUDIT_ANSWERED.md` (that folder is outside both repos).
 
-- **Paper changed:** abstract, sections 3, 4, 5 and 7, the fluence table and the seed table. The list is V-064, PENDING. The PDF was not built. No fit, C-stat or central value changed.
+- **Paper changed:** abstract, sections 3, 4, 5 and 7, the fluence table and the seed table. The list is V-064, CONFIRMED by the user on 2026-12-29. No fit, C-stat or central value changed.
 - **Bug fixed:** the lower and upper fluence errors were swapped (BUG-30).
 - **Removed (user):** the comparisons of a blackbody model with one on another continuum: the GRB231129C check with Band+BB in section 5, and a clause in section 4. Rule: compare X+BB only with X.
 - **Kept for a referee (user):** background and fit quality of GRB080916C (F-01, F-03), and a test with free detector normalisations (K12). An approximate calculation with the background uncertainty puts all three blackbody gains of GRB080916C below 28.74 (T90 21.2, EX0 28.3, TR1 27.5; good to 1 to 2 units at best).
 - **Also changed:** `README.md` (setup section), `fluence.md`, `seed_registry.yaml`, and the referee answers in `LESSONS_AND_REVIEWER_PREP.md`. Two papers were added to `Literature Review/` (ignored by git).
-- **Open:** V-064; K13 (release of the repository and input data); the agreements for N6.
-- **Next:** the checks that the audit did not complete, first the Monte Carlo sampling (covariance, parameter order, rejected draws), then the formulas against Pe'er et al. (2007) and Lithwick & Sari (2001). The list is the last section of `AUDIT_ANSWERED.md`.
+- **Open:** K13 (release of the repository and input data); the agreements for N6.
+- **Monte Carlo sampling checked (audit question 5.4):** covariance, parameter order, rejected draws and seeds are right; no change needed. The user prefers small calculations on this machine and large runs on the lab machine.
+- **Next:** a full rebuild with `runner_all.py` on the lab machine (question 5.3), and the other checks that the audit did not complete, first the formulas against Pe'er et al. (2007) and Lithwick & Sari (2001). The list is the last section of `AUDIT_ANSWERED.md`.
 - **Commit state:** committed in both repos on the user's request, not pushed. `md_file_refs/TO_AUDITOR.md` and `GRBResearchPaper/out/` are still untracked. The `draft` switch in `main.tex` stays out of commits.

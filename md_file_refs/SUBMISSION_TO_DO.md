@@ -26,11 +26,11 @@ The calculations hold up. What is exposed is the interpretation: the paper suppo
 | B7 | Smaller wording points | `REWRITE.md` N6: agreement of the colleague (and credit) and of the co-author | Applied (V-060, V-061) |
 | C1 | ApJ format and required sections | Formatting | Before submission |
 | C2 | Data and code release | Repo work | Before submission |
-| D1 | Independent audit (2026-12-28): F-01 to F-11 and K1 to K13 | Decision on K13 (release, see C2); checks the audit did not complete | Answered, 2026-12-29 (V-064 pending) |
+| D1 | Independent audit (2026-12-28): F-01 to F-11 and K1 to K13 | Decision on K13 (release, see C2); checks the audit did not complete | Answered, 2026-12-29 (V-064 confirmed) |
 
 **Suggested order:** get the two agreements for `REWRITE.md` N6. C1 comes last.
 
-**Audit:** answers in `audit_scratch/AUDIT_ANSWERED.md`, outside both repos. Its last section lists the checks still to do, first the Monte Carlo sampling.
+**Audit:** answers in `audit_scratch/AUDIT_ANSWERED.md`, outside both repos. Its last section lists the checks still to do, first the formulas of sections 5.4 and 5.6. The Monte Carlo sampling is checked.
 
 ## A. Analysis
 
